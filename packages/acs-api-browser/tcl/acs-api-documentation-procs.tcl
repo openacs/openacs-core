@@ -1086,7 +1086,7 @@ ad_proc -public api_add_to_proc_doc {
         # testcase and caller metadata even without an OpenACS proc_doc,
         # but do not report these commands as undocumented. Accept either
         # unqualified names or exactly one leading namespace qualifier.
-        if {![regexp {^(::)?(ns_|nsv_|nscp$|nsf::|nx::)} $proc_name]
+        if {![regexp {^(::)?(ns_|nsv_|nscp$|ns::stats::|nsf::|nx::)} $proc_name]
             && [string trimleft $proc_name :] ni {
                 {xotcl::Class instproc instmixin}
                 {xotcl::Object instproc unset}

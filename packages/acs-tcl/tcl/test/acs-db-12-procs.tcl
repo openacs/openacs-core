@@ -6,7 +6,7 @@ ad_library {
 
 aa_register_case \
     -cats {api smoke} \
-    -procs {::acs::db::postgresql get_all_package_functions} \
+    -procs {{acs::db::postgresql instproc get_all_package_functions}} \
     acs_db__postgresql_stub_arity {
         Only the overload with the arity recorded in acs_function_args
         can supply a PostgreSQL function stub.

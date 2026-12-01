@@ -1,5 +1,5 @@
 ad_library {
-    Documentation for procedures defined before the OpenACS documentation API.
+    Documentation for existing core procedures.
 
     Register these entries during acs-tcl loading, after ad_proc and the
     database-specific bootstrap checks have been defined. Documentation-only
@@ -36,5 +36,15 @@ if {[namespace which -command ::db_bootstrap_checks] ne ""} {
         Update the caller's error text and error flag as needed.
         @param errors Name of the caller's variable for diagnostic messages.
         @param error_p Name of the caller's variable indicating an error.
+    } -
+}
+
+# This helper is provided by the generated Docker configuration.
+if {[namespace which -command ::docker::external_port] ne ""} {
+    ad_proc -public ::docker::external_port {port {transport tcp}} {
+        Look up a published port for the given container port and transport.
+        @param port Port on which the service listens inside the container.
+        @param transport Transport protocol, typically tcp or udp.
+        @return A published port, or an empty string when no mapping exists.
     } -
 }
