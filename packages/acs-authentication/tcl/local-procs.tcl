@@ -286,11 +286,15 @@ ad_proc -private auth::local::password::ChangePassword {
 
     set result(password_status) "ok"
 
+    auth::local::password::notify_changed $user_id
+    return [array get result]
+}
+
+ad_proc -private auth::local::password::notify_changed {user_id} {
+    Send the configured password-change notification.
+} {
     if { [parameter::get -parameter EmailAccountOwnerOnPasswordChangeP -package_id [ad_acs_kernel_id] -default 1] } {
         ad_try {
-            set user_id [acs_user::get_by_username \
-                             -username $username \
-                             -authority_id $authority_id]
             set user_email [party::get -party_id $user_id -element email]
 
             set system_name [ad_system_name]
@@ -321,7 +325,6 @@ ad_proc -private auth::local::password::ChangePassword {
         }
     }
 
-    return [array get result]
 }
 
 ad_proc -private auth::local::password::RetrievePassword {
@@ -334,21 +337,85 @@ ad_proc -private auth::local::password::RetrievePassword {
     set result(password_status) "ok"
     set result(password_message) [_ acs-subsite.Request_Change_Password_token_email]
 
-    db_1row get_usr_id_and_password_hash {SELECT user_id, password as password_hash FROM users WHERE username = :username}
+    set user_id [acs_user::get_by_username -authority_id [auth::authority::local] -username $username]
+    if {$user_id eq ""} {
+        return [list password_status no_account]
+    }
+    db_transaction {
+        if {![auth::token::lock_account $user_id]} {
+            return [list password_status no_account]
+        }
+        lassign [auth::local::password::recovery_state $user_id] email context
+        if {$email eq ""} {
+            return [list password_status retrieve_error]
+        }
+        set token [auth::token::issue -purpose password_reset -user_id $user_id \
+                       -ttl 1800 -context $context]
+    }
 
-    set email [party::email -party_id $user_id]
-    # TODO: This email message text should go in the recipient user language, english or every language supported
-    set subject "[ad_system_name]: [_ acs-subsite.change_password_email_subject] $username"
-    set body "[_ acs-subsite.change_password_email_body_0]\n\n[export_vars -base "[ad_url]/user/password-reset" {user_id password_hash}]\n\n[_ acs-subsite.change_password_email_body_1]"
-
-    acs_mail_lite::send \
-        -send_immediately \
-        -to_addr $email \
-        -from_addr [ad_outgoing_sender] \
-        -subject $subject \
-        -body $body
+    set reset_url [export_vars -base "[ad_url]/user/password-reset" {token}]
+    auth::email::send -template password-reset -user_id $user_id -to $email \
+        -default_from [ad_outgoing_sender] \
+        -values [list system_name [ad_system_name] username $username reset_url $reset_url]
 
     return [array get result]
+}
+
+ad_proc -private auth::local::password::recovery_state {user_id} {
+    Return the delivery address and a digest that binds a reset to the
+    current local credentials and email address. Call with the user locked.
+} {
+    set local_authority [auth::authority::local]
+    if {![db_0or1row recovery_credentials {
+        select password, salt from users
+         where user_id = :user_id and authority_id = :local_authority
+    }]} {
+        return {}
+    }
+    set email [db_string recovery_email {
+        select email from parties where party_id = :user_id for update
+    } -default ""]
+    if {$email eq ""} {
+        return {}
+    }
+    set context [ns_crypto::md string -digest sha256 -encoding hex [list $password $salt $email]]
+    return [list $email $context]
+}
+
+ad_proc -public auth::local::password::complete_recovery {token new_password} {
+    Reset a local password using the emailed token. Return whether it was
+    redeemed. Password or account changes can invalidate outstanding tokens.
+} {
+    if {$new_password eq ""} {
+        return 0
+    }
+    try {
+        set result [auth::token::redeem -purpose password_reset -token $token \
+                        -callback [list auth::local::password::apply_recovery $new_password]]
+    } trap {OPENACS PASSWORD_RECOVERY STALE} {} {
+        return 0
+    }
+    if {[dict get $result status] ne "redeemed"} {
+        return 0
+    }
+    set user_id [dict get $result result]
+    auth::local::password::notify_changed $user_id
+    if {[ns_conn isconnected] && [ad_conn user_id] == $user_id} {
+        ad_user_login -account_status [ad_conn account_status] $user_id
+    }
+    return 1
+}
+
+ad_proc -private auth::local::password::apply_recovery {new_password user_id expected} {
+    Apply the password change inside the token transaction.
+} {
+    lassign [auth::local::password::recovery_state $user_id] email current
+    if {$email eq "" || $current ne $expected} {
+        return -code error -errorcode {OPENACS PASSWORD_RECOVERY STALE} "Stale password reset token"
+    }
+    ad_change_password $user_id $new_password
+    sec_change_user_auth_token $user_id
+    return $user_id
 }
 
 ad_proc -private auth::local::password::ResetPassword {
@@ -516,7 +583,7 @@ ad_proc -private auth::local::registration::Register {
                 -username $username \
                 -authority_id $authority_id \
                 -password $password \
-                -from [parameter::get \
+                -default_from [parameter::get \
                            -parameter NewRegistrationEmailAddress \
                            -package_id $subsite_id \
                            -default [ad_system_owner]] \

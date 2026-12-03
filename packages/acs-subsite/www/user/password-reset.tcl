@@ -3,48 +3,22 @@ ad_page_contract {
 
     @cvs-id $Id$
 } {
-    {user_id:naturalnum,notnull {[ad_conn untrusted_user_id]}}
+    token:word,notnull
     {return_url:localurl ""}
-    {password_hash ""}
-    {message ""}
 }
 
-# Redirect to HTTPS if so configured
+ns_set iupdate [ns_conn outputheaders] Referrer-Policy no-referrer
+ns_set iupdate [ns_conn outputheaders] Cache-Control no-store
+
 if { [security::RestrictLoginToSSLP] } {
     security::require_secure_conn
 }
 
-if { ![auth::password::can_change_p -user_id $user_id] } {
-    ad_return_error \
-        "Not supported" \
-        "Changing password is not supported."
-    ad_script_abort
-}
-
-set admin_p [permission::permission_p -object_id $user_id -privilege admin]
-
-if { !$admin_p } {
-    permission::require_permission -party_id $user_id -object_id $user_id -privilege write
-}
-
-
 set page_title [_ acs-subsite.Reset_Password]
 set context [list [list [ad_pvt_home] [ad_pvt_home_name]] $page_title]
 
-set system_name [ad_system_name]
-set site_link [ad_site_home_link]
-
-
-acs_user::get -user_id $user_id -array user
-
-ad_form -name reset -edit_buttons [list [list [_ acs-kernel.common_update] "ok"]] -form {
-    {user_id:integer(hidden)}
-    {return_url:text(hidden),optional}
-    {password_hash:text(hidden),optional}
-    {message:text(hidden),optional}
-}
-
-ad_form -extend -name reset -form {
+ad_form -name reset -action password-reset -export {token return_url} \
+    -csrf_protection_p 1 -edit_buttons [list [list [_ acs-kernel.common_update] "ok"]] -form {
     {password_1:text(password)
         {label {[_ acs-subsite.New_Password]}}
         {html {size 20}}
@@ -53,8 +27,6 @@ ad_form -extend -name reset -form {
         {label {[_ acs-subsite.Confirm]}}
         {html {size 20}}
     }
-} -on_request {
-
 } -validate {
     {password_1
         { [string equal $password_1 $password_2] }
@@ -62,27 +34,16 @@ ad_form -extend -name reset -form {
     }
 } -on_submit {
 
-    set password_hash_local [db_string get_password_hash {SELECT password FROM users WHERE user_id = :user_id}]
-
-    if {$password_hash_local eq $password_hash} {
-
-    array set result [auth::password::change \
-                          -user_id $user_id \
-                          -old_password "" \
-                          -new_password $password_1]
-
-    switch -- $result(password_status) {
-        ok {
-            # Continue
-        }
-        default {
-            form set_error reset password_1 $result(password_message)
+    set redeemed 0
+    if {[ns_conn method] eq "POST"} {
+        if {[catch {auth::local::password::complete_recovery $token $password_1} redeemed]} {
+            ns_log Error "Local password recovery failed"
+            form set_error reset password_1 [_ acs-subsite.Password_reset_failed]
             break
         }
     }
-
-    } else {
-        form set_error reset password_1 "Invalid hash"
+    if {!$redeemed} {
+        form set_error reset password_1 [_ acs-subsite.Password_reset_link_invalid]
         break
     }
 

@@ -647,4 +647,6 @@ copy it as above to the new location, then select &lt;em&gt;unmount&lt;/em&gt; a
   <msg key="Email_change_mail_body">To confirm your new email address, open %confirmation_url% and confirm the change. The link expires in 24 hours.</msg>
   <msg key="Email_change_pending">Check your new email address for a confirmation link. Your current address stays active until you confirm.</msg>
   <msg key="Email_change_request_failed">Could not request this email address change. Check the address and try again.</msg>
+  <msg key="Password_reset_failed">Could not reset your password. Please try again.</msg>
+  <msg key="Password_reset_link_invalid">This password reset link is invalid, expired, or already used. Request a new link to reset your password.</msg>
 </message_catalog>

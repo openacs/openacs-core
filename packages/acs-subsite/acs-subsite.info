@@ -9,7 +9,7 @@
     <implements-subsite-p>t</implements-subsite-p>
     <inherit-templates-p>t</inherit-templates-p>
 
-    <version name="6.0.0d7" url="http://openacs.org/repository/download/apm/acs-subsite-6.0.0d7.apm">
+    <version name="6.0.0d8" url="http://openacs.org/repository/download/apm/acs-subsite-6.0.0d8.apm">
         <owner url="http://openacs.org">OpenACS</owner>
         <summary>Subsite</summary>
         <release-date>2026-11-25</release-date>
@@ -18,8 +18,8 @@
         <license>GPL</license>
         <maturity>3</maturity>
 
-        <provides url="acs-subsite" version="6.0.0d7"/>
-        <requires url="acs-authentication" version="5.10.1"/>
+        <provides url="acs-subsite" version="6.0.0d8"/>
+        <requires url="acs-authentication" version="6.0.0d2"/>
         <requires url="acs-content-repository" version="5.10.1"/>
         <requires url="acs-kernel" version="5.10.1"/>
         <requires url="acs-templating" version="5.10.1"/>
@@ -120,6 +120,7 @@ admin {
             <parameter scope="instance" datatype="string"  min_n_values="1"  max_n_values="1"  name="MembersCanInviteMembersP"  default="0" description="Set this to 1 if you want to allow members to invite other members." section_name="user-info"/>
             <parameter scope="instance" datatype="text"  min_n_values="1"  max_n_values="1"  name="MembersViewNavbarTabsList"  default="members {label #acs-subsite.Members# folder members selected_patterns {*}}" description="Navigation tabs to show to those allowed to see subsite members" section_name="Navigation Tabs"/>
             <parameter scope="instance" datatype="string"  min_n_values="1"  max_n_values="1"  name="NewRegistrationEmailAddress"  default="admin@yourdomain.com" description="Where should we send email about new registrations (defaults to SystemOwner)" section_name="user-login"/>
+            <parameter scope="instance" datatype="string" min_n_values="1" max_n_values="1" name="AccountEmailFrom" default="" description="Optional From address for account registration, verification, and password recovery email." section_name="user-login"/>
             <parameter scope="instance" datatype="text"  min_n_values="1"  max_n_values="1"  name="NoTabApplicationList"  description="Don't show tabs for applications with the listed package keys." section_name="Navigation Tabs"/>
             <parameter scope="instance" datatype="string"  min_n_values="1"  max_n_values="1"  name="NotifyAdminOfNewRegistrationsP"  default="0" description="Notify someone of new registrations?" section_name="user-login"/>
             <parameter scope="instance" datatype="number"  min_n_values="1"  max_n_values="1"  name="PrivateEmailLevelP"  default="4" description="Defines the level of privacy of the users email. The levels are:
