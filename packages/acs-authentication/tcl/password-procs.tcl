@@ -513,10 +513,12 @@ ad_proc -private auth::password::email_password {
     {-subject_msg_key "acs-subsite.email_subject_Forgotten_password"}
     {-body_msg_key "acs-subsite.email_body_Forgotten_password"}
     {-from ""}
+    {-default_from ""}
 } {
     Send an email to the user with given username and authority with the new password.
 
     @param from             The email's from address. Can be in email@foo.com <Your Name> format.
+    @param default_from     Sender fallback when no explicit or configured sender is available.
                             Defaults to ad_system_owner.
 
     @param subject_msg_key  The message key you wish to use for the email subject.
@@ -574,19 +576,20 @@ ad_proc -private auth::password::email_password {
         set admin_last_name {}
     }
 
-    set subject [_ $subject_msg_key]
-    set body [_ $body_msg_key]
-
-    if { $from eq "" } {
-        set from [ad_system_owner]
+    if {$default_from eq ""} {
+        set default_from $system_owner
     }
-
-    # Send email
-    acs_mail_lite::send -send_immediately \
-        -to_addr $user_email \
-        -from_addr $system_owner \
-        -subject $subject \
-        -body $body
+    set values {}
+    foreach name {
+        username authority_id user_id user_info user_email password
+        reset_password_url forgotten_password_url system_owner system_name system_url
+        account_id_label account_id password_label first_names last_name
+        admin_first_names admin_last_name subject_msg_key body_msg_key
+    } {
+        dict set values $name [set $name]
+    }
+    auth::email::send -template account-password -user_id $user_id -to $user_email \
+        -from $from -default_from $default_from -values $values
 }
 
 ad_proc -private auth::password::CanChangePassword {

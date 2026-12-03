@@ -1640,11 +1640,12 @@ ad_proc -private auth::send_email_verification_email {
     set confirmation_url [export_vars -base "[ad_url]/register/email-confirm" { token user_id }]
     set system_name [ad_system_name]
 
-    acs_mail_lite::send -send_immediately \
-        -to_addr $to_addr \
-        -from_addr "\"$system_name\" <[parameter::get -parameter NewRegistrationEmailAddress -default [ad_system_owner]]>" \
-        -subject [_ acs-subsite.lt_Welcome_to_system_nam] \
-        -body [_ acs-subsite.lt_To_confirm_your_regis]
+    set subsite_id [expr {[ns_conn isconnected] ? [ad_conn subsite_id] : [subsite::main_site_id]}]
+    set legacy_from [parameter::get -package_id $subsite_id \
+                         -parameter NewRegistrationEmailAddress -default [ad_system_owner]]
+    auth::email::send -template verify -user_id $user_id -to $to_addr \
+        -default_from "\"$system_name\" <$legacy_from>" \
+        -values [list system_name $system_name confirmation_url $confirmation_url]
 }
 
 ad_proc -private auth::validate_account_info {
