@@ -7,7 +7,8 @@ ad_include_contract {
                            for administrators who create oher users (0)?
 
     @param admin_invitation_p Use the admin invitation flow. Suppresses local
-                              password email and passes only the user ID to next_url.
+                              password email and passes only the user ID to next_url,
+                              even while verification or approval is pending.
 
     @param next_url        Any url to redirect to after the form has been
                            submitted.  The variables user_id,
@@ -166,6 +167,13 @@ ad_form -extend -name register -on_request {
         }
     }
 
+    # The invitation lets a recipient set a password. Account verification
+    # and approval still control whether the new account can sign in.
+    if {$admin_invitation_p && !$self_register_p && $next_url ne ""} {
+        ad_returnredirect [export_vars -base $next_url {user_id}]
+        ad_script_abort
+    }
+
     switch -- $creation_info(account_status) {
         ok {
             # Continue below
@@ -193,11 +201,6 @@ ad_form -extend -name register -on_request {
     }
 
 } -after_submit {
-
-    if {$admin_invitation_p && $next_url ne ""} {
-        ad_returnredirect [export_vars -base $next_url {user_id}]
-        ad_script_abort
-    }
 
     if { $next_url ne "" } {
         #
