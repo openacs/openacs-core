@@ -292,7 +292,17 @@ aa_register_case \
                 [llength [person::get_person_info -person_id $user_id]]
 
             aa_section "Promote user"
-            acs_user::promote_person_to_user -person_id $user_id
+            set authority_id [auth::authority::get_id -short_name acs_testing]
+            set username "promoted_$user_id"
+            acs_user::promote_person_to_user -person_id $user_id \
+                -authority_id $authority_id -username $username
+            db_1row promoted_account {
+                select authority_id as promoted_authority_id, username as promoted_username
+                from users
+                where user_id = :user_id
+            }
+            aa_equals "Promotion stores the supplied username" $promoted_username $username
+            aa_equals "Promotion stores the supplied authority" $promoted_authority_id $authority_id
 
             aa_true "User '$user_id' exists" \
                 [llength [acs_user::get_user_info -user_id $user_id]]
@@ -323,11 +333,76 @@ aa_register_case \
             aa_equals "Portrait is gone" \
                 [acs_user::get_portrait_id -user_id $user_id] 0
 
+            acs_user::promote_person_to_user -person_id $user_id
+            db_1row default_promoted_account {
+                select a.short_name, u.username
+                from users u join auth_authorities a on a.authority_id = u.authority_id
+                where u.user_id = :user_id
+            }
+            aa_equals "Promotion defaults to the local authority" $short_name local
+            aa_equals "Promotion defaults to the email address" \
+                $username [string tolower [dict get $user email]]
+
             ad_file delete $tmpfile
         }
     }
 
+aa_register_case \
+    -procs {acs_user::demote_user} \
+    -cats {api} \
+    demote_user_rolls_back {
+        A reference to the users row blocks demotion. Permissions,
+        memberships, and preferences must survive the failed attempt.
+    } {
+        if {[db_type] ne "postgresql"} {
+            return
+        }
 
+        # The failed demotion must own its transaction for the rollback check.
+        set user_id [dict get [acs::test::user::create -admin] user_id]
+        try {
+            set original_creator [db_string original_creator {
+                select creation_user from acs_objects where object_id = :user_id
+            }]
+            try {
+                db_dml block_demotion {
+                    update acs_objects set creation_user = :user_id
+                    where object_id = :user_id
+                }
+
+                foreach phase {before after} {
+                    if {$phase eq "after"} {
+                        aa_true "The user reference blocks demotion" \
+                            [catch {acs_user::demote_user -user_id $user_id} error_message]
+                        aa_true "Demotion failed on the expected foreign key" \
+                            [string match {*acs_objects_creation_user_fk*} $error_message]
+                    }
+                    set snapshot($phase) [db_list_of_lists demotion_state {
+                        select
+                            (select count(*) from acs_permissions where grantee_id = :user_id),
+                            (select count(*) from acs_rels
+                              where object_id_two = :user_id and rel_type = 'membership_rel'),
+                            (select count(*) from user_preferences where user_id = :user_id),
+                            (select count(*) from users where user_id = :user_id),
+                            object_type
+                        from acs_objects where object_id = :user_id
+                    }]
+                }
+                lassign [lindex $snapshot(before) 0] permissions memberships preferences
+                aa_true "Fixture has permissions, memberships and preferences" \
+                    [expr {$permissions > 0 && $memberships > 0 && $preferences > 0}]
+                aa_equals "Failed demotion preserves all account state" \
+                    $snapshot(after) $snapshot(before)
+            } finally {
+                db_dml unblock_demotion {
+                    update acs_objects set creation_user = :original_creator
+                    where object_id = :user_id
+                }
+            }
+        } finally {
+            acs::test::user::delete -user_id $user_id
+        }
+    }
 
 # Local variables:
 #    mode: tcl

@@ -1321,7 +1321,7 @@ ad_proc -public acs_user::promote_person_to_user {
            Defaults to the person's email
     @param password the password to be used for this user.
            Defaults to a randomly generated password.
-    @param authority_id the authority that will be used for the user.
+    @param authority_id the authority that will be used for the user. Defaults to the local authority.
     @param locale locale to be used in user preferences.
            Defaults to the site-wide locale is taken.
 
@@ -1329,23 +1329,26 @@ ad_proc -public acs_user::promote_person_to_user {
 
     @error  An error is thrown
             if the username is already in use,
-            or the person_id has no email address,
+            or no username was supplied and the person has no email address,
             or if person_id is not in the persons table.
 
     @see acs_user::get_by_username
 } {
 
-    if { $username eq "" } {
-        #
-        # Take the email as username, if no username was provided.
-        #
-        set party_info [party::get -party_id $person_id]
-        if {[llength $party_info] > 0} {
-            set username [string tolower [dict get $party_info email]]
+    set person_info [person::get -person_id $person_id]
+    if {![dict exists $person_info first_names]} {
+        error "No person with person_id $person_id defined"
+    }
+
+    if {$username eq ""} {
+        set username [string tolower [dict get $person_info email]]
+        if {$username eq ""} {
+            error "The person to be promoted has no email address"
         }
-        if { $username eq "" } {
-            error "The party to be promoted does either not exist or has no email address"
-        }
+    }
+
+    if {$authority_id eq ""} {
+        set authority_id [auth::authority::get_id -short_name local]
     }
 
     #
@@ -1354,14 +1357,6 @@ ad_proc -public acs_user::promote_person_to_user {
     set user_id [acs_user::get_by_username -authority_id $authority_id -username $username]
     if {$user_id ne ""} {
         error "The username '$username' is already in use."
-    }
-
-    #
-    # The person to be promoted has to be a valid person
-    #
-    set person_info [person::get -person_id $person_id]
-    if {[llength $party_info] == 0} {
-        error "No person with person_id $person_id defined"
     }
 
     #
@@ -1396,7 +1391,7 @@ ad_proc -public acs_user::promote_person_to_user {
                                  now(), --creation_date
                                  null, --creation_user
                                  null, --creation_ip
-                                 null, --authority_id
+                                 :authority_id, --authority_id
                                  :username, --username
                                  null, --email
                                  null, --url
@@ -1459,8 +1454,8 @@ ad_proc -public acs_user::demote_user {
 } {
     Demotes an ACS user to a person/party.
 
-    This will fail if other tables have content referencing the users
-    table.  It is probably best for tables created in other packages
+    If another table references the user and prevents deletion,
+    all database changes made by demotion are rolled back.  It is probably best for tables created in other packages
     to reference persons, parties, or acs_objects instead.  This proc
     could be extended with an option to find all referenced tables and
     remove rows referencing this user.
@@ -1475,51 +1470,51 @@ ad_proc -public acs_user::demote_user {
     #
     set user_info [acs_user::get -user_id $user_id]
     if { [llength $user_info] == 0 } {
-        return -error "This user does not exist."
+        error "This user does not exist."
     }
 
-    # revoke permissions
-    db_dml noxql {
-       DELETE FROM acs_permissions
-       WHERE grantee_id = :user_id
-    }
-
-    db_multirow -local rels noxql {
-        SELECT rel_id
-        FROM acs_rels
-        WHERE rel_type = 'membership_rel'
-          AND object_id_two = :user_id
-    }
-    template::multirow -local foreach rels {
-        if { ![relation_remove $rel_id] } {
-            # didn't delete anything - error?
+    db_transaction {
+        # revoke permissions
+        db_dml noxql {
+           DELETE FROM acs_permissions
+           WHERE grantee_id = :user_id
         }
-    }
 
-    db_dml noxql {
-        DELETE FROM user_preferences
-        WHERE user_id = :user_id
-    }
-    db_dml noxql {
-        DELETE FROM users
-        WHERE user_id = :user_id
-    }
+        db_multirow -local rels noxql {
+            SELECT rel_id
+            FROM acs_rels
+            WHERE rel_type = 'membership_rel'
+              AND object_id_two = :user_id
+        }
+        template::multirow -local foreach rels {
+            relation_remove $rel_id
+        }
 
-    #
-    # Update object type.
-    #
-    db_dml update_object_type {
-        UPDATE acs_objects
-        SET    object_type = 'person'
-        WHERE  object_id = :user_id
-    }
+        db_dml noxql {
+            DELETE FROM user_preferences
+            WHERE user_id = :user_id
+        }
+        db_dml noxql {
+            DELETE FROM users
+            WHERE user_id = :user_id
+        }
+
+        #
+        # Update object type.
+        #
+        db_dml update_object_type {
+            UPDATE acs_objects
+            SET    object_type = 'person'
+            WHERE  object_id = :user_id
+        }
 
 
-    #
-    # Remove the portrait on request.
-    #
-    if {$delete_portrait_p} {
-        acs_user::erase_portrait -user_id $user_id
+        #
+        # Remove the portrait on request.
+        #
+        if {$delete_portrait_p} {
+            acs_user::erase_portrait -user_id $user_id
+        }
     }
 
     #
