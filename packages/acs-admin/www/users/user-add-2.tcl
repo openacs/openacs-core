@@ -3,45 +3,22 @@ ad_page_contract {
     @cvs-id $Id$
 } -query {
     user_id:naturalnum,notnull
-    password:optional
-    {referer "/acs-admin/users"}    
-} -properties {
-    context:onevalue
-    export_vars:onevalue
-    system_name:onevalue
-    system_url:onevalue
-    first_names:onevalue
-    last_name:onevalue
-    email:onevalue
-    password:onevalue
-    administration_name:onevalue
+    {referer:localurl "/acs-admin/users"}
 }
 
-set admin_user_id [ad_conn user_id]
-
-# Get user info
-acs_user::get -user_id $user_id -array user
-# easier to work with scalar vars than array
-foreach var_name [array names user] {
-    set $var_name $user($var_name)
+set user [acs_user::get -user_id $user_id]
+if {![dict exists $user authority_id]} {
+    ns_returnnotfound
+    ad_script_abort
 }
 
-if { ![info exists password] || $password eq "" } {
-    set password [security::get_client_property_password]
-}
-
-if { $password eq "" } {
-    set password [ad_generate_random_string]
-}
-
-set administration_name [person::name -person_id $admin_user_id]
-
-set context [list [list "./" "Users"] "Notify added user"]
-set system_name [ad_system_name]
-set export_vars [export_vars -form {email first_names last_name user_id}]
-set system_url [parameter::get -package_id [ad_acs_kernel_id] -parameter SystemURL -default ""]
-
-ad_return_template
+set first_names [dict get $user first_names]
+set last_name [dict get $user last_name]
+set email [dict get $user email]
+set invitation_available_p [expr {$email ne ""
+    && [dict get $user authority_id] eq [auth::authority::local]}]
+set context [list [list "./" "Users"] "Invite added user"]
+set export_vars [export_vars -form {user_id referer}]
 
 # Local variables:
 #    mode: tcl

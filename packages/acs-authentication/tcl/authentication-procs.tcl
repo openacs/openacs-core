@@ -501,9 +501,12 @@ ad_proc -public auth::create_user {
     {-secret_answer ""}
     {-email_verified_p ""}
     {-nologin:boolean}
+    {-suppress_password_email:boolean}
     {-authority_id ""}
 } {
     Create a user, and return creation status and account status.
+
+    @param suppress_password_email Skip the local registration driver's password email.
 
     @param email_verified_p Whether the local account considers the email to be verified or not.
 
@@ -614,6 +617,7 @@ ad_proc -public auth::create_user {
             #####
 
             array set creation_info [auth::registration::Register \
+                                         -suppress_password_email=$suppress_password_email_p \
                                          -authority_id $authority_id \
                                          -username $username \
                                          -password $password \
@@ -1899,10 +1903,12 @@ ad_proc -private auth::registration::Register {
     {-url ""}
     {-secret_question ""}
     {-secret_answer ""}
+    {-suppress_password_email:boolean}
 } {
     Invoke the Register service contract operation for the given authority.
 
     @param authority_id Id of the authority.
+    @param suppress_password_email Skip password mail from the built-in local driver.
 } {
     set impl_id [auth::authority::get_element -authority_id $authority_id -element "register_impl_id"]
 
@@ -1915,6 +1921,12 @@ ad_proc -private auth::registration::Register {
     set parameters [auth::driver::get_parameter_values \
                         -authority_id $authority_id \
                         -impl_id $impl_id]
+
+    if {$suppress_password_email_p
+        && $impl_id eq [acs_sc::impl::get_id -owner acs-authentication \
+                            -name local -contract auth_registration]} {
+        dict set parameters suppress_password_email 1
+    }
 
     return [acs_sc::invoke \
                 -error \

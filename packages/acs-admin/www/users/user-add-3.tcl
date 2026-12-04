@@ -1,43 +1,41 @@
 ad_page_contract {
-    Sends email confirmation to user after they've been created
+    Sends an explicit password setup invitation to a newly added user
 
     @cvs-id $Id$
 } -query {
-    email
-    message
-    first_names
-    last_name
     user_id:naturalnum,notnull
-    {referer "/acs-admin/users"}
+    send_invitation:boolean,notnull
+    {referer:localurl "/acs-admin/users"}
 } -validate {
-  method { require_post }
-  csrf   { csrf::validate }
-} -properties {
-    context:onevalue
-    first_names:onevalue
-    last_name:onevalue
-    export_vars:onevalue
+    method { require_post }
+    csrf   { csrf::validate }
+    invite {
+        if {!$send_invitation} {
+            ad_complain "Choose Send invitation to send a password setup link."
+        }
+    }
 }
 
-set admin_user_id [ad_conn user_id]
+set user [acs_user::get -user_id $user_id]
+if {![dict exists $user authority_id]} {
+    ns_returnnotfound
+    ad_script_abort
+}
 
-set context [list [list "./" "Users"] "New user notified"]
+if {[catch {auth::local::password::send_invitation $user_id} sent]} {
+    ns_log Error "Account invitation delivery failed for user $user_id"
+    ad_return_error "Mail failed" "The system could not send the invitation."
+    ad_script_abort
+}
+if {!$sent} {
+    ad_return_complaint 1 "Password setup invitations require a local account with an email address."
+    ad_script_abort
+}
+
+set first_names [dict get $user first_names]
+set last_name [dict get $user last_name]
+set context [list [list "./" "Users"] "Invitation sent"]
 set admin_url [acs_community_member_admin_url -user_id $user_id]
-
-set admin_email [db_string get_admin_email {}]
-set subject "You have been added as a user to [ad_system_name] at [ad_url]"
-
-if {[catch {acs_mail_lite::send -send_immediately -to_addr $email -from_addr $admin_email -subject $subject -body $message} errmsg]} {
-    ad_return_error "Mail Failed" [subst {
-	<p>The system was unable to send email.  Please notify the user personally.
-	This problem is probably caused by a misconfiguration of your email system.
-	Here is the error message:</p>
-<div><code>
-[ns_quotehtml $errmsg]
-</code></div>
-}]
-   ad_script_abort
-}
 
 # Local variables:
 #    mode: tcl

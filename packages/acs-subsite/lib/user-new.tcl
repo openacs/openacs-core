@@ -6,10 +6,12 @@ ad_include_contract {
     @param self_register_p Is the form for users who self register (1) or
                            for administrators who create oher users (0)?
 
+    @param admin_invitation_p Use the admin invitation flow. Suppresses local
+                              password email and passes only the user ID to next_url.
+
     @param next_url        Any url to redirect to after the form has been
                            submitted.  The variables user_id,
-                           password, and account_messages will be
-                           added to the URL. Optional.
+                           and account_message may be added to the URL. Optional.
 
     @param email           Prepopulate the register form with given email.
                            Optional.
@@ -25,6 +27,7 @@ ad_include_contract {
 
 } {
     {self_register_p:boolean 1}
+    {admin_invitation_p:boolean 0}
     {next_url ""}
     {email ""}
     {return_url ""}
@@ -121,6 +124,7 @@ ad_form -extend -name register -on_request {
         array set creation_info [auth::create_user \
                                      -user_id $user_id \
                                      -verify_password_confirm \
+                                     -suppress_password_email=$admin_invitation_p \
                                      -username $username \
                                      -email $email \
                                      -first_names $first_names \
@@ -189,6 +193,11 @@ ad_form -extend -name register -on_request {
     }
 
 } -after_submit {
+
+    if {$admin_invitation_p && $next_url ne ""} {
+        ad_returnredirect [export_vars -base $next_url {user_id}]
+        ad_script_abort
+    }
 
     if { $next_url ne "" } {
         #

@@ -341,24 +341,46 @@ ad_proc -private auth::local::password::RetrievePassword {
     if {$user_id eq ""} {
         return [list password_status no_account]
     }
+    if {![auth::local::password::send_setup_link $user_id password-reset]} {
+        return [list password_status retrieve_error]
+    }
+    return [array get result]
+}
+
+ad_proc -public auth::local::password::send_invitation {user_id} {
+    Send an account invitation to the current email address of a local user.
+    The recipient can set a password using the single-use link within 30
+    minutes. Return 0 if no local account with an email address is available.
+    Callers must authorize the invitation before using this procedure.
+} {
+    return [auth::local::password::send_setup_link $user_id account-invitation]
+}
+
+ad_proc -private auth::local::password::send_setup_link {user_id template} {
+    Issue an account-bound password setup token and email the link.
+} {
+    set token ""
     db_transaction {
-        if {![auth::token::lock_account $user_id]} {
-            return [list password_status no_account]
+        if {[auth::token::lock_account $user_id]} {
+            lassign [auth::local::password::recovery_state $user_id] email context
+            if {$email ne ""} {
+                set username [db_string setup_username {
+                    select username from users where user_id = :user_id
+                }]
+                set token [auth::token::issue -purpose password_reset -user_id $user_id \
+                               -ttl 1800 -context $context]
+            }
         }
-        lassign [auth::local::password::recovery_state $user_id] email context
-        if {$email eq ""} {
-            return [list password_status retrieve_error]
-        }
-        set token [auth::token::issue -purpose password_reset -user_id $user_id \
-                       -ttl 1800 -context $context]
+    }
+    if {$token eq ""} {
+        return 0
     }
 
     set reset_url [export_vars -base "[ad_url]/user/password-reset" {token}]
-    auth::email::send -template password-reset -user_id $user_id -to $email \
+    auth::email::send -template $template -user_id $user_id -to $email \
         -default_from [ad_outgoing_sender] \
         -values [list system_name [ad_system_name] username $username reset_url $reset_url]
-
-    return [array get result]
+    return 1
 }
 
 ad_proc -private auth::local::password::recovery_state {user_id} {
@@ -575,7 +597,8 @@ ad_proc -private auth::local::registration::Register {
 
     # LARS TODO: Move this out of the local driver and into the auth framework
     # Send password confirmation email to user
-    if { [parameter::get \
+    if {![dict exists $parameters suppress_password_email]
+        && [parameter::get \
               -parameter EmailRegistrationConfirmationToUserP \
               -package_id $subsite_id -default 1] } {
         ad_try {

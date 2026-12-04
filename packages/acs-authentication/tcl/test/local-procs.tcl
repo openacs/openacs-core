@@ -369,6 +369,21 @@ aa_register_case \
             aa_equals "One confirmation email was sent to the user" \
                 $::auth_registration_implementations_to_addr [list $email]
 
+            aa_section "Suppress registration password mail per request"
+            set ::auth_registration_implementations_from_addr [list]
+            set ::auth_registration_implementations_to_addr [list]
+            acs_sc::invoke \
+                -contract auth_registration \
+                -operation Register \
+                -impl local \
+                -call_args [list [dict create suppress_password_email 1] \
+                                $username $authority_id $first_names $last_name \
+                                $screen_name $email $url $password \
+                                $secret_question $secret_answer]
+            aa_true "The supplied password still works" [ad_check_password $user_id $password]
+            aa_equals "Password confirmation is suppressed" \
+                $::auth_registration_implementations_to_addr {}
+
             aa_log "Password is nonempty"
             aa_log "EmailRegistrationConfirmationToUserP = 1"
             aa_log "RegistrationProvidesRandomPasswordP = 1"
