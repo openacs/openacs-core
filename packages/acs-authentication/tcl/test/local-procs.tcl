@@ -241,12 +241,10 @@ aa_register_case \
         set EmailRegistrationConfirmationToUserP [parameter::get -parameter EmailRegistrationConfirmationToUserP -package_id $subsite_id -default 1]
         set NotifyAdminOfNewRegistrationsP [parameter::get -parameter NotifyAdminOfNewRegistrationsP -package_id $subsite_id -default 0]
 
-        set mail_package_id [apm_package_id_from_key acs-mail-lite]
-        set fixed_sender [parameter::get -parameter "FixedSenderEmail" -package_id $mail_package_id]
-        if { $fixed_sender ne ""} {
-            set NewRegistrationEmailAddress $fixed_sender
-        } else {
-            set NewRegistrationEmailAddress [parameter::get -parameter NewRegistrationEmailAddress -package_id $subsite_id -default [ad_system_owner]]
+        set account_email_from [parameter::get \
+                                    -parameter AccountEmailFrom -package_id $subsite_id -default ""]
+        if {$account_email_from eq ""} {
+            set account_email_from [ad_outgoing_sender]
         }
 
         set AdminNotificationEmailAddress [parameter::get -parameter NewRegistrationEmailAddress -package_id $subsite_id -default [ad_system_owner]]
@@ -364,9 +362,18 @@ aa_register_case \
                                 $secret_answer]
 
             aa_true "Password was not changed" [ad_check_password $user_id $password]
-            aa_equals "One confirmation email was sent by the configured addressed" \
-                $::auth_registration_implementations_from_addr [list $NewRegistrationEmailAddress]
+            aa_equals "Confirmation mail uses the account email sender" \
+                $::auth_registration_implementations_from_addr [list $account_email_from]
             aa_equals "One confirmation email was sent to the user" \
+                $::auth_registration_implementations_to_addr [list $email]
+
+            aa_section "Verification mail uses the account email sender"
+            set ::auth_registration_implementations_from_addr [list]
+            set ::auth_registration_implementations_to_addr [list]
+            auth::send_email_verification_email -user_id $user_id
+            aa_equals "Verification mail sender" \
+                $::auth_registration_implementations_from_addr [list $account_email_from]
+            aa_equals "Verification mail is sent to the user" \
                 $::auth_registration_implementations_to_addr [list $email]
 
             aa_section "Suppress registration password mail per request"
@@ -419,8 +426,8 @@ aa_register_case \
 
             aa_equals "Two emails were sent" \
                 [llength $::auth_registration_implementations_from_addr] 2
-            aa_true "One confirmation email was sent by the configured addressed" \
-                {$NewRegistrationEmailAddress in $::auth_registration_implementations_from_addr}
+            aa_true "Confirmation mail uses the account email sender" \
+                {$account_email_from in $::auth_registration_implementations_from_addr}
             aa_true "One confirmation email was sent to the user" \
                 {$email in $::auth_registration_implementations_to_addr}
             aa_true "One notification email was sent by the configured outgoing sender" \

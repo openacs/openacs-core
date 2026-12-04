@@ -606,10 +606,7 @@ ad_proc -private auth::local::registration::Register {
                 -username $username \
                 -authority_id $authority_id \
                 -password $password \
-                -default_from [parameter::get \
-                           -parameter NewRegistrationEmailAddress \
-                           -package_id $subsite_id \
-                           -default [ad_system_owner]] \
+                -default_from [ad_outgoing_sender] \
                 -subject_msg_key "acs-subsite.email_subject_Registration_password" \
                 -body_msg_key "acs-subsite.email_body_Registration_password"
         } on error {errorMsg} {

@@ -1657,11 +1657,8 @@ ad_proc -private auth::send_email_verification_email {
     set confirmation_url [export_vars -base "[ad_url]/register/email-confirm" { token user_id }]
     set system_name [ad_system_name]
 
-    set subsite_id [expr {[ns_conn isconnected] ? [ad_conn subsite_id] : [subsite::main_site_id]}]
-    set legacy_from [parameter::get -package_id $subsite_id \
-                         -parameter NewRegistrationEmailAddress -default [ad_system_owner]]
     auth::email::send -template verify -user_id $user_id -to $to_addr \
-        -default_from "\"$system_name\" <$legacy_from>" \
+        -default_from [ad_outgoing_sender] \
         -values [list system_name $system_name confirmation_url $confirmation_url]
 }
 
