@@ -104,6 +104,7 @@ db_multirow all_group_membership all_group_membership {
 }
 
 if { [auth::password::can_reset_p -authority_id $user_info(authority_id)] } {
+    set local_password_reset_p [expr {$user_info(authority_id) eq [auth::authority::local]}]
     set password_reset_url [export_vars -base "password-reset" { user_id return_url }]
     set password_update_url [export_vars -base "password-update" { user_id return_url }]
 }

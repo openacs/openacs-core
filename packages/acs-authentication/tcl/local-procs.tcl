@@ -341,10 +341,19 @@ ad_proc -private auth::local::password::RetrievePassword {
     if {$user_id eq ""} {
         return [list password_status no_account]
     }
-    if {![auth::local::password::send_setup_link $user_id password-reset]} {
+    if {![auth::local::password::send_reset_link $user_id]} {
         return [list password_status retrieve_error]
     }
     return [array get result]
+}
+
+ad_proc -public auth::local::password::send_reset_link {user_id} {
+    Send a single-use password reset link to the current email address of a
+    local account. The link expires after 30 minutes. Return 0 if no local
+    account with an email address is available. The current password stays
+    valid until the link is redeemed. Callers must authorize the request.
+} {
+    return [auth::local::password::send_setup_link $user_id password-reset]
 }
 
 ad_proc -public auth::local::password::send_invitation {user_id} {

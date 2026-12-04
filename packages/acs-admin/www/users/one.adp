@@ -94,7 +94,7 @@ above.
  </li>
 
 <if @password_reset_url@ not nil>
-  <li><a href="@password_reset_url;noi18n@">Reset this user's password</a></li>
+  <li><a href="@password_reset_url;noi18n@"><if @local_password_reset_p;literal@ true>Send password reset link</if><else>Reset this user's password</else></a></li>
 </if>
 
 <if @password_update_url@ not nil>
