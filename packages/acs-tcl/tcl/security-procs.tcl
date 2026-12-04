@@ -2465,10 +2465,8 @@ ad_proc -public ad_set_client_property {
 
 
 #
-# Provide a global variable for devopers to activate/deactivate
-# client_property_password in case a site has good reasons not to
-# using the client property (e.g. site specific code). This is meant
-# to be transitional code.
+# Retained for compatibility with site code. Core registration redirects
+# use client properties for the password regardless of this setting.
 #
 set ::acs::pass_password_as_query_variable 0
 
@@ -2482,9 +2480,11 @@ ad_proc -public security::set_client_property_password {password} {
     ad_set_client_property -persistent f acs-admin user-password $password
 }
 
-ad_proc -public security::get_client_property_password {password} {
+ad_proc -public security::get_client_property_password {{password ""}} {
 
-    Convenience function for retrieving user password from client property
+    Convenience function for retrieving user password from client property.
+
+    @param password Unused argument retained for compatibility.
 
     @see security::set_client_property_password
 

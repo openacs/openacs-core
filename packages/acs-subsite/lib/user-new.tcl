@@ -203,22 +203,11 @@ ad_form -extend -name register -on_request {
 } -after_submit {
 
     if { $next_url ne "" } {
-        #
-        # Add user_id and account_message to the URL, but do not pass
-        # password via query parameter. We have to make sure that
-        # $next_url tries to get the password from the client property
-        # as well.
-        #
+        # Pass the password through the client property for the next page.
         security::set_client_property_password $password
-        if {$::acs::pass_password_as_query_variable} {
-            ad_returnredirect [export_vars -base $next_url {
-                user_id password {account_message $creation_info(account_message)}
-            }]
-        } else {
-            ad_returnredirect [export_vars -base $next_url {
-                user_id {account_message $creation_info(account_message)}
-            }]
-        }
+        ad_returnredirect [export_vars -base $next_url {
+            user_id {account_message $creation_info(account_message)}
+        }]
         ad_script_abort
     }
 
