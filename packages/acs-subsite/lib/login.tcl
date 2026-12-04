@@ -298,6 +298,15 @@ ad_form -extend -name login -on_request {
         ad_script_abort
     }
 
+    # Keep an authenticated user awaiting approval on the login form.
+    if {$auth_info(account_status) eq "closed"
+        && [info exists auth_info(user_id)]
+        && $auth_info(user_id) ne ""
+        && [acs_user::get_user_info -user_id $auth_info(user_id) -element member_state] eq "needs approval"} {
+        form set_error login $user_id_widget_name [_ acs-authentication.Awaiting_approval]
+        break
+    }
+
     # Handle account status
     switch -- $auth_info(account_status) {
         ok {
