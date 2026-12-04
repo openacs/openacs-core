@@ -3,6 +3,7 @@
 
   <msg key="Add_to_Community">Aggiungi alla Comunità</msg>
   <msg key="Add_to_system_name">Aggiungi a %system_name%</msg>
+  <msg key="Awaiting_approval">In attesa di approvazione</msg>
   <msg key="Does_not_have_an_account_on_system_name">Non ha un account su %system_name%</msg>
   <msg key="Editing_form_text">Se stavi editando una form, clicca il tasto indietro dopo esserti loggato e re-invia la form.</msg>
   <msg key="Has_account_on_system_name">Ha un account su %system_name%</msg>

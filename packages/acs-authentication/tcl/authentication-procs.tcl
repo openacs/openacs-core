@@ -246,6 +246,7 @@ ad_proc -public auth::authenticate {
     # record login attempt
     ::auth::login_attempts::record -login_attempt_key $login_attempt_key
 
+    set pending_email_login_p 0
     if { $username eq "" } {
         if { $email eq "" } {
             set result(auth_status) "auth_error"
@@ -257,12 +258,15 @@ ad_proc -public auth::authenticate {
             return [array get result]
         }
         set user_id [party::get_by_email -email $email]
-        if { $user_id eq "" || ![acs_user::registered_user_p -user_id $user_id] } {
-            set result(auth_status) "no_account"
-            set result(auth_message) [_ acs-subsite.Unknown_email]
-            return [array get result]
+        set user {}
+        if {$user_id ne ""} {
+            set user [acs_user::get_user_info -user_id $user_id]
         }
-        set user [acs_user::get_user_info -user_id $user_id]
+        set pending_email_login_p [expr {$user ne ""
+            && [dict get $user member_state] eq "needs approval"}]
+        if {$user eq "" || (![dict get $user registered_user_p] && !$pending_email_login_p)} {
+            return [list auth_status no_account auth_message [_ acs-subsite.Unknown_email]]
+        }
         set authority_id [dict get $user authority_id]
         set username     [dict get $user username]
     } else {
@@ -294,6 +298,12 @@ ad_proc -public auth::authenticate {
     #   result(auth_message)
     #   result(account_status)
     #   result(account_message)
+
+    # Keep the existing response for an unapproved account until the
+    # caller has authenticated successfully.
+    if {$pending_email_login_p && $result(auth_status) ne "ok"} {
+        return [list auth_status no_account auth_message [_ acs-subsite.Unknown_email]]
+    }
 
     # Verify result/auth_message return codes
     switch $result(auth_status) {
@@ -1586,7 +1596,10 @@ ad_proc -private auth::check_local_account_status {
             set restore_url [export_vars -base "restore-user" { return_url }]
             set result(account_message) [_ acs-subsite.Account_closed]
         }
-        rejected - "needs approval" {
+        "needs approval" {
+            set result(account_message) "<p>[_ acs-authentication.Awaiting_approval]</p>"
+        }
+        rejected {
             set result(account_message) \
                 "<p>[_ acs-subsite.lt_registration_request_submitted]</p><p>[_ acs-subsite.Thank_you]</p>"
         }

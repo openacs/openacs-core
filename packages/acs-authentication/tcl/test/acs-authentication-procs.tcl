@@ -172,6 +172,30 @@ aa_register_case \
             aa_equals "auth_status for bad authority_id authentication" [dict get $auth_info auth_status] "failed_to_connect"
             aa_true "auth_message for bad authority_id authentication" {[dict get $auth_info auth_message] ne ""}
 
+            set email [party::get -party_id $user_id -element email]
+            acs_user::change_state -user_id $user_id -state "needs approval"
+            acs_user::update -user_id $user_id -email_verified_p f
+
+            set pending [auth::authenticate -no_cookie -email $email -password $password]
+            aa_equals "Pending email login authenticates the password" \
+                [dict get $pending auth_status] ok
+            aa_equals "Pending account cannot sign in" [dict get $pending account_status] closed
+            aa_equals "Pending account shows the approval message" \
+                [dict get $pending account_message] "<p>[_ acs-authentication.Awaiting_approval]</p>"
+            aa_equals "Authentication does not verify the email" \
+                [acs_user::get_user_info -user_id $user_id -element email_verified_p] f
+
+            set denied [auth::authenticate -no_cookie -email $email -password "wrong-$password"]
+            aa_equals "An incorrect password does not reveal the pending account" \
+                [dict get $denied auth_status] no_account
+            aa_equals "The pending-account message is hidden without valid credentials" \
+                [dict get $denied auth_message] [_ acs-subsite.Unknown_email]
+
+            acs_user::change_state -user_id $user_id -state approved
+            set status [auth::get_local_account_status -user_id $user_id]
+            aa_equals "Approval alone does not bypass email verification" $status closed
+            auth::set_email_verified -user_id $user_id
+
             # Closed account status
             set closed_states {banned rejected "needs approval" deleted}
             foreach closed_state $closed_states {

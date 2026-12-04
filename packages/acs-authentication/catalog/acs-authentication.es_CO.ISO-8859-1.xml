@@ -2,4 +2,5 @@
 <message_catalog package_key="acs-authentication" locale="es_CO" charset="ISO-8859-1">
 
   <msg key="Invalid_username_or_password">Usuario o contraseña invalido</msg>
+  <msg key="Awaiting_approval">Pendiente de aprobación</msg>
 </message_catalog>
