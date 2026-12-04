@@ -10,6 +10,9 @@ ad_include_contract {
                               password email and passes only the user ID to next_url,
                               even while verification or approval is pending.
 
+    @param suppress_password_email_p Skip automatic password mail from the
+                                     local registration driver.
+
     @param next_url        Any url to redirect to after the form has been
                            submitted.  The variables user_id,
                            and account_message may be added to the URL. Optional.
@@ -29,6 +32,7 @@ ad_include_contract {
 } {
     {self_register_p:boolean 1}
     {admin_invitation_p:boolean 0}
+    {suppress_password_email_p:boolean 0}
     {next_url ""}
     {email ""}
     {return_url ""}
@@ -125,7 +129,8 @@ ad_form -extend -name register -on_request {
         array set creation_info [auth::create_user \
                                      -user_id $user_id \
                                      -verify_password_confirm \
-                                     -suppress_password_email=$admin_invitation_p \
+                                     -self_register=$self_register_p \
+                                     -suppress_password_email=[expr {$admin_invitation_p || $suppress_password_email_p}] \
                                      -username $username \
                                      -email $email \
                                      -first_names $first_names \

@@ -413,6 +413,54 @@ ad_proc -private auth::local::password::recovery_state {user_id} {
     return [list $email $context]
 }
 
+ad_proc -private auth::local::password::send_registration_verification {user_id} {
+    Send the verification link for a generated-password registration.
+} {
+    db_transaction {
+        if {![auth::token::lock_account $user_id]} {
+            error "Account unavailable for registration verification"
+        }
+        lassign [auth::local::password::recovery_state $user_id] email context
+        if {$email eq ""} {
+            error "No local account email for registration verification"
+        }
+        set token [auth::token::issue -purpose registration_verify_setup -user_id $user_id \
+                       -ttl 86400 -context $context]
+    }
+    set confirmation_url [export_vars -base "[ad_url]/register/verify-password-setup" {token}]
+    auth::email::send -template verify -user_id $user_id -to $email \
+        -default_from [ad_outgoing_sender] \
+        -values [list system_name [ad_system_name] confirmation_url $confirmation_url]
+}
+
+ad_proc -public auth::local::password::verify_registration {token} {
+    Verify the email address and return a single-use password setup token.
+    Return the empty string when the verification link can no longer be used.
+} {
+    try {
+        set result [auth::token::redeem -purpose registration_verify_setup -token $token \
+                        -callback auth::local::password::apply_registration_verification]
+    } trap {OPENACS REGISTRATION_VERIFICATION STALE} {} {
+        return ""
+    }
+    if {[dict get $result status] eq "redeemed"} {
+        return [dict get $result result]
+    }
+    return ""
+}
+
+ad_proc -private auth::local::password::apply_registration_verification {user_id expected} {
+    Verify the address and issue the setup token inside the redemption transaction.
+} {
+    lassign [auth::local::password::recovery_state $user_id] email current
+    if {$email eq "" || $current ne $expected} {
+        return -code error -errorcode {OPENACS REGISTRATION_VERIFICATION STALE} "Stale registration verification link"
+    }
+    auth::set_email_verified -user_id $user_id
+    return [auth::token::issue -purpose password_reset -user_id $user_id \
+                -ttl 1800 -context $current]
+}
+
 ad_proc -public auth::local::password::complete_recovery {token new_password} {
     Reset a local password using the emailed token. Return whether it was
     redeemed. Password or account changes can invalidate outstanding tokens.
@@ -550,6 +598,13 @@ ad_proc -private auth::local::registration::GetElements {
     return [array get result]
 }
 
+ad_proc -private auth::local::registration::generate_password_p {password subsite_id} {
+    Whether the local registration driver will generate the password.
+} {
+    expr {$password eq "" || [parameter::get -package_id $subsite_id \
+                                  -parameter RegistrationProvidesRandomPasswordP -default 0]}
+}
+
 ad_proc -private auth::local::registration::Register {
     parameters
     username
@@ -583,15 +638,9 @@ ad_proc -private auth::local::registration::Register {
 
     # LARS TODO: Move this out of the local driver and into the auth framework
     # Generate random password?
-    set generated_pwd_p 0
-    if { $password eq ""
-         || [parameter::get \
-                 -package_id $subsite_id \
-                 -parameter RegistrationProvidesRandomPasswordP \
-                 -default 0]
-     } {
+    set generated_pwd_p [auth::local::registration::generate_password_p $password $subsite_id]
+    if {$generated_pwd_p} {
         set password [ad_generate_random_string]
-        set generated_pwd_p 1
     }
     set result(generated_pwd_p) $generated_pwd_p
     set result(password) $password

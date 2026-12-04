@@ -512,10 +512,13 @@ ad_proc -public auth::create_user {
     {-email_verified_p ""}
     {-nologin:boolean}
     {-suppress_password_email:boolean}
+    {-self_register:boolean}
     {-authority_id ""}
 } {
     Create a user, and return creation status and account status.
 
+    @param self_register Use the verified password setup flow if local
+                         self-registration generates the password.
     @param suppress_password_email Skip the local registration driver's password email.
 
     @param email_verified_p Whether the local account considers the email to be verified or not.
@@ -582,11 +585,25 @@ ad_proc -public auth::create_user {
     # email_verified_p
     set user_info(email_verified_p) $email_verified_p
 
+    set verify_then_setup_p 0
+    if {$self_register_p && $authority_id eq [auth::authority::local]} {
+        set subsite_id [ad_conn subsite_id]
+        set verify_then_setup_p [expr {
+            ![string is true -strict $email_verified_p]
+            && [parameter::get -package_id $subsite_id \
+                    -parameter RegistrationRequiresEmailVerificationP -default 0]
+            && [auth::local::registration::generate_password_p $password $subsite_id]
+            && [auth::authority::get_element -authority_id $authority_id -element register_impl_id]
+                eq [acs_sc::impl::get_id -owner acs-authentication -name local -contract auth_registration]
+        }]
+    }
+
     db_transaction {
         array set creation_info [auth::create_local_account \
                                      -user_id $user_id \
                                      -authority_id $authority_id \
                                      -username $username \
+                                     -defer_verification_email=$verify_then_setup_p \
                                      -array user_info]
 
         # Returns:
@@ -627,7 +644,7 @@ ad_proc -public auth::create_user {
             #####
 
             array set creation_info [auth::registration::Register \
-                                         -suppress_password_email=$suppress_password_email_p \
+                                         -suppress_password_email=[expr {$suppress_password_email_p || $verify_then_setup_p}] \
                                          -authority_id $authority_id \
                                          -username $username \
                                          -password $password \
@@ -701,6 +718,15 @@ ad_proc -public auth::create_user {
 
     if { $creation_info(creation_status) ne "ok" } {
         return [array get creation_info]
+    }
+
+    if {$verify_then_setup_p} {
+        ad_try {
+            auth::local::password::send_registration_verification $creation_info(user_id)
+        } on error {} {
+            ad_log Error "Could not send registration verification for user $creation_info(user_id)"
+            set local_account_message [_ acs-subsite.Error_sending_verification_mail]
+        }
     }
 
     #####
@@ -929,9 +955,12 @@ ad_proc -public auth::create_local_account {
     {-authority_id:required}
     {-username ""}
     {-array:required}
+    {-defer_verification_email:boolean}
 } {
     Create the local account for a user.
 
+    @param defer_verification_email Leave verification mail to the caller
+                                    while retaining the verification requirement.
     @param array Name of an array containing the registration elements
                  to update. Fields are specified by
                  auth::get_all_registration_elements
@@ -1123,11 +1152,13 @@ ad_proc -public auth::create_local_account {
         set result(account_status) "closed"
         set result(account_message) "<p>[_ acs-subsite.lt_Registration_informat_1]</p><p>[_ acs-subsite.lt_Please_read_and_follo]</p>"
 
-        ad_try {
-            auth::send_email_verification_email -user_id $user_id
-        } on error {errorMsg} {
-            ad_log Error "auth::create_local_account: Error sending out email verification email to email $email: $errorMsg"
-            set auth_info(account_message) [_ acs-subsite.Error_sending_verification_mail]
+        if {!$defer_verification_email_p} {
+            ad_try {
+                auth::send_email_verification_email -user_id $user_id
+            } on error {errorMsg} {
+                ad_log Error "auth::create_local_account: Error sending out email verification email to email $email: $errorMsg"
+                set auth_info(account_message) [_ acs-subsite.Error_sending_verification_mail]
+            }
         }
     }
 
