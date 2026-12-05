@@ -481,7 +481,10 @@ ad_proc -deprecated util::json::gen {value} {
     return [util::json::gen_inner $value]
 }
 
-ad_proc util::json::json_value_to_sql_value {value} {
+ad_proc -deprecated util::json::json_value_to_sql_value {value} {
+    For new code, use database bind variables and map JSON booleans and
+    null to the types expected by the target column.
+
 
     While mysql happily treats false as 0, real SQL does not.  And we need to protect
     against apostrophes in strings.  And handle null.  You get the idea.
@@ -502,7 +505,11 @@ ad_proc util::json::json_value_to_sql_value {value} {
     }
 }
 
-ad_proc util::json::sql_values_to_json_values {row} {
+ad_proc -deprecated util::json::sql_values_to_json_values {row} {
+    For new JSON output, represent SQL NULL as an explicit null type in
+    the triples passed to ns_json value. This legacy helper maps all
+    empty strings to null.
+
 
     Converts empty values to "null", consistent with how oracle, mysql, and
     the nspostgres bindvar hack treats them.
@@ -523,7 +530,10 @@ ad_proc util::json::sql_values_to_json_values {row} {
     return $new_row
 }
 
-ad_proc util::json::array::create {values} {
+ad_proc -deprecated util::json::array::create {values} {
+    For new code, use a Tcl list for untyped values or build indexed
+    typed triples for ns_json value -type array.
+
 
     Construct a JSON object with the given values list
 
@@ -531,7 +541,10 @@ ad_proc util::json::array::create {values} {
     return [list _array_ $values]
 }
 
-ad_proc util::json::array::get_values {item} {
+ad_proc -deprecated util::json::array::get_values {item} {
+    For new code, use Tcl list operations on values from ns_json parse,
+    or use ns_json triples getvalue for typed data.
+
 
     Verify that the given Tcl structure is an object, and return its
     values list.
@@ -544,7 +557,10 @@ ad_proc util::json::array::get_values {item} {
     }
 }
 
-ad_proc util::json::object::create {values} {
+ad_proc -deprecated util::json::object::create {values} {
+    For new code, use a Tcl dictionary for untyped values or build named
+    typed triples for ns_json value -type object.
+
 
     Construct a JSON object with the given values list
 
@@ -552,7 +568,10 @@ ad_proc util::json::object::create {values} {
     return [list _object_ $values]
 }
 
-ad_proc util::json::object::get_values {item} {
+ad_proc -deprecated util::json::object::get_values {item} {
+    For new code, use Tcl dictionary operations on values from ns_json
+    parse, or use ns_json triples getvalue for typed data.
+
 
     Verify that the given Tcl structure is an object, and return its
     values list.
@@ -565,7 +584,9 @@ ad_proc util::json::object::get_values {item} {
     }
 }
 
-ad_proc util::json::type_of {item} {
+ad_proc -deprecated util::json::type_of {item} {
+    For new code, use ns_json triples gettype on typed JSON data.
+
 
     Return the type of the item, "object" or "array"
 
@@ -579,10 +600,13 @@ ad_proc util::json::type_of {item} {
     }
 }
 
-ad_proc util::json::object::get_value {
+ad_proc -deprecated util::json::object::get_value {
     -object:required
     -attribute:required
 } {
+    For new code, use dict get on Tcl values or ns_json triples getvalue
+    on typed JSON data.
+
     Returns the value of an attribute in an object.  If the attribute doesn't exist,
     an error will result.
 
@@ -594,11 +618,14 @@ ad_proc util::json::object::get_value {
     return $values($attribute)
 }
 
-ad_proc util::json::object::set_value {
+ad_proc -deprecated util::json::object::set_value {
     -object:required
     -attribute:required
     -value:required
 } {
+    For new code, use dict set on Tcl values or ns_json triples setvalue
+    on typed JSON data.
+
    Set an attribute value in an object structure.  If the attribute doesn't
    exist in the object, it's created.
 
@@ -612,11 +639,15 @@ ad_proc util::json::object::set_value {
     return [util::json::object::create [array get values]]
 }
 
-ad_proc util::json::object::set_by_path {
+ad_proc -deprecated util::json::object::set_by_path {
     -object:required
     -path:required
     -value:required
 } {
+    For new code, consider ns_json triples setvalue on typed JSON data.
+    The legacy behavior of replacing an intermediate leaf with an
+    object must be handled explicitly when migrating.
+
     This is an odd utility that mimics some odd code in the Ilias SCORM module, included
     here because it might be of more general use.  Essentially we walk down an object
     tree structure using the "path" parameter.  If we encounter a leaf on the way, we
