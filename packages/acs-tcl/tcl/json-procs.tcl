@@ -423,16 +423,60 @@ ad_proc -private util::json::array2json {arrayVal} {
     return "\[[ns_dbquotelist $values]\]"
 }
 
-ad_proc util::json::gen {value} {
+ad_proc -private util::json::legacy_value_to_json_type {value} {
+    Convert a legacy JSON value into an ns_json type and payload.
+} {
+    if {[string is list -strict $value]} {
+        lassign $value tag payload
+        switch -- $tag {
+            _object_ {
+                set members {}
+                foreach {key item} $payload {
+                    lappend members $key {*}[legacy_value_to_json_type $item]
+                }
+                return [list object $members]
+            }
+            _array_ {
+                set items {}
+                set index 0
+                foreach item $payload {
+                    lappend items $index {*}[legacy_value_to_json_type $item]
+                    incr index
+                }
+                return [list array $items]
+            }
+        }
+    }
 
-    Top-level procedure to generate a JSON string from its Tcl list representation.
+    switch -- $value {
+        true - false {return [list boolean $value]}
+        null {return [list null ""]}
+    }
+    if {[regexp {^-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?$} $value]} {
+        return [list number $value]
+    }
+    return [list string $value]
+}
+
+ad_proc -deprecated util::json::gen {value} {
+
+    Generate JSON from the legacy tagged Tcl list format. Prefer
+    ns_json value with explicit JSON types for new code.
+
+    When ns_json is available, this wrapper encodes the legacy values
+    with the native serializer. Strings that look like JSON numbers,
+    booleans or null are still inferred as those types.
 
     @param value A two-element object/array Tcl list.
-    @return A valid JSON string.
+    @return A JSON string.
 
 } {
     if { [llength $value] != 2 } {
         return -code error "Ill-formed JSON object: length in gen is [llength $value]"
+    }
+    if {[::acs::icanuse "ns_json"]} {
+        lassign [legacy_value_to_json_type $value] type payload
+        return [ns_json value -type $type -- $payload]
     }
     return [util::json::gen_inner $value]
 }

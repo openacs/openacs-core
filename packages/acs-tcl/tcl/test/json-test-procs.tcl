@@ -66,3 +66,32 @@ aa_register_case \
         aa_equals top-level-scalar [util::json2dict {-12}] -12
         aa_true malformed-input {[catch {util::json2dict {[1,]}}]}
     }
+
+
+aa_register_case \
+    -cats {api smoke} \
+    -procs {util::json::gen} \
+    legacy_json_generation {
+        Test the compatibility generator used by SCORM.
+    } {
+        set values [list records [util::json::array::create [list \
+            [util::json::object::create {name Example count 1 valid true missing null text {}}]]] \
+            empty [util::json::array::create {}]]
+        set legacy [util::json::object::create $values]
+        set output [util::json::gen $legacy]
+        aa_true bad-wrapper-length {[catch {util::json::gen _object_}]}
+
+        if {[::acs::icanuse "ns_json"]} {
+            aa_equals nested-legacy-values [util::json2dict $output] \
+                {records {{name Example count 1 valid true missing null text {}}} empty {}}
+            set key {quoted"key}
+            set text "prefix\"suffix\\path\r\n\t"
+            set output [util::json::gen [util::json::object::create [list $key $text]]]
+            aa_equals escaped-key-and-value [dict get [util::json2dict $output] $key] $text
+            aa_equals invalid-number-is-string \
+                [ns_json parse -output triples -- [util::json::gen [util::json::array::create {001 NaN}]]] \
+                {{} array {0 string 001 1 string NaN}}
+        } else {
+            aa_equals legacy-fallback $output [util::json::gen_inner $legacy]
+        }
+    }
