@@ -9,7 +9,7 @@
     <implements-subsite-p>t</implements-subsite-p>
     <inherit-templates-p>t</inherit-templates-p>
 
-    <version name="6.0.0d14" url="http://openacs.org/repository/download/apm/acs-subsite-6.0.0d14.apm">
+    <version name="6.0.0d15" url="http://openacs.org/repository/download/apm/acs-subsite-6.0.0d15.apm">
         <owner url="http://openacs.org">OpenACS</owner>
         <summary>Subsite</summary>
         <release-date>2026-11-25</release-date>
@@ -18,8 +18,8 @@
         <license>GPL</license>
         <maturity>3</maturity>
 
-        <provides url="acs-subsite" version="6.0.0d14"/>
-        <requires url="acs-authentication" version="6.0.0d9"/>
+        <provides url="acs-subsite" version="6.0.0d15"/>
+        <requires url="acs-authentication" version="6.0.0d10"/>
         <requires url="acs-content-repository" version="5.10.1"/>
         <requires url="acs-kernel" version="5.10.1"/>
         <requires url="acs-templating" version="5.10.1"/>
@@ -132,6 +132,7 @@ admin {
             <parameter scope="instance" datatype="number"  min_n_values="1"  max_n_values="1"  name="RegistrationId"  default="0" description="Assessment_id for the assessment used in the registration process. If value = 0 the current registration form will be used." section_name="user-login"/>
             <parameter scope="instance" datatype="string"  min_n_values="1"  max_n_values="1"  name="RegistrationImplName"  default="null" description="Name of the implementation used for the registration process. If value is null, the normal registration process will be used and the RegisterId parameter will be ignored." section_name="user-login"/>
             <parameter scope="instance" datatype="string"  min_n_values="1"  max_n_values="1"  name="RegistrationProvidesRandomPasswordP"  default="0" description="have the system generate a random password instead of the user" section_name="user-login"/>
+            <parameter scope="instance" datatype="number" min_n_values="1" max_n_values="1" name="RegistrationShowsHomePageP" default="1" description="Show the optional personal homepage URL during registration. An authentication authority can still require the field." section_name="user-login"/>
             <parameter scope="instance" datatype="string"  min_n_values="1"  max_n_values="1"  name="RegistrationRedirectUrl"  description="A URL to redirect to instead of showing the normal registration page. Useful if you want to replace the registration page with a custom page." section_name="user-login"/>
             <parameter scope="instance" datatype="string"  min_n_values="1"  max_n_values="1"  name="RegistrationRequiresApprovalP"  default="0" description="set this to 1 if user does not go live immediately" section_name="user-login"/>
             <parameter scope="instance" datatype="string"  min_n_values="1"  max_n_values="1"  name="RegistrationRequiresEmailVerificationP"  default="0" description="set this to 1 if the user has to receive and email and come back to the site" section_name="user-login"/>
