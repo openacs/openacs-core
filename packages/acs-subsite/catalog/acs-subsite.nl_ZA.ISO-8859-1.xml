@@ -328,6 +328,7 @@ Die wagwoord kan altyd gewysig word deur die volgende te doen:
   <msg key="Save_comment">Opmerking opslaan</msg>
   <msg key="Screen_name">Skermnaam</msg>
   <msg key="Screen_name_already_taken">Hierdie skermnaam is al geneem.</msg>
+  <msg key="screen_name_already_taken">Hierdie skermnaam is al geneem.</msg>
   <msg key="Search_For_Exist_User">Soek 'n gebruiker</msg>
   <msg key="Security_context_root">Hoofveiligheidscontekst</msg>
   <msg key="Select_an_Object_by_Id">Kies 'n voorwerp via Id:</msg>

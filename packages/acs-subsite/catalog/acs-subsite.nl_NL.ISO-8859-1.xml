@@ -326,6 +326,7 @@ Het wachtwoord kan altijd worden gewijzigd door het volgende te doen:
   <msg key="Save_comment">Opmerking opslaan</msg>
   <msg key="Screen_name">Schermnaam</msg>
   <msg key="Screen_name_already_taken">Deze schermnaam is al in gebruik.</msg>
+  <msg key="screen_name_already_taken">Deze schermnaam is al in gebruik.</msg>
   <msg key="Search_For_Exist_User">Zoek een gebruiker</msg>
   <msg key="Security_context_root">Hoofdveiligheidscontext</msg>
   <msg key="Select_an_Object_by_Id">Kies een object via Id:</msg>

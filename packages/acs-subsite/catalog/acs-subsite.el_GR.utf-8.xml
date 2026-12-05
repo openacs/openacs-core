@@ -319,6 +319,7 @@
   <msg key="Save_comment">Αποθήκευση σχολίου</msg>
   <msg key="Screen_name">Ψευδώνυμο</msg>
   <msg key="Screen_name_already_taken">Το όνομα σελίδας χρησιμοποιείται ήδη.</msg>
+  <msg key="screen_name_already_taken">Το όνομα σελίδας χρησιμοποιείται ήδη.</msg>
   <msg key="Search_For_Exist_User">Αναζήτηση για έναν υπάρχοντα χρήστη</msg>
   <msg key="Security_context_root">Διαδρομή πλαισίου ασφάλειας</msg>
   <msg key="Select_an_Object_by_Id">Επιλογή αντικειμένου βάσει ταυτότητας:</msg>

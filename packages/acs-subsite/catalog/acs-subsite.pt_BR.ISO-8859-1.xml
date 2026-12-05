@@ -302,6 +302,7 @@
   <msg key="Save_comment">Salvar comentário</msg>
   <msg key="Screen_name">Nome de Tela</msg>
   <msg key="Screen_name_already_taken">Este apelido já está em uso por outro usuário</msg>
+  <msg key="screen_name_already_taken">Este apelido já está em uso por outro usuário</msg>
   <msg key="Search_For_Exist_User">Procurar por um Usuário Existente</msg>
   <msg key="Security_context_root">Contexto de segurança raiz</msg>
   <msg key="Select_an_Object_by_Id">Selecionar um Objeto pelo Id:</msg>

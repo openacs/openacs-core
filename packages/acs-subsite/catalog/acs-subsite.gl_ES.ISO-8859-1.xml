@@ -304,6 +304,7 @@
   <msg key="Save_comment">Guardar comentario</msg>
   <msg key="Screen_name">Nome de ecran</msg>
   <msg key="Screen_name_already_taken">Este alcume xa está collido</msg>
+  <msg key="screen_name_already_taken">Este alcume xa está collido</msg>
   <msg key="Search_For_Exist_User">Atopar un usuario existente</msg>
   <msg key="Security_context_root">Contexto de seguridade de root</msg>
   <msg key="Select_an_Object_by_Id">Seleccionar un obsexto por Id</msg>

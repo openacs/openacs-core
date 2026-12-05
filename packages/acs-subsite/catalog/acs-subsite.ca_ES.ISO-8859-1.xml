@@ -276,6 +276,7 @@
   <msg key="Save_comment">Desa el comentari</msg>
   <msg key="Screen_name">Àlies</msg>
   <msg key="Screen_name_already_taken">Aquest àlies ja està en ús.</msg>
+  <msg key="screen_name_already_taken">Aquest àlies ja està en ús.</msg>
   <msg key="Search_For_Exist_User">Cerca un usuari existent</msg>
   <msg key="Security_context_root">Context de seguretat</msg>
   <msg key="Select_an_Object_by_Id">Selecciona un objecte per Id:</msg>
