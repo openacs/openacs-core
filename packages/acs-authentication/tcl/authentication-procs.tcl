@@ -814,6 +814,13 @@ ad_proc -public auth::get_registration_elements {
         }
     }
 
+    if {[ns_conn isconnected]
+        && ![parameter::get -boolean -package_id [ad_conn subsite_id] \
+                 -parameter RegistrationShowsHomePageP -default 1]} {
+        # An authority can still require the homepage URL.
+        set element_info(optional) [lsearch -all -inline -not -exact $element_info(optional) url]
+    }
+
     return [array get element_info]
 }
 
