@@ -11,6 +11,10 @@
   <msg key="Are_you_sure_you_want_to_delete_authority_authorities_pretty_name">Sind Sie sicher, dass Sie Autorität %authorities.pretty_name% löschen möchten?</msg>
   <msg key="Authentication">Authentifikation</msg>
   <msg key="Authority_name">Name der Autorität</msg>
+  <msg key="Registration_authority">Authentifizierungsautorität</msg>
+  <msg key="Registration_authority_help">Wenn Sie die Autorität ändern, wird das Formular mit den dafür erforderlichen Feldern neu geladen. Wählen Sie die Autorität aus, bevor Sie die Kontodaten eingeben.</msg>
+  <msg key="Registration_account_details">Kontodaten</msg>
+  <msg key="Use_selected_authority">Ausgewählte Autorität verwenden</msg>
   <msg key="Authority_short_name_help_text">Wird benutzt um die Autorität zu referenzieren. Auch wenn Sie den Anzeigenamen ändern, sollte dies unverändert bleiben.</msg>
   <msg key="Batch_sync_enabled">Batch sync aktiviert</msg>
   <msg key="Batch_Synchronization">Batch Synchronisation</msg>

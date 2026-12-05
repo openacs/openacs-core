@@ -37,6 +37,10 @@ if {!$eligible_p} {
     ad_script_abort
 }
 
+if {[template::multirow size registration_authorities] > 1} {
+    template::add_event_listener -id registration-authority -event change -preventdefault=false \
+        -script {this.form.requestSubmit();}
+}
 
 set subsite_id [ad_conn subsite_id]
 set user_new_template [parameter::get -parameter "UserNewTemplate" -package_id $subsite_id]

@@ -11,6 +11,10 @@
   <msg key="Are_you_sure_you_want_to_delete_authority_authorities_pretty_name">Are you sure you want to delete authority %authorities.pretty_name%?</msg>
   <msg key="Authentication">Authentication</msg>
   <msg key="Authority_name">Authority name</msg>
+  <msg key="Registration_authority">Account authority</msg>
+  <msg key="Registration_authority_help">Changing the authority reloads the account details form with the fields it requires. Choose the authority before entering details.</msg>
+  <msg key="Registration_account_details">Account details</msg>
+  <msg key="Use_selected_authority">Use selected authority</msg>
   <msg key="Authority_short_name_help_text">This is used when referring to the authority in parameters etc. Even if you need to change the display name above, this should stay unchanged.</msg>
   <msg key="Batch_sync_enabled">Batch sync enabled</msg>
   <msg key="Batch_Synchronization">Batch Synchronization</msg>
