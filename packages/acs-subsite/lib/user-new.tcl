@@ -13,6 +13,9 @@ ad_include_contract {
     @param suppress_password_email_p Skip automatic password mail from the
                                      local registration driver.
 
+    @param authority_id Explicit registration authority for an administrator
+                        creating a user. An empty value uses the site default.
+
     @param next_url        Any url to redirect to after the form has been
                            submitted.  The variables user_id,
                            and account_message may be added to the URL. Optional.
@@ -32,6 +35,7 @@ ad_include_contract {
 } {
     {self_register_p:boolean 1}
     {admin_invitation_p:boolean 0}
+    {authority_id:naturalnum ""}
     {suppress_password_email_p:boolean 0}
     {next_url ""}
     {email ""}
@@ -39,8 +43,10 @@ ad_include_contract {
     {rel_group_id:integer ""}
 }
 
-# Check if user can self register
-auth::self_registration
+if {$self_register_p} {
+    set authority_id ""
+    auth::self_registration
+}
 
 # Redirect to HTTPS if so configured
 if { [security::RestrictLoginToSSLP] } {
@@ -57,25 +63,27 @@ if {$self_register_p
     ad_script_abort
 }
 
-# Redirect to the registration assessment if there is one, if not, continue with the regular
-# registration form.
-
-set implName [parameter::get -parameter "RegistrationImplName" -package_id [subsite::main_site_id]]
-
-set callback_url [callback -catch -impl "$implName" user::registration]
-
-if { $callback_url ne "" } {
-    ad_returnredirect [export_vars -base $callback_url { return_url }]
-    ad_script_abort
+# Public registration and callers using the default authority can use the
+# configured assessment. Explicit administrator choices use the account form.
+if {$authority_id eq ""} {
+    set implName [parameter::get -parameter "RegistrationImplName" -package_id [subsite::main_site_id]]
+    set callback_url [callback -catch -impl "$implName" user::registration]
+    if {$callback_url ne ""} {
+        ad_returnredirect [export_vars -base $callback_url {return_url}]
+        ad_script_abort
+    }
 }
-
 
 # Pre-generate user_id for double-click protection
 set user_id [db_nextval acs_object_id_seq]
 
+set register_exports {next_url user_id return_url}
+if {$authority_id ne ""} {
+    lappend register_exports authority_id
+}
 ad_form -name register \
-    -export {next_url user_id return_url} \
-    -form [auth::get_registration_form_elements] \
+    -export $register_exports \
+    -form [auth::get_registration_form_elements -authority_id $authority_id] \
     -csrf_protection_p true
 
 #
@@ -132,6 +140,7 @@ ad_form -extend -name register -on_request {
     db_transaction {
         array set creation_info [auth::create_user \
                                      -user_id $user_id \
+                                     -authority_id $authority_id \
                                      -verify_password_confirm \
                                      -self_register=$self_register_p \
                                      -suppress_password_email=[expr {$admin_invitation_p || $suppress_password_email_p}] \
@@ -163,7 +172,7 @@ ad_form -extend -name register -on_request {
         default {
             # Adding the error to the first element, but only if there are no element messages
             if { [llength $creation_info(element_messages)] == 0 } {
-                array set reg_elms [auth::get_registration_elements]
+                array set reg_elms [auth::get_registration_elements -authority_id $authority_id]
                 set first_elm [lindex [concat $reg_elms(required) $reg_elms(optional)] 0]
                 form set_error register $first_elm $creation_info(creation_message)
             }

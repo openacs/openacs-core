@@ -758,8 +758,11 @@ ad_proc -public auth::create_user {
 }
 
 ad_proc -public auth::get_registration_elements {
+    {-authority_id ""}
 } {
     Get the list of required/optional elements for user registration.
+
+    @param authority_id Registration authority. Defaults to the site registration authority.
 
     @return Array-list with two entries
 
@@ -770,7 +773,9 @@ ad_proc -public auth::get_registration_elements {
 
     @see auth::get_all_registration_elements
 } {
-    set authority_id [auth::get_register_authority]
+    if {$authority_id eq ""} {
+        set authority_id [auth::get_register_authority]
+    }
 
     array set element_info [auth::registration::GetElements -authority_id $authority_id]
 
@@ -837,10 +842,13 @@ ad_proc -public auth::get_all_registration_elements {
 }
 
 ad_proc -public auth::get_registration_form_elements {
+    {-authority_id ""}
 } {
     Returns a list of elements to be included in the -form chunk of an ad_form form.
     All possible elements will always be present, but those that shouldn't be displayed
     will be hidden and have a hard-coded empty string value.
+
+    @param authority_id Registration authority. Defaults to the site registration authority.
 } {
     array set data_types {
         username text
@@ -893,7 +901,7 @@ ad_proc -public auth::get_registration_form_elements {
         secret_answer {size 30}
     }
 
-    array set element_info [auth::get_registration_elements]
+    array set element_info [auth::get_registration_elements -authority_id $authority_id]
 
     # provide default help texts, might be refined later.
     array set help_text {
