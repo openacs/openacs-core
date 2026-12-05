@@ -545,6 +545,7 @@
   <msg key="Email_change_mail_body">Apri %confirmation_url% per confermare il tuo nuovo indirizzo email. Il link scade dopo 24 ore.</msg>
   <msg key="Email_change_pending">Ti abbiamo inviato un link di conferma al nuovo indirizzo email. Il tuo indirizzo attuale rimane attivo fino alla conferma.</msg>
   <msg key="Email_change_request_failed">Non è stato possibile richiedere la modifica dell'indirizzo email. Controlla l'indirizzo e riprova.</msg>
+  <msg key="Set_password">Imposta la password</msg>
   <msg key="Password_reset_failed">Non è stato possibile reimpostare la password. Riprova.</msg>
   <msg key="Password_reset_link_invalid">Questo link per reimpostare la password non è valido, è scaduto o è già stato utilizzato. Richiedi un nuovo link.</msg>
 </message_catalog>

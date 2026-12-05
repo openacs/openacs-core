@@ -4,7 +4,6 @@ ad_page_contract {
     @cvs-id $Id$
 } {
     token:word,notnull
-    {return_url:localurl ""}
 }
 
 ns_set iupdate [ns_conn outputheaders] Referrer-Policy no-referrer
@@ -17,8 +16,8 @@ if { [security::RestrictLoginToSSLP] } {
 set page_title [_ acs-subsite.Reset_Password]
 set context [list [list [ad_pvt_home] [ad_pvt_home_name]] $page_title]
 
-ad_form -name reset -action password-reset -export {token return_url} \
-    -csrf_protection_p 1 -edit_buttons [list [list [_ acs-kernel.common_update] "ok"]] -form {
+ad_form -name reset -action password-reset -export {token} \
+    -csrf_protection_p 1 -edit_buttons [list [list [_ acs-subsite.Set_password] "ok"]] -form {
     {password_1:text(password)
         {label {[_ acs-subsite.New_Password]}}
         {html {size 20}}
@@ -48,17 +47,8 @@ ad_form -name reset -action password-reset -export {token return_url} \
     }
 
 } -after_submit {
-    if { $return_url eq "" } {
-        set return_url [ad_pvt_home]
-        set pvt_home_name [ad_pvt_home_name]
-        set continue_label [_ acs-subsite.Continue_to_your_account]
-    } else {
-        set continue_label [_ acs-subsite.Continue]
-    }
-    set message [_ acs-subsite.confirmation_password_changed]
-    set continue_url $return_url
-
-    ad_return_template /packages/acs-subsite/www/register/display-message
+    ad_returnredirect -message [_ acs-subsite.confirmation_password_changed] [ad_get_login_url]
+    ad_script_abort
 }
 
 # Local variables:

@@ -522,6 +522,7 @@ You can always change your password by doing the following:
   <msg key="Request_join_submitted">Your request to join group &#39;%group_name%&#39; has been submitted</msg>
   <msg key="Request_membership">Request membership</msg>
   <msg key="Reset_Password">Reset Password</msg>
+  <msg key="Set_password">Set password</msg>
   <msg key="return_to_application">return to application</msg>
   <msg key="Revoke_Checked">Revoke Checked</msg>
   <msg key="Role">Role</msg>

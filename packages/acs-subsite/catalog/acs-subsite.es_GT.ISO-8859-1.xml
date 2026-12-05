@@ -299,6 +299,7 @@ Para cambiar su contraseña, visite %reset_password_url%</msg>
   <msg key="Email_change_mail_body">Abra %confirmation_url% para confirmar su nueva dirección de correo electrónico. El enlace caduca al cabo de 24 horas.</msg>
   <msg key="Email_change_pending">Le hemos enviado un enlace de confirmación a su nueva dirección de correo electrónico. Su dirección actual seguirá activa hasta que confirme el cambio.</msg>
   <msg key="Email_change_request_failed">No se pudo solicitar el cambio de dirección de correo electrónico. Compruebe la dirección e inténtelo de nuevo.</msg>
+  <msg key="Set_password">Establecer contraseña</msg>
   <msg key="Password_reset_failed">No se pudo restablecer la contraseña. Inténtelo de nuevo.</msg>
   <msg key="Password_reset_link_invalid">Este enlace para restablecer la contraseña no es válido, ha caducado o ya se ha utilizado. Solicite un nuevo enlace.</msg>
 </message_catalog>
