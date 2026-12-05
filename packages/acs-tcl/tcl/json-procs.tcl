@@ -713,24 +713,25 @@ ad_proc util::tdomDoc2dict {doc} {
 
 ad_proc util::json2dict { jsonText } {
 
-    Parse JSON text into a Tcl dict.
-
-    This function is NOT based on the functions from the
-    "util::json::" namespace, and is built on top of tDOM.  It is a
-    replacement for the "json::json2dict" in the tcllib package
-    "json", but is on sample documents several times faster.
+    Parse JSON text into Tcl values, using NaviServer's ns_json when
+    available and tDOM otherwise. JSON objects become dictionaries,
+    arrays become lists, and null is returned as the string "null"
+    (also, when ns_json is used, for tdmom compatibility).
 
     @param jsonText JSON text
-    @return dict containing the JSON objects represented by jsonText
+    @return The Tcl representation of the JSON value
     @author Gustaf Neumann
 } {
-    #ns_log notice "PARSE\n$jsonText"
+    if {[::acs::icanuse "ns_json"]} {
+        return [ns_json parse -output tclvalue -nullvalue null -- $jsonText]
+    }
+
     set doc [dom parse -json -- $jsonText]
-    set result [expr {[::acs::icanuse "domDoc asTclValue"]
-                      ? [$doc asTclValue]
-                      : [util::tdomDoc2dict $doc]}]
-    $doc delete
-    return $result
+    try {
+        return [util::tdomDoc2dict $doc]
+    } finally {
+        $doc delete
+    }
 }
 
 # Local variables:

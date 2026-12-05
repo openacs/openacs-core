@@ -53,4 +53,16 @@ aa_register_case \
         }}
         set jsonDict [util::json2dict $json]
         aa_equals literal-arraycontainer $jsonDict {Titel Wirtschaftsinformatik nested {a 1 b {o1 1 o2 2} objectcontainer {o3 3 o4 4}} arraycontainer {a {1 2 3} c}}
+
+        set json {{"text":"prefix\"suffix","null":null,"empty":"","literal":"null","boolean":false,"number":1e+03}}
+        set jsonDict [util::json2dict $json]
+        aa_equals escaped-quote [dict get $jsonDict text] {prefix"suffix}
+        aa_equals null-value [dict get $jsonDict null] null
+        aa_equals empty-string [dict get $jsonDict empty] ""
+        aa_equals literal-null [dict get $jsonDict literal] null
+        aa_equals boolean [dict get $jsonDict boolean] false
+        aa_equals numeric-spelling [dict get $jsonDict number] 1e+03
+        aa_equals top-level-array [util::json2dict {[null,"",false]}] {null {} false}
+        aa_equals top-level-scalar [util::json2dict {-12}] -12
+        aa_true malformed-input {[catch {util::json2dict {[1,]}}]}
     }
