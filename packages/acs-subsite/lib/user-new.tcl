@@ -47,10 +47,14 @@ if { [security::RestrictLoginToSSLP] } {
     security::require_secure_conn
 }
 
-# Log user out if currently logged in, if specified in the includeable chunk's parameters,
-# e.g. not when creating accounts for other users
-if { $self_register_p } {
+# Let the browser apply the logout cookies before rendering a form.
+# The request processor may already have generated a session-bound CSRF
+# token, whereas the next request will use an anonymous token.
+if {$self_register_p
+    && ([ad_conn user_id] != 0 || [ad_conn untrusted_user_id] != 0)} {
     ad_user_logout
+    ad_returnredirect [export_vars -base [ns_conn url] -no_empty {email return_url}]
+    ad_script_abort
 }
 
 # Redirect to the registration assessment if there is one, if not, continue with the regular
