@@ -197,13 +197,14 @@ ad_form -extend -name register -on_request {
             # Continue below
         }
         default {
+            set subsite_id [ad_conn subsite_id]
 
-            if {[parameter::get -parameter RegistrationRequiresEmailVerificationP -default 0] &&
+            if {[parameter::get -package_id $subsite_id -parameter RegistrationRequiresEmailVerificationP -default 0] &&
                 $creation_info(account_status) eq "closed"} {
                     ad_return_warning "Email Validation is required" $creation_info(account_message)
                     ad_script_abort
             }
-            if {[parameter::get -parameter RegistrationRequiresApprovalP -default 0] &&
+            if {[parameter::get -package_id $subsite_id -parameter RegistrationRequiresApprovalP -default 0] &&
                 $creation_info(account_status) eq "closed"} {
                     ad_return_warning "Account approval is required" $creation_info(account_message)
                     ad_script_abort
