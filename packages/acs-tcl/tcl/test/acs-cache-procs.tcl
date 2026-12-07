@@ -84,3 +84,46 @@ aa_register_case \
             }
         }
     }
+
+aa_register_case -cats {api} -procs {acs::disk_cache_eval} disk_cache_artifact {
+    Custom directories, caller-scope evaluation and optional cache filenames.
+} {
+    set directory [ad_mktmpdir]
+    try {
+        aa_stub parameter::get_from_package_key {return 1}
+        set executions 0
+        set call {
+            incr executions
+            set value {cached value}
+        }
+        set first [acs::disk_cache_eval -key test -id artifact -cache_dir $directory \
+                       -file_var path -call $call]
+        set modified [file mtime $path]
+        set second [acs::disk_cache_eval -key test -id artifact -cache_dir $directory \
+                        -file_var second_path -call $call]
+        aa_equals "Cached value is retained" $second $first
+        aa_equals "Caller-scope command executes once" $executions 1
+        aa_equals "Cache hit returns the same filename" $second_path $path
+        aa_true "Custom directory contains the cache artifact" {
+            [file dirname $path] eq $directory && [file isfile $path]
+        }
+        aa_true "Usage is recorded without rewriting the value" {
+            [file isfile $path.used] && [file mtime $path] == $modified
+        }
+        set failed [catch {
+            acs::disk_cache_eval -key test -id failure -cache_dir $directory \
+                -call {error "expected cache failure"}
+        }]
+        aa_true "Failed evaluation publishes no artifact" {
+            $failed && [glob -nocomplain -directory $directory failure-*] eq ""
+        }
+        aa_stub parameter::get_from_package_key {return 0}
+        set uncached [acs::disk_cache_eval -key test -id artifact -cache_dir $directory \
+                          -file_var path -call $call]
+        aa_equals "Disabled cache clears the file output variable" $path ""
+        aa_equals "Disabled cache evaluates in caller scope" $executions 2
+        aa_equals "Disabled cache returns the value" $uncached $first
+    } finally {
+        file delete -force -- $directory
+    }
+}

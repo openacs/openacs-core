@@ -658,6 +658,8 @@ namespace eval ::acs {
         -call:required
         -key:required
         -id:required
+        {-cache_dir ""}
+        {-file_var ""}
     } {
         Evaluate an expression. When the acs-tcl.DiskCache parameter is
         set, cache the result on the disk. If a cache already exists,
@@ -669,14 +671,27 @@ namespace eval ::acs {
         @param id an id used to name the file where the disk cache will be
               stored. The name will also depend on a hash of the
               actual snippet.
+        @param cache_dir Optional private cache directory, overriding the directory
+               derived from key.
+        @param file_var Optional caller variable receiving the cache filename, or
+               an empty string when disk caching is disabled. When requested,
+               record usage in a .used sidecar without changing the cache file.
+        @return Evaluated or cached value
     } {
+        if {$file_var ne ""} {
+            upvar 1 $file_var cache_file
+            set cache_file ""
+        }
         set cache [::parameter::get_from_package_key \
                        -package_key acs-tcl \
                        -parameter DiskCache \
                        -default 1]
         if {$cache} {
             set hash [ns_sha1 $call]
-            set dir [ad_tmpdir]/oacs-cache/$key
+            set dir $cache_dir
+            if {$dir eq ""} {
+                set dir [ad_tmpdir]/oacs-cache/$key
+            }
             set file_name $dir/$id-$hash
             if {![ad_file isdirectory $dir]} {
                 file mkdir $dir
@@ -686,7 +701,21 @@ namespace eval ::acs {
                     set result [template::util::read_file $file_name]
                 } else {
                     set result [uplevel $call]
-                    template::util::write_file $file_name $result
+                    # Publish only complete values, including after a write failure.
+                    set channel [file tempfile temporary [file join $dir .disk-cache-]]
+                    close $channel
+                    try {
+                        template::util::write_file $temporary $result
+                        file rename -force -- $temporary $file_name
+                    } finally {
+                        file delete -force -- $temporary
+                    }
+                }
+                if {$file_var ne ""} {
+                    set cache_file $file_name
+                    set channel [open $file_name.used a]
+                    close $channel
+                    file mtime $file_name.used [clock seconds]
                 }
             }
         } else {
