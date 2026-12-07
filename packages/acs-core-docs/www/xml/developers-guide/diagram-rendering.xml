@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sect1 PUBLIC "-//OASIS//DTD DocBook XML V4.4//EN"
+    "http://www.oasis-open.org/docbook/xml/4.4/docbookx.dtd">
+<sect1 id="diagram-rendering" xreflabel="Rendering DOT and D2 diagrams">
+<title>Rendering DOT and D2 diagrams</title>
+<para><literal>acs-tcl</literal> provides a common renderer and filesystem cache for trusted
+Graphviz DOT and D2 source. The renderers are optional: DOT requires Graphviz's
+<literal>dot</literal> executable; D2 requires <literal>d2</literal> with the
+<literal>--timeout</literal>, <literal>--allow-local-files</literal> and
+<literal>--allow-private-network</literal> options. Neither renderer is run during package
+startup. No Markdown, XOTcl or additional OpenACS package is required.</para>
+
+
+<sect2 id="diagram-rendering-render">
+<title>Render a cached artifact</title>
+<programlisting>set artifact [util::diagram::render -engine dot {
+    digraph { child -&gt; parent }
+}]
+set artifact [util::diagram::render -engine d2 -layout elk {
+    child -&gt; parent
+}]
+</programlisting>
+<para>The result is a dictionary containing <literal>path</literal>, <literal>svg</literal>, <literal>key</literal>,
+<literal>engine</literal>, <literal>version</literal> and <literal>mime_type</literal>. The cached file
+contains the complete SVG, suitable for image delivery. The caller owns URL
+routing and access checks; this library registers no public image endpoint.</para>
+<programlisting># Within an application handler, after its access checks:
+ns_return 200 [dict get $artifact mime_type] [dict get $artifact svg]
+</programlisting>
+<para>Use <literal>-binary /absolute/path/to/program</literal> to select a renderer;
+otherwise <literal>util::which</literal> resolves it. DOT layouts include
+<literal>dot</literal>, <literal>neato</literal>, <literal>fdp</literal>, <literal>sfdp</literal>,
+<literal>circo</literal>, <literal>twopi</literal>, <literal>osage</literal> and <literal>patchwork</literal>.
+D2 layouts are <literal>dagre</literal>, <literal>elk</literal> and <literal>tala</literal>, subject to
+availability in the installed D2 executable. <literal>-theme</literal> selects a D2 theme;
+it must remain 0 for DOT.</para>
+</sect2>
+
+<sect2 id="diagram-rendering-inline">
+<title>Inline SVG and compatibility</title>
+<programlisting>set html [util::inline_svg_from_diagram -engine d2 -layout elk {
+    child -&gt; parent
+}]
+# Existing callers continue to work:
+set html [util::inline_svg_from_dot -css {svg {max-width: 100%;}} $dot_source]
+</programlisting>
+<para>The inline helper removes the XML preamble, retains the SVG root and links,
+and returns the historical <literal>&lt;div class='inner'&gt;...&lt;/div&gt;</literal> wrapper.
+Optional trusted CSS is emitted in a style element before the wrapper. CSS is not
+part of the renderer's cache key, because it is applied only during embedding.
+SVG IDs and embedded styles are not rewritten; applications placing several
+inline diagrams on one page must account for possible ID/style collisions.</para>
+<para><literal>util::diagram::render</literal> and <literal>util::inline_svg_from_diagram</literal>
+raise errors. The compatibility wrapper <literal>util::inline_svg_from_dot</literal>
+logs rendering failures and returns an empty string, as before. Existing DOT
+source generators and image handlers are not changed.</para>
+</sect2>
+
+<sect2 id="diagram-rendering-cache">
+<title>Cache identity and cleanup</title>
+<para>The SHA-256 identity includes the source, renderer path/version and command
+options. Renderer-version queries are cached against executable path, size and
+filesystem timestamps. Updating the executable invalidates that version lookup.
+The default cache is a server-specific directory under
+<literal>[ad_tmpdir]/oacs-diagrams</literal>; <literal>-cache_dir</literal> selects another private,
+writable directory. Do not modify cached SVG files or allow untrusted writers
+into this directory.</para>
+<para>Rendering uses <literal>acs::disk_cache_eval</literal>, including its shared mutex
+and the acs-tcl <literal>DiskCache</literal> parameter. Concurrent misses are serialized
+by the shared disk-cache mutex. Completed values are published through a temporary
+file and atomic rename. Renderer input and output files are always removed,
+including after failures and timeouts. Successful stderr warnings do not invalidate
+a render.</para>
+<para>When <literal>DiskCache</literal> is disabled, every call renders anew. The returned
+<literal>path</literal> is empty; <literal>svg</literal> always contains the result and can be
+used for inline rendering or image delivery in either configuration.</para>
+<para>Cache hits update a <literal>.used</literal> sidecar, leaving SVG modification times
+unchanged. Cleanup uses the same shared disk-cache mutex and removes only generated SVGs and their
+usage records. It is explicit, rather than installing another scheduled job:</para>
+<programlisting># Remove artifacts not used by render calls for seven days:
+util::diagram::cache_cleanup -max_age 604800
+# For a custom directory, pass the same directory used when rendering:
+util::diagram::cache_cleanup -cache_dir /private/diagram-cache -max_age 604800
+</programlisting>
+<para>Applications may schedule this according to their maintenance policy.
+A value of 0 removes all existing artifacts. Old temporary files left by a
+crashed server can be removed separately during maintenance. Usage tracks render
+calls, not arbitrary reads of the returned path or independent image requests.</para>
+</sect2>
+
+<sect2 id="diagram-rendering-limits">
+<title>Execution limits and trusted inputs</title>
+<para><literal>-timeout</literal> defaults to 10 seconds (range 1 through 300) for each
+renderer or version query. A pipe runner drains bounded diagnostics, terminates
+a timed-out direct child and reaps it. This is not a process-tree or operating-system
+resource sandbox. The default source limit is 1 MiB and the generated SVG limit
+is 10 MiB, configurable with <literal>-max_source_bytes</literal> and
+<literal>-max_svg_bytes</literal>. Output size is checked before publication, not as a
+live disk quota.</para>
+<para>The renderer runs without a shell. D2 local-file imports and private-network
+assets are disabled. This does not make arbitrary DOT/D2 submissions safe:
+diagram source, renderer executables and inline CSS must remain trusted. The
+library is not an SVG sanitizer, and embedding SVG inline preserves its active
+content as well as its links. Image delivery is a separate application choice.</para>
+<para>After deploying the new Tcl files, restart OpenACS or reload the library and
+its <literal>diagram-init.tcl</literal> initialization and the updated disk-cache library before using the API. Regression
+cases are <literal>diagram_cache</literal>, <literal>diagram_cache_concurrent</literal> and
+<literal>diagram_native_renderers</literal>, plus <literal>diagram_cache_disabled</literal> in Automated Testing.</para>
+</sect2>
+
+</sect1>
