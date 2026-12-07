@@ -22,6 +22,8 @@ aa_register_case -cats {api smoke production_safe} -procs {util::coalesce} \
             aa_equals $label [util::coalesce {*}$values] $expected
         }
         set bytes [binary decode hex 00017f80ff]
-        aa_equals "Binary value preserved" [util::coalesce "" $bytes later] $bytes
+        aa_equals "Binary value preserved" \
+            [binary encode hex [util::coalesce "" $bytes later]] \
+            [binary encode hex $bytes]
         aa_equals "Unicode value preserved" [util::coalesce "" "Grüße 世界" later] "Grüße 世界"
     }
