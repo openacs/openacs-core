@@ -44,7 +44,12 @@ aa_register_case -cats {smoke production_safe} -procs {
             # cannot determine the location this indicates that it
             # might not be defined by OpenACS, or it might hint a bug.
             #
-            set obj [::xo::api object_from_proc_index $p]
+            # Source introspection via xo::api is optional: acs-tcl
+            # must also check documentation without xotcl-core.
+            set obj ""
+            if {[info commands ::xo::api] ne ""} {
+                set obj [::xo::api object_from_proc_index $p]
+            }
             if {$obj ne "" && [nsf::is object,type=::nx::Object $obj]} {
                 set obj [namespace which $obj]
                 set skip [::acs::per_request_cache eval -key script-name-$obj {
