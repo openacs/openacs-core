@@ -541,9 +541,6 @@ ad_proc -private util_close_html_tags_ns_parsehtml {
             }
         }
     }
-    if {[ns_conn isconnected]} {
-        ns_log notice "util_close_html_tags_ns_parsehtml called in [ns_conn url]?[ns_conn query]"
-    }
     #ns_log notice "===== final depth: $depth stack: <[array get stack]> open: <[array get open]>"
     set closing_html ""
     #
@@ -563,6 +560,10 @@ ad_proc -private util_close_html_tags_ns_parsehtml {
     # order) close the tags in any order.
     #
     #ns_log notice "===== final open: [array get open]"
+    if {[ns_conn isconnected] && [llength [array get open] > 0]} {
+        ns_log notice "util_close_html_tags_ns_parsehtml called in [ns_conn url]?[ns_conn query] (open [array get open])"
+    }
+    
     foreach {k v} [array get open] {
         for {set i 0} {$i < $v} {incr i} {
             append closing_html "</$k>"
