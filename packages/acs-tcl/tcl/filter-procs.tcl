@@ -114,7 +114,6 @@ ad_proc ::util::reject_anonymous_on_high_load_filter {
     } on error {errorMsg} {
         ns_log Warning DEBUG failed to parse args <$args>
         return filter_ok
-
     }
 
     #

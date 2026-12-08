@@ -140,7 +140,16 @@ namespace eval ::acs {
             #
             # Make sure the container support is initialized
             #
-            ::acs::Container create ::acs::container
+            ::acs::Container create ::acs::container {
+                #
+                # Shared interface to the container's internal-to-external network mapping.
+                # The mapping is loaded from /scripts/docker-dict.tcl when available.
+                # Use "acs::container active_p" to check whether a mapping was loaded,
+                # and "acs::container mapping" to retrieve it (empty when unavailable).
+                # Mapping keys are internal ports such as "8080/tcp"; each value is a
+                # dict containing the external host, port and proto.
+                #
+            }
             #
             # Set the variables controlling the behavior
             #

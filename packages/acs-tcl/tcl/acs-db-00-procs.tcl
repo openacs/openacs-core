@@ -136,6 +136,39 @@ namespace eval ::acs::db {
     #
     # Preliminary list of functions (to be extended/refined)
     #
+    ::acs::db::nsdb public method transaction {{-dbn ""} script args} {
+        #
+        # Evaluate a script in the caller within a database transaction.
+        #
+        # @param dbn database identifier, or empty for the object's default
+        # @param script Tcl script to execute
+        # @param args additional arguments to db_transaction, e.g. on_error
+        #
+        return [:uplevel [list ::db_transaction -dbn [:map_default_dbn $dbn] $script {*}$args]]
+    }
+
+    ::acs::db::nsdb public method get_value {{-dbn ""} {-bind ""} -prepare qn sql {default ""}} {
+        # Return the first column, or default when the query returns no row.
+        # Evaluate in the caller so implicit bind variables remain visible.
+        set bindOpt [expr {$bind ne "" ? [list -bind $bind] : ""}]
+        set qn [:uplevel [list [self] qn $qn]]
+        return [:uplevel [list ::db_string -dbn [:map_default_dbn $dbn] \
+                             $qn $sql -default $default {*}$bindOpt]]
+    }
+
+    ::acs::db::nsdb public method dml {{-dbn ""} {-bind ""} -prepare qn sql {-clobs ""} {-blobs ""}} {
+        # Execute DML in the caller and return the affected row count,
+        # following the xo::dc NSDB interface.
+        if {$sql eq ""} {set sql [:get_sql $qn]}
+        set bindOpt [expr {$bind ne "" ? [list -bind $bind] : ""}]
+        if {$blobs ne ""} {lappend bindOpt -blobs $blobs}
+        if {$clobs ne ""} {lappend bindOpt -clobs $clobs}
+        set dbn [:map_default_dbn $dbn]
+        set qn [:uplevel [list [self] qn $qn]]
+        :uplevel [list ::db_dml -dbn $dbn $qn $sql {*}$bindOpt]
+        return [::db_resultrows -dbn $dbn]
+    }
+
     ::acs::db::nsdb public method list_of_lists {{-dbn ""} {-bind ""} -prepare qn sql} {
         #
         # Return a Tcl list, where each element consists of a list of
