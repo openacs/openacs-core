@@ -241,66 +241,128 @@ aa_register_case \
                  -parameter FtsEngineDriver]
     }
 
-aa_register_case \
-    -cats {api smoke} \
-    -procs {
-        search::searchable_type_p
-        search::object_datasource
-        search::object_url
-        search::object_index
-        search::object_unindex
-    } \
-    object_utilities {
-        Test object-related utilities.
-    } {
-        set searchable_types [list]
+aa_register_case -cats {api smoke production_safe} -procs {
+    search::content_get
+    search::content_filter
+} content_get_storage_types {
+    Unsupported storage types warn and produce empty index text without
+    invoking a converter. Supported text storage still extracts content.
+} {
+    search::content_get txt "OpenACS plain text" text/plain text 0
+    aa_equals "Plain text is preserved" $txt "OpenACS plain text"
+    search::content_get txt "<p>OpenACS HTML</p>" text/html text 0
+    aa_equals "HTML markup is stripped" $txt "OpenACS HTML"
 
-        db_foreach get_object_types {
-            select object_type from acs_object_types
-        } {
-            set expected [expr {[callback::impl_exists -callback search::datasource -impl $object_type]
-                                || [acs_sc_binding_exists_p FtsContentProvider $object_type]}]
-            set computed [search::searchable_type_p -object_type $object_type]
-            aa_equals "Is '$object_type' searchable?" $computed $expected
-
-            if {$computed} {
-                lappend searchable_types $object_type
-            }
-        }
-
-        if {[llength $searchable_types] > 0} {
-            foreach sample [db_list_of_lists get_searchable_objects [subst {
-                select min(object_id), object_type
-                from acs_objects
-                where object_type in ([ns_dbquotelist $searchable_types])
-                group by object_type
-                order by object_type asc
-            }]] {
-                lassign $sample object_id object_type
-
-                set datasource [search::object_datasource -object_id $object_id]
-
-                aa_true \
-                    "Object '$object_id' of type '$object_type' will return a non null datasource" \
-                    [llength $datasource]
-
-                set datasource [search::object_index -object_id $object_id]
-
-                aa_true \
-                    "Object '$object_id' of type '$object_type' will return a non null datasource after index" \
-                    [llength $datasource]
-
-                set url [search::object_url -object_id $object_id]
-
-                aa_false \
-                    "Object '$object_id' produces a valid URL -> $url" \
-                    [catch {
-                        ns_parseurl $url
-                    }]
-
-                aa_false "Unindexing does not bomb." [catch {
-                    search::object_unindex -object_id $object_id
-                }]
-            }
-        }
+    aa_stub search::content_filter {
+        error "Unsupported storage must not invoke a content filter"
     }
+    foreach storage_type {gridfs unknown ""} {
+        set txt "Previous content"
+        aa_false "Unsupported storage '[ns_quotehtml $storage_type]' does not raise an error" \
+            [catch {search::content_get txt "storage identifier" application/zip $storage_type 0}]
+        aa_equals "Unsupported storage '[ns_quotehtml $storage_type]' clears index text" $txt ""
+    }
+}
+
+aa_register_case -cats {api smoke production_safe} -procs {
+    search::searchable_type_p
+    search::object_datasource
+    search::object_url
+    search::object_index
+    search::object_unindex
+} object_utilities {
+    Exercise object APIs with disposable in-memory providers and index
+    storage. No existing objects, search entries, or action hooks are used.
+} {
+    set ::search_object_fixture [dict create \
+        object_id -1 title "Fixture title" content "<p>OpenACS fixture</p>" \
+        mime text/html storage_type text keywords fixture \
+        package_id {} community_id {} relevant_date {}]
+    set ::search_object_entries [dict create -2 "Existing fixture entry"]
+    set ::search_object_actions {}
+    set ::search_object_enabled 1
+    set ::search_object_driver search_test_driver
+    try {
+        aa_stub acs_object_type {return search_test_object}
+        aa_stub search::driver_name {return $::search_object_driver}
+        aa_stub callback::impl_exists {
+            return [expr {$::search_object_enabled
+                          && $::search_object_mode eq "callback"
+                          && $callback in {search::datasource search::url search::index}}]
+        }
+        aa_stub acs_sc_binding_exists_p {
+            return [expr {$::search_object_enabled
+                          && $::search_object_mode eq "service_contract"
+                          && $contract eq "FtsContentProvider" && $impl eq "search_test_object"}]
+        }
+        aa_stub callback {
+            switch -- $callback {
+                search::datasource {return [list $::search_object_fixture]}
+                search::url {return [list /search-test/fixture]}
+                search::index {
+                    array set values $args
+                    dict set ::search_object_entries $values(-object_id) \
+                        [list $values(-content) $values(-title) $values(-keywords)]
+                    return
+                }
+                search::action {
+                    array set values $args
+                    lappend ::search_object_actions $values(-action)
+                    return
+                }
+                default {error "Unexpected callback $callback"}
+            }
+        }
+        aa_stub acs_sc::invoke {
+            switch -- $contract/$operation {
+                FtsContentProvider/datasource {return $::search_object_fixture}
+                FtsContentProvider/url {return /search-test/fixture}
+                FtsEngineDriver/index - FtsEngineDriver/update_index {
+                    dict set ::search_object_entries [lindex $call_args 0] [lrange $call_args 1 end]
+                }
+                FtsEngineDriver/unindex {
+                    dict unset ::search_object_entries [lindex $call_args 0]
+                }
+                default {error "Unexpected service contract $contract/$operation"}
+            }
+        }
+        foreach ::search_object_mode {callback service_contract} {
+            aa_section "Provider: $::search_object_mode"
+            set ::search_object_actions {}
+            aa_true "Fixture type is searchable" [search::searchable_type_p -object_type search_test_object]
+            aa_equals "Datasource is returned" \
+                [dict get [search::object_datasource -object_id -1] content] \
+                [dict get $::search_object_fixture content]
+            aa_equals "URL is returned" [search::object_url -object_id -1] /search-test/fixture
+            search::object_index -object_id -1 -event INSERT
+            aa_equals "Insert extracts text and passes metadata" \
+                [dict get $::search_object_entries -1] \
+                [list "OpenACS fixture" "Fixture title" fixture]
+            dict set ::search_object_fixture content "Updated fixture"
+            search::object_index -object_id -1
+            aa_equals "Update replaces fixture text" \
+                [lindex [dict get $::search_object_entries -1] 0] "Updated fixture"
+            search::object_unindex -object_id -1
+            aa_false "Unindex removes only the fixture entry" [dict exists $::search_object_entries -1]
+            aa_equals "Other fixture entries are preserved" [dict get $::search_object_entries -2] "Existing fixture entry"
+            aa_equals "Action hooks receive the lifecycle" $::search_object_actions {INSERT UPDATE DELETE}
+            dict set ::search_object_fixture content "<p>OpenACS fixture</p>"
+        }
+        set ::search_object_enabled 0
+        aa_false "Unregistered type is not searchable" [search::searchable_type_p -object_type search_test_object]
+        aa_equals "Unsearchable object has no datasource" [search::object_datasource -object_id -1] ""
+        aa_equals "Unsearchable object is not indexed" [search::object_index -object_id -1] ""
+        set ::search_object_enabled 1
+        set ::search_object_driver ""
+        aa_equals "No configured driver leaves the index untouched" [search::object_index -object_id -1] ""
+        search::object_unindex -object_id -1
+        aa_equals "No configured driver preserves existing entries" $::search_object_entries [dict create -2 "Existing fixture entry"]
+    } finally {
+        foreach proc_name {acs_object_type search::driver_name callback::impl_exists acs_sc_binding_exists_p callback acs_sc::invoke} {
+            aa_unstub $proc_name
+        }
+        unset -nocomplain ::search_object_fixture ::search_object_entries \
+            ::search_object_actions ::search_object_enabled ::search_object_driver ::search_object_mode
+    }
+}
+

@@ -349,7 +349,6 @@ ad_proc -private search::content_get {
     set txt ""
     set passing_style string
 
-    # lob and file are not currently implemented
     switch $storage_type {
         text {
             set data $content
@@ -360,6 +359,10 @@ ad_proc -private search::content_get {
         }
         lob {
             set data [db_blob_get get_lob_data {}]
+        }
+        default {
+            ns_log warning "search::content_get: unsupported storage type '$storage_type' for object $object_id; skipping content extraction"
+            return
         }
     }
 
