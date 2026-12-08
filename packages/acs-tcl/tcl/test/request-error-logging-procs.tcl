@@ -31,6 +31,7 @@ aa_register_case -cats {api smoke production_safe} -procs {
             proc ns_conn {key} {
                 switch $key {
                     isconnected {return $::connected}
+                    status {return 200}
                     method {return GET}
                     query {return {proc=lappend}}
                     url {return /api-doc/proc-view}
@@ -55,6 +56,8 @@ aa_register_case -cats {api smoke production_safe} -procs {
                 if {$::rendering eq "abort"} {throw {AD EXCEPTION ad_script_abort} aborted}
                 return {<html><body>Sorry, this request could not be completed.</body></html>}
             }
+            # No parsed request form is needed for these reporting scenarios.
+            proc ns_getform {} {return ""}
             proc ns_quotehtml {value} {return $value}
             proc ns_return {status type body} {lappend ::responses [list $status $type $body]}
             proc remote_documentation {} {
@@ -150,9 +153,11 @@ aa_register_case -cats {api smoke production_safe} -procs {
         interp eval $child {reset success; rp_handler}
         aa_equals "Successful requests produce no error records" [interp eval $child {llength $logs}] 0
         aa_equals "Successful response is preserved" [interp eval $child {lindex $responses 0}] {200 text/html ok}
-        interp eval $child {reset abort; catch {rp_handler} message options}
-        aa_equals "Intentional request abort is preserved" \
-            [interp eval $child {dict get $options -errorcode}] {AD EXCEPTION ad_script_abort}
+        interp eval $child {reset abort; set abort_status [catch {rp_handler} message options]}
+        aa_equals "Intentional request abort is handled normally" \
+            [interp eval $child {set abort_status}] 0
+        aa_equals "Intentional request abort does not send another response" \
+            [interp eval $child {llength $responses}] 0
         aa_equals "Intentional request abort produces no error records" [interp eval $child {llength $logs}] 0
     } finally {
         interp delete $child
