@@ -266,103 +266,210 @@ aa_register_case \
 
         set user [acs::test::user::create]
         set user_id [dict get $user user_id]
-        set user [acs_user::get -user_id $user_id]
-        set parameters ""
-        set username [dict get $user username]
-        set authority_id [dict get $user authority_id]
-        set first_names [dict get $user first_names]
-        set last_name [dict get $user last_name]
-        set screen_name [dict get $user screen_name]
-        set email [dict get $user email]
-        set url ""
-        set secret_question "What are you testing here?"
-        set secret_answer "...the service contracts..."
-
         try {
+            set user [acs_user::get -user_id $user_id]
+            set parameters ""
+            set username [dict get $user username]
+            set authority_id [dict get $user authority_id]
+            set first_names [dict get $user first_names]
+            set last_name [dict get $user last_name]
+            set screen_name [dict get $user screen_name]
+            set email [dict get $user email]
+            set url ""
+            set secret_question "What are you testing here?"
+            set secret_answer "...the service contracts..."
+
+            try {
+                aa_log "Password is nonempty"
+                aa_log "EmailRegistrationConfirmationToUserP = 0"
+                aa_log "RegistrationProvidesRandomPasswordP = 0"
+                aa_log "NotifyAdminOfNewRegistrationsP = 0"
+
+                set password [dict get $user password]
+                parameter::set_value -package_id $subsite_id -parameter EmailRegistrationConfirmationToUserP -value 0
+                parameter::set_value -package_id $subsite_id -parameter RegistrationProvidesRandomPasswordP -value 0
+                parameter::set_value -package_id $subsite_id -parameter NotifyAdminOfNewRegistrationsP -value 0
+
+                set ::auth_registration_implementations_from_addr [list]
+                set ::auth_registration_implementations_to_addr [list]
+                acs_sc::invoke \
+                    -contract auth_registration \
+                    -operation Register \
+                    -impl local \
+                    -call_args [list \
+                                    $parameters \
+                                    $username \
+                                    $authority_id \
+                                    $first_names \
+                                    $last_name \
+                                    $screen_name \
+                                    $email \
+                                    $url \
+                                    $password \
+                                    $secret_question \
+                                    $secret_answer]
+
+                aa_true "Password was not changed" [ad_check_password $user_id $password]
+                aa_equals "No emails were sent" $::auth_registration_implementations_to_addr ""
+
+                aa_log "Password is empty"
+                aa_log "EmailRegistrationConfirmationToUserP = 0"
+                aa_log "RegistrationProvidesRandomPasswordP = 0"
+                aa_log "NotifyAdminOfNewRegistrationsP = 0"
+
+                set old_password $password
+                set password ""
+                parameter::set_value -package_id $subsite_id -parameter EmailRegistrationConfirmationToUserP -value 0
+                parameter::set_value -package_id $subsite_id -parameter RegistrationProvidesRandomPasswordP -value 0
+                parameter::set_value -package_id $subsite_id -parameter NotifyAdminOfNewRegistrationsP -value 0
+
+                set ::auth_registration_implementations_from_addr [list]
+                set ::auth_registration_implementations_to_addr [list]
+                set result [acs_sc::invoke \
+                                -contract auth_registration \
+                                -operation Register \
+                                -impl local \
+                                -call_args [list \
+                                                $parameters \
+                                                $username \
+                                                $authority_id \
+                                                $first_names \
+                                                $last_name \
+                                                $screen_name \
+                                                $email \
+                                                $url \
+                                                $password \
+                                                $secret_question \
+                                                $secret_answer]]
+
+                set new_password [dict get $result password]
+                aa_true "Password was generated" [dict get $result generated_pwd_p]
+                aa_true "Password was changed" {$old_password ne $new_password}
+                aa_true "Password works" [ad_check_password $user_id $new_password]
+                aa_equals "No emails were sent" $::auth_registration_implementations_to_addr ""
+
+                aa_log "Password is nonempty"
+                aa_log "EmailRegistrationConfirmationToUserP = 1"
+                aa_log "RegistrationProvidesRandomPasswordP = 0"
+                aa_log "NotifyAdminOfNewRegistrationsP = 0"
+
+                set password $new_password
+                parameter::set_value -package_id $subsite_id -parameter EmailRegistrationConfirmationToUserP -value 1
+                parameter::set_value -package_id $subsite_id -parameter RegistrationProvidesRandomPasswordP -value 0
+                parameter::set_value -package_id $subsite_id -parameter NotifyAdminOfNewRegistrationsP -value 0
+
+                set ::auth_registration_implementations_from_addr [list]
+                set ::auth_registration_implementations_to_addr [list]
+                acs_sc::invoke \
+                    -contract auth_registration \
+                    -operation Register \
+                    -impl local \
+                    -call_args [list \
+                                    $parameters \
+                                    $username \
+                                    $authority_id \
+                                    $first_names \
+                                    $last_name \
+                                    $screen_name \
+                                    $email \
+                                    $url \
+                                    $password \
+                                    $secret_question \
+                                    $secret_answer]
+
+                aa_true "Password was not changed" [ad_check_password $user_id $password]
+                aa_equals "Confirmation mail uses the account email sender" \
+                    $::auth_registration_implementations_from_addr [list $account_email_from]
+                aa_equals "One confirmation email was sent to the user" \
+                    $::auth_registration_implementations_to_addr [list $email]
+
+                aa_section "Verification mail uses the account email sender"
+                set ::auth_registration_implementations_from_addr [list]
+                set ::auth_registration_implementations_to_addr [list]
+                auth::send_email_verification_email -user_id $user_id
+                aa_equals "Verification mail sender" \
+                    $::auth_registration_implementations_from_addr [list $account_email_from]
+                aa_equals "Verification mail is sent to the user" \
+                    $::auth_registration_implementations_to_addr [list $email]
+
+                aa_section "Suppress registration password mail per request"
+                set ::auth_registration_implementations_from_addr [list]
+                set ::auth_registration_implementations_to_addr [list]
+                acs_sc::invoke \
+                    -contract auth_registration \
+                    -operation Register \
+                    -impl local \
+                    -call_args [list [dict create suppress_password_email 1] \
+                                    $username $authority_id $first_names $last_name \
+                                    $screen_name $email $url $password \
+                                    $secret_question $secret_answer]
+                aa_true "The supplied password still works" [ad_check_password $user_id $password]
+                aa_equals "Password confirmation is suppressed" \
+                    $::auth_registration_implementations_to_addr {}
+
+                aa_log "Password is nonempty"
+                aa_log "EmailRegistrationConfirmationToUserP = 1"
+                aa_log "RegistrationProvidesRandomPasswordP = 1"
+                aa_log "NotifyAdminOfNewRegistrationsP = 1"
+
+                parameter::set_value -package_id $subsite_id -parameter EmailRegistrationConfirmationToUserP -value 1
+                parameter::set_value -package_id $subsite_id -parameter RegistrationProvidesRandomPasswordP -value 1
+                parameter::set_value -package_id $subsite_id -parameter NotifyAdminOfNewRegistrationsP -value 1
+
+                set ::auth_registration_implementations_from_addr [list]
+                set ::auth_registration_implementations_to_addr [list]
+                set result [acs_sc::invoke \
+                                -contract auth_registration \
+                                -operation Register \
+                                -impl local \
+                                -call_args [list \
+                                                $parameters \
+                                                $username \
+                                                $authority_id \
+                                                $first_names \
+                                                $last_name \
+                                                $screen_name \
+                                                $email \
+                                                $url \
+                                                $password \
+                                                $secret_question \
+                                                $secret_answer]]
+
+                set new_password [dict get $result password]
+                aa_true "Password was generated" [dict get $result generated_pwd_p]
+                aa_true "Password was changed" {$password ne $new_password}
+                aa_true "Password works" [ad_check_password $user_id $new_password]
+
+                aa_equals "Two emails were sent" \
+                    [llength $::auth_registration_implementations_from_addr] 2
+                aa_true "Confirmation mail uses the account email sender" \
+                    {$account_email_from in $::auth_registration_implementations_from_addr}
+                aa_true "One confirmation email was sent to the user" \
+                    {$email in $::auth_registration_implementations_to_addr}
+                aa_true "One notification email was sent by the configured outgoing sender" \
+                    {[ad_outgoing_sender] in $::auth_registration_implementations_from_addr}
+                aa_true "One notification email was sent to the system administrator" \
+                    {$AdminNotificationEmailAddress in $::auth_registration_implementations_to_addr}
+
+            } finally {
+                parameter::set_value -package_id $subsite_id -parameter EmailRegistrationConfirmationToUserP -value $EmailRegistrationConfirmationToUserP
+                parameter::set_value -package_id $subsite_id -parameter RegistrationProvidesRandomPasswordP -value $RegistrationProvidesRandomPasswordP
+                parameter::set_value -package_id $subsite_id -parameter NotifyAdminOfNewRegistrationsP -value $NotifyAdminOfNewRegistrationsP
+            }
+
+
+            aa_section acs::test::auth::registration::Register
+
             aa_log "Password is nonempty"
-            aa_log "EmailRegistrationConfirmationToUserP = 0"
-            aa_log "RegistrationProvidesRandomPasswordP = 0"
-            aa_log "NotifyAdminOfNewRegistrationsP = 0"
-
-            set password [dict get $user password]
-            parameter::set_value -package_id $subsite_id -parameter EmailRegistrationConfirmationToUserP -value 0
-            parameter::set_value -package_id $subsite_id -parameter RegistrationProvidesRandomPasswordP -value 0
-            parameter::set_value -package_id $subsite_id -parameter NotifyAdminOfNewRegistrationsP -value 0
-
-            set ::auth_registration_implementations_from_addr [list]
-            set ::auth_registration_implementations_to_addr [list]
-            acs_sc::invoke \
-                -contract auth_registration \
-                -operation Register \
-                -impl local \
-                -call_args [list \
-                                $parameters \
-                                $username \
-                                $authority_id \
-                                $first_names \
-                                $last_name \
-                                $screen_name \
-                                $email \
-                                $url \
-                                $password \
-                                $secret_question \
-                                $secret_answer]
-
-            aa_true "Password was not changed" [ad_check_password $user_id $password]
-            aa_equals "No emails were sent" $::auth_registration_implementations_to_addr ""
-
-            aa_log "Password is empty"
-            aa_log "EmailRegistrationConfirmationToUserP = 0"
-            aa_log "RegistrationProvidesRandomPasswordP = 0"
-            aa_log "NotifyAdminOfNewRegistrationsP = 0"
-
-            set old_password $password
-            set password ""
-            parameter::set_value -package_id $subsite_id -parameter EmailRegistrationConfirmationToUserP -value 0
-            parameter::set_value -package_id $subsite_id -parameter RegistrationProvidesRandomPasswordP -value 0
-            parameter::set_value -package_id $subsite_id -parameter NotifyAdminOfNewRegistrationsP -value 0
-
-            set ::auth_registration_implementations_from_addr [list]
-            set ::auth_registration_implementations_to_addr [list]
-            set result [acs_sc::invoke \
-                            -contract auth_registration \
-                            -operation Register \
-                            -impl local \
-                            -call_args [list \
-                                            $parameters \
-                                            $username \
-                                            $authority_id \
-                                            $first_names \
-                                            $last_name \
-                                            $screen_name \
-                                            $email \
-                                            $url \
-                                            $password \
-                                            $secret_question \
-                                            $secret_answer]]
-
-            set new_password [dict get $result password]
-            aa_true "Password was generated" [dict get $result generated_pwd_p]
-            aa_true "Password was changed" {$old_password ne $new_password}
-            aa_true "Password works" [ad_check_password $user_id $new_password]
-            aa_equals "No emails were sent" $::auth_registration_implementations_to_addr ""
-
-            aa_log "Password is nonempty"
-            aa_log "EmailRegistrationConfirmationToUserP = 1"
-            aa_log "RegistrationProvidesRandomPasswordP = 0"
-            aa_log "NotifyAdminOfNewRegistrationsP = 0"
 
             set password $new_password
-            parameter::set_value -package_id $subsite_id -parameter EmailRegistrationConfirmationToUserP -value 1
-            parameter::set_value -package_id $subsite_id -parameter RegistrationProvidesRandomPasswordP -value 0
-            parameter::set_value -package_id $subsite_id -parameter NotifyAdminOfNewRegistrationsP -value 0
 
             set ::auth_registration_implementations_from_addr [list]
             set ::auth_registration_implementations_to_addr [list]
             acs_sc::invoke \
                 -contract auth_registration \
                 -operation Register \
-                -impl local \
+                -impl acs_testing \
                 -call_args [list \
                                 $parameters \
                                 $username \
@@ -377,114 +484,11 @@ aa_register_case \
                                 $secret_answer]
 
             aa_true "Password was not changed" [ad_check_password $user_id $password]
-            aa_equals "Confirmation mail uses the account email sender" \
-                $::auth_registration_implementations_from_addr [list $account_email_from]
-            aa_equals "One confirmation email was sent to the user" \
-                $::auth_registration_implementations_to_addr [list $email]
-
-            aa_section "Verification mail uses the account email sender"
-            set ::auth_registration_implementations_from_addr [list]
-            set ::auth_registration_implementations_to_addr [list]
-            auth::send_email_verification_email -user_id $user_id
-            aa_equals "Verification mail sender" \
-                $::auth_registration_implementations_from_addr [list $account_email_from]
-            aa_equals "Verification mail is sent to the user" \
-                $::auth_registration_implementations_to_addr [list $email]
-
-            aa_section "Suppress registration password mail per request"
-            set ::auth_registration_implementations_from_addr [list]
-            set ::auth_registration_implementations_to_addr [list]
-            acs_sc::invoke \
-                -contract auth_registration \
-                -operation Register \
-                -impl local \
-                -call_args [list [dict create suppress_password_email 1] \
-                                $username $authority_id $first_names $last_name \
-                                $screen_name $email $url $password \
-                                $secret_question $secret_answer]
-            aa_true "The supplied password still works" [ad_check_password $user_id $password]
-            aa_equals "Password confirmation is suppressed" \
-                $::auth_registration_implementations_to_addr {}
-
-            aa_log "Password is nonempty"
-            aa_log "EmailRegistrationConfirmationToUserP = 1"
-            aa_log "RegistrationProvidesRandomPasswordP = 1"
-            aa_log "NotifyAdminOfNewRegistrationsP = 1"
-
-            parameter::set_value -package_id $subsite_id -parameter EmailRegistrationConfirmationToUserP -value 1
-            parameter::set_value -package_id $subsite_id -parameter RegistrationProvidesRandomPasswordP -value 1
-            parameter::set_value -package_id $subsite_id -parameter NotifyAdminOfNewRegistrationsP -value 1
-
-            set ::auth_registration_implementations_from_addr [list]
-            set ::auth_registration_implementations_to_addr [list]
-            set result [acs_sc::invoke \
-                            -contract auth_registration \
-                            -operation Register \
-                            -impl local \
-                            -call_args [list \
-                                            $parameters \
-                                            $username \
-                                            $authority_id \
-                                            $first_names \
-                                            $last_name \
-                                            $screen_name \
-                                            $email \
-                                            $url \
-                                            $password \
-                                            $secret_question \
-                                            $secret_answer]]
-
-            set new_password [dict get $result password]
-            aa_true "Password was generated" [dict get $result generated_pwd_p]
-            aa_true "Password was changed" {$password ne $new_password}
-            aa_true "Password works" [ad_check_password $user_id $new_password]
-
-            aa_equals "Two emails were sent" \
-                [llength $::auth_registration_implementations_from_addr] 2
-            aa_true "Confirmation mail uses the account email sender" \
-                {$account_email_from in $::auth_registration_implementations_from_addr}
-            aa_true "One confirmation email was sent to the user" \
-                {$email in $::auth_registration_implementations_to_addr}
-            aa_true "One notification email was sent by the configured outgoing sender" \
-                {[ad_outgoing_sender] in $::auth_registration_implementations_from_addr}
-            aa_true "One notification email was sent to the system administrator" \
-                {$AdminNotificationEmailAddress in $::auth_registration_implementations_to_addr}
+            aa_equals "No emails were sent" $::auth_registration_implementations_to_addr ""
 
         } finally {
-            parameter::set_value -package_id $subsite_id -parameter EmailRegistrationConfirmationToUserP -value $EmailRegistrationConfirmationToUserP
-            parameter::set_value -package_id $subsite_id -parameter RegistrationProvidesRandomPasswordP -value $RegistrationProvidesRandomPasswordP
-            parameter::set_value -package_id $subsite_id -parameter NotifyAdminOfNewRegistrationsP -value $NotifyAdminOfNewRegistrationsP
+            acs::test::user::delete -user_id $user_id
         }
-
-
-        aa_section acs::test::auth::registration::Register
-
-        aa_log "Password is nonempty"
-
-        set password $new_password
-
-        set ::auth_registration_implementations_from_addr [list]
-        set ::auth_registration_implementations_to_addr [list]
-        acs_sc::invoke \
-            -contract auth_registration \
-            -operation Register \
-            -impl acs_testing \
-            -call_args [list \
-                            $parameters \
-                            $username \
-                            $authority_id \
-                            $first_names \
-                            $last_name \
-                            $screen_name \
-                            $email \
-                            $url \
-                            $password \
-                            $secret_question \
-                            $secret_answer]
-
-        aa_true "Password was not changed" [ad_check_password $user_id $password]
-        aa_equals "No emails were sent" $::auth_registration_implementations_to_addr ""
-
     }
 
 aa_register_case \
