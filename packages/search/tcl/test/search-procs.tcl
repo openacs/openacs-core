@@ -40,7 +40,8 @@ aa_register_case \
         indexing.
 
         The test files all contain the word "OpenACS". We test if this
-        is correctly extracted.
+        is correctly extracted. Missing external converters are reported
+        as warnings; conversions performed by available tools must succeed.
 
     } {
         #
@@ -70,6 +71,26 @@ aa_register_case \
             xlsx application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
             pptx application/vnd.openxmlformats-officedocument.presentationml.presentation
         } {
+            set converter ""
+            switch -- $extension {
+                doc { set converter catdoc }
+                xls { set converter xls2csv }
+                pdf { set converter pdftotext }
+                odt - ott - odp - otp - ods - ots - docx - xlsx - pptx {
+                    set converter unzip
+                }
+            }
+            if {$converter ne "" && [util::which $converter] eq ""} {
+                # Restrict the warning level to this missing dependency.
+                set saved_error_level $::aa_error_level
+                try {
+                    set ::aa_error_level warning
+                    aa_true "Skipping '.$extension': converter '$converter' is unavailable" 0
+                } finally {
+                    set ::aa_error_level $saved_error_level
+                }
+                continue
+            }
             set filename [acs_root_dir]/packages/search/tcl/test/data/test.$extension
             set text [search::convert::binary_to_text \
                           -filename $filename \
