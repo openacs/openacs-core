@@ -57,31 +57,31 @@ aa_register_case \
         Test whether the values returned by the person procs are correct.
     } {
 
-        set user_id [db_nextval acs_object_id_seq]
-        set username "[ad_generate_random_string]"
-        set email "${username}@mail.test"
-        set password [ad_generate_random_string]
-        set first_names [ad_generate_random_string]
-        set last_name [ad_generate_random_string]
-
-        array set user_info [auth::create_user  -user_id $user_id  -username $username \
-                                 -email $email  -first_names $first_names  -last_name $last_name \
-                                 -password $password  -secret_question [ad_generate_random_string] \
-                                 -authority_id [auth::authority::get_id -short_name "acs_testing"] \
-                                 -secret_answer [ad_generate_random_string]]
-
-        if { $user_info(creation_status) ne "ok" } {
-            # Could not create user
-            error "Could not create test user with username=$username user_info=[array get user_info]"
-        }
-
-        set user_info(password) $password
-        set user_info(email) $email
-
-        aa_log "Created user with email=\"$email\" and password=\"$password\" user_id=$user_info(user_id)"
-
         aa_run_with_teardown -rollback \
             -test_code {
+                set user_id [db_nextval acs_object_id_seq]
+                set username "[ad_generate_random_string]"
+                set email "${username}@mail.test"
+                set password [ad_generate_random_string]
+                set first_names [ad_generate_random_string]
+                set last_name [ad_generate_random_string]
+
+                array set user_info [auth::create_user  -user_id $user_id  -username $username \
+                                         -email $email  -first_names $first_names  -last_name $last_name \
+                                         -password $password  -secret_question [ad_generate_random_string] \
+                                         -authority_id [auth::authority::get_id -short_name "acs_testing"] \
+                                         -secret_answer [ad_generate_random_string]]
+
+                if { $user_info(creation_status) ne "ok" } {
+                    # Could not create user
+                    error "Could not create test user with username=$username user_info=[array get user_info]"
+                }
+
+                set user_info(password) $password
+                set user_info(email) $email
+
+                aa_log "Created user with email=\"$email\" and password=\"$password\" user_id=$user_info(user_id)"
+
 
                 aa_true "party is a person" [person::person_p -party_id $user_id]
 
@@ -129,36 +129,36 @@ aa_register_case \
         test if the values returned by the party procs are correct
     } {
 
-        set user_id [db_nextval acs_object_id_seq]
-        set username "[ad_generate_random_string]"
-        set email "${username}@test.test"
-        set password [ad_generate_random_string]
-        set first_names [ad_generate_random_string]
-        set last_name [ad_generate_random_string]
-        set url "url[ad_generate_random_string]"
-
-        array set user_info [auth::create_user  \
-                                 -user_id $user_id  \
-                                 -authority_id [auth::authority::get_id -short_name "acs_testing"] \
-                                 -username $username  \
-                                 -email $email  \
-                                 -first_names $first_names \
-                                 -last_name $last_name  \
-                                 -password $password \
-                                 -secret_question [ad_generate_random_string] \
-                                 -secret_answer [ad_generate_random_string]]
-
-        if { $user_info(creation_status) ne "ok" } {
-            # Could not create user
-            error "Could not create test user with username=$username user_info=[array get user_info]"
-        }
-
-        set user_info(password) $password
-        set user_info(email) $email
-
-        aa_log "Created user with email=\"$email\" and password=\"$password\""
         aa_run_with_teardown -rollback \
             -test_code {
+                set user_id [db_nextval acs_object_id_seq]
+                set username "[ad_generate_random_string]"
+                set email "${username}@test.test"
+                set password [ad_generate_random_string]
+                set first_names [ad_generate_random_string]
+                set last_name [ad_generate_random_string]
+                set url "url[ad_generate_random_string]"
+
+                array set user_info [auth::create_user  \
+                                         -user_id $user_id  \
+                                         -authority_id [auth::authority::get_id -short_name "acs_testing"] \
+                                         -username $username  \
+                                         -email $email  \
+                                         -first_names $first_names \
+                                         -last_name $last_name  \
+                                         -password $password \
+                                         -secret_question [ad_generate_random_string] \
+                                         -secret_answer [ad_generate_random_string]]
+
+                if { $user_info(creation_status) ne "ok" } {
+                    # Could not create user
+                    error "Could not create test user with username=$username user_info=[array get user_info]"
+                }
+
+                set user_info(password) $password
+                set user_info(email) $email
+
+                aa_log "Created user with email=\"$email\" and password=\"$password\""
 
                 aa_true "correct party_id" [string match [party::get_by_email -email $email] $user_info(user_id)]
                 set updated_email [string toupper "${email}2"]
