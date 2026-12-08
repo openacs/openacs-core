@@ -47,7 +47,7 @@ db_multirow tests acs-automated-testing.testcase_query {
         # links can be used (we should probably add an additional field +
         # interface to the data model)
         #
-        set notes [ns_quotenhtml $notes]
+        set notes [ns_quotehtml $notes]
     }
 }
 

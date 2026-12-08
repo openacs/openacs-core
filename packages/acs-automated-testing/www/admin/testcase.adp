@@ -111,7 +111,7 @@
         <td class="timestamp"> @tests.timestamp@ </td>
           <if @tests.result@ eq "fail">
             <td class="fail">FAILED</td>
-            <td><code>@tests.notes;literal@</code></td>
+            <td><pre class="fail">@tests.notes;literal@</pre></td>
           </if>
           <elseif @tests.result@ eq "pass">
             <td class="ok">@tests.result@</td>
