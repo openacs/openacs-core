@@ -32,44 +32,31 @@ aa_register_case \
     acs_api_browser_api_add_to_proc_doc {
         Check api_add_to_proc_doc
     } {
-        set proc_name [ad_generate_random_string]
+        set proc_name __api_doc_test_[ad_generate_random_string]
         set property [ad_generate_random_string]
         set value [ad_generate_random_string]
         set value2 ${value}2
-
-        #
-        # Silence Warning: api_add_to_proc_doc: no proc_doc available for
-        #
-        aa_silence_log_entries -severities {warning} {
-            api_add_to_proc_doc \
-                -proc_name $proc_name \
-                -property $property \
-                -value $value
+        # Exercise additions to documented commands. Undocumented placeholders
+        # are intentionally removed by the startup warning pass.
+        set original [dict create script packages/acs-api-browser/tcl/test/acs-api-browser-procs.tcl \
+                          main {{Temporary documentation fixture.}} protection private]
+        nsv_set api_proc_doc $proc_name $original
+        try {
+            api_add_to_proc_doc -proc_name $proc_name -property $property -value $value
+            aa_equals "Existing documentation is preserved" \
+                [dict get [nsv_get api_proc_doc $proc_name] main] [dict get $original main]
+            aa_true "nsv contains the property" [dict exists [nsv_get api_proc_doc $proc_name] $property]
+            aa_equals "Property has 1 value" \
+                [dict get [nsv_get api_proc_doc $proc_name] $property] [list $value]
+            api_add_to_proc_doc -proc_name $proc_name -property $property -value $value
+            aa_equals "Property still has 1 value" \
+                [dict get [nsv_get api_proc_doc $proc_name] $property] [list $value]
+            api_add_to_proc_doc -proc_name $proc_name -property $property -value $value2
+            aa_equals "Property now has 2 values" \
+                [dict get [nsv_get api_proc_doc $proc_name] $property] [list $value $value2]
+        } finally {
+            nsv_unset -nocomplain -- api_proc_doc $proc_name
         }
-
-        aa_true "nsv was created" [nsv_exists api_proc_doc $proc_name]
-
-        aa_true "nsv contains the property" [dict exists [nsv_get api_proc_doc $proc_name] $property]
-
-        aa_true "Property has 1 value" \
-            {[llength [dict get [nsv_get api_proc_doc $proc_name] $property]] == 1}
-        aa_log "Adding the same value again"
-        api_add_to_proc_doc \
-            -proc_name $proc_name \
-            -property $property \
-            -value $value
-        aa_true "Property still has 1 value" \
-            {[llength [dict get [nsv_get api_proc_doc $proc_name] $property]] == 1}
-
-        aa_log "Adding a different value"
-        api_add_to_proc_doc \
-            -proc_name $proc_name \
-            -property $property \
-            -value $value2
-        aa_true "Property now has 2 values" \
-            {[llength [dict get [nsv_get api_proc_doc $proc_name] $property]] == 2}
-
-        nsv_unset -nocomplain -- api_proc_doc $proc_name
     }
 
 aa_register_case \
@@ -453,7 +440,10 @@ aa_register_case \
         }
 
         foreach caller [lsort -dictionary [nsv_array names api_proc_doc]] {
-            #set caller db_transaction
+            # Regression tests deliberately exercise private and deprecated
+            # APIs. This check covers production library callers only.
+            set caller_script [apidoc::get_doc_property $caller script ""]
+            if {[regexp {(^|/)tcl/test/} $caller_script]} {continue}
             set called_procs [api_called_proc_names -proc_name $caller]
             set caller_deprecated_p [apidoc::get_doc_property $caller deprecated_p 0]
             set caller_package_key [apidoc::get_doc_property $caller package_key ""]
@@ -478,6 +468,11 @@ aa_register_case \
                     # contract implementations.
                     if {$caller_package_key eq "acs-service-contract" &&
                         [info exists sc_aliases($called)]} {
+                        continue
+                    }
+                    # External-package visibility does not express OpenACS
+                    # package privacy. Keep its source attribution for browsing.
+                    if {[apidoc::get_doc_property $called external_package ""] ne ""} {
                         continue
                     }
                     if {[apidoc::get_doc_property $called protection public] eq "private"

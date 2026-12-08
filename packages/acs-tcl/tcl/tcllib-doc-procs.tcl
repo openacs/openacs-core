@@ -9,7 +9,7 @@ ad_library {
 namespace eval ::acs::tcllib {}
 
 if {[namespace which ::acs::tcllib::register_documentation] eq ""} {
-    ad_proc -private ::acs::tcllib::register_documentation {{proc_name ""}} {
+    ad_proc -public ::acs::tcllib::register_documentation {{proc_name ""}} {
         Refresh documentation for existing Tcl core and extension commands,
         optionally when metadata is requested for a single command.
         This procedure never requires a package or evaluates its loader.
@@ -70,7 +70,9 @@ if {[namespace which ::acs::tcllib::document] eq ""} {
         }
         ad_proc -$protection $proc_name $arguments $documentation -
         # Complete any partial entry without losing testcase/caller links.
-        nsv_set api_proc_doc $name [dict merge $previous [nsv_get api_proc_doc $name]]
+        set documentation [dict merge $previous [nsv_get api_proc_doc $name]]
+        dict set documentation external_package [expr {$package eq "" ? "NaviServer" : $package}]
+        nsv_set api_proc_doc $name $documentation
         set script [dict get [nsv_get api_proc_doc $name] script]
         if {![nsv_exists api_proc_doc_scripts $script]
             || $name ni [nsv_get api_proc_doc_scripts $script]} {

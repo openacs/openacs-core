@@ -13,7 +13,7 @@ aa_register_case -cats {api smoke production_safe} -procs {
         proc namespace {} {}
         proc target {args} {}
         proc api_browser_resolution_global {args} {}
-        namespace eval child {proc target {args} {}}
+        ::namespace eval child {proc target {args} {}}
     }
     proc ::api_browser_resolution_global {args} {}
     try {

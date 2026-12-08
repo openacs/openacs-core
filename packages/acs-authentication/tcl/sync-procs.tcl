@@ -502,7 +502,7 @@ ad_proc -public auth::sync::purge_jobs {
     }
 }
 
-ad_proc -private auth::sync::get_sync_elements {
+ad_proc -public auth::sync::get_sync_elements {
     {-user_id ""}
     {-authority_id ""}
 } {

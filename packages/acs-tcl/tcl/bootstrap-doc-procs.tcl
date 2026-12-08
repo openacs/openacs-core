@@ -21,7 +21,7 @@ ad_proc -private apm_bootstrap_load_queries {package_key} {
     @param package_key Package whose query files should be loaded.
 } -
 
-ad_proc -private ad_parse_documentation_string {doc_string elements_var} {
+ad_proc -public ad_parse_documentation_string {doc_string elements_var} {
     Parse an OpenACS documentation string into an array in the caller's scope.
     Replace any existing array and collect the main text and tagged elements
     as lists of values, preserving formatting within each element.

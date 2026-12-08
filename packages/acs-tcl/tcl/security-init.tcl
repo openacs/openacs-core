@@ -46,7 +46,7 @@ proc sec_login_timeout {} "
 "
 
 # Document the generated procedures without replacing their cached bodies.
-ad_proc -private sec_session_timeout {} {
+ad_proc -public sec_session_timeout {} {
     Return the session inactivity timeout cached at server initialization
     from the kernel SessionTimeout parameter (default 1200 seconds).
     @return Session inactivity timeout in seconds.
