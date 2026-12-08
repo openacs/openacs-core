@@ -673,6 +673,10 @@ aa_register_case -cats {
             set d [acs::test::http -user_info $user_info $page]
         }
         acs::test::reply_has_status_code $d 200
+    } -teardown_code {
+        if {[info exists user_info]} {
+            acs::test::user::delete -user_id [dict get $user_info user_id]
+        }
     }
 }
 
