@@ -549,40 +549,38 @@ aa_register_case  \
     auth_password_recover {
     Test the auth::password::recover_password proc.
 } {
-    auth::test::get_password_vars -array_name test_vars
-
-    # Stub get_forgotten_url to avoid the redirect
-    aa_stub auth::password::get_forgotten_url {
-        return ""
+    # Exercise the real local driver without depending on an SMTP server or
+    # sending password-reset mail to an existing account.
+    aa_stub acs_mail_lite::send {
+        incr ::auth_password_recover_mail_attempts
+        if {$::auth_password_recover_fail_mail} {error "Simulated mail transport failure"}
     }
+    aa_stub auth::password::get_forgotten_url {return ""}
+    set ::auth_password_recover_mail_attempts 0
+    set ::auth_password_recover_fail_mail 0
+    aa_run_with_teardown -rollback -test_code {
+        set user [acs::test::user::create]
+        set user_id [dict get $user user_id]
+        set authority_id [auth::authority::local]
+        set username [dict get $user username]
+        acs_user::update -user_id $user_id -authority_id $authority_id
 
-    # We don't want email to go out
-    aa_stub auth::password::email_password {
-        return
-    }
+        set result [auth::password::recover_password -authority_id $authority_id -username $username]
+        aa_equals "Successful mail delivery returns ok" [dict get $result password_status] ok
+        aa_equals "One reset email was attempted" $::auth_password_recover_mail_attempts 1
+        aa_true "Success provides a user-facing message" {[dict get $result password_message] ne ""}
 
-    aa_run_with_teardown \
-        -rollback \
-        -test_code {
-            aa_log [list auth::password::recover_password \
-                                           -authority_id $test_vars(authority_id) \
-                        -username $test_vars(username)]
-            aa_silence_log_entries -severities error {
-                #
-                # Handle case without errors, when mail is not configured.
-                #
-                set password_result [auth::password::recover_password \
-                                         -authority_id $test_vars(authority_id) \
-                                         -username $test_vars(username)]
-            }
-            if {[::acs_mail_lite::configured_p]} {
-                aa_equals "status ok" [dict get $password_result password_status] "ok"
-            } else {
-                aa_equals "SMTP host not configured" [dict get $password_result password_status] "failed_to_connect"
-            }
-
-            aa_true "nonempty message" {[dict get $password_result password_message] ne ""}
+        set ::auth_password_recover_fail_mail 1
+        aa_silence_log_entries -severities error {
+            set result [auth::password::recover_password -authority_id $authority_id -username $username]
         }
+        aa_equals "Mail failure returns failed_to_connect" \
+            [dict get $result password_status] failed_to_connect
+        aa_equals "The failing delivery was attempted" $::auth_password_recover_mail_attempts 2
+        aa_true "Mail failure provides a user-facing message" {[dict get $result password_message] ne ""}
+    } -teardown_code {
+        unset -nocomplain ::auth_password_recover_mail_attempts ::auth_password_recover_fail_mail
+    }
 }
 
 aa_register_case  \
@@ -624,23 +622,37 @@ aa_register_case  \
     auth_password_retrieve {
     Test the auth::password::retrieve proc.
 } {
-    auth::test::get_password_vars -array_name test_vars
-
-    aa_silence_log_entries -severities error {
-        #
-        # Handle case without errors, when mail is not configured.
-        #
-        set result [auth::password::retrieve \
-                        -authority_id $test_vars(authority_id) \
-                        -username $test_vars(username)]
+    # Exercise the real local driver without depending on an SMTP server or
+    # sending password-reset mail to an existing account.
+    aa_stub acs_mail_lite::send {
+        incr ::auth_password_retrieve_mail_attempts
+        if {$::auth_password_retrieve_fail_mail} {error "Simulated mail transport failure"}
     }
-    if {[::acs_mail_lite::configured_p]} {
-        aa_equals "retrieve pwd from local auth" [dict get $result password_status] "ok"
-    } else {
-        aa_equals "SMTP host not configured" [dict get $result password_status] "failed_to_connect"
-    }
+    set ::auth_password_retrieve_mail_attempts 0
+    set ::auth_password_retrieve_fail_mail 0
+    aa_run_with_teardown -rollback -test_code {
+        set user [acs::test::user::create]
+        set user_id [dict get $user user_id]
+        set authority_id [auth::authority::local]
+        set username [dict get $user username]
+        acs_user::update -user_id $user_id -authority_id $authority_id
 
-    aa_true "must have message on failure" {[dict get $result password_message] ne ""}
+        set result [auth::password::retrieve -authority_id $authority_id -username $username]
+        aa_equals "Successful mail delivery returns ok" [dict get $result password_status] ok
+        aa_equals "One reset email was attempted" $::auth_password_retrieve_mail_attempts 1
+        aa_true "Success provides a user-facing message" {[dict get $result password_message] ne ""}
+
+        set ::auth_password_retrieve_fail_mail 1
+        aa_silence_log_entries -severities error {
+            set result [auth::password::retrieve -authority_id $authority_id -username $username]
+        }
+        aa_equals "Mail failure returns failed_to_connect" \
+            [dict get $result password_status] failed_to_connect
+        aa_equals "The failing delivery was attempted" $::auth_password_retrieve_mail_attempts 2
+        aa_true "Mail failure provides a user-facing message" {[dict get $result password_message] ne ""}
+    } -teardown_code {
+        unset -nocomplain ::auth_password_retrieve_mail_attempts ::auth_password_retrieve_fail_mail
+    }
 }
 
 aa_register_case  \

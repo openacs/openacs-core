@@ -94,6 +94,8 @@ aa_register_case \
             set user [acs::test::user::create]
             set user_id [dict get $user user_id]
             set old_password [dict get $user password]
+            # This contract implementation resolves usernames in the local authority.
+            acs_user::update -user_id $user_id -authority_id [auth::authority::local]
             set user [acs_user::get -user_id $user_id]
 
             set username [dict get $user username]
@@ -126,22 +128,35 @@ aa_register_case \
             aa_true "Password was reset" [ad_check_password $user_id $new_password]
 
             aa_section "Retrieving password"
-            acs_sc::invoke \
-                -contract auth_password \
-                -operation RetrievePassword \
-                -impl local \
-                -call_args [list $username [list]]
-            set email [dict get $user email]
-            set password [dict get $user password]
+            unset -nocomplain ::auth_password_implementations_to_addr ::auth_password_implementations_body
+            set result [acs_sc::invoke \
+                            -contract auth_password \
+                            -operation RetrievePassword \
+                            -impl local \
+                            -call_args [list $username [list]]]
+            aa_equals "Retrieval succeeds for the local fixture account" \
+                [dict get $result password_status] ok
             aa_equals "Email was sent to the user" \
                 [dict get $user email] $::auth_password_implementations_to_addr
             set password [db_string query {
                 select password from users where user_id = :user_id
             }]
-            aa_true "Email contains a link to the password hash" \
-                {[string first \
-                      [ns_urlencode $password] \
-                      $::auth_password_implementations_body] >= 0}
+            set has_token [regexp {/user/password-reset[?]token=([0-9a-f]{64})} \
+                               $::auth_password_implementations_body match token]
+            aa_true "Email contains a token-based reset link" $has_token
+            if {$has_token} {
+                set digest [ns_crypto::md string -digest sha256 -encoding hex $token]
+                aa_equals "Reset token belongs to this user and purpose" [db_string reset_token {
+                    select count(*) from auth_action_tokens
+                    where user_id = :user_id and purpose = 'password_reset' and token_digest = :digest
+                }] 1
+            }
+            aa_false "Email does not expose the password hash" \
+                [expr {[string first [ns_urlencode $password] $::auth_password_implementations_body] >= 0}]
+            aa_true "Requesting a reset link preserves the current password" \
+                [ad_check_password $user_id $new_password]
+        } -teardown_code {
+            unset -nocomplain ::auth_password_implementations_to_addr ::auth_password_implementations_body
         }
     }
 
