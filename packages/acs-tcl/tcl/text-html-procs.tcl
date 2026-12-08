@@ -560,15 +560,16 @@ ad_proc -private util_close_html_tags_ns_parsehtml {
     # order) close the tags in any order.
     #
     #ns_log notice "===== final open: [array get open]"
-    if {[ns_conn isconnected] && [llength [array get open]] > 0} {
-        ns_log notice "util_close_html_tags_ns_parsehtml called in [ns_conn url]?[ns_conn query] (open [array get open])"
-    }
-    
     foreach {k v} [array get open] {
         for {set i 0} {$i < $v} {incr i} {
             append closing_html "</$k>"
+            
         }
     }
+    if {[ns_conn isconnected] && $closing_html ne ""} {
+        ns_log notice "util_close_html_tags_ns_parsehtml called in [ns_conn url]?[ns_conn query] (must close $closing_html])"
+    }
+    
     #ns_log notice "===== final html '$closing_html'"
     return "$html_fragment$closing_html"
 }
