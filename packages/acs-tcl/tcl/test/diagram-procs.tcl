@@ -76,14 +76,17 @@ aa_register_case -cats {api} -procs {
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg xmlns="http://www.w3.org/2000/svg"><text>OK</text></svg>}]
     aa_equals "Preamble comments cannot masquerade as an SVG root" \
-        $svg {<svg xmlns="http://www.w3.org/2000/svg"><text>OK</text></svg>}
+        [ns_quotehtml $svg] \
+        [ns_quotehtml {<svg xmlns="http://www.w3.org/2000/svg"><text>OK</text></svg>}]
     set directory [ad_mktmpdir]
     set cache [file join $directory cache]
     try {
-        set binary [::util::diagram::test::fixture $directory ok]
+        # render normalizes executable paths before caching their version.
+        set binary [file normalize [::util::diagram::test::fixture $directory ok]]
         set first [util::diagram::render -binary $binary -cache_dir $cache {digraph {a -> b}}]
         set second [util::diagram::render -binary $binary -cache_dir $cache {digraph {a -> b}}]
-        aa_equals "Repeated source has one cache artifact" $first $second
+        aa_equals "Repeated source has one cache artifact" \
+            [ns_quotehtml $first] [ns_quotehtml $second]
         aa_equals "Cache hit does not run renderer" [::util::diagram::test::renders $directory] 1
         set changed [util::diagram::render -binary $binary -cache_dir $cache {digraph {a -> c}}]
         aa_true "Changed source has a different identity" {[dict get $changed key] ne [dict get $first key]}
@@ -96,9 +99,9 @@ aa_register_case -cats {api} -procs {
         aa_true "Version participates in cache identity" {[dict get $updated key] ne [dict get $first key]}
         set html [util::inline_svg_from_diagram -binary $binary -cache_dir $cache -css {svg {width:100%}} {digraph {a -> b}}]
         aa_true "Historical wrapper and SVG links are retained" \
-            {[string match {<style>*</style><div class='inner'><svg*<a href=*</svg></div>} $html]}
+            [string match {<style>*</style><div class='inner'><svg*<a href=*</svg></div>} $html]
         aa_true "XML declaration and pre-root comments are removed" \
-            {[string first {<?xml} $html] < 0 && [string first {<!-- renderer -->} $html] < 0}
+            [expr {[string first {<?xml} $html] < 0 && [string first {<!-- renderer -->} $html] < 0}]
         set touched [dict get $updated path]
         set modified [file mtime $touched]
         file mtime $touched.used 1
