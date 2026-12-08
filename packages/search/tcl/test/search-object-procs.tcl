@@ -211,64 +211,82 @@ aa_register_case -cats {config stress production_safe} -procs {
     writes cannot be fully inspected and are reported as warnings. Only
     test-result logging writes.
 } {
-    set searchable_types {}
-    foreach object_type [db_list get_object_types {select object_type from acs_object_types order by object_type}] {
-        if {[catch {search::searchable_type_p -object_type $object_type} searchable]} {
-            aa_log_result fail "Searchability lookup failed for '$object_type': [ns_quotehtml $searchable]"
-        } elseif {$searchable} {
-            lappend searchable_types $object_type
+    # XoWiki exposes an inspection flag without changing the historical
+    # FtsContentProvider signature. Force it only in this test interpreter,
+    # keeping normal provider dispatch and the read-only transaction guard.
+    set xowiki_inspection_p 0
+    if {[nsv_exists api_proc_doc xowiki::datasource]
+        && "read_only" in [dict get [nsv_get api_proc_doc xowiki::datasource] switches0]} {
+        aa_stub ::xowiki::datasource {
+            return [::xowiki::datasource_unstubbed -read_only \
+                        -nocleanup=$nocleanup_p $revision_id]
         }
+        set xowiki_inspection_p 1
     }
-    set checked 0
-    set failures 0
-    set warnings 0
-    if {[llength $searchable_types] > 0} {
-        # Bound the audit and use keyset batches so memory use does not
-        # grow with the total number of objects on a large installation.
-        set upper_id [db_string max_object {select coalesce(max(object_id), -1) from acs_objects}]
-        set last_id -1
-        set sql [subst {
-            select object_id, object_type from acs_objects
-            where object_type in ([ns_dbquotelist $searchable_types])
-              and object_id > :last_id and object_id <= :upper_id
-            order by object_id
-        }]
-        if {[db_type] eq "oracle"} {
-            set sql "select * from ($sql) where rownum <= 500"
-        } else {
-            append sql " limit 500"
+    try {
+        set searchable_types {}
+        foreach object_type [db_list get_object_types {select object_type from acs_object_types order by object_type}] {
+            if {[catch {search::searchable_type_p -object_type $object_type} searchable]} {
+                aa_log_result fail "Searchability lookup failed for '$object_type': [ns_quotehtml $searchable]"
+            } elseif {$searchable} {
+                lappend searchable_types $object_type
+            }
         }
-        while {1} {
-            set objects [db_list_of_lists get_objects $sql]
-            if {[llength $objects] == 0} {break}
-            foreach sample $objects {
-                lassign $sample object_id object_type
-                set last_id $object_id
-                incr checked
-                if {[catch {search::test::object_problems $object_id $object_type} problems]} {
-                    set problems [list [list fail "Object check failed: $problems"]]
-                }
-                foreach problem $problems {
-                    lassign $problem severity message
-                    set notes "Object $object_id ($object_type): [ns_quotehtml $message]"
-                    if {$severity eq "warn"} {
-                        incr warnings
-                        set saved_error_level $::aa_error_level
-                        try {
-                            set ::aa_error_level warning
+        set checked 0
+        set failures 0
+        set warnings 0
+        if {[llength $searchable_types] > 0} {
+            # Bound the audit and use keyset batches so memory use does not
+            # grow with the total number of objects on a large installation.
+            set upper_id [db_string max_object {select coalesce(max(object_id), -1) from acs_objects}]
+            set last_id -1
+            set sql [subst {
+                select object_id, object_type from acs_objects
+                where object_type in ([ns_dbquotelist $searchable_types])
+                  and object_id > :last_id and object_id <= :upper_id
+                order by object_id
+            }]
+            if {[db_type] eq "oracle"} {
+                set sql "select * from ($sql) where rownum <= 500"
+            } else {
+                append sql " limit 500"
+            }
+            while {1} {
+                set objects [db_list_of_lists get_objects $sql]
+                if {[llength $objects] == 0} {break}
+                foreach sample $objects {
+                    lassign $sample object_id object_type
+                    set last_id $object_id
+                    incr checked
+                    if {[catch {search::test::object_problems $object_id $object_type} problems]} {
+                        set problems [list [list fail "Object check failed: $problems"]]
+                    }
+                    foreach problem $problems {
+                        lassign $problem severity message
+                        set notes "Object $object_id ($object_type): [ns_quotehtml $message]"
+                        if {$severity eq "warn"} {
+                            incr warnings
+                            set saved_error_level $::aa_error_level
+                            try {
+                                set ::aa_error_level warning
+                                aa_log_result fail $notes
+                            } finally {
+                                set ::aa_error_level $saved_error_level
+                            }
+                        } else {
+                            incr failures
                             aa_log_result fail $notes
-                        } finally {
-                            set ::aa_error_level $saved_error_level
                         }
-                    } else {
-                        incr failures
-                        aa_log_result fail $notes
                     }
                 }
+                aa_log "Audited $checked objects so far; $failures problems and $warnings warnings."
             }
-            aa_log "Audited $checked objects so far; $failures problems and $warnings warnings."
+        }
+        aa_log "Audited $checked objects; $failures problems and $warnings warnings. Existing search entries were not indexed or unindexed."
+        aa_true "Read-only audit completed for $checked objects; $failures problems and $warnings warnings" 1
+    } finally {
+        if {$xowiki_inspection_p} {
+            aa_unstub ::xowiki::datasource
         }
     }
-    aa_log "Audited $checked objects; $failures problems and $warnings warnings. Existing search entries were not indexed or unindexed."
-    aa_true "Read-only audit completed for $checked objects; $failures problems and $warnings warnings" 1
 }
