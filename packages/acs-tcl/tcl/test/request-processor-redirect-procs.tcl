@@ -30,6 +30,7 @@ aa_register_case -cats {api smoke production_safe} -procs {
             proc ns_conn {key} {
                 switch -- $key {
                     url {return /shared/404}
+                    status {return 200}
                     method {return GET}
                     query {return {}}
                     request {return {GET /shared/404 HTTP/1.1}}
@@ -39,7 +40,13 @@ aa_register_case -cats {api smoke production_safe} -procs {
             }
             proc ns_log {args} {}
             proc rp_debug {args} {}
-            proc ad_try {args} {uplevel 1 [list try {*}$args]}
+            proc ad_try {option body args} {
+                if {$option ne "-auto_abort=false"} {
+                    error "Unexpected ad_try option: $option"
+                }
+                # rp_handler handles intentional aborts explicitly.
+                tailcall try $body {*}$args
+            }
             proc rp_handle_request {} {error "Original resource-handler exception"}
             proc rp_report_error {} {
                 set ::reported $::errorInfo
@@ -234,7 +241,13 @@ aa_register_case -cats {api smoke production_safe} -procs {
                 if {[info exists ::_ns_form]} {return $::_ns_form}
                 error "Unexpected attempt to parse the original body"
             }
-            proc ad_try {body args} {tailcall try $body {*}$args}
+            proc ad_try {option body args} {
+                if {$option ne "-auto_abort=false"} {
+                    error "Unexpected ad_try option: $option"
+                }
+                # rp_handler handles intentional aborts explicitly.
+                tailcall try $body {*}$args
+            }
             proc ns_return {args} {lappend ::responses $args}
             proc rp_handle_request {} {
                 incr ::handled
