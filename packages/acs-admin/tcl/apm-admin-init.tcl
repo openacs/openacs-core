@@ -7,7 +7,7 @@ ad_library {
 
 # Site-specific configuration for openacs.org.
 
-if {1} {
+if {0} {
 
     ad_schedule_proc -thread t -schedule_proc ns_schedule_daily [list 0 0] apm_build_repository
 
