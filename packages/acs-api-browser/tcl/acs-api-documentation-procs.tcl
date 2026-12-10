@@ -1107,9 +1107,15 @@ ad_proc -private api_warn_pending_proc_doc {proc_name} {
     have registered a placeholder before its definition was loaded.
 } {
     nsv_unset -nocomplain api_pending_proc_doc_warnings $proc_name
-    if {[nsv_exists api_proc_doc $proc_name]
-        && ![dict exists [nsv_get api_proc_doc $proc_name] script]} {
-        ns_log warning "api_add_to_proc_doc: no proc_doc available for $proc_name"
+    if {[nsv_get api_proc_doc $proc_name doc] && ![dict exists $doc script]} {
+        set detail {}
+        dict for {property values} $doc {
+            foreach value $values {
+                lappend detail [list property $property value $value]
+            }
+        }
+        set detail [string map [list "\r" {\r} "\n" {\n}] $detail]
+        ns_log warning "api_add_to_proc_doc: no proc_doc available for $proc_name; $detail"
         nsv_unset api_proc_doc $proc_name
     }
 }
