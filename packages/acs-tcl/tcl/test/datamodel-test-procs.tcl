@@ -217,6 +217,7 @@ aa_register_case \
 
         @author Jeff Davis davis@xarg.net
 } {
+    # Optional PostgreSQL hstore attributes must be checked as well.
     array set allow_types {
         string {TEXT VARCHAR CHAR VARCHAR2}
         boolean {BOOL INT2 INT4 CHAR BPCHAR}
@@ -229,6 +230,7 @@ aa_register_case \
         url {VARCHAR TEXT VARCHAR2}
         email {VARCHAR TEXT VARCHAR2}
         text  {VARCHAR TEXT CLOB VARCHAR2}
+        hstore {HSTORE}
         keyword {CHAR VARCHAR TEXT VARCHAR2}
     }
 
