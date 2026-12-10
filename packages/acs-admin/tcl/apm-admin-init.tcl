@@ -5,22 +5,18 @@ ad_library {
     @cvs-id $Id$
 }
 
-# Only run this if this is openacs.org
+# Site-specific configuration for openacs.org.
 
-if {0} {
+if {1} {
 
     ad_schedule_proc -thread t -schedule_proc ns_schedule_daily [list 0 0] apm_build_repository
 
-    # we register the following filters only during startup, since
-    # existing connection threads are not aware of the throttle object.
+    # Register the download filter only during startup.
 
     if {[ns_server connections] == 0} {
-        # 
-        # Register the filter progs for url statistics.
-        # The methods to be called have the name of the filter type.
-        #
+        # Record repository download statistics.
         ns_register_filter trace GET /repository/* repository-download
-        
+
         if {[namespace which ::xo::db::require] ne ""} {
             ::xo::db::require table apm_package_downloads {
                 time     timestamp
@@ -31,7 +27,7 @@ if {0} {
                 version  text
                 url      text
             }
-            
+
             ad_proc ::repository_log_to_db {} {
                 set ip [ns_conn peeraddr]
                 set user_id [ad_conn user_id]
