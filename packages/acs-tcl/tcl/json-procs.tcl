@@ -546,7 +546,7 @@ ad_proc -deprecated util::json::array::get_values {item} {
     or use ns_json triples getvalue for typed data.
 
 
-    Verify that the given Tcl structure is an object, and return its
+    Verify that the given Tcl structure is an array, and return its
     values list.
 
 } {
