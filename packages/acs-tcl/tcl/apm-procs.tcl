@@ -779,6 +779,34 @@ ad_proc -private apm_get_changed_watched_files {} {
     return $files_to_reload
 }
 
+ad_proc -private apm_eval_blueprint_reload {token script} {
+    Evaluate one pass of a blueprint reload in the caller's scope.
+    Both passes share receipts for successful persistent-worker updates.
+} {
+    set receipts apm_blueprint_reload:$token
+    set pass [nsv_incr $receipts pass]
+    set previous ""
+    if {[info exists ::apm::blueprint_reload_receipts]} {
+        set previous $::apm::blueprint_reload_receipts
+    }
+    set ::apm::blueprint_reload_receipts $receipts
+    set completed false
+    try {
+        set result [uplevel 1 $script]
+        set completed true
+        return $result
+    } finally {
+        if {$previous eq ""} {
+            unset ::apm::blueprint_reload_receipts
+        } else {
+            set ::apm::blueprint_reload_receipts $previous
+        }
+        if {$pass>1 || !$completed} {
+            nsv_unset -nocomplain $receipts
+        }
+    }
+}
+
 ad_proc -public apm_load_any_changed_libraries {
     {-version_files ""}
     {errorVarName {}}
@@ -825,7 +853,19 @@ ad_proc -public apm_load_any_changed_libraries {
             set before [list epoch [ns_ictl epoch] size [string length [ns_ictl get]]]
             ns_log notice "### blueprint_reloading: before $before cmds:\n[join $cmds \;\n]"
 
-            ns_eval [join $cmds \;]
+            set script [join $cmds \;]
+            if {[ns_ictl epoch]} {
+                set token [ns_uuid]
+                try {
+                    ns_eval [list apm_eval_blueprint_reload $token $script]
+                } on error {message options} {
+                    # This also covers a failure to enqueue the blueprint pass.
+                    nsv_unset -nocomplain apm_blueprint_reload:$token
+                    return -options $options $message
+                }
+            } else {
+                ns_eval $script
+            }
             #
             # The current thread has still the old blueprint. If we
             # would modify the naviserver sources, it would be simple
