@@ -662,7 +662,7 @@ ad_proc -private rp_filter { why } {
     if {$upgrade_insecure_requests_p ne ""
         && $upgrade_insecure_requests_p eq "1"
         && [security::https_available_p]
-        && ![security::secure_conn_p]
+        && !([security::secure_conn_p] || [ad_conn behind_secure_proxy_p])
     } {
         security::redirect_to_secure -script_abort=false [ad_return_url -qualified]
         return filter_return
