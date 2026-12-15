@@ -608,11 +608,9 @@ ad_proc -private rp_filter { why } {
     # mitigate attacks against this header field without losing
     # performance.
     #
-    set upgrade_insecure_requests_p [ns_set iget [ns_conn headers] Upgrade-Insecure-Requests]
-    if {$upgrade_insecure_requests_p ne ""
-        && $upgrade_insecure_requests_p eq "1"
+    if {[ns_set iget [ns_conn headers] Upgrade-Insecure-Requests] eq "1"
         && [security::https_available_p]
-        && ![security::secure_conn_p]
+        && ![security::request_https_p]
     } {
         security::redirect_to_secure -script_abort=false [ad_return_url -qualified]
         return filter_return

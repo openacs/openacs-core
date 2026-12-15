@@ -316,7 +316,7 @@ ad_proc -private sec_handler {} {
         # secure.
         #
         if { $auth_level eq "ok"
-             && ([security::secure_conn_p] || [ad_conn behind_secure_proxy_p])
+             && [security::request_https_p]
          } {
             catch {
                 set sec_token [split [ad_get_signed_cookie [security::cookie_name secure_token]] {,}]
@@ -400,7 +400,7 @@ ad_proc -private sec_login_read_cookie {} {
     #
     # If over HTTPS, we look for the *_secure cookie
     #
-    if { [security::secure_conn_p] || [ad_conn behind_secure_proxy_p]} {
+    if { [security::request_https_p] } {
         set cookie_name [security::cookie_name user_login_secure]
         set expect_elements 6
     } else {
@@ -519,7 +519,7 @@ ad_proc -public sec_login_handler {} {
                 # Check whether we retrieved the login cookie over
                 # HTTPS. If so, we're secure.
                 #
-                if { [security::secure_conn_p] || [ad_conn behind_secure_proxy_p]} {
+                if { [security::request_https_p] } {
                     set auth_level secure
                 } else {
                     set auth_level ok
@@ -582,7 +582,7 @@ ad_proc -public ad_user_login {
     }
 
     set auth_level "ok"
-    set secure_p [expr {[security::secure_conn_p] || [ad_conn behind_secure_proxy_p]}]
+    set secure_p [security::request_https_p]
     if {$cookie_domain eq ""} {
         set cookie_domain [parameter::get -parameter CookieDomain -package_id $::acs::kernel_id]
     }
@@ -1015,7 +1015,7 @@ ad_proc -private sec_setup_session {
     ::security::log session_id "OACS= done generating session id cookie"
 
     if { $auth_level eq "secure"
-         && ([security::secure_conn_p] || [ad_conn behind_secure_proxy_p])
+         && [security::request_https_p]
          && $new_user_id != 0
      } {
         #
@@ -1515,10 +1515,7 @@ ad_proc -public ad_get_login_url {
         # return url. The secure cases have to be still tested.
         #
         if { !$require_qualified_return_url
-             && ([security::secure_conn_p]
-                 || [ad_conn behind_secure_proxy_p]
-                 || ![security::RestrictLoginToSSLP]
-                 )
+             && ([security::request_https_p] || ![security::RestrictLoginToSSLP])
          } {
             set return_url [ad_return_url]
         } else {
@@ -2355,7 +2352,7 @@ ad_proc -public ad_get_client_property {
     }
     lassign $property value secure_p
 
-    if { $secure_p != "f" && !([security::secure_conn_p] || [ad_conn behind_secure_proxy_p]) } {
+    if { $secure_p != "f" && ![security::request_https_p] } {
         return $default
     }
 
@@ -2387,7 +2384,7 @@ ad_proc -public ad_set_client_property {
     @see ad_get_client_property
 } {
 
-    if { $secure != "f" && !([security::secure_conn_p] || [ad_conn behind_secure_proxy_p])} {
+    if { $secure != "f" && ![security::request_https_p] } {
         error "Unable to set secure property in insecure or invalid session"
     }
 
@@ -2514,6 +2511,16 @@ ad_proc -public security::secure_conn_p {} {
     return [string match "https:*" [ns_conn location]]
 }
 
+ad_proc -public security::request_https_p {} {
+    Return true if the client used HTTPS for the current request, either
+    directly or through a reverse proxy that terminated TLS.
+
+    @see security::secure_conn_p
+    @see ad_conn
+} {
+    return [expr {[security::secure_conn_p] || [ad_conn behind_secure_proxy_p]}]
+}
+
 ad_proc -public security::RestrictLoginToSSLP {} {
     Return 1 if login pages and other pages taking user password
     should be restricted to a secure (HTTPS) connection and 0 otherwise.
@@ -2538,7 +2545,7 @@ ad_proc -public security::require_secure_conn {} {
     @author Peter Marklund
 } {
     if { [https_available_p] } {
-        if { !([security::secure_conn_p] || [ad_conn behind_secure_proxy_p])} {
+        if { ![security::request_https_p] } {
             security::redirect_to_secure [ad_return_url -qualified]
         }
     }
@@ -2620,7 +2627,7 @@ ad_proc -private security::get_http_port {} {
 ad_proc -public security::get_qualified_url { url } {
     @return secure or insecure qualified url
 } {
-    if { [security::secure_conn_p] || [ad_conn behind_secure_proxy_p] } {
+    if { [security::request_https_p] } {
         set qualified_url [security::get_secure_qualified_url $url]
     } else {
         set qualified_url [security::get_insecure_qualified_url $url]
@@ -3150,9 +3157,7 @@ ad_proc -public security::locations {} {
     #
     # Is the current connection secure?
     #
-    set secure_conn_p [expr {[ns_conn isconnected]
-                             ? ([security::secure_conn_p] || [ad_conn behind_secure_proxy_p])
-                             : 0}]
+    set secure_conn_p [expr {[ns_conn isconnected] && [security::request_https_p]}]
     #
     # Consider if we are behind a proxy and don't want to publish the
     # proxy's backend port. In this cases, SuppressHttpPort can be used

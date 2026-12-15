@@ -325,3 +325,51 @@ aa_register_case \
                 }] 4
         }
     }
+
+aa_register_case -cats {api smoke production_safe} -procs {
+    security::request_https_p
+} security_request_https_p {
+    Detect client-side HTTPS, including TLS terminated at a reverse proxy.
+} {
+    set child [interp create]
+    try {
+        interp eval $child {namespace eval security {}}
+        foreach name {::security::secure_conn_p ::security::request_https_p} {
+            if {[info procs $name] ne ""} {
+                set body [info body $name]
+            } else {
+                set body [::nsf::cmd::info body $name]
+            }
+            interp eval $child [list proc $name {} $body]
+        }
+
+        interp eval $child {
+            proc ns_conn {what} {
+                if {$what ne "location"} {error "Unexpected ns_conn $what"}
+                return $::location
+            }
+            proc ad_conn {what} {
+                if {$what ne "behind_secure_proxy_p"} {
+                    error "Unexpected ad_conn $what"
+                }
+                if {$::proxy_https eq "unused"} {
+                    error "Direct HTTPS must skip the proxy check"
+                }
+                return $::proxy_https
+            }
+        }
+
+        foreach {description location proxy_https expected} {
+            {Direct HTTPS}                https://example.test unused 1
+            {HTTPS terminated at a proxy}  http://example.test  1      1
+            {HTTP request}                http://example.test  0      0
+        } {
+            interp eval $child [list set ::location $location]
+            interp eval $child [list set ::proxy_https $proxy_https]
+            aa_equals $description \
+                [interp eval $child {security::request_https_p}] $expected
+        }
+    } finally {
+        interp delete $child
+    }
+}
