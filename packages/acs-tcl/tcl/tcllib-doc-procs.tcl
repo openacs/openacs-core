@@ -31,10 +31,11 @@ if {[namespace which ::acs::tcllib::register_documentation] eq ""} {
                 tcl::mathfunc::double {set package Tcl}
                 xotcl::method_handle_to_xotcl -
                 xotcl::self {set package XOTcl}
+                thread::id {set package Thread}
                 nstrace::statescript -
                 nstrace::namespaces {set package ""}
             }
-            if {$package ni {{} uri base64 mime md5 tdom Trf Tcl smtp XOTcl}
+            if {$package ni {{} uri base64 mime md5 tdom Trf Tcl smtp XOTcl Thread}
                 || ($package ne "" && [package provide $package] eq "")
                 || [namespace which -command ::$name] eq ""
                 || ([nsv_exists api_proc_doc $name]
@@ -536,4 +537,9 @@ if {[package provide Trf] eq ""
         unavailable. Set the caller's SMTP size state to 1.
         @param args Compatibility arguments accepted and ignored by the shim.
     } private
+}
+
+::acs::tcllib::document Thread ::thread::id {} {
+    Return the identifier of the current Tcl thread.
+    @return Thread identifier.
 }
