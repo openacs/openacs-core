@@ -1408,7 +1408,7 @@ ad_proc -public ad_page_contract {
                     set html [ad_parse_template \
                                   -params [list \
                                                complaints [list context $context] \
-                                               prev_url] \
+                                               [list prev_url $prev_url]] \
                                   [template::themed_template "/packages/acs-tcl/lib/complain"]]
                 } else {
                     #
