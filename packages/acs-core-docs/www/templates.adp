@@ -9,16 +9,17 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="db-api" leftLabel="Prev"
 			title="
-Chapter 11. Development Reference"
+ChapterÂ 11.Â Development Reference"
 			rightLink="permissions" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="templates" id="templates"></a>Using Templates in OpenACS</h2></div></div></div><div class="authorblurb">
+<a name="templates"></a>Using
+Templates in OpenACS</h2></div></div></div><div class="authorblurb">
 <p>By Pete Su</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="templates-overview" id="templates-overview"></a>Overview</h3></div></div></div><p>The OpenACS Template System (ATS) is designed to allow
+<a name="templates-overview"></a>Overview</h3></div></div></div><p>The OpenACS Template System (ATS) is designed to allow
 developers to cleanly separate <span class="emphasis"><em>application logic</em></span> from <span class="emphasis"><em>display logic</em></span>. The intent is to have all
 of the logic related to manipulating the database and other
 application state data in one place, and all the logic related to
@@ -44,7 +45,8 @@ and how to design appropriate access control policies for the
 system.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="templates-entering-notes" id="templates-entering-notes"></a>Entering Notes</h3></div></div></div><p>In order for the Notes application to be useful, we have to
+<a name="templates-entering-notes"></a>Entering
+Notes</h3></div></div></div><p>In order for the Notes application to be useful, we have to
 allow users to enter data into the database. Typically, this takes
 two pages: one that displays a form for data entry, and another
 page that runs the code to update the database and tells the user
@@ -145,7 +147,7 @@ to go to <code class="computeroutput">/notes/</code> URL for your
 server and see the input form.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="templates-summary" id="templates-summary"></a>Summary</h3></div></div></div><p>Templates separate application logic from display logic by
+<a name="templates-summary"></a>Summary</h3></div></div></div><p>Templates separate application logic from display logic by
 requiring the developer to write pages in two stages, one file for
 database queries and application logic, and another for display. In
 OpenACS, the logic part of the page is just a <code class="computeroutput">.tcl</code> that sets up <span class="emphasis"><em>data sources</em></span> that are used by the
@@ -157,7 +159,7 @@ templates more deeply, and show how to use database queries as data
 sources.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="templates-documentation" id="templates-documentation"></a>Documentation</h3></div></div></div><p><a class="ulink" href="/doc/acs-templating/" target="_top">Templating system documentation</a></p><div class="cvstag">($&zwnj;Id: templates.xml,v 1.14 2018/12/04 13:30:31
+<a name="templates-documentation"></a>Documentation</h3></div></div></div><p><a class="ulink" href="/doc/acs-templating/" target="_top">Templating system documentation</a></p><div class="cvstag">($&zwnj;Id: templates.xml,v 1.14 2018/12/04 13:30:31
 gustafn Exp $)</div>
 </div>
 </div>
@@ -166,4 +168,4 @@ gustafn Exp $)</div>
 			rightLink="permissions" rightLabel="Next" rightTitle="Groups, Context, Permissions"
 			homeLink="index" homeLabel="Home" 
 			upLink="dev-guide" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

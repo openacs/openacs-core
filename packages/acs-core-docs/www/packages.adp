@@ -9,16 +9,16 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="dev-guide" leftLabel="Prev"
 			title="
-Chapter 11. Development Reference"
+ChapterÂ 11.Â Development Reference"
 			rightLink="objects" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="packages" id="packages"></a>OpenACS Packages</h2></div></div></div><div class="authorblurb">
+<a name="packages"></a>OpenACS Packages</h2></div></div></div><div class="authorblurb">
 <p>By Pete Su and Bryan Quinn</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="packages-overview" id="packages-overview"></a>Overview</h3></div></div></div><p>This document is a guide on how to write a software package for
+<a name="packages-overview"></a>Overview</h3></div></div></div><p>This document is a guide on how to write a software package for
 OpenACS. OpenACS packages are installed and maintained with the
 OpenACS Package Manager (APM) which is part of the acs-admin
 package. This document presents reasons for packaging software,
@@ -27,10 +27,11 @@ and step by step instructions for creating a new package for the
 "Notes" example package.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="server-file-layout" id="server-file-layout"></a>Server file layout</h3></div></div></div><p>Here is how an OpenACS 5 server is laid out starting from the
+<a name="server-file-layout"></a>Server file
+layout</h3></div></div></div><p>Here is how an OpenACS 5 server is laid out starting from the
 Server root (ROOT):</p><div class="figure">
-<a name="id1413" id="id1413"></a><p class="title"><strong>Figure 11.1. Server file layout
-diagram</strong></p><div class="figure-contents"><pre class="programlisting">
+<a name="id1410"></a><p class="title"><strong>FigureÂ 11.1.Â Server
+file layout diagram</strong></p><div class="figure-contents"><pre class="programlisting">
 ROOT/
     bin/
         Various executables and scripts for server maintenance.
@@ -53,7 +54,8 @@ ROOT/
 </div><br class="figure-break">
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="packages-looks" id="packages-looks"></a>What a Package Looks Like</h3></div></div></div><p>Each package encapsulates all of its data model, library code,
+<a name="packages-looks"></a>What a Package Looks
+Like</h3></div></div></div><p>Each package encapsulates all of its data model, library code,
 logic, administration pages and user pages in a single part of the
 file tree. This means developers can track down <span class="emphasis"><em>everything</em></span> that is related to a
 particular package without hunting all over the filesystem.
@@ -66,11 +68,11 @@ client sends to our server to the right page in the appropriate
 package. While we&#39;re at it, this tool should also automate
 package installation, dependency checking, upgrades, and package
 removal. In OpenACS 5, this tool is called the <a class="link" href="packages" title="The APM">APM</a>.</p><p>
-<a class="indexterm" name="baby" id="baby"></a> To illustrate
-the general structure of a package, let&#39;s see what the package
-for the "notes" application should look like.</p><div class="figure">
-<a name="id1414" id="id1414"></a><p class="title"><strong>Figure 11.2. Package file layout
-diagram</strong></p><div class="figure-contents"><pre class="programlisting">
+<a class="indexterm" name="baby"></a> To illustrate the general
+structure of a package, let&#39;s see what the package for the
+"notes" application should look like.</p><div class="figure">
+<a name="id1411"></a><p class="title"><strong>FigureÂ 11.2.Â Package
+file layout diagram</strong></p><div class="figure-contents"><pre class="programlisting">
 ROOT/
   +-- packages/    APM Root
         |
@@ -140,7 +142,7 @@ installed or mounted. Files are returned directly, so .tcl or .adp
 files are not sourced in these directories. This makes it suitable
 for storing icons, css files, javascript, and other static content
 which can be treated this way.</p><div class="table">
-<a name="id1419" id="id1419"></a><p class="title"><strong>Table 11.1. Package
+<a name="id1416"></a><p class="title"><strong>TableÂ 11.1.Â Package
 files</strong></p><div class="table-contents"><table class="table" summary="Package files" cellspacing="0" border="1">
 <colgroup>
 <col><col><col>
@@ -246,8 +248,7 @@ called <code class="computeroutput">index.adp</code>.</td><td><code class="compu
 </div><br class="table-break">
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="packages-apm" id="packages-apm"></a>The
-APM</h3></div></div></div><p>The APM is used to create, maintain, and install packages. It
+<a name="packages-apm"></a>The APM</h3></div></div></div><p>The APM is used to create, maintain, and install packages. It
 takes care of copying all of the files and registering the package
 in the system. The APM is responsible for:</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>Package registration</p></li><li class="listitem"><p>Automatic installation of packages: loading data models, code
@@ -275,7 +276,8 @@ site.</p><p>We will also discuss how to organize your files and queries so
 they work with the OpenACS Query Dispatcher.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="packages-making-a-package" id="packages-making-a-package"></a>Making a Package</h3></div></div></div><p>Here is how you make a package.</p><div class="orderedlist"><ol class="orderedlist" type="1">
+<a name="packages-making-a-package"></a>Making a
+Package</h3></div></div></div><p>Here is how you make a package.</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>Login as a site-wide administrator on your web service.</p></li><li class="listitem"><p>Go to the package manager on your server. The URL is <a class="ulink" href="/acs-admin/apm" target="_top">/acs-admin/apm</a>.</p></li><li class="listitem"><p>Click on the link <a class="ulink" href="/acs-admin/apm/package-add" target="_top">/acs-admin/apm/package-add</a>.</p></li><li class="listitem">
 <p>Fill out the form for adding a new package. The form explains
 what everything means, but we&#39;ll repeat the important bits here
@@ -350,7 +352,8 @@ tutorial</a>.</p></li>
 </ol></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="packages-subsites" id="packages-subsites"></a>The Site Map and Package Instances</h3></div></div></div><p>At this point, you are probably excited to see your new package
+<a name="packages-subsites"></a>The Site Map and
+Package Instances</h3></div></div></div><p>At this point, you are probably excited to see your new package
 in action. But, we haven&#39;t added any user visible pages yet. By
 convention, user visible pages go in the <code class="computeroutput">ROOT/packages/notes/www</code> directory. So go
 there and add a file called <code class="computeroutput">hello.html</code> with some text in it. Now we
@@ -393,7 +396,7 @@ application so that the code can detect from what URL it was
 invoked. This is the key to supporting <a class="link" href="subsites" title="Writing OpenACS Application Pages">subsites</a>.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="packages-summary" id="packages-summary"></a>Summary</h3></div></div></div><p>The APM performs the following tasks in an OpenACS site:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="packages-summary"></a>Summary</h3></div></div></div><p>The APM performs the following tasks in an OpenACS site:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>Manages creation, installation, and removal of packages from the
 server. Also keeps track of what files belong to which
 packages.</p></li><li class="listitem"><p>Manages package upgrades.</p></li><li class="listitem"><p>Manages information on all package <span class="emphasis"><em>instances</em></span> in a site. For correctly
@@ -403,7 +406,8 @@ download and install. We&#39;ll cover this later.</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="packages-add-reading" id="packages-add-reading"></a>Additional Reading</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="packages-add-reading"></a>Additional
+Reading</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p><a class="xref" href="apm-design" title="Package Manager Design">Package Manager Design</a></p></li><li class="listitem"><p><a class="xref" href="apm-requirements" title="Package Manager Requirements">Package Manager Requirements</a></p></li><li class="listitem"><p><a class="link" href="tutorial-newpackage" title="Creating an Application Package">package development
 tutorial</a></p></li>
 </ul></div><div class="cvstag">($&zwnj;Id: packages.xml,v 1.15 2024/09/11 06:15:47
@@ -412,9 +416,9 @@ gustafn Exp $)</div>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="dev-guide" leftLabel="Prev" leftTitle="
-Chapter 11. Development Reference"
+ChapterÂ 11.Â Development Reference"
 			rightLink="objects" rightLabel="Next" rightTitle="OpenACS Data Models and the Object
 System"
 			homeLink="index" homeLabel="Home" 
 			upLink="dev-guide" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

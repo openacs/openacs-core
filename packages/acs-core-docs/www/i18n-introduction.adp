@@ -11,12 +11,12 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="i18n-overview" leftLabel="Prev"
 			title="
-Chapter 14. Internationalization"
+ChapterÂ 14.Â Internationalization"
 			rightLink="i18n-convert" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="i18n-introduction" id="i18n-introduction"></a>How Internationalization/Localization
-works in OpenACS</h2></div></div></div><p>This document describes how to develop internationalized OpenACS
+<a name="i18n-introduction"></a>How Internationalization/Localization works
+in OpenACS</h2></div></div></div><p>This document describes how to develop internationalized OpenACS
 packages, including writing new packages with internationalization
 and converting old packages. Text that users might see is
 "localizable text"; replacing monolingual text and
@@ -45,14 +45,14 @@ and mostly text, it may be easier to create a new ADP page for each
 language. In this case, the pages are distinguished by a file
 naming convention.</p><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="i18n-content" id="i18n-content"></a>User
-Content</h3></div></div></div><p>OpenACS does not have a general system for supporting multiple,
+<a name="i18n-content"></a>User Content</h3></div></div></div><p>OpenACS does not have a general system for supporting multiple,
 localized versions of user-input content. This document currently
 refers only to internationalizing the text in the package user
 interface.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="i18n-locale-templates" id="i18n-locale-templates"></a>Separate Templates for each Locale</h3></div></div></div><p>If the request processor finds a file named <code class="computeroutput">filename.locale.adp</code>, where locale matches
+<a name="i18n-locale-templates"></a>Separate
+Templates for each Locale</h3></div></div></div><p>If the request processor finds a file named <code class="computeroutput">filename.locale.adp</code>, where locale matches
 the user&#39;s locale, it will process that file instead of
 <code class="computeroutput">filename.adp</code>. For example, for
 a user with locale <code class="computeroutput">tl_PH</code>, the
@@ -63,10 +63,11 @@ code in the page, however, should still be in English. Message keys
 are processed normally.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="i18n-message-catalog" id="i18n-message-catalog"></a>Message Catalogs</h3></div></div></div><div class="sect3">
+<a name="i18n-message-catalog"></a>Message
+Catalogs</h3></div></div></div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="i18n-message-catalog-adps" id="i18n-message-catalog-adps"></a>Message Keys in Template Files (ADP
-Files)</h4></div></div></div><p>Internationalizing templates is about replacing human readable
+<a name="i18n-message-catalog-adps"></a>Message
+Keys in Template Files (ADP Files)</h4></div></div></div><p>Internationalizing templates is about replacing human readable
 text in a certain language with internal message keys, which can
 then be dynamically replaced with real human language in the
 desired locale. Message keys themselves should be in ASCII English,
@@ -115,7 +116,8 @@ Example: <span class="emphasis"><em>&lt;_ Title&gt;</em></span>
 </ul></div><p>We recommend the short notation for new package development.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="i18n-message-catalog-tcl" id="i18n-message-catalog-tcl"></a>Message Keys in Tcl Files</h4></div></div></div><p>In adp files message lookups are typically done with the syntax
+<a name="i18n-message-catalog-tcl"></a>Message
+Keys in Tcl Files</h4></div></div></div><p>In adp files message lookups are typically done with the syntax
 <code class="computeroutput">\#package_key.message_key\#</code>. In
 Tcl files all message lookups *must* be on either of the following
 formats:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
@@ -198,8 +200,8 @@ run the action "Replace tags with keys and insert into
 catalog" on the Tcl files that you&#39;ve edited to replace
 the temporary tags with calls to the message lookup procedure.</p><div class="sect4">
 <div class="titlepage"><div><div><h5 class="title">
-<a name="i18n-date-time-number" id="i18n-date-time-number"></a>Dates, Times, and Numbers in Tcl
-files</h5></div></div></div><p>Most date, time, and number variables are calculated in Tcl
+<a name="i18n-date-time-number"></a>Dates, Times,
+and Numbers in Tcl files</h5></div></div></div><p>Most date, time, and number variables are calculated in Tcl
 files. Dates and times must be converted when stored in the
 database, when retrieved from the database, and when displayed. All
 dates are stored in the database in the server&#39;s timezone,
@@ -210,7 +212,8 @@ to the user&#39;s locale.</p>
 </div>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="i18n-message-apm-params" id="i18n-message-apm-params"></a>APM Parameters</h4></div></div></div><p>Some parameters contain text that need to be localized. In this
+<a name="i18n-message-apm-params"></a>APM
+Parameters</h4></div></div></div><p>Some parameters contain text that need to be localized. In this
 case, instead of storing the real text in the parameter, you should
 use message keys using the short notation above, i.e. <span class="strong"><strong>#<span class="emphasis"><em>package_key.message_key</em></span>#</strong></span>.</p><p>In order to avoid clashes with other uses of the hash character,
 you need to tell the APM that the parameter value needs to be
@@ -265,4 +268,4 @@ Overview"
 Package"
 			homeLink="index" homeLabel="Home" 
 			upLink="i18n" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

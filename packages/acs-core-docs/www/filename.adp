@@ -9,14 +9,15 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="nxml-mode" leftLabel="Prev"
 			title="
-Chapter 13. Documentation Standards"
+ChapterÂ 13.Â Documentation Standards"
 			rightLink="requirements-template" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="filename" id="filename"></a>Detailed Design Documentation Template</h2></div></div></div><p>By <a class="ulink" href="mailto:youremail\@example.com" target="_top">You</a>
+<a name="filename"></a>Detailed Design Documentation Template</h2></div></div></div><p>By <a class="ulink" href="mailto:youremail\@example.com" target="_top">You</a>
 </p><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="yourpackage-design-start-note" id="yourpackage-design-start-note"></a>Start Note</h3></div></div></div><p><span class="emphasis"><em>NOTE: Some of the sections of this
+<a name="yourpackage-design-start-note"></a>Start
+Note</h3></div></div></div><p><span class="emphasis"><em>NOTE: Some of the sections of this
 template may not apply to your package, e.g. there may be no
 user-visible UI elements for a component of the OpenACS Core.
 Furthermore, it may be easier in some circumstances to join certain
@@ -31,14 +32,14 @@ fellow programmers who want to maintain/extend the software, AND
 parties interested in evaluating software quality.</em></span></p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="yourpackage-design-essentials" id="yourpackage-design-essentials"></a>Essentials</h3></div></div></div><p>When applicable, each of the following items should receive its
+<a name="yourpackage-design-essentials"></a>Essentials</h3></div></div></div><p>When applicable, each of the following items should receive its
 own link:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>User directory</p></li><li class="listitem"><p>OpenACS administrator directory</p></li><li class="listitem"><p>Subsite administrator directory</p></li><li class="listitem"><p>Tcl script directory (link to the API browser page for the
 package)</p></li><li class="listitem"><p>PL/SQL file (link to the API browser page for the package)</p></li><li class="listitem"><p>Data model</p></li><li class="listitem"><p>Requirements document</p></li><li class="listitem"><p>ER diagram</p></li><li class="listitem"><p>Transaction flow diagram</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="yourpackage-design-introduction" id="yourpackage-design-introduction"></a>Introduction</h3></div></div></div><p>This section should provide an overview of the package and
+<a name="yourpackage-design-introduction"></a>Introduction</h3></div></div></div><p>This section should provide an overview of the package and
 address at least the following issues:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>What this package is intended to allow the user (or different
 classes of users) to accomplish.</p></li><li class="listitem"><p>Within reasonable bounds, what this package is not intended to
@@ -55,7 +56,7 @@ package is not intended to do differs from a discussion of future
 improvements for the package.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="yourpackage-design-historical-consid" id="yourpackage-design-historical-consid"></a>Historical
+<a name="yourpackage-design-historical-consid"></a>Historical
 Considerations</h3></div></div></div><p>For a given set of requirements, typically many possible
 implementations and solutions exist. Although eventually only one
 solution is implemented, a discussion of the alternative solutions
@@ -65,7 +66,7 @@ why and how the particular solution developed over time, avoiding
 re-analysis of problems already solved.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="yourpackage-design-competitive-analysis" id="yourpackage-design-competitive-analysis"></a>Competitive
+<a name="yourpackage-design-competitive-analysis"></a>Competitive
 Analysis</h3></div></div></div><p>Although currently only a few package documentation pages
 contain a discussion of competing software, (e.g. chat, portals),
 this section should be present whenever such competition
@@ -79,7 +80,7 @@ software lacks.</p></li>
 package&#39;s potential future improvements.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="yourpackage-design-design-tradeoffs" id="yourpackage-design-design-tradeoffs"></a>Design Tradeoffs</h3></div></div></div><p>No single design solution can optimize every desirable software
+<a name="yourpackage-design-design-tradeoffs"></a>Design Tradeoffs</h3></div></div></div><p>No single design solution can optimize every desirable software
 attribute. For example, an increase in the security of a system
 will likely entail a decrease in its ease-of-use, and an increase
 in the flexibility/generality of a system typically entails a
@@ -94,7 +95,7 @@ Some areas of importance to keep in mind are:</p><p>Areas of interest to users:<
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="yourpackage-design-api" id="yourpackage-design-api"></a>API</h3></div></div></div><p>Here&#39;s where you discuss the abstractions used by your
+<a name="yourpackage-design-api"></a>API</h3></div></div></div><p>Here&#39;s where you discuss the abstractions used by your
 package, such as the procedures encapsulating the legal
 transactions on the data model. Explain the organization of
 procedures and their particulars (detail above and beyond what is
@@ -116,7 +117,8 @@ we need to focus on the API for maintainability of our systems in
 the face of constant change.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="yourpackage-design-data-model" id="yourpackage-design-data-model"></a>Data Model Discussion</h3></div></div></div><p>The data model discussion should do more than merely display the
+<a name="yourpackage-design-data-model"></a>Data
+Model Discussion</h3></div></div></div><p>The data model discussion should do more than merely display the
 SQL code, since this information is already be available via a link
 in the "essentials" section above. Instead, there should
 be a high-level discussion of how your data model meets your
@@ -139,7 +141,8 @@ subsite-admin, by a user, by a developer, etc.</p>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="yourpackage-design-ui" id="yourpackage-design-ui"></a>User Interface</h3></div></div></div><p>In this section, discuss user interface issues and pages to be
+<a name="yourpackage-design-ui"></a>User
+Interface</h3></div></div></div><p>In this section, discuss user interface issues and pages to be
 built; you can organize by the expected classes of users. These may
 include:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>Developers</p></li><li class="listitem"><p>OpenACS administrators (previously known as site-wide
@@ -157,21 +160,21 @@ likely to shift from UI specifics to template interface
 specifics.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="yourpackage-design-config" id="yourpackage-design-config"></a>Configuration/Parameters</h3></div></div></div><p>Under OpenACS 5.9.0, parameters are set at two levels: at the
+<a name="yourpackage-design-config"></a>Configuration/Parameters</h3></div></div></div><p>Under OpenACS 5.10.1, parameters are set at two levels: at the
 global level by the OpenACS-admin, and at the subsite level by a
 sub-admin. In this section, list and discuss both levels of
 parameters.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="yourpackage-design-future" id="yourpackage-design-future"></a>Future Improvements/Areas of Likely
-Change</h3></div></div></div><p>If the system presently lacks useful/desirable features, note
+<a name="yourpackage-design-future"></a>Future
+Improvements/Areas of Likely Change</h3></div></div></div><p>If the system presently lacks useful/desirable features, note
 details here. You could also comment on non-functional improvements
 to the package, such as usability.</p><p>Note that a careful treatment of the earlier "competitive
 analysis" section can greatly facilitate the documenting of
 this section.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="yourpackage-design-authors" id="yourpackage-design-authors"></a>Authors</h3></div></div></div><p>Although a system&#39;s data model file often contains this
+<a name="yourpackage-design-authors"></a>Authors</h3></div></div></div><p>Although a system&#39;s data model file often contains this
 information, this isn&#39;t always the case. Furthermore, data
 model files often undergo substantial revision, making it difficult
 to track down the system creator. An additional complication:
@@ -182,7 +185,7 @@ email links to the following roles as they may apply:</p><div class="itemizedlis
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="yourpackage-design-revision-history" id="yourpackage-design-revision-history"></a>Revision History</h3></div></div></div><p><span class="emphasis"><em>The revision history table below is
+<a name="yourpackage-design-revision-history"></a>Revision History</h3></div></div></div><p><span class="emphasis"><em>The revision history table below is
 for this template - modify it as needed for your actual design
 document.</em></span></p><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
 <colgroup>
@@ -208,4 +211,4 @@ document.</em></span></p><div class="informaltable"><table class="informaltable"
 Template"
 			homeLink="index" homeLabel="Home" 
 			upLink="doc-standards" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

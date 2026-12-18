@@ -9,13 +9,13 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="upgrade-openacs-files" leftLabel="Prev"
 			title="
-Chapter 5. Upgrading"
+ChapterÂ 5.Â Upgrading"
 			rightLink="maintenance-web" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="upgrade-supporting" id="upgrade-supporting"></a>Upgrading Platform components</h2></div></div></div><div class="sect2">
+<a name="upgrade-supporting"></a>Upgrading Platform components</h2></div></div></div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="upgrade-openfts-0.2-to-0.3.2" id="upgrade-openfts-0.2-to-0.3.2"></a>Upgrading OpenFTS from 0.2 to
+<a name="upgrade-openfts-0.2-to-0.3.2"></a>Upgrading OpenFTS from 0.2 to
 0.3.2</h3></div></div></div><p>OpenACS Full Text Search requires several pieces: the OpenFTS
 code, some database functions, and the OpenFTS Engine. This section
 describes how to upgrade OpenFTS from 0.2 to 0.3.2 and upgrade the
@@ -73,7 +73,7 @@ exit</span></span>
 </li><li class="listitem">
 <p>
 <strong>OPTIONAL: Install the new OpenFTS
-Engine. </strong>If you want to upgrade the OpenFTS
+Engine.Â </strong>If you want to upgrade the OpenFTS
 Engine, do these steps. (You must have already upgraded the OpenFTS
 driver to 0.3.2.)</p><div class="orderedlist"><ol class="orderedlist" type="a">
 <li class="listitem"><p>Browse to <code class="computeroutput">http://<span class="replaceable"><span class="replaceable">yourserver</span></span>/admin/site-map</code>
@@ -93,7 +93,7 @@ Engine</span></span></code>
 </ol></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="upgrade-postgres-7.2-to-7.3" id="upgrade-postgres-7.2-to-7.3"></a>Upgrading from PostgreSQL 7.2 to
+<a name="upgrade-postgres-7.2-to-7.3"></a>Upgrading from PostgreSQL 7.2 to
 7.3</h3></div></div></div><p>An OpenACS database created in PostgreSQL 7.2 will not work
 correctly in PostgreSQL 7.3. This is because 7.2 truncates function
 names to 31 characters, but 7.3 does not. This does not cause
@@ -151,7 +151,7 @@ instructions</a>.</p></li>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="upgrade-openacs-files" leftLabel="Prev" leftTitle="Upgrading the OpenACS files"
 			rightLink="maintenance-web" rightLabel="Next" rightTitle="
-Chapter 6. Production Environments"
+ChapterÂ 6.Â Production Environments"
 			homeLink="index" homeLabel="Home" 
 			upLink="upgrade" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

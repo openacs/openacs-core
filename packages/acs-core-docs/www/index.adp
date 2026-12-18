@@ -13,7 +13,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 		    <div class="book">
 <div class="titlepage">
 <div><div><h1 class="title">
-<a name="id1337" id="id1337"></a>OpenACS Core
+<a name="id1337"></a>OpenACS Core
 Documentation</h1></div></div><hr>
 </div><div class="toc">
 <p><strong>Table of Contents</strong></p><dl class="toc">
@@ -37,7 +37,7 @@ Unix-like system and supporting software</a></span></dt><dt><span class="sect1">
 8.1.7</a></span></dt><dt><span class="sect1"><a href="postgres">Install
 PostgreSQL</a></span></dt><dt><span class="sect1"><a href="aolserver4">Install AOLserver
 4</a></span></dt><dt><span class="sect1"><a href="openacs">Install OpenACS
-5.9.0</a></span></dt><dt><span class="sect1"><a href="win2k-installation">OpenACS
+5.10.1</a></span></dt><dt><span class="sect1"><a href="win2k-installation">OpenACS
 Installation Guide for Windows</a></span></dt><dt><span class="sect1"><a href="mac-installation">OpenACS
 Installation Guide for macOS</a></span></dt>
 </dl></dd><dt><span class="chapter"><a href="configuring-new-site">4.
@@ -148,7 +148,8 @@ Application Pages</a></span></dt><dt><span class="sect1"><a href="parties">Parti
 OpenACS</a></span></dt><dt><span class="sect1"><a href="permissions-tediously-explained">OpenACS Permissions
 Tediously Explained</a></span></dt><dt><span class="sect1"><a href="object-identity">Object
 Identity</a></span></dt><dt><span class="sect1"><a href="programming-with-aolserver">Programming with
-AOLserver</a></span></dt><dt><span class="sect1"><a href="form-builder">Using Form
+AOLserver</a></span></dt><dt><span class="sect1"><a href="diagram-rendering">Rendering
+DOT and D2 diagrams</a></span></dt><dt><span class="sect1"><a href="form-builder">Using Form
 Builder: building html forms dynamically</a></span></dt>
 </dl></dd><dt><span class="chapter"><a href="eng-standards">12.
 Engineering Standards</a></span></dt><dd><dl>
@@ -237,15 +238,6 @@ Deployment - Step 3</a>
 example</a>
 </dt><dt>8.1. <a href="backup-recovery">Backup and Recovery
 Strategy</a>
-</dt><dt>9.1. <a href="tutorial-newpackage">Assumptions in
-this section</a>
-</dt><dt>9.2. <a href="tutorial-database">Tutorial Data
-Model</a>
-</dt><dt>9.3. <a href="tutorial-database">The Database
-Creation Script</a>
-</dt><dt>9.4. <a href="tutorial-database">Database Deletion
-Script</a>
-</dt><dt>9.5. <a href="tutorial-pages">Page Map</a>
 </dt><dt>10.1. <a href="tutorial-cvs">Upgrading a local CVS
 repository</a>
 </dt><dt>11.1. <a href="packages">Server file layout
@@ -283,8 +275,8 @@ database ANSI-style</a>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="" leftLabel="" leftTitle=""
-			rightLink="for-everyone" rightLabel="Next" rightTitle="
-Part I. OpenACS For Everyone"
+			rightLink="for-everyone" rightLabel="Next" rightTitle="PartÂ I.Â OpenACS
+For Everyone"
 			homeLink="" homeLabel="" 
 			upLink="" upLabel=""> 
-		    
+		    <a name="comments"></a>

@@ -9,16 +9,16 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="apm-requirements" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="db-api-detailed" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="apm-design" id="apm-design"></a>Package Manager Design</h2></div></div></div><div class="authorblurb">
+<a name="apm-design"></a>Package Manager Design</h2></div></div></div><div class="authorblurb">
 <p>By Bryan Quinn</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-design-essentials" id="apm-design-essentials"></a>Essentials</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="apm-design-essentials"></a>Essentials</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p><a class="ulink" href="/acs-admin/apm" target="_top">OpenACS
 Administrator directory</a></p></li><li class="listitem"><p><a class="xref" href="apm-requirements" title="Package Manager Requirements">Package Manager Requirements</a></p></li><li class="listitem"><p><a class="xref" href="packages" title="OpenACS Packages">Packages</a></p></li><li class="listitem"><p><a class="ulink" href="../images/apm.pdf" target="_top">ER
 diagram</a></p></li><li class="listitem">
@@ -36,7 +36,7 @@ startup)</p></li><li class="listitem"><p>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-design-intro" id="apm-design-intro"></a>Introduction</h3></div></div></div><p>In general, a <span class="strong"><strong>package</strong></span> is a unit of software that
+<a name="apm-design-intro"></a>Introduction</h3></div></div></div><p>In general, a <span class="strong"><strong>package</strong></span> is a unit of software that
 serves a single well-defined purpose. That purpose may be to
 provide a service directly to one or more classes of end-user,
 (e.g., discussion forums and file storage for community members,
@@ -53,7 +53,7 @@ Examples of applications include <a class="ulink" href="/doc/forums" target="_to
 <span class="strong"><strong>OpenACS Services:</strong></span>
 the aforementioned building blocks. Examples of services include
 the <a class="ulink" href="/doc/acs-content-repository" target="_top">OpenACS Content Repository</a>, the <a class="ulink" href="/doc/acs-templating" target="_top">OpenACS Templating System</a>,
-and the <a class="link" href="kernel-doc" title="Chapter 15. Kernel Documentation">OpenACS
+and the <a class="link" href="kernel-doc" title="ChapterÂ 15.Â Kernel Documentation">OpenACS
 Kernel</a>, which includes APM.</p></li>
 </ul></div><p>An installation of the OpenACS includes the OpenACS Kernel, some
 services that extend the kernel&#39;s functionality, and some
@@ -82,7 +82,7 @@ configuration parameters for each instance, and managing the
 creation and release of new packages.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-design-hist-considerations" id="apm-design-hist-considerations"></a>Historical Considerations</h3></div></div></div><p>Prior to ACS 3.3, all packages were lumped together into one
+<a name="apm-design-hist-considerations"></a>Historical Considerations</h3></div></div></div><p>Prior to ACS 3.3, all packages were lumped together into one
 monolithic distribution without explicit boundaries; the only way
 to ascertain what comprised a given package was to look at the top
 of the corresponding documentation page, where, by convention, the
@@ -136,7 +136,8 @@ that is the only mandatory component of an OpenACS
 installation.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-design-competitors" id="apm-design-competitors"></a>Competitive Analysis</h3></div></div></div><p>The OpenACS is a platform for web-based application software,
+<a name="apm-design-competitors"></a>Competitive
+Analysis</h3></div></div></div><p>The OpenACS is a platform for web-based application software,
 and any software platform has the potential to develop problems
 like those described above. Fortunately, there are many precedents
 for systematic solutions, including:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
@@ -182,7 +183,8 @@ development:</strong></span></p><div class="itemizedlist"><ul class="itemizedlis
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-design-design-tradeoffs" id="apm-design-design-tradeoffs"></a>Design Tradeoffs</h3></div></div></div><p>The design chosen for APM was meant to satisfy the following
+<a name="apm-design-design-tradeoffs"></a>Design
+Tradeoffs</h3></div></div></div><p>The design chosen for APM was meant to satisfy the following
 constraints:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>The process of authoring a package must be as simple as
 possible.</p></li><li class="listitem"><p>Strict conventions must be established that provide a set of
@@ -212,7 +214,7 @@ for distribution to other OpenACS installations without doing a
 monolithic upgrade or reinstall.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-design-api" id="apm-design-api"></a>API</h3></div></div></div><p>The APM is composed of systems for accomplishing a set of
+<a name="apm-design-api"></a>API</h3></div></div></div><p>The APM is composed of systems for accomplishing a set of
 package-related tasks. Each of these tasks comprise a feature area
 that has an API, data model, and a UI:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>Authoring a Package</p></li><li class="listitem"><p>Maintaining Multiple Versions of a Package</p></li><li class="listitem"><p>Creating Instances of the Package</p></li><li class="listitem"><p>Specifying Configuration Parameters for each Instance</p></li>
@@ -560,7 +562,8 @@ procedure set_value (
 </pre>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-design-data-model" id="apm-design-data-model"></a>Data Model Discussion</h3></div></div></div><p>The central piece of the data model is the <code class="computeroutput">apm_package_types</code> table where each package
+<a name="apm-design-data-model"></a>Data Model
+Discussion</h3></div></div></div><p>The central piece of the data model is the <code class="computeroutput">apm_package_types</code> table where each package
 is registered. When a new application or service is installed on an
 OpenACS instance, a corresponding row in this table is inserted
 with information about the type of package, e.g. if the <a class="ulink" href="/doc/forum" target="_top">forum package</a> is
@@ -599,7 +602,7 @@ A view (subset) of the above table with only enabled versions.</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-design-ui" id="apm-design-ui"></a>User Interface</h3></div></div></div><p>The <a class="ulink" href="/acs-admin/apm" target="_top">APM&#39;s user interface</a> is part of the <a class="ulink" href="/acs-admin" target="_top">ACS Site-Wide Administration</a>.
+<a name="apm-design-ui"></a>User Interface</h3></div></div></div><p>The <a class="ulink" href="/acs-admin/apm" target="_top">APM&#39;s user interface</a> is part of the <a class="ulink" href="/acs-admin" target="_top">ACS Site-Wide Administration</a>.
 The UI is the primary point of contact with APM by developers and
 administrators. It is part of OpenACS Administration, because only
 the site-wide administrator should be able to access it. Thus in
@@ -607,7 +610,7 @@ order to develop a package, the developer must be granted site-wide
 administration.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-design-config" id="apm-design-config"></a>Configuration/Parameters</h3></div></div></div><p>APM has two parameters for configuring how it interacts with the
+<a name="apm-design-config"></a>Configuration/Parameters</h3></div></div></div><p>APM has two parameters for configuring how it interacts with the
 UNIX filesystem, accessible via the <a class="ulink" href="/admin/site-map/" target="_top">Site Map admin</a> page. These
 parameters need not be changed under most circumstances, but may
 need to be tweaked for Windows compatibility.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
@@ -623,8 +626,8 @@ APM. Default is 775.</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-design-future" id="apm-design-future"></a>Future Improvements/Areas of Likely
-Change</h3></div></div></div><p>APM has been in production since OpenACS 3.3, and as of version
+<a name="apm-design-future"></a>Future
+Improvements/Areas of Likely Change</h3></div></div></div><p>APM has been in production since OpenACS 3.3, and as of version
 4.0 offers a stable set of features. One major feature planned is
 integration with the OpenACS Package Repository for automatic
 dependency satisfaction. When a user tries to install a package
@@ -648,14 +651,15 @@ current UI presents all of this functionality in one interface and
 it can be confusing from a usability perspective.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-design-authors" id="apm-design-authors"></a>Authors</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="apm-design-authors"></a>Authors</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>System creator: Bryan Quinn, Jon Salz, Michael Yoon, Lars Pind,
 Todd Nightingale.</p></li><li class="listitem"><p>System owner: Bryan Quinn</p></li><li class="listitem"><p>Documentation author: Bryan Quinn, building from earlier
 versions by Jon Salz, Michael Yoon, and Lars Pind.</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-design-rev-history" id="apm-design-rev-history"></a>Revision History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
+<a name="apm-design-rev-history"></a>Revision
+History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
 <colgroup>
 <col><col><col><col>
 </colgroup><tbody>
@@ -681,4 +685,4 @@ Notes</strong></span></td><td><span class="strong"><strong>When?</strong></span>
 			rightLink="db-api-detailed" rightLabel="Next" rightTitle="Database Access API"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

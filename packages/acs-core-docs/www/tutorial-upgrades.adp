@@ -9,12 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial-distribute" leftLabel="Prev"
 			title="
-Chapter 10. Advanced Topics"
+ChapterÂ 10.Â Advanced Topics"
 			rightLink="tutorial-notifications" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="tutorial-upgrades" id="tutorial-upgrades"></a>Distributing upgrades of your
-package</h2></div></div></div><div class="authorblurb">
+<a name="tutorial-upgrades"></a>Distributing upgrades of your package</h2></div></div></div><div class="authorblurb">
 <p>by Jade Rubick</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><p>The OpenACS Package Repository builds a list of packages that
@@ -38,4 +37,4 @@ distribution."
 			rightLink="tutorial-notifications" rightLabel="Next" rightTitle="Notifications"
 			homeLink="index" homeLabel="Home" 
 			upLink="tutorial-advanced" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="automated-backup" leftLabel="Prev"
 			title="
-Chapter 8. Backup and Recovery"
+ChapterÂ 8.Â Backup and Recovery"
 			rightLink="install-redhat" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="backups-with-cvs" id="backups-with-cvs"></a>Using CVS for backup-recovery</h2></div></div></div><p>CVS-only backup is often appropriate for development sites. If
+<a name="backups-with-cvs"></a>Using CVS for backup-recovery</h2></div></div></div><p>CVS-only backup is often appropriate for development sites. If
 you are already using CVS and your data is not important, you
 probably don&#39;t need to do anything to back up your files. Just
 make sure that your current work is checked into the system. You
@@ -54,7 +54,7 @@ cvs up -r current</span></span>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="automated-backup" leftLabel="Prev" leftTitle="Automated Backup"
 			rightLink="install-redhat" rightLabel="Next" rightTitle="
-Appendix A. Install Red Hat 8/9"
+AppendixÂ A.Â Install Red Hat 8/9"
 			homeLink="index" homeLabel="Home" 
 			upLink="backup-recovery" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

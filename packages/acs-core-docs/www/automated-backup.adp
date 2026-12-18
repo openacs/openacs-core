@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="snapshot-backup" leftLabel="Prev"
 			title="
-Chapter 8. Backup and Recovery"
+ChapterÂ 8.Â Backup and Recovery"
 			rightLink="backups-with-cvs" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="automated-backup" id="automated-backup"></a>Automated Backup</h2></div></div></div><p>The recommended backup strategy for a production sit is to use
+<a name="automated-backup"></a>Automated Backup</h2></div></div></div><p>The recommended backup strategy for a production sit is to use
 an automated script which first backs up the database to a file in
 <code class="filename">/var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/database-backup</code>
 and then backs up all of <code class="filename">/var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
@@ -40,4 +40,4 @@ example runs the backup script at 1:30 am every day.</p><pre class="programlisti
 			rightLink="backups-with-cvs" rightLabel="Next" rightTitle="Using CVS for backup-recovery"
 			homeLink="index" homeLabel="Home" 
 			upLink="backup-recovery" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

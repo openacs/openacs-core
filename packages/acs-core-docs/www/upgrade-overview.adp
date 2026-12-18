@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="upgrade" leftLabel="Prev"
 			title="
-Chapter 5. Upgrading"
+ChapterÂ 5.Â Upgrading"
 			rightLink="upgrade-4.5-to-4.6" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="upgrade-overview" id="upgrade-overview"></a>Overview</h2></div></div></div><p>Starting with Version 4.5, all OpenACS core packages support
+<a name="upgrade-overview"></a>Overview</h2></div></div></div><p>Starting with Version 4.5, all OpenACS core packages support
 automatic upgrade. That means that, if you have OpenACS 4.5 or
 better, you should always be able to upgrade all of your core
 packages automatically. If you haven&#39;t changed anything, no
@@ -30,11 +30,11 @@ install the files on your hard drive, run any appropriate database
 upgrade scripts, and prompt you to restart the server. After
 restarting the server again, the upgrade is complete.</p></li>
 </ol></div><div class="figure">
-<a name="id1396" id="id1396"></a><p class="title"><strong>Figure 5.1. Upgrading with the
+<a name="id1398"></a><p class="title"><strong>FigureÂ 5.1.Â Upgrading with the
 APM</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/upgrade-apm.png" align="middle" alt="Upgrading with the APM"></div></div>
 </div><br class="figure-break"><p>It&#39;s always a good idea to precede an upgrade attempt with a
 <a class="link" href="snapshot-backup" title="Manual backup and recovery">snapshot backup</a>.</p><div class="table">
-<a name="id1416" id="id1416"></a><p class="title"><strong>Table 5.1. Assumptions in this
+<a name="id1413"></a><p class="title"><strong>TableÂ 5.1.Â Assumptions in this
 section</strong></p><div class="table-contents"><table class="table" summary="Assumptions in this section" cellspacing="0" border="1">
 <colgroup>
 <col><col>
@@ -54,8 +54,8 @@ section</strong></p><div class="table-contents"><table class="table" summary="As
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="upgrade" leftLabel="Prev" leftTitle="
-Chapter 5. Upgrading"
+ChapterÂ 5.Â Upgrading"
 			rightLink="upgrade-4.5-to-4.6" rightLabel="Next" rightTitle="Upgrading 4.5 or higher to 4.6.3"
 			homeLink="index" homeLabel="Home" 
 			upLink="upgrade" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

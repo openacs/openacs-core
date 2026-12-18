@@ -9,16 +9,16 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="permissions" leftLabel="Prev"
 			title="
-Chapter 11. Development Reference"
+ChapterÂ 11.Â Development Reference"
 			rightLink="parties" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="subsites" id="subsites"></a>Writing OpenACS Application Pages</h2></div></div></div><div class="authorblurb">
+<a name="subsites"></a>Writing OpenACS Application Pages</h2></div></div></div><div class="authorblurb">
 <p>By Rafael H. Schloming and Pete Su</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-overview" id="subsites-overview"></a>Overview</h3></div></div></div><p>In this document, we&#39;ll examine the user interface pages of
+<a name="subsites-overview"></a>Overview</h3></div></div></div><p>In this document, we&#39;ll examine the user interface pages of
 the Notes application in more detail, covering two separate aspects
 of page development in OpenACS. First, we&#39;ll talk about the
 code needed to make your pages aware of which application instance
@@ -29,7 +29,8 @@ page that we are going to look at, so it makes sense to address
 them at the same time.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-instances" id="subsites-instances"></a>Application Instances and Subsites</h3></div></div></div><p>As you will recall from the <a class="link" href="packages" title="OpenACS Packages">packages</a> tutorial, the Request
+<a name="subsites-instances"></a>Application
+Instances and Subsites</h3></div></div></div><p>As you will recall from the <a class="link" href="packages" title="OpenACS Packages">packages</a> tutorial, the Request
 Processor (RP) and Package Manager (APM) allow site administrators
 to define an arbitrary mapping from URLs in the site to objects
 representing content. These objects may represent single files, or
@@ -117,7 +118,8 @@ encapsulates most of the common logic that we use in dealing with
 forms, which we&#39;ll discuss next.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-using-forms" id="subsites-using-forms"></a>Using Forms</h3></div></div></div><p>The forms API is pretty simple: You use calls in the
+<a name="subsites-using-forms"></a>Using
+Forms</h3></div></div></div><p>The forms API is pretty simple: You use calls in the
 <code class="computeroutput">template::form</code> namespace in
 your Tcl script to create form elements. The final template page
 then picks this stuff up and lays the form out for the user. The
@@ -220,7 +222,8 @@ pages without duplicating all of that code in every set of pages
 that uses forms.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-how-it-all-fits" id="subsites-how-it-all-fits"></a>How it All Fits</h3></div></div></div><p>To watch all of this work, use the installer to update the Notes
+<a name="subsites-how-it-all-fits"></a>How it All
+Fits</h3></div></div></div><p>To watch all of this work, use the installer to update the Notes
 package with the new code that you grabbed out of CVS or the
 package repository, mount an instance of Notes somewhere in your
 server and then try out the user interface pages. It should become
@@ -229,16 +232,16 @@ custom instance of Notes for every registered user, mount that
 instance at the user&#39;s home page, and set up the permissions so
 that the instance is only visible to that user. The end result is a
 site where users can come and write notes to themselves.</p><p>This is a good example of the leverage available in the OpenACS
-5.9.0 system. The code that we have written for Notes is not at all
-more complex than a similar application without access control or
-site map awareness. By adding a small amount of code, we have taken
-a small, simple, and special purpose application to something that
-has the potential to be a very useful, general-purpose tool,
+5.10.1 system. The code that we have written for Notes is not at
+all more complex than a similar application without access control
+or site map awareness. By adding a small amount of code, we have
+taken a small, simple, and special purpose application to something
+that has the potential to be a very useful, general-purpose tool,
 complete with multi-user features, access control, and centralized
 administration.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-summary" id="subsites-summary"></a>Summary</h3></div></div></div><p>In OpenACS 5.9.0, application pages and scripts can be aware of
+<a name="subsites-summary"></a>Summary</h3></div></div></div><p>In OpenACS 5.10.1, application pages and scripts can be aware of
 the package instance, or subsite in which they are executing. This
 is a powerful general purpose mechanism that can be used to
 structure web services in very flexible ways.</p><p>We saw how to use this mechanism in the Notes application and
@@ -255,4 +258,4 @@ gustafn Exp $)</div>
 			rightLink="parties" rightLabel="Next" rightTitle="Parties in OpenACS"
 			homeLink="index" homeLabel="Home" 
 			upLink="dev-guide" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

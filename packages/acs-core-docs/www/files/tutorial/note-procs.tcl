@@ -1,92 +1,96 @@
 ad_library {
-
-    Procs to add, edit, and remove notes for My First Package.
-
-    @author oumi@arsdigita.com
-    @cvs-id $Id$
-
+    Application API for the My First Package notes tutorial.
 }
 
-namespace eval mfp {}
 namespace eval mfp::note {}
 
 ad_proc -public mfp::note::get {
     -item_id:required
     -array:required
-} { 
-    This proc retrieves a note.  This is annoying code that is only
-    here because we wanted to give you a working tutorial in 5.0 that
-    uses content repository, but the Tcl API for content repository
-    won't be complete until 5.1.  At least we can use the pregenerated views for select and edit.
+    {-package_id ""}
 } {
+    Retrieve the live revision of a note in this application instance.
+} {
+    if {$package_id eq ""} { set package_id [ad_conn package_id] }
     upvar 1 $array row
     db_1row note_select {
-	select ci.item_id,
-	       n.title
-	from   cr_items ci,
-               mfp_notesx n
-       where   ci.item_id = :item_id
-       and     n.note_id = ci.live_revision
+        select ci.item_id, n.title
+          from cr_items ci
+          join acs_objects o on o.object_id = ci.item_id
+          join mfp_notesx n on n.revision_id = ci.live_revision
+         where ci.item_id = :item_id
+           and ci.content_type = 'mfp_note'
+           and o.package_id = :package_id
     } -column_array row
+}
+
+ad_proc -public mfp::note::require_permission {
+    -item_id:required
+    -privilege:required
+} {
+    Reject foreign-instance or wrong-type items, then check permission.
+} {
+    set package_id [ad_conn package_id]
+    if {![db_string note_in_instance {
+        select exists (select 1 from cr_items ci
+                         join acs_objects o on o.object_id = ci.item_id
+                        where ci.item_id = :item_id
+                          and ci.content_type = 'mfp_note'
+                          and o.package_id = :package_id)
+    }]} {
+        ad_return_forbidden "Permission Denied" "This note does not belong to this application."
+        ad_script_abort
+    }
+    permission::require_permission -object_id $item_id -privilege $privilege
 }
 
 ad_proc -public mfp::note::add {
     -title:required
-} { 
-    This proc adds a note.  
-    @return item_id of the new note.
+    {-package_id ""}
 } {
-    db_transaction {
-	set item_id [db_exec_plsql note_insert {
-	    select content_item__new(:title,-100,null,null,null,null,null,null,'content_item','mfp_note',:title,null,null,null,null)
-	}]
-
-	set revision_id [db_nextval acs_object_id_seq]
-	
-	db_dml revision_add {
- 	    insert into mfp_notesi (item_id, revision_id, title) 
-	    values (:item_id, :revision_id, :title)
-	}
-
-	db_exec_plsql make_live {
-	    select content_item__set_live_revision(:revision_id)
-	}
-    }
-    return $item_id
+    Create a content item and exactly one live revision. Return its item ID.
+    Callers are responsible for checking create permission.
+} {
+    if {$package_id eq ""} { set package_id [ad_conn package_id] }
+    return [content::item::new \
+        -name [ns_uuid] \
+        -parent_id -100 \
+        -context_id $package_id \
+        -package_id $package_id \
+        -content_type mfp_note \
+        -title $title \
+        -mime_type text/plain \
+        -storage_type text \
+        -is_live t]
 }
 
 ad_proc -public mfp::note::edit {
     -item_id:required
     -title:required
-} { 
-    This proc edits a note. Note that to edit a cr_item, you insert a new revision instead of changing the current revision.
+    {-package_id ""}
 } {
-    db_transaction {
-	set revision_id [db_nextval acs_object_id_seq]
-	
-	db_dml revision_add {
- 	    insert into mfp_notesi (item_id, revision_id, title) 
-	    values (:item_id, :revision_id, :title)
-	}
-
-	db_exec_plsql make_live {
-	    select content_item__set_live_revision(:revision_id)
-	}
-    }
+    Create a new live revision, preserving previous revisions.
+    Callers are responsible for checking write permission.
+} {
+    if {$package_id eq ""} { set package_id [ad_conn package_id] }
+    mfp::note::get -item_id $item_id -package_id $package_id -array note
+    return [content::revision::new \
+        -item_id $item_id \
+        -content_type mfp_note \
+        -title $title \
+        -package_id $package_id \
+        -mime_type text/plain \
+        -storage_type text \
+        -is_live t]
 }
 
 ad_proc -public mfp::note::delete {
     -item_id:required
-} { 
-    This proc deletes a note.
+    {-package_id ""}
 } {
-    db_exec_plsql note_delete {
-	select content_item__delete(:item_id)
-    }
+    Delete a note and its revisions. Callers must check delete permission.
+} {
+    if {$package_id eq ""} { set package_id [ad_conn package_id] }
+    mfp::note::get -item_id $item_id -package_id $package_id -array note
+    content::item::delete -item_id $item_id
 }
-
-# Local variables:
-#    mode: tcl
-#    tcl-indent-level: 4
-#    indent-tabs-mode: nil
-# End:

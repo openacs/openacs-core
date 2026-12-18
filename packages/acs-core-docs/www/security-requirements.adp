@@ -9,21 +9,21 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="i18n-requirements" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="security-design" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="security-requirements" id="security-requirements"></a>Security
-Requirements</h2></div></div></div><div class="authorblurb">
+<a name="security-requirements"></a>Security Requirements</h2></div></div></div><div class="authorblurb">
 <p>By Richard Li</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="security-requirements-intro" id="security-requirements-intro"></a>Introduction</h3></div></div></div><p>This document lists the requirements for the security system for
+<a name="security-requirements-intro"></a>Introduction</h3></div></div></div><p>This document lists the requirements for the security system for
 the OpenACS.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="security-requirements-vision" id="security-requirements-vision"></a>Vision Statement</h3></div></div></div><p>Virtually all web sites support personalized content based on
+<a name="security-requirements-vision"></a>Vision
+Statement</h3></div></div></div><p>Virtually all web sites support personalized content based on
 user identity. The level of personalization may be as simple as
 displaying the name of the user on certain pages or can be as
 sophisticated as dynamically recommending sections of site that the
@@ -33,7 +33,7 @@ to the rest of the system. In addition, sites such as ecommerce
 vendors require that the user identity be securely validated.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="security-requirements-system-overview" id="security-requirements-system-overview"></a>Security System
+<a name="security-requirements-system-overview"></a>Security System
 Overview</h3></div></div></div><p>The security system consists of a number of subsystems.</p><p><span class="strong"><strong>Signed Cookies</strong></span></p><p>Cookies play a key role in storing user information. However,
 since they are stored in plaintext on a user&#39;s system, the
 validity of cookies is an important issue in trusting cookie
@@ -93,4 +93,4 @@ Requirements"
 			rightLink="security-design" rightLabel="Next" rightTitle="Security Design"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

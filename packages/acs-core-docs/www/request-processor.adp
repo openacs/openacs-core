@@ -9,23 +9,23 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="objects" leftLabel="Prev"
 			title="
-Chapter 11. Development Reference"
+ChapterÂ 11.Â Development Reference"
 			rightLink="db-api" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="request-processor" id="request-processor"></a>The Request Processor</h2></div></div></div><div class="authorblurb">
+<a name="request-processor"></a>The Request Processor</h2></div></div></div><div class="authorblurb">
 <p>By Pete Su</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="rp-overview" id="rp-overview"></a>Overview</h3></div></div></div><p>This document is a brief introduction to the OpenACS 5.9.0
+<a name="rp-overview"></a>Overview</h3></div></div></div><p>This document is a brief introduction to the OpenACS 5.10.1
 Request Processor; more details can be found in the <a class="xref" href="rp-design" title="Request Processor Design">OpenACS 4
 Request Processor Design</a>. Here we cover the high-level concepts
 behind the system, and implications and usage for the application
 developer.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="rp-thenewway" id="rp-thenewway"></a>Request Processor</h3></div></div></div><p>The 5.9.0 Request Processor is a global filter and set of Tcl
+<a name="rp-thenewway"></a>Request Processor</h3></div></div></div><p>The 5.10.1 Request Processor is a global filter and set of Tcl
 procs that respond to every incoming URL reaching the server. The
 following diagram summarizes the stages of the request processor
 assuming a URL request like <code class="computeroutput">http://someserver.com/notes/somepage.adp</code>.</p><div class="mediaobject" align="center"><img src="images/rp-flow.gif" align="middle"></div><div class="variablelist"><dl class="variablelist">
@@ -49,7 +49,7 @@ information. Session information is generally sent from the client
 detail in its own document. It examines the client request and
 either extracts or sets up new session tokens for the user.</p></dd><dt><span class="term">Stage 3: Authorization</span></dt><dd><p>Next, the Request Processor checks if the user has appropriate
 access privileges to the requested part of the site. In OpenACS
-5.9.0, access control is dictated by the <a class="ulink" href="permissions" target="_top">permission system</a>. In this case,
+5.10.1, access control is dictated by the <a class="ulink" href="permissions" target="_top">permission system</a>. In this case,
 the RP checks if the user has "read" privileges on the
 object in the site map specified by the URL. This object is
 typically a package instance, but it could easily be something more
@@ -80,8 +80,7 @@ standard Tcl interpreter if it&#39;s a dynamic page.</p>
 </dl></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="rp-basicapi" id="rp-basicapi"></a>Basic
-API</h3></div></div></div><p>Once the flow of control reaches a dynamic page, the Request
+<a name="rp-basicapi"></a>Basic API</h3></div></div></div><p>Once the flow of control reaches a dynamic page, the Request
 Processor has populated the environment of the request with several
 pieces of useful information. The RP&#39;s environment is
 accessible through the <code class="computeroutput">ad_conn</code>
@@ -120,4 +119,4 @@ System"
 			rightLink="db-api" rightLabel="Next" rightTitle="The OpenACS Database Access API"
 			homeLink="index" homeLabel="Home" 
 			upLink="dev-guide" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

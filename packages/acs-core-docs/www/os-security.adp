@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="os-install" leftLabel="Prev"
 			title="
-Appendix C. Credits"
+AppendixÂ C.Â Credits"
 			rightLink="install-resources" rightLabel="Next">
 		    <div class="section">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="os-security" id="os-security"></a>Security Information</h2></div></div></div><p>Once you get your OS installed, it&#39;s imperative that you
+<a name="os-security"></a>Security Information</h2></div></div></div><p>Once you get your OS installed, it&#39;s imperative that you
 secure your installation. As Jon Griffin repeatedly warns us,
 "No distribution is secure out of the box." The Reference
 Platform implements some basic precautions, but security is a
@@ -32,4 +32,4 @@ Schneier&#39;s Crypto-Gram</a>, especially <a class="ulink" href="http://www.cou
 			rightLink="install-resources" rightLabel="Next" rightTitle="Resources"
 			homeLink="index" homeLabel="Home" 
 			upLink="credits" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

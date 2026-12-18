@@ -9,17 +9,17 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="security-notes" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="rp-design" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="rp-requirements" id="rp-requirements"></a>Request Processor Requirements</h2></div></div></div><div class="authorblurb">
+<a name="rp-requirements"></a>Request Processor Requirements</h2></div></div></div><div class="authorblurb">
 <p>By <a class="ulink" href="http://planitia.org" target="_top">Rafael H. Schloming</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="rp-requirements-intro" id="rp-requirements-intro"></a>Introduction</h3></div></div></div><p>The following is a requirements document for the OpenACS 4.0
+<a name="rp-requirements-intro"></a>Introduction</h3></div></div></div><p>The following is a requirements document for the OpenACS 4.0
 request processor. The major enhancements in the 4.0 version
 include a more sophisticated directory mapping system that allows
 package pageroots to be mounted at arbitrary URLs, and tighter
@@ -27,13 +27,14 @@ integration with the database to allow for flexible user controlled
 url structures, and subsites.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="rp-requirements-vision" id="rp-requirements-vision"></a>Vision Statement</h3></div></div></div><p>Most web servers are designed to serve pages from exactly one
+<a name="rp-requirements-vision"></a>Vision
+Statement</h3></div></div></div><p>Most web servers are designed to serve pages from exactly one
 static pageroot. This restriction can become cumbersome when trying
 to build a web toolkit full of reusable and reconfigurable
 components.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="rp-requirements-system-overview" id="rp-requirements-system-overview"></a>System Overview</h3></div></div></div><p>The request processor&#39;s functionality can be split into two
+<a name="rp-requirements-system-overview"></a>System Overview</h3></div></div></div><p>The request processor&#39;s functionality can be split into two
 main pieces.</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem">
 <p>Set up the environment in which a server side script expects to
@@ -54,11 +55,12 @@ steps be reported to developers in an easily decipherable
 manner.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="rp-requirements-links" id="rp-requirements-links"></a>Related Links</h3></div></div></div><p><a class="xref" href="rp-design" title="Request Processor Design">OpenACS 4 Request Processor
+<a name="rp-requirements-links"></a>Related
+Links</h3></div></div></div><p><a class="xref" href="rp-design" title="Request Processor Design">OpenACS 4 Request Processor
 Design</a></p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="rp-requirements-req" id="rp-requirements-req"></a>Requirements</h3></div></div></div><p><span class="strong"><strong>10.0 Multiple
+<a name="rp-requirements-req"></a>Requirements</h3></div></div></div><p><span class="strong"><strong>10.0 Multiple
 Pageroots</strong></span></p><div class="blockquote"><blockquote class="blockquote">
 <p>
 <span class="strong"><strong>10.10</strong></span> Pageroots may
@@ -87,4 +89,4 @@ Scalability</strong></span></p>
 			rightLink="rp-design" rightLabel="Next" rightTitle="Request Processor Design"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

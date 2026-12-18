@@ -9,33 +9,34 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="object-system-requirements" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="permissions-requirements" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="object-system-design" id="object-system-design"></a>Object Model
-Design</h2></div></div></div><div class="authorblurb">
+<a name="object-system-design"></a>Object Model Design</h2></div></div></div><div class="authorblurb">
 <p>By Pete Su, Michael Yoon, Richard Li, Rafael Schloming</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-design-essentials" id="object-system-design-essentials"></a>Essentials</h3></div></div></div><div class="sect3">
+<a name="object-system-design-essentials"></a>Essentials</h3></div></div></div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-data-model" id="objects-design-data-model"></a>Data Model</h4></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="objects-design-data-model"></a>Data
+Model</h4></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p><a class="ulink" href="/doc/sql/display-sql?url=acs-metadata-create.sql&amp;package_key=acs-kernel" target="_top">acs-metadata-create.sql</a></p></li><li class="listitem"><p><a class="ulink" href="/doc/sql/display-sql?url=acs-objects-create.sql&amp;package_key=acs-kernel" target="_top">acs-objects-create.sql</a></p></li><li class="listitem"><p><a class="ulink" href="/doc/sql/display-sql?url=acs-relationships-create.sql&amp;package_key=acs-kernel" target="_top">acs-relationships-create.sql</a></p></li>
 </ul></div>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-tcl-files" id="objects-design-tcl-files"></a>Tcl Files</h4></div></div></div><p><span class="emphasis"><em>Not yet linked.</em></span></p>
+<a name="objects-design-tcl-files"></a>Tcl
+Files</h4></div></div></div><p><span class="emphasis"><em>Not yet linked.</em></span></p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-requirements" id="objects-design-requirements"></a>Requirements</h4></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="objects-design-requirements"></a>Requirements</h4></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p><a class="link" href="object-system-requirements" title="Object Model Requirements">Object Model Requirements</a></p></li><li class="listitem"><p><a class="link" href="groups-requirements" title="Groups Requirements">Groups Requirements</a></p></li><li class="listitem"><p><a class="link" href="permissions-requirements" title="Permissions Requirements">Permissions Requirements</a></p></li>
 </ul></div>
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-design-introduction" id="object-system-design-introduction"></a>Introduction</h3></div></div></div><p>Before OpenACS 4, software developers writing OpenACS
+<a name="object-system-design-introduction"></a>Introduction</h3></div></div></div><p>Before OpenACS 4, software developers writing OpenACS
 applications or modules would develop each data model separately.
 However, many applications built on OpenACS share certain
 characteristics or require certain common services. Examples of
@@ -82,12 +83,13 @@ system</a>
 </p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-design-history" id="object-system-design-history"></a>History</h3></div></div></div><p>The motivation for most of the facilities in the OpenACS 4
+<a name="object-system-design-history"></a>History</h3></div></div></div><p>The motivation for most of the facilities in the OpenACS 4
 Object Model can be understood in the context of the 3.x code base
 and the kinds of programming idioms that evolved there. These are
 listed and discussed below.</p><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-object-ident" id="objects-design-object-ident"></a>Object Identification</h4></div></div></div><p>Object identification is a central mechanism in OpenACS 4. Every
+<a name="objects-design-object-ident"></a>Object
+Identification</h4></div></div></div><p>Object identification is a central mechanism in OpenACS 4. Every
 application object in OpenACS 4 has a unique ID which is mapped to
 a row in a central table called <code class="computeroutput">acs_objects</code>. Developers that wish to use
 OpenACS 4 services need only take a few simple steps to make sure
@@ -143,8 +145,8 @@ becomes more clear if you skip ahead and look at the SQL schema
 code that defines this table.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-obj-context" id="objects-design-obj-context"></a>Object Context and Access
-Control</h4></div></div></div><p>Until the implementation of the general permission system, every
+<a name="objects-design-obj-context"></a>Object
+Context and Access Control</h4></div></div></div><p>Until the implementation of the general permission system, every
 OpenACS application had to manage access control to its data
 separately. Later on, a notion of "scoping" was
 introduced into the core data model.</p><p>"Scope" is a term best explained by example. Consider
@@ -188,7 +190,8 @@ system</a> and another for the <a class="link" href="groups-design" title="Group
 The context system is also used to implement <a class="link" href="subsites-design" title="Subsites Design Document">subsites</a>.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-obj-types" id="objects-design-obj-types"></a>Object Types</h4></div></div></div><p>As mentioned above, many OpenACS modules provide extensible data
+<a name="objects-design-obj-types"></a>Object
+Types</h4></div></div></div><p>As mentioned above, many OpenACS modules provide extensible data
 models, and need to use application specific mechanisms to keep
 track of user defined attributes and to map application data to
 these attributes. In the past, modules either used user/groups or
@@ -238,8 +241,8 @@ about this bookkeeping themselves, and we avoid having applications
 pollute the core data model with their specific information.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-attributes" id="objects-design-attributes"></a>Object Attributes, Skinny
-Tables</h4></div></div></div><p>As we described above, the OpenACS 3.x user/groups system stored
+<a name="objects-design-attributes"></a>Object
+Attributes, Skinny Tables</h4></div></div></div><p>As we described above, the OpenACS 3.x user/groups system stored
 object attributes in two ways. The first was to use columns in the
 helper table. The second consisted of two tables, one describing
 attributes and one storing values, to provide a flexible means for
@@ -280,7 +283,7 @@ Helper tables are more functional and more efficient, skinny tables
 are more flexible but limited.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-relation-types" id="objects-design-relation-types"></a>Relation Types</h4></div></div></div><p>Many OpenACS 3.x modules use <span class="emphasis"><em>mapping
+<a name="objects-design-relation-types"></a>Relation Types</h4></div></div></div><p>Many OpenACS 3.x modules use <span class="emphasis"><em>mapping
 tables</em></span> to model relationships between application
 objects. Again, the 3.x user/groups system provides the canonical
 example of this design style. In that system, there was a single
@@ -324,13 +327,14 @@ model</a>.</p>
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-design-summary" id="object-system-design-summary"></a>Summary and Design
+<a name="object-system-design-summary"></a>Summary and Design
 Considerations</h3></div></div></div><p>The OpenACS 4 Object Model is designed to generalize and unify
 the following mechanisms that are repeatedly implemented in
 OpenACS-based systems to manage generic and application specific
 metadata:</p><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-why-not-objdb" id="objects-design-why-not-objdb"></a>Why not Object Databases?</h4></div></div></div><p>The presence of a framework for subtyping and inheritance always
+<a name="objects-design-why-not-objdb"></a>Why
+not Object Databases?</h4></div></div></div><p>The presence of a framework for subtyping and inheritance always
 brings up the question of why we don&#39;t just use an object
 database. The main reason is that all of the major object database
 vendors ship products that are effectively tied to some set of
@@ -359,7 +363,7 @@ extensively and their scalability to very large databases is not
 proven (though some will disagree with this statement).</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-oracle" id="objects-design-oracle"></a>Oracle</h4></div></div></div><p>The conclusion: the best design is to add a limited notion of
+<a name="objects-design-oracle"></a>Oracle</h4></div></div></div><p>The conclusion: the best design is to add a limited notion of
 subtyping to our existing relational data model. By doing this, we
 retain all the power of the relational data model while gaining the
 object oriented features we need most.</p><p>In the context of OpenACS 4, this means using the object model
@@ -377,7 +381,8 @@ represent and store metadata, not application data.</p>
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-design-datamodel" id="object-system-design-datamodel"></a>Data Model</h3></div></div></div><p>Like most data models, the OpenACS Core data model has two
+<a name="object-system-design-datamodel"></a>Data
+Model</h3></div></div></div><p>Like most data models, the OpenACS Core data model has two
 levels:</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>The <span class="emphasis"><em>knowledge level</em></span> (i.e.
 the metadata model)</p></li><li class="listitem"><p>The <span class="emphasis"><em>operational level</em></span>
@@ -393,7 +398,7 @@ model but they are meant to reflect design information, not
 implementation. Some less relevant columns may be left out, and
 things like constraint names are not included.</p><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-knowledge-level" id="objects-design-knowledge-level"></a>Knowledge-Level Model</h4></div></div></div><p>The knowledge level data model for OpenACS objects centers
+<a name="objects-design-knowledge-level"></a>Knowledge-Level Model</h4></div></div></div><p>The knowledge level data model for OpenACS objects centers
 around three tables that keep track of object types, attributes,
 and relation types. The first table is <code class="computeroutput">acs_object_types</code>, shown here in an
 abbreviated form:</p><pre class="programlisting"><code class="computeroutput">create table acs_object_types (
@@ -476,7 +481,7 @@ a particular group, and not really attached to the user. This is a
 subtle but important distinction, because it allowed the 3.x system
 to store multiple sets of attributes on a given user, one set for
 each group membership relation in which they participated.</p><p>In OpenACS 4, this sort of data can be stored as a relationship
-type, in <a name="object-system-design-relsmodel" id="object-system-design-relsmodel"></a><code class="computeroutput">acs_rel_types</code>. The key parts of this table
+type, in <a name="object-system-design-relsmodel"></a><code class="computeroutput">acs_rel_types</code>. The key parts of this table
 look like this:</p><pre class="programlisting"><code class="computeroutput">create table acs_rel_types (
         rel_type        varchar(1000) not null
                         references acs_object_types(object_type),
@@ -516,7 +521,7 @@ metadata that describes the data stored in the <a class="link" href="object-syst
 model, which is discussed next.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-op-level" id="objects-design-op-level"></a>Operational-level Data Model</h4></div></div></div><p>The operational level data model centers around the <code class="computeroutput">acs_objects</code> table. This table contains a
+<a name="objects-design-op-level"></a>Operational-level Data Model</h4></div></div></div><p>The operational level data model centers around the <code class="computeroutput">acs_objects</code> table. This table contains a
 single row for every instance of the type <code class="computeroutput">acs_object</code>. The table contains the
 object&#39;s unique identifier, a reference to its type, security
 information, and generic auditing information. Here is what the
@@ -551,8 +556,8 @@ so we&#39;ll only show the first:</p><pre class="programlisting"><code class="co
         attr_value      varchar(4000),
         primary key     (object_id, attribute_id)
 );
-</code></pre><p>Finally, the table <code class="computeroutput">acs_rels</code><a name="object-system-design-acs-rels" id="object-system-design-acs-rels"></a>is used to store object pairs
-that are instances of a relation type.</p><pre class="programlisting"><code class="computeroutput">create table acs_rels (
+</code></pre><p>Finally, the table <code class="computeroutput">acs_rels</code><a name="object-system-design-acs-rels"></a>is used to store object
+pairs that are instances of a relation type.</p><pre class="programlisting"><code class="computeroutput">create table acs_rels (
         rel_id          not null
                         references acs_objects (object_id)
                         primary key
@@ -583,7 +588,8 @@ user/group tables <code class="computeroutput">user_group_map</code>, <code clas
 <code class="computeroutput">user_group_member_fields</code>.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-discussion" id="objects-design-discussion"></a>Summary and Discussion</h4></div></div></div><p>The core tables in the OpenACS 4 data model store information
+<a name="objects-design-discussion"></a>Summary
+and Discussion</h4></div></div></div><p>The core tables in the OpenACS 4 data model store information
 about instances of object types and relation types. The
 <code class="computeroutput">acs_object</code> table provides the
 central location that contains a single row for every object in the
@@ -598,11 +604,12 @@ found in the discussion of the API, which comes next.</p>
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-design-api" id="object-system-design-api"></a>API</h3></div></div></div><p>Now we&#39;ll examine each piece of the API in detail. Bear in
+<a name="object-system-design-api"></a>API</h3></div></div></div><p>Now we&#39;ll examine each piece of the API in detail. Bear in
 mind that the Object Model API is defined primarily through PL/SQL
 packages.</p><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-object-types" id="objects-design-object-types"></a>Object Types and Attributes</h4></div></div></div><p>The object system provides an API for creating new object types
+<a name="objects-design-object-types"></a>Object
+Types and Attributes</h4></div></div></div><p>The object system provides an API for creating new object types
 and then attaching attributes to them. The procedures <code class="computeroutput">create_type</code> and <code class="computeroutput">drop_type</code> are used to create and delete
 type definitions.</p><p>The two calls show up in the package <code class="computeroutput">acs_object_type</code>.</p><pre class="programlisting"><code class="computeroutput">  procedure create_type (
     object_type         in acs_object_types.object_type%TYPE,
@@ -711,7 +718,7 @@ services are added. As an aside, the most important service that
 requires you to subtype <code class="computeroutput">acs_object</code> is <a class="link" href="permissions-design" title="Permissions Design">permissions</a>.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-objects" id="objects-design-objects"></a>Objects</h4></div></div></div><p>The next important piece of the API is defined in the
+<a name="objects-design-objects"></a>Objects</h4></div></div></div><p>The next important piece of the API is defined in the
 <code class="computeroutput">acs_object</code> package, and is
 concerned with creating and managing objects. This part of the API
 is designed to take care of the mundane bookkeeping needed to
@@ -819,7 +826,8 @@ three steps are sufficient to make OpenACS 4 services available to
 your application.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-relat-types" id="objects-design-relat-types"></a>Relation Types</h4></div></div></div><p>The relations system defines two packages: <code class="computeroutput">acs_rel_type</code> for creating and managing
+<a name="objects-design-relat-types"></a>Relation
+Types</h4></div></div></div><p>The relations system defines two packages: <code class="computeroutput">acs_rel_type</code> for creating and managing
 relation types, and <code class="computeroutput">acs_rel</code> for
 relating objects.</p><p>These two procedures just insert and remove roles from the
 <code class="computeroutput">acs_rel_roles</code> table. This table
@@ -962,7 +970,8 @@ group:</p><pre class="programlisting"><code class="computeroutput">  procedure m
 </code></pre>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="objects-design-discuss" id="objects-design-discuss"></a>Summary and Discussion</h4></div></div></div><p>The Object Model&#39;s API and data model provides a small set
+<a name="objects-design-discuss"></a>Summary and
+Discussion</h4></div></div></div><p>The Object Model&#39;s API and data model provides a small set
 of simple procedures that allow applications to create object
 types, object instances, and object relations. Most of the data
 model is straightforward; the relation type mechanism is a bit more
@@ -971,16 +980,16 @@ old user/groups system in a more general way.</p>
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-design-future" id="object-system-design-future"></a>Future Improvements/Areas of
-Likely Change</h3></div></div></div><p>Nothing here yet.</p>
+<a name="object-system-design-future"></a>Future
+Improvements/Areas of Likely Change</h3></div></div></div><p>Nothing here yet.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-design-authors" id="object-system-design-authors"></a>Authors</h3></div></div></div><p>Pete Su generated this document from material culled from other
+<a name="object-system-design-authors"></a>Authors</h3></div></div></div><p>Pete Su generated this document from material culled from other
 documents by Michael Yoon, Richard Li and Rafael Schloming. But,
 any remaining lies are his and his alone.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-design-revision-hist" id="object-system-design-revision-hist"></a>Revision History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
+<a name="object-system-design-revision-hist"></a>Revision History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
 <colgroup>
 <col><col><col><col>
 </colgroup><tbody>
@@ -1005,4 +1014,4 @@ Notes</strong></span></td><td><span class="strong"><strong>When?</strong></span>
 			rightLink="permissions-requirements" rightLabel="Next" rightTitle="Permissions Requirements"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

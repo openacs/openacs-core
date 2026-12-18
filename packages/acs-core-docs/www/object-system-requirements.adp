@@ -9,16 +9,17 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="kernel-overview" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="object-system-design" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="object-system-requirements" id="object-system-requirements"></a>Object Model Requirements</h2></div></div></div><div class="authorblurb">
+<a name="object-system-requirements"></a>Object Model Requirements</h2></div></div></div><div class="authorblurb">
 <p>By Pete Su</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-requirements-" id="object-system-requirements-"></a>I. Introduction</h3></div></div></div><p>A major goal in OpenACS 4 is to unify and normalize many of the
+<a name="object-system-requirements-"></a>I.
+Introduction</h3></div></div></div><p>A major goal in OpenACS 4 is to unify and normalize many of the
 core services of the system into a coherent common data model and
 API. In the past, these services were provided to applications in
 an ad-hoc and irregular fashion. Examples of such services
@@ -48,7 +49,7 @@ being represented within the OpenACS, and typically corresponds to
 a single row within the relational database.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-requirements-vision" id="object-system-requirements-vision"></a>Vision Statement</h3></div></div></div><p>The OpenACS 4 Object Model must address five high-level
+<a name="object-system-requirements-vision"></a>Vision Statement</h3></div></div></div><p>The OpenACS 4 Object Model must address five high-level
 requirements that repeatedly exhibit themselves in the context of
 existing services in OpenACS 3.x, as described below.</p><p><span class="strong"><strong>Object Identifiers for General
 Services</strong></span></p><p>Generic services require a single unambiguous way of identifying
@@ -180,7 +181,7 @@ user/groups for the same purpose, but without the extraneous,
 artificial dependencies.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-requirements-system-overview" id="object-system-requirements-system-overview"></a>System
+<a name="object-system-requirements-system-overview"></a>System
 Overview</h3></div></div></div><p>The Object Model package is a combination of data model and a
 procedural API for manipulating application objects within an
 OpenACS instance. The OM allows developers to describe a
@@ -193,17 +194,17 @@ data model. The other parts of the Kernel data model include:</p><div class="ite
 </ul></div><p>Each of these is documented elsewhere at length.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-requirements-use-cases" id="object-system-requirements-use-cases"></a>Use-cases and
+<a name="object-system-requirements-use-cases"></a>Use-cases and
 User-scenarios</h3></div></div></div><p>(Pending as of 8/27/00)</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-requirements-links" id="object-system-requirements-links"></a>Related Links</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="object-system-requirements-links"></a>Related Links</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p><a class="xref" href="object-system-design" title="Object Model Design">OpenACS 4 Object Model Design</a></p></li><li class="listitem"><p><a class="xref" href="objects" title="OpenACS Data Models and the Object System">OpenACS Data Models and
 the Object System</a></p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-requirements-data-model" id="object-system-requirements-data-model"></a>Requirements: Data
+<a name="object-system-requirements-data-model"></a>Requirements: Data
 Model</h3></div></div></div><p>The data model for the object system provides support for the
 following kinds of schema patterns that are used by many existing
 OpenACS modules:</p><div class="variablelist"><dl class="variablelist">
@@ -354,7 +355,7 @@ R," and also be able to attach attributes to these facts.</p></dd>
 </dl></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-requirements-api" id="object-system-requirements-api"></a>Requirements: API</h3></div></div></div><p>The API should let programmers accomplish the following
+<a name="object-system-requirements-api"></a>Requirements: API</h3></div></div></div><p>The API should let programmers accomplish the following
 actions:</p><div class="variablelist"><dl class="variablelist">
 <dt><span class="term"><span class="strong"><strong>60.0 Object
 Type Creation</strong></span></span></dt><dd>
@@ -440,7 +441,7 @@ application level SQL queries?</p>
 </dl></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="object-system-requirements-history" id="object-system-requirements-history"></a>Revision History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
+<a name="object-system-requirements-history"></a>Revision History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
 <colgroup>
 <col><col><col><col>
 </colgroup><tbody>
@@ -482,4 +483,4 @@ Added short vague requirements on relation types.</td><td>09/06/2000</td><td>Pet
 			rightLink="object-system-design" rightLabel="Next" rightTitle="Object Model Design"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

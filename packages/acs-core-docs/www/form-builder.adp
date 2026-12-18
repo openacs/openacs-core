@@ -7,16 +7,16 @@ div.sect2 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 16px;}
 div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
-			leftLink="programming-with-aolserver" leftLabel="Prev"
+			leftLink="diagram-rendering" leftLabel="Prev"
 			title="
-Chapter 11. Development Reference"
+ChapterÂ 11.Â Development Reference"
 			rightLink="eng-standards" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="form-builder" id="form-builder"></a>Using Form Builder: building html forms
+<a name="form-builder"></a>Using Form Builder: building html forms
 dynamically</h2></div></div></div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="ad-form-overview" id="ad-form-overview"></a>Overview</h3></div></div></div><div class="authorblurb">
+<a name="ad-form-overview"></a>Overview</h3></div></div></div><div class="authorblurb">
 <div class="cvstag">($&zwnj;Id: form-builder.xml,v 1.12 2024/09/11
 06:15:47 gustafn Exp $)</div>
 OpenACS docs are written by the named authors, and may be edited by
@@ -26,13 +26,13 @@ is customizable. However, ad_form can be tricky to use. In addition
 to this document, the ad_form <a class="ulink" href="http://openacs.org/api-doc/proc-view?proc=ad_form" target="_top">api documentation</a> is helpful.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="multi-part-elements" id="multi-part-elements"></a>Multi-part Elements</h3></div></div></div><p>Some elements have more than one choice, or can submit more than
+<a name="multi-part-elements"></a>Multi-part
+Elements</h3></div></div></div><p>Some elements have more than one choice, or can submit more than
 one value.</p><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="id1381" id="id1381"></a>SELECT
-elements</h4></div></div></div><div class="orderedlist"><ol class="orderedlist" type="1"><li class="listitem">
+<a name="id1383"></a>SELECT elements</h4></div></div></div><div class="orderedlist"><ol class="orderedlist" type="1"><li class="listitem">
 <p>
-<strong>Creating the form element. </strong>Populate
+<strong>Creating the form element.Â </strong>Populate
 a list of lists with values for the option list.</p><pre class="programlisting">
 set foo_options [db_list_of_lists foo_option_list "
     select foo,
@@ -57,8 +57,8 @@ elements"</a>.</p>
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="refreshing" id="refreshing"></a>Using
-refreshes to pull additional information from the database</h3></div></div></div><p>A situation you may run into often is where you want to pull in
+<a name="refreshing"></a>Using refreshes to pull
+additional information from the database</h3></div></div></div><p>A situation you may run into often is where you want to pull in
 form items from a sub-category when the first category is selected.
 Ad_form makes this fairly easy to do. In the definition of your
 form element, include an HTML section</p><pre class="programlisting">
@@ -87,7 +87,7 @@ get the values from the database, and set the values as so:</p><pre class="progr
 </pre>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="form-troubleshooting" id="form-troubleshooting"></a>Troubleshooting</h3></div></div></div><p>A good way to troubleshoot when you&#39;re using ad_form is to
+<a name="form-troubleshooting"></a>Troubleshooting</h3></div></div></div><p>A good way to troubleshoot when you&#39;re using ad_form is to
 add the following code at the top of the .tcl page (thanks Jerry
 Asher):</p><pre class="programlisting">
 ns_log notice it&#39;s my page!
@@ -102,24 +102,23 @@ if {$mypage eq ""} {
 </pre>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="form-widgets" id="form-widgets"></a>Tips
-for form widgets</h3></div></div></div><p>Here are some tips for dealing with some of the form
+<a name="form-widgets"></a>Tips for form
+widgets</h3></div></div></div><p>Here are some tips for dealing with some of the form
 widgets:</p><p><a class="ulink" href="http://openacs.org/forums/message-view?message_id=106331" target="_top">Current widget</a></p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="errors" id="errors"></a>Common
-Errors</h3></div></div></div><p>Here are some common errors and what to do when you encounter
+<a name="errors"></a>Common Errors</h3></div></div></div><p>Here are some common errors and what to do when you encounter
 them:</p><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="id1382" id="id1382"></a>Error when
-selecting values</h4></div></div></div><p>This generally happens when there is an error in your query.</p>
+<a name="id1384"></a>Error when selecting
+values</h4></div></div></div><p>This generally happens when there is an error in your query.</p>
 </div>
 </div>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
-			leftLink="programming-with-aolserver" leftLabel="Prev" leftTitle="Programming with AOLserver"
+			leftLink="diagram-rendering" leftLabel="Prev" leftTitle="Rendering DOT and D2 diagrams"
 			rightLink="eng-standards" rightLabel="Next" rightTitle="
-Chapter 12. Engineering Standards"
+ChapterÂ 12.Â Engineering Standards"
 			homeLink="index" homeLabel="Home" 
 			upLink="dev-guide" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

@@ -9,15 +9,14 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="upgrade-5-0-dot" leftLabel="Prev"
 			title="
-Chapter 5. Upgrading"
+ChapterÂ 5.Â Upgrading"
 			rightLink="upgrade-supporting" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="upgrade-openacs-files" id="upgrade-openacs-files"></a>Upgrading
-the OpenACS files</h2></div></div></div><div class="sect2">
+<a name="upgrade-openacs-files"></a>Upgrading the OpenACS files</h2></div></div></div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="id1353" id="id1353"></a>Choosing a
-Method to Upgrade your Files</h3></div></div></div><p>OpenACS is distributed in many different ways:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="id1353"></a>Choosing a Method to Upgrade
+your Files</h3></div></div></div><p>OpenACS is distributed in many different ways:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>as a collection of files</p></li><li class="listitem"><p>as one big tarball</p></li><li class="listitem"><p>via CVS</p></li><li class="listitem"><p>via automatic download from within the APM (package manager)</p></li>
 </ul></div><p>Upgrades work by first changing the filesystem (via any of the
 previous methods), and then using the APM to scan the filesystem,
@@ -31,12 +30,12 @@ installation&rdquo;</a>
 </p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="id1354" id="id1354"></a>Methods of
-upgrading OpenACS files</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="id1354"></a>Methods of upgrading OpenACS
+files</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem">
 <p>
 <strong>Upgrading files for a site which is not in a CVS
-repository. </strong>Unpack the tarball into a new
+repository.Â </strong>Unpack the tarball into a new
 directory and copy its contents on top of your working directory.
 Or just 'install software', select remote repository, and
 upgrade your files from there.</p><pre class="screen">
@@ -61,13 +60,13 @@ how to upgrade your local CVS repository with the latest OpenACS
 version, without overriding your own local customizations.</p><p>This diagram explains the basic idea. However, the labels are
 incorrect. Step 1(a) has been removed, and Step 1(b) should be
 labelled Step 1.</p><div class="figure">
-<a name="id1397" id="id1397"></a><p class="title"><strong>Figure 5.2. Upgrading a local CVS
+<a name="id1399"></a><p class="title"><strong>FigureÂ 5.2.Â Upgrading a local CVS
 repository</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/upgrade-cvs.png" align="middle" alt="Upgrading a local CVS repository"></div></div>
 </div><br class="figure-break"><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;">
 <li class="listitem">
 <p>
 <strong>Step 0: Set up a working CVS
-checkout. </strong>To get your OpenACS code into your
+checkout.Â </strong>To get your OpenACS code into your
 local CVS repository, you will set up a working CVS checkout of
 OpenACS. When you want to update your site, you&#39;ll update the
 working CVS checkout, import those changes into your local CVS
@@ -103,10 +102,10 @@ tree. You might want to start over, remove your working CVS
 checkout, and try again.</p>
 </li><li class="listitem">
 <p><strong>Step 1: Import new OpenACS
-code. </strong></p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: square;">
+code.Â </strong></p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: square;">
 <li class="listitem">
 <p>
-<strong>Update CVS. </strong>Update your local CVS
+<strong>Update CVS.Â </strong>Update your local CVS
 working checkout (unless you just set it up).</p><pre class="screen">
 [root root]# <strong class="userinput"><code>su - <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
 </code></strong>
@@ -117,7 +116,7 @@ working checkout (unless you just set it up).</p><pre class="screen">
 </li><li class="listitem">
 <p>
 <strong>Update a single package via cvs working
-checkout. </strong>You can add or upgrade a single
+checkout.Â </strong>You can add or upgrade a single
 package at a time, if you already have a cvs working directory.</p><pre class="screen">
 [root root]# <strong class="userinput"><code>su - <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
 </code></strong>
@@ -131,7 +130,7 @@ package.</p>
 </ul></div>
 </li><li class="listitem">
 <p>
-<strong>Step 2: Merge New OpenACS code. </strong>Now
+<strong>Step 2: Merge New OpenACS code.Â </strong>Now
 that you have a local copy of the new OpenACS code, you need to
 import it into your local CVS repository and resolve any conflicts
 that occur.</p><p>Import the new files into your cvs repository; where they match
@@ -178,7 +177,7 @@ local tree.</p><pre class="screen">
 </li><li class="listitem">
 <p>
 <strong>Step 3: Upgrade your local staging
-site. </strong>Update your working tree with the new
+site.Â </strong>Update your working tree with the new
 files. The CVS flags ensure that new directories are created and
 pruned directories destroyed.</p><pre class="screen">
 [$OPENACS_SERVICE_NAME <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>-upgrade]$ <strong class="userinput"><code>cd /var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
@@ -201,8 +200,8 @@ the OpenACS CVS repository (cvs.openacs.org)</strong></span></p><div class="orde
 </pre></li></ol></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="id1355" id="id1355"></a>Upgrading a
-Production Site Safely</h3></div></div></div><p>If you are upgrading a production OpenACS site which is on a
+<a name="id1355"></a>Upgrading a Production Site
+Safely</h3></div></div></div><p>If you are upgrading a production OpenACS site which is on a
 private CVS tree, this process lets you do the upgrade without
 risking extended downtime or an unusable site:</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>Declare a freeze on new cvs updates - ie, you cannot run cvs
@@ -236,4 +235,4 @@ installation"
 			rightLink="upgrade-supporting" rightLabel="Next" rightTitle="Upgrading Platform components"
 			homeLink="index" homeLabel="Home" 
 			upLink="upgrade" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

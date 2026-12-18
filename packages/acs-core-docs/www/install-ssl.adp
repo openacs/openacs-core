@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="maintenance-deploy" leftLabel="Prev"
 			title="
-Chapter 6. Production Environments"
+ChapterÂ 6.Â Production Environments"
 			rightLink="analog-setup" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="install-ssl" id="install-ssl"></a>Installing SSL Support for an OpenACS
+<a name="install-ssl"></a>Installing SSL Support for an OpenACS
 service</h2></div></div></div><p>Debian Users: <code class="computeroutput">apt-get install
 openssl</code> before proceeding.</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>Make sure nsopenssl.so is <a class="link" href="install-nsopenssl" title="Install nsopenssl">installed</a>
@@ -23,8 +23,8 @@ for AOLserver.</p></li><li class="listitem">
 </pre>
 </li><li class="listitem">
 <p>
-<a name="ssl-certificates" id="ssl-certificates"></a>Prepare a
-certificate directory for the service.</p><pre class="screen">
+<a name="ssl-certificates"></a>Prepare a certificate directory
+for the service.</p><pre class="screen">
 [$OPENACS_SERVICE_NAME etc]$ <strong class="userinput"><code>mkdir /var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/etc/certs</code></strong>
 [$OPENACS_SERVICE_NAME etc]$ <strong class="userinput"><code>chmod 700 /var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/etc/certs</code></strong>
 [$OPENACS_SERVICE_NAME etc]$ 
@@ -97,4 +97,4 @@ Networks"
 			rightLink="analog-setup" rightLabel="Next" rightTitle="Set up Log Analysis Reports"
 			homeLink="index" homeLabel="Home" 
 			upLink="maintenance-web" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

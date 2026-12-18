@@ -9,12 +9,12 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-full-text-search-tsearch2" leftLabel="Prev"
 			title="
-Appendix B. Install additional supporting
+AppendixÂ B.Â Install additional supporting
 software"
 			rightLink="install-tclwebtest" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="install-nsopenssl" id="install-nsopenssl"></a>Install nsopenssl</h2></div></div></div><div class="authorblurb">
+<a name="install-nsopenssl"></a>Install nsopenssl</h2></div></div></div><div class="authorblurb">
 <p>By <a class="ulink" href="mailto:joel\@aufrecht.org" target="_top">Joel Aufrecht</a> and <a class="ulink" href="mailto:openacs\@sussdorff.de" target="_top">Malte Sussdorff</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
@@ -26,7 +26,7 @@ should be different for each server service, you won&#39;t need
 <a class="link" href="install-ssl">those
 instructions</a> until later.</p><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-nsopenssl-aolserver3" id="install-nsopenssl-aolserver3"></a>Install on AOLserver3</h3></div></div></div><p>You will need the <a class="link" href="aolserver">unpacked Aolserver
+<a name="install-nsopenssl-aolserver3"></a>Install on AOLserver3</h3></div></div></div><p>You will need the <a class="link" href="aolserver">unpacked Aolserver
 tarball</a> in <code class="computeroutput">/usr/local/src/aolserver</code> and the <a class="link" href="individual-programs">nsopenssl
 tarball</a> in <code class="computeroutput">/tmp</code>.</p><p>Red Hat 9 note: see <a class="ulink" href="http://openacs.org/forums/message-view?message_id=92882" target="_top">this thread</a> for details on compiling nsopenssl.)</p><pre class="screen">
 [root bin]#<strong class="userinput"><code> cd /usr/local/src/aolserver</code></strong>
@@ -56,7 +56,7 @@ cp nsopenssl.so /usr/local/aolserver/bin
 cp https.tcl /usr/local/aolserver/modules/tcl/</span></span></pre>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-nsopenssl-aolserver4" id="install-nsopenssl-aolserver4"></a>Install on AOLserver4</h3></div></div></div><p>You will need the AOLserver4 source in <code class="computeroutput">/usr/local/src/aolserver/aolserver</code> and
+<a name="install-nsopenssl-aolserver4"></a>Install on AOLserver4</h3></div></div></div><p>You will need the AOLserver4 source in <code class="computeroutput">/usr/local/src/aolserver/aolserver</code> and
 OpenSSL installed in <code class="computeroutput">/usr/local/ssl</code> (or at least symlinked
 there). The use of <code class="computeroutput">INST=/point/to/aolserver</code> is being replaced
 with <code class="computeroutput">AOLSERVER=/point/to/aolserver</code>. We are
@@ -111,4 +111,4 @@ Tsearch2"
 			rightLink="install-tclwebtest" rightLabel="Next" rightTitle="Install tclwebtest."
 			homeLink="index" homeLabel="Home" 
 			upLink="install-more-software" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

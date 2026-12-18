@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial-advanced" leftLabel="Prev"
 			title="
-Chapter 10. Advanced Topics"
+ChapterÂ 10.Â Advanced Topics"
 			rightLink="tutorial-cvs" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="tutorial-specs" id="tutorial-specs"></a>Write the Requirements and Design Specs</h2></div></div></div><p>Before you get started you should make yourself familiar with
+<a name="tutorial-specs"></a>Write the Requirements and Design Specs</h2></div></div></div><p>Before you get started you should make yourself familiar with
 the tags that are used to write your documentation. For tips on
 editing SGML files in emacs, see <a class="xref" href="docbook-primer" title="OpenACS Documentation Guide">the
 section called &ldquo;OpenACS Documentation
@@ -69,8 +69,8 @@ changes by browsing to <code class="computeroutput">http://<span class="replacea
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="tutorial-advanced" leftLabel="Prev" leftTitle="
-Chapter 10. Advanced Topics"
+ChapterÂ 10.Â Advanced Topics"
 			rightLink="tutorial-cvs" rightLabel="Next" rightTitle="Add the new package to CVS"
 			homeLink="index" homeLabel="Home" 
 			upLink="tutorial-advanced" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

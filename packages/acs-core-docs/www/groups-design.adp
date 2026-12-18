@@ -9,16 +9,16 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="groups-requirements" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="subsites-requirements" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="groups-design" id="groups-design"></a>Groups Design</h2></div></div></div><div class="authorblurb">
+<a name="groups-design"></a>Groups Design</h2></div></div></div><div class="authorblurb">
 <p>By <a class="ulink" href="http://planitia.org" target="_top">Rafael H. Schloming</a> and Mark Thomas</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-design-essentials" id="groups-design-essentials"></a>Essentials</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="groups-design-essentials"></a>Essentials</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>User directory</p></li><li class="listitem"><p>Sitewide administrator directory</p></li><li class="listitem"><p>Subsite administrator directory</p></li><li class="listitem"><p>Tcl script directory</p></li><li class="listitem"><p><a class="xref" href="groups-requirements" title="Groups Requirements">OpenACS 4 Groups Requirements</a></p></li><li class="listitem"><p>Data model</p></li><li class="listitem">
 <p>PL/SQL file</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;">
 <li class="listitem"><p><a class="ulink" href="/doc/sql/display-sql?url=community-core-create.sql&amp;package_key=acs-kernel" target="_top">community-core-create.sql</a></p></li><li class="listitem"><p><a class="ulink" href="/doc/sql/display-sql?url=groups-create.sql&amp;package_key=acs-kernel" target="_top">groups-create.sql</a></p></li>
@@ -27,7 +27,7 @@ OpenACS documentation staff.</div><div class="sect2">
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-design-intro" id="groups-design-intro"></a>Introduction</h3></div></div></div><p>Almost all database-backed websites have users, and need to
+<a name="groups-design-intro"></a>Introduction</h3></div></div></div><p>Almost all database-backed websites have users, and need to
 model the grouping of users. The OpenACS 4 Parties and Groups
 system is intended to provide the flexibility needed to model
 complex real-world organizational structures, particularly to
@@ -36,7 +36,7 @@ installation can support what appears to the user as distinct web
 services for different user communities.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-design-hist-considerations" id="groups-design-hist-considerations"></a>Historical
+<a name="groups-design-hist-considerations"></a>Historical
 Considerations</h3></div></div></div><p>The primary limitation of the OpenACS 3.x user group system is
 that it restricts the application developer to representing a
 "flat group" that contains only users: The <code class="computeroutput">user_groups</code> table may contain the
@@ -60,10 +60,10 @@ procedures to check both the <code class="computeroutput">user_id</code> and <co
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-design-competitors" id="groups-design-competitors"></a>Competitive Analysis</h3></div></div></div><p>...</p>
+<a name="groups-design-competitors"></a>Competitive Analysis</h3></div></div></div><p>...</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-design-design-tradeoffs" id="groups-design-design-tradeoffs"></a>Design Tradeoffs</h3></div></div></div><p>The core of the Group Systems data model is quite simple, but it
+<a name="groups-design-design-tradeoffs"></a>Design Tradeoffs</h3></div></div></div><p>The core of the Group Systems data model is quite simple, but it
 was designed in the hopes of modeling "real world"
 organizations which can be complex graph structures. The Groups
 System only considers groups that can be modeled using directed
@@ -81,7 +81,8 @@ access time. The limited flexibility (no updates on membership)
 trades against the complexity of the code.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-design-data-model" id="groups-design-data-model"></a>Data Model Discussion</h3></div></div></div><p>The Group System data model consists of the following
+<a name="groups-design-data-model"></a>Data Model
+Discussion</h3></div></div></div><p>The Group System data model consists of the following
 tables:</p><div class="variablelist"><dl class="variablelist">
 <dt><span class="term"><code class="computeroutput">parties</code></span></dt><dd><p>The set of all defined parties: any <span class="emphasis"><em>person</em></span>, <span class="emphasis"><em>user</em></span>, or <span class="emphasis"><em>group</em></span> must have a corresponding row in
 this table.</p></dd><dt><span class="term"><code class="computeroutput">persons</code></span></dt><dd><p>The set of all defined persons. To allow easy sorting of
@@ -156,9 +157,10 @@ appropriate<code class="computeroutput">rel_id</code> from the
 </dl></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-design-api" id="groups-design-api"></a>API</h3></div></div></div><p>The API consists of tables and views and PL/SQL functions.</p><div class="sect3">
+<a name="groups-design-api"></a>API</h3></div></div></div><p>The API consists of tables and views and PL/SQL functions.</p><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="groups-design-tables-views" id="groups-design-tables-views"></a>Tables and Views</h4></div></div></div><p>The <code class="computeroutput">group_types</code> table is
+<a name="groups-design-tables-views"></a>Tables
+and Views</h4></div></div></div><p>The <code class="computeroutput">group_types</code> table is
 used to create new types of groups.</p><p>The <code class="computeroutput">group_member_map</code>,
 <code class="computeroutput">group_approved_member_map</code>,
 <code class="computeroutput">group_distinct_member_map</code>,
@@ -168,7 +170,8 @@ used to create new types of groups.</p><p>The <code class="computeroutput">group
 are used to query group membership and composition.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="groups-design-pl-sql-api" id="groups-design-pl-sql-api"></a>PL/SQL API</h4></div></div></div><p><span class="strong"><strong>Person</strong></span></p><p>
+<a name="groups-design-pl-sql-api"></a>PL/SQL
+API</h4></div></div></div><p><span class="strong"><strong>Person</strong></span></p><p>
 <code class="computeroutput">person.new</code> creates a new
 person and returns the <code class="computeroutput">person_id</code>. The function must be given the
 full name of the person in two pieces: <code class="computeroutput">first_names</code> and <code class="computeroutput">last_name</code>. All other fields are optional
@@ -365,27 +368,30 @@ procedure membership_rel.delete (
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-design-ui" id="groups-design-ui"></a>User Interface</h3></div></div></div><p>Describe the admin pages.</p>
+<a name="groups-design-ui"></a>User
+Interface</h3></div></div></div><p>Describe the admin pages.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-design-config" id="groups-design-config"></a>Configuration/Parameters</h3></div></div></div><p>...</p>
+<a name="groups-design-config"></a>Configuration/Parameters</h3></div></div></div><p>...</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-design-acc-tests" id="groups-design-acc-tests"></a>Acceptance Tests</h3></div></div></div><p>...</p>
+<a name="groups-design-acc-tests"></a>Acceptance
+Tests</h3></div></div></div><p>...</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-design-future" id="groups-design-future"></a>Future Improvements/Areas of Likely
-Change</h3></div></div></div><p>...</p>
+<a name="groups-design-future"></a>Future
+Improvements/Areas of Likely Change</h3></div></div></div><p>...</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-design-authors" id="groups-design-authors"></a>Authors</h3></div></div></div><div class="variablelist"><dl class="variablelist">
+<a name="groups-design-authors"></a>Authors</h3></div></div></div><div class="variablelist"><dl class="variablelist">
 <dt><span class="term">System creator</span></dt><dd><p><a class="ulink" href="mailto:rhs\@mit.edu" target="_top">Rafael
 H. Schloming</a></p></dd><dt><span class="term">System owner</span></dt><dd><p><a class="ulink" href="mailto:rhs\@mit.edu" target="_top">Rafael
 H. Schloming</a></p></dd><dt><span class="term">Documentation author</span></dt><dd><p>Mark Thomas</p></dd>
 </dl></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-design-rev-history" id="groups-design-rev-history"></a>Revision History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
+<a name="groups-design-rev-history"></a>Revision
+History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
 <colgroup>
 <col><col><col><col>
 </colgroup><thead><tr>
@@ -411,4 +417,4 @@ membership/compostion</td><td>09/08/2000</td><td>Mark Thomas</td>
 			rightLink="subsites-requirements" rightLabel="Next" rightTitle="Subsites Requirements"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

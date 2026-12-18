@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="i18n-convert" leftLabel="Prev"
 			title="
-Chapter 14. Internationalization"
+ChapterÂ 14.Â Internationalization"
 			rightLink="i18n-translators" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="i18n-design" id="i18n-design"></a>Design Notes</h2></div></div></div><p>User locale is a property of ad_conn, <code class="computeroutput">ad_conn locale</code>. The request processor sets
+<a name="i18n-design"></a>Design Notes</h2></div></div></div><p>User locale is a property of ad_conn, <code class="computeroutput">ad_conn locale</code>. The request processor sets
 this by calling <code class="computeroutput">lang::conn::locale</code>, which looks for the
 following in order of precedence:</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>Use user preference for this package (stored in
@@ -32,4 +32,4 @@ then that locale is offered instead.</p>
 			rightLink="i18n-translators" rightLabel="Next" rightTitle="Translator&#39;s Guide"
 			homeLink="index" homeLabel="Home" 
 			upLink="i18n" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

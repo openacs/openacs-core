@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-next-backups" leftLabel="Prev"
 			title="
-Chapter 8. Backup and Recovery"
+ChapterÂ 8.Â Backup and Recovery"
 			rightLink="automated-backup" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="snapshot-backup" id="snapshot-backup"></a>Manual backup and recovery</h2></div></div></div><p>This section describes how to make a one-time backup and restore
+<a name="snapshot-backup"></a>Manual backup and recovery</h2></div></div></div><p>This section describes how to make a one-time backup and restore
 of the files and database. This is useful for rolling back to
 known-good versions of a service, such as at initial installation
 and just before an upgrade. First, you back up the database to a
@@ -21,11 +21,10 @@ file within the file tree. Then, you back up the file tree. All of
 the information needed to rebuild the site, including the AOLserver
 config files, is then in tree for regular filesystem backup.</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem">
-<p><strong>Back up the database to a
-file. </strong></p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<p><strong>Back up the database to a file.Â </strong></p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem">
 <p>
-<a name="oracle-snapshot-backup" id="oracle-snapshot-backup"></a><strong>Oracle. </strong>
+<a name="oracle-snapshot-backup"></a><strong>Oracle.Â </strong>
 </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;">
 <li class="listitem"><p>Download the backup script. Save the file <a class="ulink" href="files/export-oracle.txt" target="_top">export-oracle.txt</a> as
 <code class="filename">/var/tmp/export-oracle.txt</code>
@@ -92,7 +91,7 @@ Export terminated successfully without warnings.
 </ul></div>
 </li><li class="listitem">
 <p>
-<a name="postgres-snapshot-backup" id="postgres-snapshot-backup"></a><strong>PostgreSQL. </strong>Create
+<a name="postgres-snapshot-backup"></a><strong>PostgreSQL.Â </strong>Create
 a backup file and verify that it was created and has a reasonable
 size (several megabytes).</p><pre class="screen">
 [root root]# <strong class="userinput"><code>su - $OPENACS_SERVICE_NAME</code></strong>
@@ -110,8 +109,8 @@ exit</span></span>
 </li>
 </ul></div>
 </li><li class="listitem">
-<a name="backup-file-system" id="backup-file-system"></a><p>
-<strong>Back up the filesystem. </strong>Back up all
+<a name="backup-file-system"></a><p>
+<strong>Back up the filesystem.Â </strong>Back up all
 of the files in the service, including the database backup file but
 excluding the auto-generated <code class="filename">supervise</code> directory, which is unnecessary and has
 complicated permissions.</p><p>In the tar command,</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
@@ -141,7 +140,7 @@ tar: Removing leading `/' from member names
 </li><li class="listitem">
 <p>
 <strong>Suffer a catastrophic failure on your production
-system. </strong>(We&#39;ll simulate this step)</p><pre class="screen">
+system.Â </strong>(We&#39;ll simulate this step)</p><pre class="screen">
 [root root]# <strong class="userinput"><code>svc -d /service/$OPENACS_SERVICE_NAME</code></strong>
 [root root]# <strong class="userinput"><code>mv /var/lib/aolserver/$OPENACS_SERVICE_NAME/ /var/lib/aolserver/$OPENACS_SERVICE_NAME.lost</code></strong>
 [root root]#<strong class="userinput"><code> rm /service/$OPENACS_SERVICE_NAME</code></strong>
@@ -162,7 +161,7 @@ logout
 </pre>
 </li><li class="listitem">
 <p>
-<a name="recovery" id="recovery"></a><strong>Recovery. </strong>
+<a name="recovery"></a><strong>Recovery.Â </strong>
 </p><div class="orderedlist"><ol class="orderedlist" type="a">
 <li class="listitem"><p>Restore the operating system and required software. You can do
 this with standard backup processes or by keeping copies of the
@@ -182,7 +181,7 @@ and repeating the install guide. Recreate the service user
 </li><li class="listitem">
 <p>Restore the database</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem">
-<p><strong>Oracle. </strong></p><div class="orderedlist"><ol class="orderedlist" type="i">
+<p><strong>Oracle.Â </strong></p><div class="orderedlist"><ol class="orderedlist" type="i">
 <li class="listitem"><p>Set up a clean Oracle database user and tablespace with the same
 names as the ones exported from (<a class="link" href="openacs" title="Prepare Oracle for OpenACS">more information</a>).</p></li><li class="listitem">
 <p>Invoke the import command</p><pre class="screen"><span class="action"><span class="action">imp <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span> FILE=/var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/database-backup/nighty_backup.dmp FULL=Y</span></span></pre>
@@ -190,8 +189,8 @@ names as the ones exported from (<a class="link" href="openacs" title="Prepare O
 </ol></div>
 </li><li class="listitem">
 <p>
-<a name="restore-postgres" id="restore-postgres"></a><strong>Postgres. </strong>If
-the database user does not already exist, create it.</p><pre class="screen">
+<a name="restore-postgres"></a><strong>Postgres.Â </strong>If the
+database user does not already exist, create it.</p><pre class="screen">
 [root root]# <strong class="userinput"><code>su - postgres</code></strong>
 [postgres ~]$ <strong class="userinput"><code>createuser <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
 </code></strong>
@@ -239,4 +238,4 @@ logout
 			rightLink="automated-backup" rightLabel="Next" rightTitle="Automated Backup"
 			homeLink="index" homeLabel="Home" 
 			upLink="backup-recovery" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

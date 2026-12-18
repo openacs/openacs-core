@@ -9,20 +9,21 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="doc-standards" leftLabel="Prev"
 			title="
-Chapter 13. Documentation Standards"
+ChapterÂ 13.Â Documentation Standards"
 			rightLink="psgml-mode" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="docbook-primer" id="docbook-primer"></a>OpenACS Documentation Guide</h2></div></div></div><p>By Claus Rasmussen, with additions by Roberto Mello, Vinod
+<a name="docbook-primer"></a>OpenACS Documentation Guide</h2></div></div></div><p>By Claus Rasmussen, with additions by Roberto Mello, Vinod
 Kurup, and the OpenACS community</p><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="dbprimer-overview" id="dbprimer-overview"></a>Overview of OpenACS Documentation</h3></div></div></div><p>
-<span class="productname">OpenACS</span>â„¢ is
-a powerful system with incredible possibilities and applications,
-but this power comes with some complexity and a steep learning
-curve that is only attenuated by good documentation. Our goal is to
-write superb documentation, so that users, developers and
-administrators of OpenACS installations can enjoy the system.</p><p>The history of OpenACS documentation: ..began by building on a
+<a name="dbprimer-overview"></a>Overview of
+OpenACS Documentation</h3></div></div></div><p>
+<span class="productname">OpenACS</span>â„¢ is a
+powerful system with incredible possibilities and applications, but
+this power comes with some complexity and a steep learning curve
+that is only attenuated by good documentation. Our goal is to write
+superb documentation, so that users, developers and administrators
+of OpenACS installations can enjoy the system.</p><p>The history of OpenACS documentation: ..began by building on a
 good documentation base from ArsDigita&#39;s ACS in the late
 1990's. Some sections of the documentation, however, lacked
 details and examples; others simply did not exist. The OpenACS
@@ -49,7 +50,8 @@ using principles of continual improvement to re-engineer
 documentation production.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="docs-managing" id="docs-managing"></a>Managing OpenACS Documentation</h3></div></div></div><p>Documentation production shares many of the challenges of
+<a name="docs-managing"></a>Managing OpenACS
+Documentation</h3></div></div></div><p>Documentation production shares many of the challenges of
 software development, such as managing contributions, revisions and
 the (editorial) release cycle. This is yet another experiment in
 improving documentation --this time by using principles of
@@ -90,8 +92,8 @@ help spur greater direct participation by the OpenACS
 community.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="docs-requirements" id="docs-requirements"></a>OpenACS General Documentation
-Requirements</h3></div></div></div><p>By the OpenACS community. This section is a collection of
+<a name="docs-requirements"></a>OpenACS General
+Documentation Requirements</h3></div></div></div><p>By the OpenACS community. This section is a collection of
 documentation requirements that have been expressed in the OpenACS
 forums to 4th July 2003.</p><p>OpenACS documentation should meet the following requirements. No
 significance has been given to the order presented, topic breadth
@@ -171,8 +173,8 @@ the documents.</p><pre class="programlisting">
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="docs-end-user-reqs" id="docs-end-user-reqs"></a>OpenACS Documentation Requirements for
-End-users</h3></div></div></div><p>By the OpenACS community. This section is a collection of
+<a name="docs-end-user-reqs"></a>OpenACS
+Documentation Requirements for End-users</h3></div></div></div><p>By the OpenACS community. This section is a collection of
 documentation requirements that have been expressed in the OpenACS
 forums to 4th July 2003.</p><p>OpenACS end-user documentation should meet the following
 requirements. No significance has been given to the order
@@ -268,8 +270,8 @@ itself through two basic development document templates: a
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="docs-admin-reqs" id="docs-admin-reqs"></a>OpenACS Documentation Requirements for Site
-and Administrators</h3></div></div></div><p>By the OpenACS community. This section is a collection of
+<a name="docs-admin-reqs"></a>OpenACS
+Documentation Requirements for Site and Administrators</h3></div></div></div><p>By the OpenACS community. This section is a collection of
 documentation requirements that have been expressed in the OpenACS
 forums to 4th July 2003.</p><p>OpenACS administrators' documentation should meet the
 following requirements. No significance has been given to the order
@@ -311,8 +313,8 @@ variables, file locations</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="docs-install-reqs" id="docs-install-reqs"></a>OpenACS Installation Documentation
-Requirements</h3></div></div></div><p>By the OpenACS community. This section is a collection of
+<a name="docs-install-reqs"></a>OpenACS
+Installation Documentation Requirements</h3></div></div></div><p>By the OpenACS community. This section is a collection of
 documentation requirements that have been expressed in the OpenACS
 forums to 4th July 2003.</p><p>OpenACS installation documentation should meet the following
 requirements. No significance has been given to the order
@@ -335,7 +337,7 @@ OpenACS install and configure, post-install work</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="docs-developer-tutorial-reqs" id="docs-developer-tutorial-reqs"></a>OpenACS Developer Tutorial
+<a name="docs-developer-tutorial-reqs"></a>OpenACS Developer Tutorial
 Documentation Requirements</h3></div></div></div><p>By the OpenACS community. This section is a collection of
 documentation requirements that have been expressed in the OpenACS
 forums to 4th July 2003.</p><p>OpenACS developer tutorial documentation should meet the
@@ -362,8 +364,8 @@ versions instead of describing them in current docs</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="docs-developer-reqs" id="docs-developer-reqs"></a>OpenACS Developer Documentation
-Requirements</h3></div></div></div><p>By the OpenACS community. This section is a collection of
+<a name="docs-developer-reqs"></a>OpenACS
+Developer Documentation Requirements</h3></div></div></div><p>By the OpenACS community. This section is a collection of
 documentation requirements that have been expressed in the OpenACS
 forums to 4th July 2003.</p><p>OpenACS developer documentation should meet the following
 requirements. No significance has been given to the order
@@ -393,7 +395,8 @@ criteria</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="doc-strategy" id="doc-strategy"></a>OpenACS Documentation Strategy</h3></div></div></div><p>OpenACS documentation development is subject to the constraints
+<a name="doc-strategy"></a>OpenACS Documentation
+Strategy</h3></div></div></div><p>OpenACS documentation development is subject to the constraints
 of the software project development and release methods and cycles
 (<a class="xref" href="cvs-guidelines" title="Using CVS with OpenACS">the section called
 &ldquo;Using CVS with OpenACS&rdquo;</a>).
@@ -406,16 +409,16 @@ review) to distribute the workload and increase the overall value
 of output for the OpenACS project.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="dbprimer-why" id="dbprimer-why"></a>OpenACS Documentation Strategy: Why
-DocBook?</h3></div></div></div><p>OpenACS documentation is taking a dual approach to publishing.
+<a name="dbprimer-why"></a>OpenACS Documentation
+Strategy: Why DocBook?</h3></div></div></div><p>OpenACS documentation is taking a dual approach to publishing.
 Documentation that is subject to rapid change and participation by
 the OpenACS community is managed through the <a class="ulink" href="http://openacs.org/xowiki/pages/en/Documentation_Project" target="_top">OpenACS xowiki Documentation Project</a> Formal documents
 that tend to remain static and require more expressive publishing
 tools will be marked up to conform to the <a class="ulink" href="http://docbook.org/xml/index.html" target="_top">DocBook XML
 DTD</a>. The remaining discussion is about publishing using
 Docbook.</p><p>
-<a class="indexterm" name="id12864" id="id12864"></a> is a
-publishing standard based on XML with similar goals to the OpenACS
+<a class="indexterm" name="id12783"></a> is a publishing
+standard based on XML with similar goals to the OpenACS
 Documentation project. Some specific reasons why we are using
 DocBook:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>It is open-source.</p></li><li class="listitem"><p>The DocBook community <a class="ulink" href="http://docbook.org/help" target="_top">mailing lists</a>
@@ -455,7 +458,7 @@ produce. You are welcome to explore DocBook&#39;s <a class="ulink" href="http://
 of elements</a> and use more exotic features in your documents. The
 list is made up of SGML-elements but basically the same elements
 are valid in the XML DTD <span class="strong"><strong>as long as
-you remember to</strong></span>: <a class="indexterm" name="id12904" id="id12904"></a>
+you remember to</strong></span>: <a class="indexterm" name="id12823"></a>
 </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>Always close your tags with corresponding end-tags and to
 <span class="strong"><strong>not use other tag
@@ -464,7 +467,7 @@ minimization</strong></span>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="dbprimer-validation" id="dbprimer-validation"></a>Tools</h3></div></div></div><p>You are going to need the following to work with the OpenACS
+<a name="dbprimer-validation"></a>Tools</h3></div></div></div><p>You are going to need the following to work with the OpenACS
 Docbook XML documentation:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>
 <a class="ulink" href="http://docbook.org/xml/index.html" target="_top">Docbook XML DTD</a> - The document type definition
@@ -481,7 +484,8 @@ nXML modes. The <a class="ulink" href="http://www.tldp.org/LDP/LDP-Author-Guide/
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="dbprimer-new-doc" id="dbprimer-new-doc"></a>Writing New Docs</h3></div></div></div><p>After you have the tools mentioned above, you need to define a
+<a name="dbprimer-new-doc"></a>Writing New
+Docs</h3></div></div></div><p>After you have the tools mentioned above, you need to define a
 title for your document. Then start thinking about the possible
 sections and subsections you will have in your document. Make sure
 you coordinate with the OpenACS Gatekeepers to make sure you are
@@ -494,9 +498,10 @@ Template</em></span> and the <span class="emphasis"><em>System/Application Requi
 Template</em></span>.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="dbprimer-structure" id="dbprimer-structure"></a>Document Structure</h3></div></div></div><p>The documentation for each package will make up a little
+<a name="dbprimer-structure"></a>Document
+Structure</h3></div></div></div><p>The documentation for each package will make up a little
 "book" that is structured like this - examples are
-<span class="emphasis"><em>emphasized</em></span>: <a class="indexterm" name="id12943" id="id12943"></a>
+<span class="emphasis"><em>emphasized</em></span>: <a class="indexterm" name="id12862"></a>
 </p><pre class="programlisting">
     book                        : <span class="strong"><strong>Docs for one package</strong></span> - <span class="emphasis"><em>templating</em></span>
      |
@@ -520,24 +525,26 @@ documenting an entire package.</p><p>For now you can take a look at the <a class
 of how they are tied together.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="dbprimer-sections" id="dbprimer-sections"></a>Headlines, Sections</h3></div></div></div><p>
-<a class="indexterm" name="id12964" id="id12964"></a> Given that
-your job starts at the <code class="computeroutput">sect1</code>-level, all your documents should open
-with a <a class="ulink" href="http://docbook.org/tdg/en/html/sect1.html" target="_top"><code class="computeroutput">&lt;sect1&gt;</code></a>-tag
+<a name="dbprimer-sections"></a>Headlines,
+Sections</h3></div></div></div><p>
+<a class="indexterm" name="id12883"></a> Given that your job
+starts at the <code class="computeroutput">sect1</code>-level, all
+your documents should open with a <a class="ulink" href="http://docbook.org/tdg/en/html/sect1.html" target="_top"><code class="computeroutput">&lt;sect1&gt;</code></a>-tag
 and end with the corresponding <code class="computeroutput">&lt;/sect1&gt;</code>.</p><p>
-<a class="indexterm" name="id12972" id="id12972"></a> You need
-to feed every <code class="computeroutput">&lt;sect1&gt;</code> two
-attributes. The first attribute, <code class="computeroutput">id</code>, is standard and can be used with all
-elements. It comes in very handy when interlinking between
-documents (more about this when talking about links in <a class="xref" href="docbook-primer" title="Links">the
-section called &ldquo;Links&rdquo;</a>). The
-value of <code class="computeroutput">id</code> has to be unique
-throughout the book you&#39;re making since the <code class="computeroutput">id</code>'s in your <code class="computeroutput">sect1</code>'s will turn into filenames when
+<a class="indexterm" name="id12891"></a> You need to feed every
+<code class="computeroutput">&lt;sect1&gt;</code> two attributes.
+The first attribute, <code class="computeroutput">id</code>, is
+standard and can be used with all elements. It comes in very handy
+when interlinking between documents (more about this when talking
+about links in <a class="xref" href="docbook-primer" title="Links">the section
+called &ldquo;Links&rdquo;</a>). The value of
+<code class="computeroutput">id</code> has to be unique throughout
+the book you&#39;re making since the <code class="computeroutput">id</code>'s in your <code class="computeroutput">sect1</code>'s will turn into filenames when
 the book is parsed into HTML.</p><p>
-<a class="indexterm" name="id12981" id="id12981"></a> The other
-attribute is <code class="computeroutput">xreflabel</code>. The
-value of this is the text that will appear as the link when
-referring to this <code class="computeroutput">sect1</code>.</p><p>Right after the opening tag you put the title of the document -
+<a class="indexterm" name="id12900"></a> The other attribute is
+<code class="computeroutput">xreflabel</code>. The value of this is
+the text that will appear as the link when referring to this
+<code class="computeroutput">sect1</code>.</p><p>Right after the opening tag you put the title of the document -
 this is usually the same as <code class="computeroutput">xreflabel</code>-attribute. E.g. the top level of
 the document you&#39;re reading right now looks like this:</p><pre class="programlisting">
 &lt;sect1 id="docbook-primer" xreflabel="DocBook Primer"&gt;
@@ -547,8 +554,8 @@ the document you&#39;re reading right now looks like this:</p><pre class="progra
 
 &lt;/sect1&gt;
 </pre><p>
-<a class="indexterm" name="id12989" id="id12989"></a> Inside
-this container your document will be split up into <a class="ulink" href="http://docbook.org/tdg/en/html/sect2.html" target="_top"><code class="computeroutput">&lt;sect2&gt;</code></a>'s,
+<a class="indexterm" name="id12908"></a> Inside this container
+your document will be split up into <a class="ulink" href="http://docbook.org/tdg/en/html/sect2.html" target="_top"><code class="computeroutput">&lt;sect2&gt;</code></a>'s,
 each with the same requirements - <code class="computeroutput">id</code> and <code class="computeroutput">xreflabel</code> attributes, and a <code class="computeroutput">&lt;title&gt;</code>-tag inside. Actually, the
 <code class="computeroutput">xreflabel</code> is never required in
 sections, but it makes linking to that section a lot easier.</p><p>When it comes to naming your <code class="computeroutput">sect2</code>'s and below, prefix them with
@@ -556,10 +563,10 @@ some abbreviation of the <code class="computeroutput">id</code> in
 the <code class="computeroutput">sect1</code> such as <code class="computeroutput">requirements-overview</code>.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="dbprimer-code" id="dbprimer-code"></a>Code</h3></div></div></div><p>
-<a class="indexterm" name="id13005" id="id13005"></a> For
-displaying a snippet of code, a filename or anything else you just
-want to appear as a part of a sentence, we use <a class="ulink" href="http://docbook.org/tdg/en/html/computeroutput.html" target="_top"><code class="computeroutput">&lt;computeroutput&gt;</code></a> and <a class="ulink" href="http://docbook.org/tdg/en/html/code.html" target="_top"><code class="code">&lt;code&gt;</code></a> tags. These
+<a name="dbprimer-code"></a>Code</h3></div></div></div><p>
+<a class="indexterm" name="id12924"></a> For displaying a
+snippet of code, a filename or anything else you just want to
+appear as a part of a sentence, we use <a class="ulink" href="http://docbook.org/tdg/en/html/computeroutput.html" target="_top"><code class="computeroutput">&lt;computeroutput&gt;</code></a> and <a class="ulink" href="http://docbook.org/tdg/en/html/code.html" target="_top"><code class="code">&lt;code&gt;</code></a> tags. These
 replace the HTML-tag <code class="code">&lt;code&gt;</code> tag,
 depending on whether the tag is describing computer output or
 computer code.</p><p>For bigger chunks of code such as SQL-blocks, the tag <a class="ulink" href="http://docbook.org/tdg/en/html/programlisting.html" target="_top"><code class="computeroutput">&lt;programlisting&gt;</code></a> is used. Just
@@ -570,18 +577,18 @@ around text that has been wrapped by combinations of <a class="ulink" href="http
 </p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="dbprimer-links" id="dbprimer-links"></a>Links</h3></div></div></div><p>
-<a class="indexterm" name="id13026" id="id13026"></a> Linking
-falls into two different categories: inside the book you&#39;re
-making and outside:</p><div class="variablelist"><dl class="variablelist">
+<a name="dbprimer-links"></a>Links</h3></div></div></div><p>
+<a class="indexterm" name="id12945"></a> Linking falls into two
+different categories: inside the book you&#39;re making and
+outside:</p><div class="variablelist"><dl class="variablelist">
 <dt><span class="term"><span class="strong"><strong>1. Inside
 linking, cross-referencing other parts of your
 book</strong></span></span></dt><dd>
 <p>By having unique <code class="computeroutput">id</code>'s
 you can cross-reference any part of your book with a simple tag,
 regardless of where that part is.</p><p>
-<a class="indexterm" name="id13036" id="id13036"></a>Check out
-how I link to a subsection of the Developer&#39;s Guide:</p><p>Put this in your XML:</p><pre class="programlisting">
+<a class="indexterm" name="id12955"></a>Check out how I link to
+a subsection of the Developer&#39;s Guide:</p><p>Put this in your XML:</p><pre class="programlisting">
 - Find information about creating a package in
 &lt;xref linkend="packages-making-a-package"&gt;&lt;/xref&gt;.
 </pre><p>And the output is:</p><pre class="programlisting">
@@ -604,10 +611,9 @@ best to explain where the link takes you.</p>
 </dd><dt><span class="term"><span class="strong"><strong>2. Linking
 outside the documentation</strong></span></span></dt><dd>
 <p>
-<a class="indexterm" name="id13067" id="id13067"></a> If
-you&#39;re hyper-linking out of the documentation, it works almost
-the same way as HTML - the tag is just a little different
-(<a class="ulink" href="http://docbook.org/tdg/en/html/ulink.html" target="_top"><code class="computeroutput">&lt;ulink&gt;</code></a>):</p><pre class="programlisting">
+<a class="indexterm" name="id12986"></a> If you&#39;re
+hyper-linking out of the documentation, it works almost the same
+way as HTML - the tag is just a little different (<a class="ulink" href="http://docbook.org/tdg/en/html/ulink.html" target="_top"><code class="computeroutput">&lt;ulink&gt;</code></a>):</p><pre class="programlisting">
 &lt;ulink url="http://www.oracle.com/"&gt;Oracle Corporation&lt;/ulink&gt;
 </pre><p>....will create a hyper-link to Oracle in the HTML-version of
 the documentation.</p><p>
@@ -620,12 +626,12 @@ ampersands in your hyperlinks. These are reserved for referencing
 </dl></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="dbprimer-graphics" id="dbprimer-graphics"></a>Graphics</h3></div></div></div><p><span class="emphasis"><em>
+<a name="dbprimer-graphics"></a>Graphics</h3></div></div></div><p><span class="emphasis"><em>
 <span class="strong"><strong>Note:</strong></span> The graphics guidelines are
 not written in stone. Use another valid approach if it works better
 for you.</em></span></p><p>
-<a class="indexterm" name="id13083" id="id13083"></a> To insert
-a graphic we use the elements <a class="ulink" href="http://docbook.org/tdg/en/html/mediaobject.html" target="_top"><code class="computeroutput">&lt;mediaobject&gt;</code></a>,
+<a class="indexterm" name="id13002"></a> To insert a graphic we
+use the elements <a class="ulink" href="http://docbook.org/tdg/en/html/mediaobject.html" target="_top"><code class="computeroutput">&lt;mediaobject&gt;</code></a>,
 <a class="ulink" href="http://docbook.org/tdg/en/html/imageobject.html" target="_top"><code class="computeroutput">&lt;imageobject&gt;</code></a>,
 <a class="ulink" href="http://docbook.org/tdg/en/html/imagedata.html" target="_top"><code class="computeroutput">&lt;imagedata&gt;</code></a>,
 and <a class="ulink" href="http://docbook.org/tdg/en/html/textobject.html" target="_top"><code class="computeroutput">&lt;textobject&gt;</code></a>.
@@ -648,10 +654,9 @@ becomes the ALT text. You can also supply a version for print
 and link to them only with relative paths.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="dbprimer-lists" id="dbprimer-lists"></a>Lists</h3></div></div></div><p>
-<a class="indexterm" name="id13099" id="id13099"></a> Here&#39;s
-how you make the DocBook equivalent of the three usual
-HTML-lists:</p><div class="variablelist"><dl class="variablelist">
+<a name="dbprimer-lists"></a>Lists</h3></div></div></div><p>
+<a class="indexterm" name="id13018"></a> Here&#39;s how you make
+the DocBook equivalent of the three usual HTML-lists:</p><div class="variablelist"><dl class="variablelist">
 <dt><span class="term"><span class="strong"><strong>1. How to make
 an &lt;ul&gt;</strong></span></span></dt><dd>
 <p>Making an unordered list is pretty much like doing the same
@@ -702,9 +707,9 @@ you&#39;ll need to make it happen: <a class="ulink" href="http://docbook.org/tdg
 </dl></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="dbprimer-tables" id="dbprimer-tables"></a>Tables</h3></div></div></div><p>
-<a class="indexterm" name="id13140" id="id13140"></a> DocBook
-supports several types of tables, but in most cases, the <a class="ulink" href="http://docbook.org/tdg/en/html/informaltable.html" target="_top"><code class="computeroutput">&lt;informaltable&gt;</code></a> is enough:</p><pre class="programlisting">
+<a name="dbprimer-tables"></a>Tables</h3></div></div></div><p>
+<a class="indexterm" name="id13059"></a> DocBook supports
+several types of tables, but in most cases, the <a class="ulink" href="http://docbook.org/tdg/en/html/informaltable.html" target="_top"><code class="computeroutput">&lt;informaltable&gt;</code></a> is enough:</p><pre class="programlisting">
 &lt;informaltable frame="all"&gt;
   &lt;tgroup cols="3"&gt;
     &lt;tbody&gt;
@@ -748,22 +753,24 @@ bit more complicated - check out <a class="ulink" href="http://docbook.org/tdg/e
 example.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="dbprimer-emphasis" id="dbprimer-emphasis"></a>Emphasis</h3></div></div></div><p>
-<a class="indexterm" name="id13168" id="id13168"></a> Our
-documentation uses two flavors of emphasis - italics and bold type.
-DocBook uses one - <a class="ulink" href="http://docbook.org/tdg/en/html/emphasis.html" target="_top"><code class="computeroutput">&lt;emphasis&gt;</code></a>.</p><p>The <code class="computeroutput">&lt;emphasis&gt;</code> tag
+<a name="dbprimer-emphasis"></a>Emphasis</h3></div></div></div><p>
+<a class="indexterm" name="id13087"></a> Our documentation uses
+two flavors of emphasis - italics and bold type. DocBook uses one -
+<a class="ulink" href="http://docbook.org/tdg/en/html/emphasis.html" target="_top"><code class="computeroutput">&lt;emphasis&gt;</code></a>.</p><p>The <code class="computeroutput">&lt;emphasis&gt;</code> tag
 defaults to italics when parsed. If you&#39;re looking for
 emphasizing with bold type, use <code class="computeroutput">&lt;emphasis
 role="strong"&gt;</code>.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="dbprimer-indexing" id="dbprimer-indexing"></a>Indexing Your DocBook Documents</h3></div></div></div><p>Words that are marked as index-words are referenced in an index
+<a name="dbprimer-indexing"></a>Indexing Your
+DocBook Documents</h3></div></div></div><p>Words that are marked as index-words are referenced in an index
 in the final, parsed document.</p><p>Use <a class="ulink" href="http://docbook.org/tdg/en/html/indexterm.html" target="_top"><code class="computeroutput">&lt;indexterm&gt;</code></a>,
 <a class="ulink" href="http://docbook.org/tdg/en/html/primary.html" target="_top"><code class="computeroutput">&lt;primary&gt;</code></a> and <a class="ulink" href="http://docbook.org/tdg/en/html/secondary.html" target="_top"><code class="computeroutput">&lt;secondary&gt;</code></a>
 for this. See these links for an explanation.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="dbprimer-converting" id="dbprimer-converting"></a>Converting to HTML</h3></div></div></div><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;">
+<a name="dbprimer-converting"></a>Converting to
+HTML</h3></div></div></div><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;">
 <h3 class="title">Note</h3><p>This section is quoted almost verbatim from the LDP Author
 Guide.</p>
 </div><p>Once you have the <a class="xref" href="docbook-primer" title="Tools">Docbook
@@ -787,7 +794,8 @@ the following command:</p><pre class="screen">
 documents are generated.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="db-primer-further-reading" id="db-primer-further-reading"></a>Further Reading</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="db-primer-further-reading"></a>Further
+Reading</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p><a class="ulink" href="http://www.xml.com/lpt/a/2002/07/31/xinclude.html" target="_top">Using Xinclude</a></p></li><li class="listitem"><p>The <a class="ulink" href="http://www.tldp.org/LDP/LDP-Author-Guide/html/index.html" target="_top">LDP Author Guide</a> has a lot of good information, a table
 of docbook elements and their "look" in HTML and lots of
 good links for tools.</p></li><li class="listitem"><p>James Clark wrote <a class="link" href="nxml-mode" title="Using nXML mode in Emacs">nXML Mode</a>, an alternative to PSGML
@@ -811,8 +819,8 @@ that gets you most of the way.</p></li>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="doc-standards" leftLabel="Prev" leftTitle="
-Chapter 13. Documentation Standards"
+ChapterÂ 13.Â Documentation Standards"
 			rightLink="psgml-mode" rightLabel="Next" rightTitle="Using PSGML mode in Emacs"
 			homeLink="index" homeLabel="Home" 
 			upLink="doc-standards" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

@@ -1,8 +1,8 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Appendix D. Using CVS with an
-OpenACS Site}</property>
-<property name="doc(title)">Appendix D. Using CVS with an
-OpenACS Site</property>
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {AppendixÂ D.Â Using CVS with an OpenACS
+Site}</property>
+<property name="doc(title)">AppendixÂ D.Â Using CVS with an OpenACS
+Site</property>
 <master>
 <style>
 div.sect2 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 16px;}
@@ -10,20 +10,19 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="i18n-translators" leftLabel="Prev"
-			title="
-Part III. For OpenACS Package
-Developers"
+			title="PartÂ III.Â For
+OpenACS Package Developers"
 			rightLink="acs-plat-dev" rightLabel="Next">
 		    <div class="appendix">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="cvs-tips" id="cvs-tips"></a>Appendix D. Using CVS with
-an OpenACS Site</h2></div></div></div><div class="authorblurb">
+<a name="cvs-tips"></a>AppendixÂ D.Â Using CVS with an
+OpenACS Site</h2></div></div></div><div class="authorblurb">
 <p>By <a class="ulink" href="mailto:joel\@aufrecht.org" target="_top">Joel Aufrecht</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><p>
-<a name="cvs-service-import" id="cvs-service-import"></a><strong>Add the Service to CVS -
-OPTIONAL. </strong><a class="indexterm" name="id14134" id="id14134"></a>These steps take an existing OpenACS directory and
+<a name="cvs-service-import"></a><strong>Add the Service to CVS
+- OPTIONAL.Â </strong><a class="indexterm" name="id14053"></a>These steps take an existing OpenACS directory and
 add it to a <a class="link" href="install-cvs" title="Initialize CVS (OPTIONAL)">CVS repository</a>.</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem">
 <p>Create and set permissions on a subdirectory in the local cvs
@@ -61,13 +60,14 @@ the cvs repository to use; it uses the CVSROOT plus this string,
 i.e. <code class="computeroutput">/cvsroot/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
 </code>.
 "OpenACS" is the vendor tag, and
-"oacs-5-9-0-final" is the release tag. These tags will be
-useful in upgrading and branching. -m sets the version comment.</p><pre class="screen">
+"oacs-5-10-1-final" is the release tag. These tags will
+be useful in upgrading and branching. -m sets the version
+comment.</p><pre class="screen">
 [root root]# <strong class="userinput"><code>su - <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
 </code></strong>
 [$OPENACS_SERVICE_NAME $OPENACS_SERVICE_NAME]$ <strong class="userinput"><code>cd /var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
 </code></strong>
-[$OPENACS_SERVICE_NAME $OPENACS_SERVICE_NAME]$ <strong class="userinput"><code>cvs import -m "initial install" <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span> OpenACS oacs-5-9-0-final</code></strong>
+[$OPENACS_SERVICE_NAME $OPENACS_SERVICE_NAME]$ <strong class="userinput"><code>cvs import -m "initial install" <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span> OpenACS oacs-5-10-1-final</code></strong>
 N <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/license.txt
 N <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/readme.txt
 <span class="emphasis"><em>(many lines omitted)</em></span>
@@ -79,7 +79,7 @@ No conflicts created by this import
 [root root]#
 <span class="action"><span class="action">su - <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
 cd /var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
-cvs import -m "initial install" <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span> OpenACS oacs-5-9-0-final
+cvs import -m "initial install" <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span> OpenACS oacs-5-10-1-final
 exit</span></span>
 </pre><p>Move the original directory to a temporary location, and check
 out the cvs repository in its place.</p><pre class="screen">
@@ -117,8 +117,8 @@ temporary copy of the uploaded files.</p></li>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="i18n-translators" leftLabel="Prev" leftTitle="Translator&#39;s Guide"
-			rightLink="acs-plat-dev" rightLabel="Next" rightTitle="Part IV. For
+			rightLink="acs-plat-dev" rightLabel="Next" rightTitle="PartÂ IV.Â For
 OpenACS Platform Developers"
 			homeLink="index" homeLabel="Home" 
 			upLink="acs-package-dev" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

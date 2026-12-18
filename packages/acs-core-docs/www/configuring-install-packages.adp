@@ -9,19 +9,19 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="configuring-new-site" leftLabel="Prev"
 			title="
-Chapter 4. Configuring a new OpenACS
+ChapterÂ 4.Â Configuring a new OpenACS
 Site"
 			rightLink="configuring-mounting-packages" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="configuring-install-packages" id="configuring-install-packages"></a>Installing OpenACS packages</h2></div></div></div><div class="authorblurb">
+<a name="configuring-install-packages"></a>Installing OpenACS packages</h2></div></div></div><div class="authorblurb">
 <p>by <a class="ulink" href="mailto:jade\@rubick.com" target="_top">Jade Rubick</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="id1343" id="id1343"></a>Installing
-OpenACS packages</h3></div></div></div><p>An OpenACS package extends your website and lets it do things it
+<a name="id1343"></a>Installing OpenACS
+packages</h3></div></div></div><p>An OpenACS package extends your website and lets it do things it
 was not able to do before. You can have a weblog, a forums, a
 calendar, or even do sophisticated project-management via your
 website.</p><p>After you&#39;ve installed OpenACS, you can congratulate
@@ -41,8 +41,7 @@ system will check to make sure you have all necessary packages that
 the package you want depends on. If you&#39;re installing from
 Local Files, and you are missing any packages, you may have to add
 the packages your desired package depends on: <a class="xref" href="upgrade-openacs-files" title="Upgrading the OpenACS files">the section called
-&ldquo;Upgrading the OpenACS
-files&rdquo;</a>
+&ldquo;Upgrading the OpenACS files&rdquo;</a>
 </p><p>If you run into any errors at all, check your
 /var/lib/aolserver/$OPENACS_SERVICE_NAME/log/error.log file, and
 post your error on the OpenACS forums</p><p>Once the package has been installed, then you will need to
@@ -51,9 +50,9 @@ post your error on the OpenACS forums</p><p>Once the package has been installed,
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="configuring-new-site" leftLabel="Prev" leftTitle="
-Chapter 4. Configuring a new OpenACS
+ChapterÂ 4.Â Configuring a new OpenACS
 Site"
 			rightLink="configuring-mounting-packages" rightLabel="Next" rightTitle="Mounting OpenACS packages"
 			homeLink="index" homeLabel="Home" 
 			upLink="configuring-new-site" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

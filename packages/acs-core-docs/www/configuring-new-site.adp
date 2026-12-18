@@ -1,7 +1,7 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Chapter 4. Configuring a new OpenACS
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {ChapterÂ 4.Â Configuring a new OpenACS
 Site}</property>
-<property name="doc(title)">Chapter 4. Configuring a new OpenACS
+<property name="doc(title)">ChapterÂ 4.Â Configuring a new OpenACS
 Site</property>
 <master>
 <style>
@@ -11,11 +11,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="mac-installation" leftLabel="Prev"
 			title="
-Part II. Administrator&#39;s Guide"
+PartÂ II.Â Administrator&#39;s Guide"
 			rightLink="configuring-install-packages" rightLabel="Next">
 		    <div class="chapter">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="configuring-new-site" id="configuring-new-site"></a>Chapter 4. Configuring
+<a name="configuring-new-site"></a>ChapterÂ 4.Â Configuring
 a new OpenACS Site</h2></div></div></div><div class="toc">
 <p><strong>Table of Contents</strong></p><dl class="toc">
 <dt><span class="sect1"><a href="configuring-install-packages">Installing OpenACS
@@ -42,4 +42,4 @@ macOS"
 			rightLink="configuring-install-packages" rightLabel="Next" rightTitle="Installing OpenACS packages"
 			homeLink="index" homeLabel="Home" 
 			upLink="acs-admin" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

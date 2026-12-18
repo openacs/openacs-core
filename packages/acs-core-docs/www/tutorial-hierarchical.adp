@@ -9,12 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial-notifications" leftLabel="Prev"
 			title="
-Chapter 10. Advanced Topics"
+ChapterÂ 10.Â Advanced Topics"
 			rightLink="tutorial-vuh" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="tutorial-hierarchical" id="tutorial-hierarchical"></a>Hierarchical
-data</h2></div></div></div><div class="authorblurb">
+<a name="tutorial-hierarchical"></a>Hierarchical data</h2></div></div></div><div class="authorblurb">
 <p>by <a class="ulink" href="http://web.archive.org/web/20151128111517/http://www.rubick.com:8002/" target="_top">Jade Rubick</a> with help from many people in the
 OpenACS community</p>
 OpenACS docs are written by the named authors, and may be edited by
@@ -97,4 +96,4 @@ construct in PostgreSQL.</p>
 			rightLink="tutorial-vuh" rightLabel="Next" rightTitle="Using .vuh files for pretty URLs"
 			homeLink="index" homeLabel="Home" 
 			upLink="tutorial-advanced" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

@@ -9,16 +9,16 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="parties" leftLabel="Prev"
 			title="
-Chapter 11. Development Reference"
+ChapterÂ 11.Â Development Reference"
 			rightLink="object-identity" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="permissions-tediously-explained" id="permissions-tediously-explained"></a>OpenACS Permissions Tediously
+<a name="permissions-tediously-explained"></a>OpenACS Permissions Tediously
 Explained</h2></div></div></div><p>by Vadim Nasardinov. Modified and converted to Docbook XML by
 Roberto Mello</p><p>The code has been modified since this document was written so it
 is now out of date. See <a class="ulink" href="http://openacs.org/forums/message-view?message_id=121807" target="_top">this forum thread</a>.</p><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="permissions-tedious-overview" id="permissions-tedious-overview"></a>Permissions Overview</h3></div></div></div><p><span class="strong"><strong>Who (<code class="computeroutput">grantee_id</code>) can do what (<code class="computeroutput">privilege</code>) on which object (<code class="computeroutput">object_id</code>).</strong></span></p><p>The general permission system has a flexible (and relatively
+<a name="permissions-tedious-overview"></a>Permissions Overview</h3></div></div></div><p><span class="strong"><strong>Who (<code class="computeroutput">grantee_id</code>) can do what (<code class="computeroutput">privilege</code>) on which object (<code class="computeroutput">object_id</code>).</strong></span></p><p>The general permission system has a flexible (and relatively
 complex) data model in OpenACS. Developers who have not had the
 time to learn the internals of the data model may end up writing
 seemingly correct code that crashes their system in weird ways.
@@ -31,7 +31,7 @@ long, careful look at the system internals.</p><p>In OpenACS, most of the intere
 extend (subtype) the <code class="computeroutput">acs_objects</code> table, i.e. they are expected
 to have an integer primary key column that references the
 <code class="computeroutput">object_id</code> column of
-<code class="computeroutput">acs_objects</code>.</p><a name="acs_objects" id="acs_objects"></a><pre class="programlisting">
+<code class="computeroutput">acs_objects</code>.</p><a name="acs_objects"></a><pre class="programlisting">
 create table <span class="bold"><strong>acs_objects</strong></span> (
       object_id             integer
           not null
@@ -60,7 +60,7 @@ OpenACS object system needs to have an entry in the <code class="computeroutput"
 define relationships between any two entities <span class="emphasis"><em>A</em></span> and <span class="emphasis"><em>B</em></span> by defining a relationship between
 their corresponding entries in the <code class="computeroutput">acs_objects</code> table. One of the applications
 of this powerful capability is the general permission system.</p><p>At the heart of the permission system are two tables:
-<code class="computeroutput">acs_privileges</code> and <code class="computeroutput">acs_permissions</code>.</p><a name="acs_privileges" id="acs_privileges"></a><pre class="programlisting">
+<code class="computeroutput">acs_privileges</code> and <code class="computeroutput">acs_permissions</code>.</p><a name="acs_privileges"></a><pre class="programlisting">
   create table <span class="bold"><strong>acs_privileges</strong></span> (
       privilege           varchar2(100) not null
           constraint acs_privileges_pk primary key,
@@ -68,7 +68,7 @@ of this powerful capability is the general permission system.</p><p>At the heart
       pretty_plural       varchar2(100)
   );
     
-</pre><a name="acs_permissions" id="acs_permissions"></a><pre class="programlisting">
+</pre><a name="acs_permissions"></a><pre class="programlisting">
   create table <span class="bold"><strong>acs_permissions</strong></span> (
       object_id
           not null
@@ -131,11 +131,10 @@ single object. There are three kinds of hierarchies involved. These
 are discussed in the following sections.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="permissions-tedious-context-hierarchy" id="permissions-tedious-context-hierarchy"></a>Context
-Hierarchy</h3></div></div></div><p>Suppose objects <span class="emphasis"><em>A</em></span>,
+<a name="permissions-tedious-context-hierarchy"></a>Context Hierarchy</h3></div></div></div><p>Suppose objects <span class="emphasis"><em>A</em></span>,
 <span class="emphasis"><em>B</em></span>, ..., and <span class="emphasis"><em>F</em></span> form the following hierarchy.</p><div class="table">
-<a name="id1420" id="id1420"></a><p class="title"><strong>Table 11.2. Context Hierarchy
-Example</strong></p><div class="table-contents"><table class="table" summary="Context Hierarchy Example" cellspacing="0" border="1">
+<a name="id1417"></a><p class="title"><strong>TableÂ 11.2.Â Context
+Hierarchy Example</strong></p><div class="table-contents"><table class="table" summary="Context Hierarchy Example" cellspacing="0" border="1">
 <colgroup>
 <col align="center" class="c1"><col align="center" class="c2"><col align="center" class="c3">
 </colgroup><tbody>
@@ -160,7 +159,7 @@ Example</strong></p><div class="table-contents"><table class="table" summary="Co
 </table></div>
 </div><br class="table-break"><p>This can be represented in the <a class="xref" href="permissions-tediously-explained">acs_objects</a>
 table by the following entries:</p><div class="table">
-<a name="id1421" id="id1421"></a><p class="title"><strong>Table 11.3. acs_objects example
+<a name="id1418"></a><p class="title"><strong>TableÂ 11.3.Â acs_objects example
 data</strong></p><div class="table-contents"><table class="table" summary="acs_objects example data" cellspacing="0" border="1">
 <colgroup>
 <col align="center" class="c1"><col align="center" class="c2">
@@ -247,7 +246,7 @@ n*2<sup>n+1</sup> + 1</p><p>Despite its potentially great storage costs, maintai
 flattened representation of the context tree is exactly what
 OpenACS does. The flattened context tree is stored in the
 <code class="computeroutput">acs_object_context_index</code>
-table.</p><a name="acs_object_context_index" id="acs_object_context_index"></a><pre class="programlisting">
+table.</p><a name="acs_object_context_index"></a><pre class="programlisting">
   create table <span class="bold"><strong>acs_object_context_index</strong></span> (
       object_id
           not null
@@ -307,33 +306,33 @@ the following example, Joe does not have the read permissions on
 <col align="center" class="c1"><col align="center" class="c2"><col align="center" class="c3">
 </colgroup><tbody>
 <tr><td colspan="3" align="center"><div class="literallayout"><p>
-<br><span class="bold"><strong>A</strong></span><br><code class="computeroutput">object_id=10</code><br><span class="emphasis"><em>readable by Joe</em></span><br>
+<br><span class="bold"><strong>A</strong></span><br><code class="computeroutput">object_id=10</code><br><span class="emphasis"><em>readableÂ byÂ Joe</em></span><br>
 
-      </p></div></td></tr><tr>
+Â Â Â Â Â Â </p></div></td></tr><tr>
 <td colspan="2" align="center"><div class="literallayout"><p>
-<br><span class="bold"><strong>B</strong></span><br><code class="computeroutput">object_id=20</code><br><span class="emphasis"><em>readable by Joe</em></span><br>
+<br><span class="bold"><strong>B</strong></span><br><code class="computeroutput">object_id=20</code><br><span class="emphasis"><em>readableÂ byÂ Joe</em></span><br>
 
-              </p></div></td><td align="center"><div class="literallayout"><p>
+Â Â Â Â Â Â Â Â Â Â Â Â Â Â </p></div></td><td align="center"><div class="literallayout"><p>
 <br><span class="bold"><strong>C</strong></span><br><code class="computeroutput">object_id=30</code><br>
-security_inherit_p = 'f'<br><span class="emphasis"><em>not readable by Joe</em></span><br>
+security_inherit_pÂ =Â 'f'<br><span class="emphasis"><em>notÂ readableÂ byÂ Joe</em></span><br>
 
-      </p></div></td>
+Â Â Â Â Â Â </p></div></td>
 </tr><tr>
 <td align="center"><div class="literallayout"><p>
 <br><span class="bold"><strong>D</strong></span><br><code class="computeroutput">object_id=40</code><br>
-      </p></div></td><td align="center"><div class="literallayout"><p>
+Â Â Â Â Â Â </p></div></td><td align="center"><div class="literallayout"><p>
 <br><span class="bold"><strong>E</strong></span><br><code class="computeroutput">object_id=50</code><br>
-      </p></div></td><td align="center"><div class="literallayout"><p>
+Â Â Â Â Â Â </p></div></td><td align="center"><div class="literallayout"><p>
 <br><span class="bold"><strong>F</strong></span><br><code class="computeroutput">object_id=60</code><br>
-security_inherit_p = 'f'<br><span class="emphasis"><em>not readable by Joe</em></span><br>
+security_inherit_pÂ =Â 'f'<br><span class="emphasis"><em>notÂ readableÂ byÂ Joe</em></span><br>
 
-      </p></div></td>
+Â Â Â Â Â Â </p></div></td>
 </tr>
 </tbody>
 </table></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="permissions-tedious-privilege-hierarchy" id="permissions-tedious-privilege-hierarchy"></a>Privilege
+<a name="permissions-tedious-privilege-hierarchy"></a>Privilege
 Hierarchy</h3></div></div></div><p>Privileges are also organized hierarchically. In addition to the
 five main system privileges defined in the ACS Kernel data model,
 application developers may define their own. Note, however, that
@@ -354,7 +353,7 @@ are greater than read, write, create and delete privileges
 combined. Issuing someone read, write, create and delete privileges
 will not result in the person getting <code class="computeroutput">admin</code> privileges.</p><p>The parent-child relationship between privileges is represented
 in the <code class="computeroutput">acs_privilege_hierarchy</code>
-table:</p><a name="acs_privilege_hierarchy" id="acs_privilege_hierarchy"></a><pre class="programlisting">
+table:</p><a name="acs_privilege_hierarchy"></a><pre class="programlisting">
   create table <span class="bold"><strong>acs_privilege_hierarchy</strong></span> (
       privilege
           not null
@@ -368,7 +367,7 @@ table:</p><a name="acs_privilege_hierarchy" id="acs_privilege_hierarchy"></a><pr
     
 </pre><p>As in the case of the context hierarchy, it is convenient to
 have a flattened representation of this hierarchal structure. This
-is accomplished by defining the following view.</p><a name="acs_privilege_descendant_map" id="acs_privilege_descendant_map"></a><pre class="programlisting">
+is accomplished by defining the following view.</p><a name="acs_privilege_descendant_map"></a><pre class="programlisting">
   create or replace view <span class="bold"><strong>acs_privilege_descendant_map</strong></span>
   as
   select
@@ -397,7 +396,7 @@ specially maintained table like it is done in the case of the
 context hierarchy.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="permissions-tedious-party-hierarchy" id="permissions-tedious-party-hierarchy"></a>Party Hierarchy</h3></div></div></div><p>Now for the third hierarchy playing a prominent role in the
+<a name="permissions-tedious-party-hierarchy"></a>Party Hierarchy</h3></div></div></div><p>Now for the third hierarchy playing a prominent role in the
 permission system. The party data model is set up as follows.</p><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
 <colgroup>
 <col align="center" class="c1"><col align="center" class="c2">
@@ -406,7 +405,7 @@ permission system. The party data model is set up as follows.</p><div class="inf
 <td align="center"><a class="xref" href="permissions-tediously-explained">persons</a></td><td rowspan="2" align="center" valign="top"><a class="xref" href="permissions-tediously-explained">groups</a></td>
 </tr><tr><td align="center"><a class="xref" href="permissions-tediously-explained">users</a></td></tr>
 </tbody>
-</table></div><a name="tedious-parties" id="tedious-parties"></a><pre class="programlisting">
+</table></div><a name="tedious-parties"></a><pre class="programlisting">
   create table <span class="bold"><strong>parties</strong></span> (
       party_id
           not null
@@ -417,7 +416,7 @@ permission system. The party data model is set up as follows.</p><div class="inf
       url                 varchar2(200)
   );
     
-</pre><a name="persons" id="persons"></a><pre class="programlisting">
+</pre><a name="persons"></a><pre class="programlisting">
   create table <span class="bold"><strong>persons</strong></span> (
       person_id
           not null
@@ -429,7 +428,7 @@ permission system. The party data model is set up as follows.</p><div class="inf
           not null
   );
     
-</pre><a name="users" id="users"></a><pre class="programlisting">
+</pre><a name="users"></a><pre class="programlisting">
   create table <span class="bold"><strong>users</strong></span> (
       user_id
           not null
@@ -439,7 +438,7 @@ permission system. The party data model is set up as follows.</p><div class="inf
       -- other attributes
   );
     
-</pre><a name="groups" id="groups"></a><pre class="programlisting">
+</pre><a name="groups"></a><pre class="programlisting">
  
   create table <span class="bold"><strong>groups</strong></span> (
       group_id
@@ -462,7 +461,7 @@ If you have a group named <span class="emphasis"><em>Pranksters</em></span>, you
 Pete, Poly, and Penelope. The fact that these users are members of
 the <span class="emphasis"><em>Pranksters</em></span> group will be
 recorded in the <code class="computeroutput">membership_rels</code>
-and <code class="computeroutput">acs_rels</code> tables:</p><a name="acs_rels" id="acs_rels"></a><pre class="programlisting">
+and <code class="computeroutput">acs_rels</code> tables:</p><a name="acs_rels"></a><pre class="programlisting">
   create table <span class="bold"><strong>acs_rels</strong></span> (
       rel_id
           not null
@@ -481,7 +480,7 @@ and <code class="computeroutput">acs_rels</code> tables:</p><a name="acs_rels" i
           unique (rel_type, object_id_one, object_id_two)
   );
     
-</pre><a name="membership_rels" id="membership_rels"></a><pre class="programlisting">
+</pre><a name="membership_rels"></a><pre class="programlisting">
   create table <span class="bold"><strong>membership_rels</strong></span> (
       rel_id
           constraint membership_rel_rel_id_fk references <a class="xref" href="permissions-tediously-explained">acs_rels</a> (rel_id)
@@ -513,7 +512,7 @@ Suppose we define <span class="emphasis"><em>Merry
 Pranksters</em></span> and <span class="emphasis"><em>Sad
 Pranksters</em></span> as subgroups of <span class="emphasis"><em>Pranksters</em></span>. We say that the <span class="emphasis"><em>Pranksters</em></span> group is <span class="strong"><strong>composed</strong></span> of groups <span class="emphasis"><em>Merry Pranksters</em></span> and <span class="emphasis"><em>Sad Pranksters</em></span>. This information is
 stored in the <a class="xref" href="permissions-tediously-explained">acs_rels</a> and
-<code class="computeroutput">composition_rels</code> tables.</p><a name="composition_rels" id="composition_rels"></a><pre class="programlisting">
+<code class="computeroutput">composition_rels</code> tables.</p><a name="composition_rels"></a><pre class="programlisting">
 create table <span class="bold"><strong>composition_rels</strong></span> (
     rel_id
         constraint composition_rels_rel_id_fk references <a class="xref" href="permissions-tediously-explained">acs_rels</a> (rel_id)
@@ -547,7 +546,7 @@ Oracle. As we saw in the <span class="emphasis"><em>Context
 Hierarchy</em></span> section, one way of reducing the performance
 hit incurred by hierarchical queries is to cache query results in a
 table maintained by triggers. The OpenACS data model defines two
-such tables:</p><a name="group_component_index" id="group_component_index"></a><pre class="programlisting">
+such tables:</p><a name="group_component_index"></a><pre class="programlisting">
  create table <span class="bold"><strong>group_component_index</strong></span> (
           group_id        not null
                           constraint group_comp_index_group_id_fk
@@ -567,7 +566,7 @@ such tables:</p><a name="group_component_index" id="group_component_index"></a><
           primary key (group_id, component_id, rel_id)
   ) organization index;
     
-</pre><a name="group_member_index" id="group_member_index"></a><pre class="programlisting">
+</pre><a name="group_member_index"></a><pre class="programlisting">
   create table <span class="bold"><strong>group_member_index</strong></span> (
       group_id
           not null
@@ -651,7 +650,7 @@ to keep the view in a denormalized table, unless doing so results
 in substantial performance gains.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="permissions-tedious-putting-all-together" id="permissions-tedious-putting-all-together"></a>Putting It All
+<a name="permissions-tedious-putting-all-together"></a>Putting It All
 Together</h3></div></div></div><p>Security information is queried by calling the <code class="computeroutput">acs_permission.permission_p</code> function in
 OpenACS. This is accessible from Tcl via the <code class="computeroutput">permission::permission_p</code> procedure.</p><pre class="programlisting">
   
@@ -743,8 +742,8 @@ because it had to loop through a gazillion rows in the humongous
 view.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="permissions-tedious-appendix" id="permissions-tedious-appendix"></a>Appendix: Various View
-Definitions</h3></div></div></div><a name="acs_object_party_privilege_map" id="acs_object_party_privilege_map"></a><pre class="programlisting">
+<a name="permissions-tedious-appendix"></a>Appendix: Various View
+Definitions</h3></div></div></div><a name="acs_object_party_privilege_map"></a><pre class="programlisting">
 create or replace view <span class="bold"><strong>acs_object_party_privilege_map</strong></span>
 as
 select
@@ -764,7 +763,7 @@ select
 from
   <a class="xref" href="permissions-tediously-explained">acs_object_grantee_priv_map</a>;
     
-</pre><a name="acs_object_grantee_priv_map" id="acs_object_grantee_priv_map"></a><pre class="programlisting">
+</pre><a name="acs_object_grantee_priv_map"></a><pre class="programlisting">
 create or replace view <span class="bold"><strong>acs_object_grantee_priv_map</strong></span>
 as
 select
@@ -777,7 +776,7 @@ from
 where
   a.privilege = m.privilege;
     
-</pre><a name="acs_permissions_all" id="acs_permissions_all"></a><pre class="programlisting">
+</pre><a name="acs_permissions_all"></a><pre class="programlisting">
  
 create or replace view <span class="bold"><strong>acs_permissions_all</strong></span>
 as
@@ -791,7 +790,7 @@ from
 where
   op.ancestor_id = p.object_id;
     
-</pre><a name="acs_object_paths" id="acs_object_paths"></a><pre class="programlisting">
+</pre><a name="acs_object_paths"></a><pre class="programlisting">
 create or replace view <span class="bold"><strong>acs_object_paths</strong></span>
 as
 select
@@ -801,7 +800,7 @@ select
 from
   <a class="xref" href="permissions-tediously-explained">acs_object_context_index</a>;
     
-</pre><a name="group_member_map" id="group_member_map"></a><pre class="programlisting">
+</pre><a name="group_member_map"></a><pre class="programlisting">
  
 
 create or replace view <span class="bold"><strong>group_member_map</strong></span>
@@ -822,4 +821,4 @@ from
 			rightLink="object-identity" rightLabel="Next" rightTitle="Object Identity"
 			homeLink="index" homeLabel="Home" 
 			upLink="dev-guide" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial-html-email" leftLabel="Prev"
 			title="
-Chapter 10. Advanced Topics"
+ChapterÂ 10.Â Advanced Topics"
 			rightLink="tutorial-schedule-procs" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="tutorial-caching" id="tutorial-caching"></a>Basic Caching</h2></div></div></div><div class="authorblurb">
+<a name="tutorial-caching"></a>Basic Caching</h2></div></div></div><div class="authorblurb">
 <p>Based on <a class="ulink" href="http://openacs.org/forums/message-view?message_id=157448" target="_top">a post by Dave Bauer</a>.</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><p>Caching using the database API is described in the database API
@@ -58,4 +58,4 @@ application"
 			rightLink="tutorial-schedule-procs" rightLabel="Next" rightTitle="Scheduled Procedures"
 			homeLink="index" homeLabel="Home" 
 			upLink="tutorial-advanced" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

@@ -9,12 +9,12 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-tclwebtest" leftLabel="Prev"
 			title="
-Appendix B. Install additional supporting
+AppendixÂ B.Â Install additional supporting
 software"
 			rightLink="install-squirrelmail" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="install-php" id="install-php"></a>Install PHP for use in AOLserver</h2></div></div></div><div class="authorblurb">
+<a name="install-php"></a>Install PHP for use in AOLserver</h2></div></div></div><div class="authorblurb">
 <p>By <a class="ulink" href="mailto:openacs\@sussdorff.de" target="_top">Malte Sussdorff</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
@@ -41,4 +41,4 @@ directive.</p>
 webmail system for OpenACS"
 			homeLink="index" homeLabel="Home" 
 			upLink="install-more-software" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

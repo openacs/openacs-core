@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="high-avail" leftLabel="Prev"
 			title="
-Chapter 6. Production Environments"
+ChapterÂ 6.Â Production Environments"
 			rightLink="install-ssl" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="maintenance-deploy" id="maintenance-deploy"></a>Staged Deployment for Production
+<a name="maintenance-deploy"></a>Staged Deployment for Production
 Networks</h2></div></div></div><div class="authorblurb">
 <div class="cvstag">($&zwnj;Id: maintenance.xml,v 1.37 2024/09/11
 06:15:47 gustafn Exp $)</div><p>By <a class="ulink" href="mailto:joel\@aufrecht.org" target="_top">Joel Aufrecht</a>
@@ -28,8 +28,8 @@ tested.</p></li><li class="listitem"><p>Rollback: If anything goes wrong, you ca
 working configuration safely and quickly.</p></li>
 </ul></div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="id1356" id="id1356"></a>Method 1:
-Deployment with CVS</h3></div></div></div><p>With this method, we control the files on a site via CVS. This
+<a name="id1356"></a>Method 1: Deployment with
+CVS</h3></div></div></div><p>With this method, we control the files on a site via CVS. This
 example uses one developmental server (service0-dev) and one
 production server (service0). Depending on your needs, you can also
 have a staging server for extensive testing before you go live. The
@@ -108,7 +108,7 @@ rollback, you can use return to the last working tag if the new tag
 tags to follow ...</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="id1359" id="id1359"></a>Method 2: A/B
+<a name="id1359"></a>Method 2: A/B
 Deployment</h3></div></div></div><p>The approach taken in this section is to always create a new
 service with the desired changes, running in parallel with the
 existing site. This guarantees control, at least at the final step
@@ -125,29 +125,29 @@ regularly receiving new data, you must interrupt this function or
 risk losing data in the shuffle. It also requires extra steps if
 the database will be affected.</p><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="id1357" id="id1357"></a>Simple A/B
-Deployment: Database is not changed</h4></div></div></div><div class="figure">
-<a name="id1399" id="id1399"></a><p class="title"><strong>Figure 6.2. Simple
+<a name="id1357"></a>Simple A/B Deployment:
+Database is not changed</h4></div></div></div><div class="figure">
+<a name="id1401"></a><p class="title"><strong>FigureÂ 6.2.Â Simple
 A/B Deployment - Step 1</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/simple-deploy-1.png" align="middle" alt="Simple A/B Deployment - Step 1"></div></div>
 </div><br class="figure-break"><div class="figure">
-<a name="id1400" id="id1400"></a><p class="title"><strong>Figure 6.3. Simple
+<a name="id1402"></a><p class="title"><strong>FigureÂ 6.3.Â Simple
 A/B Deployment - Step 2</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/simple-deploy-2.png" align="middle" alt="Simple A/B Deployment - Step 2"></div></div>
 </div><br class="figure-break"><div class="figure">
-<a name="id1401" id="id1401"></a><p class="title"><strong>Figure 6.4. Simple
+<a name="id1403"></a><p class="title"><strong>FigureÂ 6.4.Â Simple
 A/B Deployment - Step 3</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/simple-deploy-3.png" align="middle" alt="Simple A/B Deployment - Step 3"></div></div>
 </div><br class="figure-break">
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="id1358" id="id1358"></a>Complex A/B
-Deployment: Database is changed</h4></div></div></div><div class="figure">
-<a name="id1402" id="id1402"></a><p class="title"><strong>Figure 6.5. Complex A/B Deployment
-- Step 1</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/complex-deploy-1.png" align="middle" alt="Complex A/B Deployment - Step 1"></div></div>
+<a name="id1358"></a>Complex A/B Deployment:
+Database is changed</h4></div></div></div><div class="figure">
+<a name="id1404"></a><p class="title"><strong>FigureÂ 6.5.Â Complex
+A/B Deployment - Step 1</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/complex-deploy-1.png" align="middle" alt="Complex A/B Deployment - Step 1"></div></div>
 </div><br class="figure-break"><div class="figure">
-<a name="id1403" id="id1403"></a><p class="title"><strong>Figure 6.6. Complex A/B Deployment
-- Step 2</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/complex-deploy-2.png" align="middle" alt="Complex A/B Deployment - Step 2"></div></div>
+<a name="id1405"></a><p class="title"><strong>FigureÂ 6.6.Â Complex
+A/B Deployment - Step 2</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/complex-deploy-2.png" align="middle" alt="Complex A/B Deployment - Step 2"></div></div>
 </div><br class="figure-break"><div class="figure">
-<a name="id1404" id="id1404"></a><p class="title"><strong>Figure 6.7. Complex A/B Deployment
-- Step 3</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/complex-deploy-3.png" align="middle" alt="Complex A/B Deployment - Step 3"></div></div>
+<a name="id1406"></a><p class="title"><strong>FigureÂ 6.7.Â Complex
+A/B Deployment - Step 3</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/complex-deploy-3.png" align="middle" alt="Complex A/B Deployment - Step 3"></div></div>
 </div><br class="figure-break">
 </div>
 </div>
@@ -159,4 +159,4 @@ Configurations"
 service"
 			homeLink="index" homeLabel="Home" 
 			upLink="maintenance-web" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

@@ -9,12 +9,12 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-qmail" leftLabel="Prev"
 			title="
-Appendix B. Install additional supporting
+AppendixÂ B.Â Install additional supporting
 software"
 			rightLink="install-nspam" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="analog-install" id="analog-install"></a>Install Analog web file analyzer</h2></div></div></div><p>Download the Analog <a class="link" href="individual-programs" title="Analog 5.32 or newer, OPTIONAL">source tarball</a> in <code class="computeroutput">/tmp</code>. Unpack, compile, and install
+<a name="analog-install"></a>Install Analog web file analyzer</h2></div></div></div><p>Download the Analog <a class="link" href="individual-programs" title="Analog 5.32 or newer, OPTIONAL">source tarball</a> in <code class="computeroutput">/tmp</code>. Unpack, compile, and install
 analog.</p><pre class="screen">
 [root aolserver]# <strong class="userinput"><code>cd /usr/local/src</code></strong>
 [root src]# <strong class="userinput"><code>tar xzf /tmp/analog-5.32.tar.gz</code></strong>
@@ -36,8 +36,7 @@ make
 cd ..
 mv analog-5.32 /usr/share/</span></span>
 </pre><p>See also <a class="xref" href="analog-setup" title="Set up Log Analysis Reports">the section called
-&ldquo;Set up Log Analysis
-Reports&rdquo;</a>
+&ldquo;Set up Log Analysis Reports&rdquo;</a>
 </p>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
@@ -45,4 +44,4 @@ Reports&rdquo;</a>
 			rightLink="install-nspam" rightLabel="Next" rightTitle="Install nspam"
 			homeLink="index" homeLabel="Home" 
 			upLink="install-more-software" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

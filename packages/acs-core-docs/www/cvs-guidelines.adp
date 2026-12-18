@@ -9,21 +9,22 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="style-guide" leftLabel="Prev"
 			title="
-Chapter 12. Engineering Standards"
+ChapterÂ 12.Â Engineering Standards"
 			rightLink="eng-standards-versioning" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="cvs-guidelines" id="cvs-guidelines"></a> CVS Guidelines</h2></div></div></div><div class="authorblurb">
+<a name="cvs-guidelines"></a>
+CVS Guidelines</h2></div></div></div><div class="authorblurb">
 <div class="cvstag">($&zwnj;Id: cvs.xml,v 1.11 2024/09/11 06:15:47
 gustafn Exp $)</div><p>By Joel Aufrecht with input from Jeff Davis, Branimir Dolicki,
 and Jade Rubick.</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="using-cvs-with-openacs" id="using-cvs-with-openacs"></a>Using CVS with OpenACS</h3></div></div></div><div class="sect3">
+<a name="using-cvs-with-openacs"></a>Using CVS
+with OpenACS</h3></div></div></div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="id1383" id="id1383"></a>Getting
-Started</h4></div></div></div><p>All OpenACS code is available anonymously. To get code
+<a name="id1385"></a>Getting Started</h4></div></div></div><p>All OpenACS code is available anonymously. To get code
 anonymously, use the parameter <code class="computeroutput">-d:pserver:anonymous\@cvs.openacs.org:/cvsroot</code>
 immediately after <code class="computeroutput">cvs</code> in a cvs
 command to check out or export code.</p><p>If you are an OpenACS developer, you should check out code so
@@ -85,17 +86,17 @@ editing hundreds of <code class="computeroutput">CVSROOT/Repository</code> files
 </div>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="id1384" id="id1384"></a>Checkout for
-Package Development</h4></div></div></div><p>If you are actively developing a non-core package, you should
+<a name="id1386"></a>Checkout for Package
+Development</h4></div></div></div><p>If you are actively developing a non-core package, you should
 work from the latest core release branch. Currently this is
-oacs-5-9. This ensures that you are working on top of a stable
+oacs-5-10. This ensures that you are working on top of a stable
 OpenACS core, but still allows you to commit feature changes to
-non-core packages. To check out all packages,</p><pre class="screen"><span class="action"><span class="action">cvs -d :ext:cvs.openacs.org:/cvsroot co -r oacs-5-9 openacs-4</span></span></pre><p>If you work in the directories created with this command, all of
-your cvs updates and commits will be confined to the oacs-5-9
+non-core packages. To check out all packages,</p><pre class="screen"><span class="action"><span class="action">cvs -d :ext:cvs.openacs.org:/cvsroot co -r oacs-5-10 openacs-4</span></span></pre><p>If you work in the directories created with this command, all of
+your cvs updates and commits will be confined to the oacs-5-10
 branch. Your work will be merged back to HEAD for you with each
 release.</p><p>Because the entire openacs-4 directory is large, you may want to
 use only acs-core plus some specific modules. To do this, check out
-core first:</p><pre class="screen"><span class="action"><span class="action">cvs -d:ext:cvs.openacs.org:/cvsroot -r oacs-5-9 checkout acs-core</span></span></pre><p>Then add modules as needed:</p><pre class="screen"><span class="action"><span class="action">cd /var/lib/aolserver/<span class="replaceable"><span class="replaceable">service0</span></span>/packages
+core first:</p><pre class="screen"><span class="action"><span class="action">cvs -d:ext:cvs.openacs.org:/cvsroot -r oacs-5-10 checkout acs-core</span></span></pre><p>Then add modules as needed:</p><pre class="screen"><span class="action"><span class="action">cd /var/lib/aolserver/<span class="replaceable"><span class="replaceable">service0</span></span>/packages
 cvs up -d <span class="replaceable"><span class="replaceable">packagename</span></span>
 </span></span></pre><p>... where <span class="replaceable"><span class="replaceable">packagename</span></span> is the name of the package
 you want. Visit the <a class="ulink" href="http://openacs.org/packages" target="_top">Package Inventory</a>
@@ -103,8 +104,8 @@ and <a class="ulink" href="http://openacs.org/projects/openacs/packages/" target
 packages and their current state.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="id1385" id="id1385"></a>Checkout for
-Core Development</h4></div></div></div><p>If you are actively developing packages in the OpenACS Core,
+<a name="id1387"></a>Checkout for Core
+Development</h4></div></div></div><p>If you are actively developing packages in the OpenACS Core,
 work from the HEAD branch. HEAD is used for active development of
 the next version of core OpenACS. It may be very buggy; it may not
 even install correctly. Do not use this branch for development of
@@ -113,21 +114,21 @@ work. To check out HEAD, omit the <code class="computeroutput">-r</code> tag.</p
 developer account:</p><pre class="screen"><span class="action"><span class="action">cvs -d:ext:cvs.openacs.org:/cvsroot checkout acs-core</span></span></pre><p>To check out HEAD anonymously:</p><pre class="screen"><span class="action"><span class="action">cvs -d:pserver:anonymous\@cvs.openacs.org:/cvsroot checkout acs-core</span></span></pre>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="id1386" id="id1386"></a>Checkout
-.LRN</h4></div></div></div><p>.LRN consists of a given version OpenACS core, plus a set of
+<a name="id1388"></a>Checkout .LRN</h4></div></div></div><p>.LRN consists of a given version OpenACS core, plus a set of
 packages. These are collectively packages together to form a
 distribution of .LRN. F .LRN 2.0.0 sits on top of OpenACS 5.0.0.
 .LRN also uses an OpenACS install.xml file during installation;
 this file is distributed within the dotlrn package and must be
 moved. To get a development checkout of .LRN in the subdirectory
-<code class="literal">dotlrn</code>:</p><pre class="screen"><span class="action"><span class="action">cvs -d :pserver:anonymous\@cvs.openacs.org:/cvsroot checkout -r oacs-5-9 acs-core
+<code class="literal">dotlrn</code>:</p><pre class="screen"><span class="action"><span class="action">cvs -d :pserver:anonymous\@cvs.openacs.org:/cvsroot checkout -r oacs-5-10 acs-core
 mv openacs-4 dotlrn
 cd dotlrn/packages
-cvs -d :pserver:anonymous\@cvs.openacs.org:/cvsroot checkout -r oacs-5-9 dotlrn-all
+cvs -d :pserver:anonymous\@cvs.openacs.org:/cvsroot checkout -r oacs-5-10 dotlrn-all
 mv dotlrn/install.xml ..</span></span></pre>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="working-with-cvs" id="working-with-cvs"></a>Working with CVS</h4></div></div></div><p>Once you have a checkout you can use some commands to track what
+<a name="working-with-cvs"></a>Working with
+CVS</h4></div></div></div><p>Once you have a checkout you can use some commands to track what
 has changed since you checked out your copy. <code class="computeroutput">cvs -n update</code> does not change any files,
 but reports which changes have been updated or locally modified, or
 are not present in CVS.</p><p>To update your files, use <code class="computeroutput">cvs
@@ -137,9 +138,10 @@ repository.</p>
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="openacs-cvs-concepts" id="openacs-cvs-concepts"></a>OpenACS CVS Concepts</h3></div></div></div><div class="sect3">
+<a name="openacs-cvs-concepts"></a>OpenACS CVS
+Concepts</h3></div></div></div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="id1387" id="id1387"></a>Modules</h4></div></div></div><p>All OpenACS code resides within a single CVS module,
+<a name="id1389"></a>Modules</h4></div></div></div><p>All OpenACS code resides within a single CVS module,
 <code class="computeroutput">openacs-4</code>. (The openacs-4
 directory contains code for all versions of OpenACS 4 and later,
 and .LRN 1 and later.) Checking out this module retrieves all
@@ -176,8 +178,7 @@ project-manager package.</p><p>Each OpenACS package (i.e., directory in <code cl
 module of the same name.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="id1388" id="id1388"></a> Tags and
-Branches</h4></div></div></div><p>Tags and Branches look similar in commands, but behave
+<a name="id1390"></a> Tags and Branches</h4></div></div></div><p>Tags and Branches look similar in commands, but behave
 differently. A tag is a fixed point on a branch. Check out a tag to
 get a specific version of OpenACS. Check out a branch to get the
 most current code for that major-minor version (e.g., 5.0.x or
@@ -238,7 +239,8 @@ development of core packages.</p></li>
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="contributing-code" id="contributing-code"></a>Contributing code back to OpenACS</h3></div></div></div><p>There are three main ways to contribute code to OpenACS:</p><div class="orderedlist"><ol class="orderedlist" type="1">
+<a name="contributing-code"></a>Contributing code
+back to OpenACS</h3></div></div></div><p>There are three main ways to contribute code to OpenACS:</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>To contribute a small fix, if you do not have a developer
 account, submit a <a class="ulink" href="http://openacs.org/bugtracker/openacs/patch-submission-instructions.htm" target="_top">patch</a>.</p></li><li class="listitem">
 <p>If you are making many changes, or would like to become a direct
@@ -275,16 +277,16 @@ to do this step.) On any machine, in a temporary directory:</p><pre class="scree
 cd CVSROOT
 emacs modules</span></span></pre><p>Add a line of the form:</p><pre class="programlisting">
 <span class="replaceable"><span class="replaceable">photo-album-portlet</span></span> openacs-4/packages/<span class="replaceable"><span class="replaceable">photo-album-portlet</span></span>
-</pre><p>Commit the change:</p><pre class="screen"><span class="action"><span class="action">cvs commit -m "added alias for package <span class="replaceable"><span class="replaceable">newpackage</span></span>" modules</span></span></pre><p>This should print something like:</p><div class="literallayout"><p>cvs commit: Examining .<br>
-**** Access allowed: Personal Karma exceeds Environmental Karma.<br>
+</pre><p>Commit the change:</p><pre class="screen"><span class="action"><span class="action">cvs commit -m "added alias for package <span class="replaceable"><span class="replaceable">newpackage</span></span>" modules</span></span></pre><p>This should print something like:</p><div class="literallayout"><p>cvsÂ commit:Â ExaminingÂ .<br>
+****Â AccessÂ allowed:Â PersonalÂ KarmaÂ exceedsÂ EnvironmentalÂ Karma.<br>
 
-Checking in modules;<br>
-/cvsroot/CVSROOT/modules,v  &lt;--  modules<br>
+CheckingÂ inÂ modules;<br>
+/cvsroot/CVSROOT/modules,vÂ Â &lt;--Â Â modules<br>
 
-new revision: 1.94; previous revision: 1.93<br>
+newÂ revision:Â 1.94;Â previousÂ revision:Â 1.93<br>
 
 done<br>
-cvs commit: Rebuilding administrative file database</p></div>
+cvsÂ commit:Â RebuildingÂ administrativeÂ fileÂ database</p></div>
 </li><li class="listitem">
 <p>Although you should add your package on HEAD, you should do
 package development on the latest release branch that your code is
@@ -316,8 +318,8 @@ rm $file; cvs remove $file; done</code>
 </li>
 </ol></div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Commit_Rules" id="Commit_Rules"></a>
-Rules for Committing Code to the OpenACS repository</h4></div></div></div><p>CVS commit procedures are governed by <a class="ulink" href="http://openacs.org/forums/message-view?message_id=185506" target="_top">TIP (Technical Improvement Proposal) #61: Guidelines for CVS
+<a name="Commit_Rules"></a> Rules for Committing
+Code to the OpenACS repository</h4></div></div></div><p>CVS commit procedures are governed by <a class="ulink" href="http://openacs.org/forums/message-view?message_id=185506" target="_top">TIP (Technical Improvement Proposal) #61: Guidelines for CVS
 committers</a>
 </p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem">
@@ -423,8 +425,7 @@ TIP.</p>
 </ol></div>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="id1389" id="id1389"></a> Informal
-Guidelines</h4></div></div></div><p>Informal guidelines which may be obsolete in places and should
+<a name="id1391"></a> Informal Guidelines</h4></div></div></div><p>Informal guidelines which may be obsolete in places and should
 be reviewed:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>Before committing to cvs you must submit a bug report and patch
 to the <a class="ulink" href="http://openacs.org/bugtracker/openacs" target="_top">OpenACS bug
@@ -460,7 +461,8 @@ fashion.</p></li>
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="cvs-resources" id="cvs-resources"></a>Additional Resources for CVS</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="cvs-resources"></a>Additional Resources
+for CVS</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>The <a class="ulink" href="http://cvs.openacs.org/" target="_top">OpenACS cvs web browser</a> is a useful tools in
 understanding what is happening with the code.</p></li><li class="listitem"><p>There is general information about CVS at <a class="ulink" href="http://www.nongnu.org/cvs/" target="_top">nongnu.org</a> .</p></li><li class="listitem"><p><a class="ulink" href="http://web.mit.edu/gnu/doc/html/cvs_20.html" target="_top">cvs
 manual</a></p></li><li class="listitem"><p><a class="ulink" href="http://cvsbook.red-bean.com/cvsbook.html" target="_top">Open Source Development with CVS, 3rd Edition</a></p></li><li class="listitem"><p><a class="ulink" href="http://www.piskorski.com/docs/cvs-conventions.html" target="_top">Piskorski&#39;s cvs refs</a></p></li><li class="listitem"><p><a class="ulink" href="http://openacs.org/doc/current/backups-with-cvs.html" target="_top">backup with cvs</a></p></li><li class="listitem"><p><a class="ulink" href="http://openacs.org/forums/message-view?message_id=178551" target="_top">merging 2 file hierarchies with cvs</a></p></li>
@@ -472,4 +474,4 @@ manual</a></p></li><li class="listitem"><p><a class="ulink" href="http://cvsbook
 			rightLink="eng-standards-versioning" rightLabel="Next" rightTitle="Release Version Numbering"
 			homeLink="index" homeLabel="Home" 
 			upLink="eng-standards" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

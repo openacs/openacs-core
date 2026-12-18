@@ -9,20 +9,19 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="eng-standards-constraint-naming" leftLabel="Prev"
 			title="
-Chapter 12. Engineering Standards"
+ChapterÂ 12.Â Engineering Standards"
 			rightLink="eng-standards-plsql" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="eng-standards-filenaming" id="eng-standards-filenaming"></a>ACS
-File Naming and Formatting Standards</h2></div></div></div><div class="authorblurb">
+<a name="eng-standards-filenaming"></a>ACS File Naming and Formatting
+Standards</h2></div></div></div><div class="authorblurb">
 <p>By Michael Yoon and Aurelius Prochazka</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><p>To ensure consistency (and its collateral benefit,
 maintainability), we define and adhere to standards in the
 following areas:</p><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-filenaming-nomenclature" id="eng-standards-filenaming-nomenclature"></a>File
-Nomenclature</h3></div></div></div><p>Usually, we organize our files so that they mainly serve one of
+<a name="eng-standards-filenaming-nomenclature"></a>File Nomenclature</h3></div></div></div><p>Usually, we organize our files so that they mainly serve one of
 the following three purposes:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>displaying objects and their properties</p></li><li class="listitem"><p>manipulating or acting on objects in some way (by creating,
 editing, linking, etc)</p></li><li class="listitem"><p>housing procedures, packages, data models and other prerequisite
@@ -84,7 +83,7 @@ use the convention:</p><div class="blockquote"><blockquote class="blockquote"><p
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-filenaming-urls" id="eng-standards-filenaming-urls"></a>URLs</h3></div></div></div><p>File names also appear <span class="emphasis"><em>within</em></span> pages, as linked URLs and form
+<a name="eng-standards-filenaming-urls"></a>URLs</h3></div></div></div><p>File names also appear <span class="emphasis"><em>within</em></span> pages, as linked URLs and form
 targets. When they do, always use <a class="ulink" href="rp-design" target="_top">abstract URLs</a> (e.g., <code class="computeroutput">user-delete</code> instead of <code class="computeroutput">user-delete.tcl</code>), because they enhance
 maintainability.</p><p>Similarly, when linking to the index page of a directory, do not
 explicitly name the index file (<code class="computeroutput">index.tcl</code>, <code class="computeroutput">index.adp</code>, <code class="computeroutput">index.html</code>, etc.). Instead, use just the
@@ -94,7 +93,7 @@ directory in which the page is located, use the empty string
 will resolve correctly.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-filenaming-headers" id="eng-standards-filenaming-headers"></a>File Headers and Page
+<a name="eng-standards-filenaming-headers"></a>File Headers and Page
 Input</h3></div></div></div><p>Include the appropriate standard header in all scripts. The
 first line should be a comment specifying the file path relative to
 the ACS root directory. e.g.</p><div class="blockquote"><blockquote class="blockquote"><p><code class="computeroutput"># /www/index.tcl</code></p></blockquote></div><p>or</p><div class="blockquote"><blockquote class="blockquote"><p><code class="computeroutput"># /tcl/module-defs.tcl</code></p></blockquote></div><p>For static content files (html or adp), include a CVS
@@ -181,7 +180,8 @@ header structure is recommended:</p><pre class="programlisting">
 appropriate for the language in which you are programming.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-filenaming-pages" id="eng-standards-filenaming-pages"></a>Page Construction</h3></div></div></div><p>Construct the page as one Tcl variable (name it <code class="computeroutput">page_content</code>), and then send it back to the
+<a name="eng-standards-filenaming-pages"></a>Page
+Construction</h3></div></div></div><p>Construct the page as one Tcl variable (name it <code class="computeroutput">page_content</code>), and then send it back to the
 browser with one call to <code class="computeroutput">doc_return</code>, which will call
 db_release_unused_handles prior to executing ns_return, effectively
 combining the two operations.</p><p>For example:</p><pre class="programlisting">
@@ -219,7 +219,8 @@ one page) should be prefixed with "<span class="emphasis"><em><code class="compu
 used rarely, only when they are exceedingly useful.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-filenaming-tcllib" id="eng-standards-filenaming-tcllib"></a>Tcl Library Files</h3></div></div></div><p>Further standards for Tcl library files are under discussion; we
+<a name="eng-standards-filenaming-tcllib"></a>Tcl
+Library Files</h3></div></div></div><p>Further standards for Tcl library files are under discussion; we
 plan to include naming conventions for procs.</p><div class="cvstag">($&zwnj;Id: filenaming.xml,v 1.10 2024/09/11 06:15:47
 gustafn Exp $)</div>
 </div>
@@ -229,4 +230,4 @@ gustafn Exp $)</div>
 			rightLink="eng-standards-plsql" rightLabel="Next" rightTitle="PL/SQL Standards"
 			homeLink="index" homeLabel="Home" 
 			upLink="eng-standards" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

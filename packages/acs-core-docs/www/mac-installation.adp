@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="win2k-installation" leftLabel="Prev"
 			title="
-Chapter 3. Complete Installation"
+ChapterÂ 3.Â Complete Installation"
 			rightLink="configuring-new-site" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="mac-installation" id="mac-installation"></a>OpenACS Installation Guide for macOS</h2></div></div></div><p>See the wiki for an actual guideline: <a class="ulink" href="http://openacs.org/xowiki/openacs-system-install-osx/" target="_top">Installing OpenACS on macOS</a>
+<a name="mac-installation"></a>OpenACS Installation Guide for macOS</h2></div></div></div><p>See the wiki for an actual guideline: <a class="ulink" href="http://openacs.org/xowiki/openacs-system-install-osx/" target="_top">Installing OpenACS on macOS</a>
 </p><div class="cvstag">($&zwnj;Id: macinstall.xml,v 1.8 2018/07/04 10:20:42
 gustafn Exp $)</div>
 </div>
@@ -21,8 +21,8 @@ gustafn Exp $)</div>
 			leftLink="win2k-installation" leftLabel="Prev" leftTitle="OpenACS Installation Guide for
 Windows"
 			rightLink="configuring-new-site" rightLabel="Next" rightTitle="
-Chapter 4. Configuring a new OpenACS
+ChapterÂ 4.Â Configuring a new OpenACS
 Site"
 			homeLink="index" homeLabel="Home" 
 			upLink="complete-install" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

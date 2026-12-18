@@ -9,11 +9,12 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="psgml-mode" leftLabel="Prev"
 			title="
-Chapter 13. Documentation Standards"
+ChapterÂ 13.Â Documentation Standards"
 			rightLink="filename" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="nxml-mode" id="nxml-mode"></a>Using nXML mode in Emacs</h2></div></div></div><div class="authorblurb">
+<a name="nxml-mode"></a>Using
+nXML mode in Emacs</h2></div></div></div><div class="authorblurb">
 <p>By Jeff Davis</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><p>An alternative to psgml mode is nXML by James Clark, a new major
@@ -31,4 +32,4 @@ download page</a> at <a class="ulink" href="http://www.thaiopensource.com/" targ
 Template"
 			homeLink="index" homeLabel="Home" 
 			upLink="doc-standards" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

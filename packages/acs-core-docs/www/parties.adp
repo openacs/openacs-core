@@ -9,17 +9,18 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="subsites" leftLabel="Prev"
 			title="
-Chapter 11. Development Reference"
+ChapterÂ 11.Â Development Reference"
 			rightLink="permissions-tediously-explained" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="parties" id="parties"></a>Parties in OpenACS</h2></div></div></div><div class="authorblurb">
+<a name="parties"></a>Parties
+in OpenACS</h2></div></div></div><div class="authorblurb">
 <p>By <a class="ulink" href="http://planitia.org" target="_top">Rafael H. Schloming</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="parties-intro" id="parties-intro"></a>Introduction</h3></div></div></div><p>While many applications must deal with individuals and many
+<a name="parties-intro"></a>Introduction</h3></div></div></div><p>While many applications must deal with individuals and many
 applications must deal with groups, most applications must deal
 with individuals <span class="emphasis"><em>or</em></span> groups.
 It is often the case with such applications that both individuals
@@ -34,7 +35,8 @@ in the address book is not labeled a person or company, but a
 "party".</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="parties-data-model" id="parties-data-model"></a>The Data Model</h3></div></div></div><p>The parties developer guide begins with an introduction to the
+<a name="parties-data-model"></a>The Data
+Model</h3></div></div></div><p>The parties developer guide begins with an introduction to the
 parties data model, since OpenACS community applications likely
 require using it in some way.</p><p><span class="strong"><strong>Parties</strong></span></p><p>The central table in the parties data model is the parties table
 itself. Every party has exactly one row in this table. Every party
@@ -229,7 +231,7 @@ show errors
 </code></pre>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="parties-views" id="parties-views"></a>Views</h3></div></div></div><p>The parties data model does a reasonable job of representing
+<a name="parties-views"></a>Views</h3></div></div></div><p>The parties data model does a reasonable job of representing
 many of the situations one is likely to encounter when modeling
 organizational structures. We still need to be able to efficiently
 answer questions like "what members are in this group and all
@@ -289,7 +291,7 @@ as select party_id, member_id
 </code></pre>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="parties-extending-data-model" id="parties-extending-data-model"></a>Extending The Parties Data
+<a name="parties-extending-data-model"></a>Extending The Parties Data
 Model</h3></div></div></div><p>The parties data model can represent some fairly sophisticated
 real world situations. Still, it would be foolish to assume that
 this data model is sufficiently efficient for every application.
@@ -336,4 +338,4 @@ gustafn Exp $)</div>
 Explained"
 			homeLink="index" homeLabel="Home" 
 			upLink="dev-guide" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

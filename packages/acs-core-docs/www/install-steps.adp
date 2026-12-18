@@ -9,24 +9,24 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-overview" leftLabel="Prev"
 			title="
-Chapter 2. Installation Overview"
+ChapterÂ 2.Â Installation Overview"
 			rightLink="individual-programs" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="install-steps" id="install-steps"></a>Basic Steps</h2></div></div></div><p>Most of the documentation in this section is kept as a
+<a name="install-steps"></a>Basic Steps</h2></div></div></div><p>Most of the documentation in this section is kept as a
 reference. More up-to-date documentation is in the <a class="ulink" href="http://openacs.org/xowiki/openacs-system-install" target="_top">install sections in the Wiki</a>.</p><p>The basic steps for installing OpenACS are:</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>Install an OS and supporting software (see <a class="xref" href="unix-installation" title="Install a Unix-like system and supporting software">Install a
-Unix-like OS</a> or <a class="xref" href="install-redhat" title="Appendix A. Install Red Hat 8/9">Appendix A,
+Unix-like OS</a> or <a class="xref" href="install-redhat" title="AppendixÂ A.Â Install Red Hat 8/9">AppendixÂ A,
 <em>Install Red Hat 8/9</em>
 </a> for more details). See the
-<a class="xref" href="individual-programs" title="Table 2.2. Version Compatibility Matrix">Table 2.2,
+<a class="xref" href="individual-programs" title="TableÂ 2.2.Â Version Compatibility Matrix">TableÂ 2.2,
 &ldquo;Version Compatibility
 Matrix&rdquo;</a>.</p></li><li class="listitem"><p>Install a database (see <a class="xref" href="oracle" title="Install Oracle 8.1.7">the section called
 &ldquo;Install Oracle 8.1.7&rdquo;</a> or
 <a class="xref" href="postgres" title="Install PostgreSQL">Install PostgreSQL</a>).</p></li><li class="listitem"><p>Install AOLserver (<a class="xref" href="aolserver4" title="Install AOLserver 4">Install AOLserver 4</a>) .</p></li><li class="listitem"><p>Create a unique database and system user. Install the OpenACS
 tarball, start and AOLserver instance, and use the OpenACS web
-pages to complete installation (see <a class="xref" href="openacs" title="Install OpenACS 5.9.0">Install OpenACS
-5.9.0</a>).</p></li>
+pages to complete installation (see <a class="xref" href="openacs" title="Install OpenACS 5.10.1">Install OpenACS
+5.10.1</a>).</p></li>
 </ol></div><p>Specific instructions are available for macOS and Windows2000
 (see <a class="xref" href="mac-installation" title="OpenACS Installation Guide for macOS">the section called
 &ldquo;OpenACS Installation Guide for
@@ -34,7 +34,8 @@ macOS&rdquo;</a> or <a class="xref" href="win2k-installation" title="OpenACS Ins
 &ldquo;OpenACS Installation Guide for
 Windows&rdquo;</a>).</p><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-rpms" id="install-rpms"></a>Binaries and other shortcuts</h3></div></div></div><p>You can try out OpenACS using some binary installers. In
+<a name="install-rpms"></a>Binaries and other
+shortcuts</h3></div></div></div><p>You can try out OpenACS using some binary installers. In
 general, they are not yet supported by the community, so they are
 mostly for evaluation purposes. <a class="ulink" href="http://openacs.org/faq/one-faq?faq_id=130897#130917" target="_top">Installing OpenACS</a>
 </p><p>You can see a list of <a class="ulink" href="http://openacs.org/projects/openacs/installer" target="_top">current installers</a>.</p><div class="orderedlist"><ol class="orderedlist" type="1">
@@ -45,7 +46,8 @@ checkout and installation</a>.</p></li>
 </ol></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-requirements" id="install-requirements"></a>System Requirements</h3></div></div></div><p>You will need a PC (or equivalent) with at least these minimum
+<a name="install-requirements"></a>System
+Requirements</h3></div></div></div><p>You will need a PC (or equivalent) with at least these minimum
 specifications:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>128MB RAM (much more if you want Oracle)</p></li><li class="listitem"><p>1GB free space on your hard drive (much more if you want
 Oracle)</p></li><li class="listitem"><p>A Unix-like operating system with Tcl, tDOM, and a mail
@@ -58,8 +60,8 @@ of Oracle for development purposes. This is described in the
 <a class="xref" href="oracle" title="Acquire Oracle">Acquire Oracle</a> section.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="how-to-use" id="how-to-use"></a>How to
-use this guide</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="how-to-use"></a>How to use this
+guide</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>
 <code class="computeroutput">This</code> is text you will see on
 screen, such as a <code class="computeroutput"><span class="guibutton"><span class="guibutton">
@@ -97,9 +99,9 @@ dropdb <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME
 createdb <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
 </span></span>
 </pre><p>
-<a name="cut-and-paste-name-var" id="cut-and-paste-name-var"></a><strong>Setting a global shell
-variable for cut and paste. </strong>In order to cut
-and paste the instructions into your shell, you must set the
+<a name="cut-and-paste-name-var"></a><strong>Setting a global
+shell variable for cut and paste.Â </strong>In order to
+cut and paste the instructions into your shell, you must set the
 environment variable $OPENACS_SERVICE_NAME. In order to set it
 globally so that it works for any new users or special service
 users you may create, edit the file <code class="computeroutput">/etc/profile</code> ( <code class="computeroutput">/etc/share/skel/dot.profile</code> for FreeBSD)
@@ -110,9 +112,8 @@ export OPENACS_SERVICE_NAME=<span class="replaceable"><span class="replaceable">
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="id1342" id="id1342"></a>Paths and
-Users</h3></div></div></div><div class="table">
-<a name="id1415" id="id1415"></a><p class="title"><strong>Table 2.1. Default
+<a name="id1342"></a>Paths and Users</h3></div></div></div><div class="table">
+<a name="id1412"></a><p class="title"><strong>TableÂ 2.1.Â Default
 directories for a standard install</strong></p><div class="table-contents"><table class="table" summary="Default directories for a standard install" cellspacing="0" width="100%" border="1">
 <colgroup>
 <col><col>
@@ -123,7 +124,7 @@ directories for a standard install</strong></p><div class="table-contents"><tabl
 <td>name of administrative access account</td><td>remadmin</td>
 </tr><tr>
 <td>OpenACS service</td><td>
-<a class="indexterm" name="id3906" id="id3906"></a><span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span> (set to service0
+<a class="indexterm" name="id3903"></a><span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span> (set to service0
 in default install)</td>
 </tr><tr>
 <td>OpenACS service account</td><td><span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span></td>
@@ -135,7 +136,7 @@ in default install)</td>
 <td>Location of source code tarballs for new software</td><td>/var/tmp</td>
 </tr><tr>
 <td>The OpenACS tarball contains some files which are useful while
-setting up other software. Those files are located at:</td><td>/var/tmp/openacs-5.9.0/packages/acs-core-docs/www/files</td>
+setting up other software. Those files are located at:</td><td>/var/tmp/openacs-5.10.1/packages/acs-core-docs/www/files</td>
 </tr><tr>
 <td>Database backup directory</td><td><span class="replaceable"><span class="replaceable">/var/lib/aolserver/$OPENACS_SERVICE_NAME/database-backup</span></span></td>
 </tr><tr>
@@ -162,7 +163,8 @@ security and maintainability. See <a class="ulink" href="http://openacs.org/foru
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-stuck" id="install-stuck"></a>Getting Help during installation</h3></div></div></div><p>We&#39;ll do our best to assure that following our instructions
+<a name="install-stuck"></a>Getting Help during
+installation</h3></div></div></div><p>We&#39;ll do our best to assure that following our instructions
 will get you to the promised land. If something goes wrong,
 don&#39;t panic. There are plenty of ways to get help. Here are
 some tips:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
@@ -194,8 +196,8 @@ gustafn Exp $)</div>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="install-overview" leftLabel="Prev" leftTitle="
-Chapter 2. Installation Overview"
+ChapterÂ 2.Â Installation Overview"
 			rightLink="individual-programs" rightLabel="Next" rightTitle="Prerequisite Software"
 			homeLink="index" homeLabel="Home" 
 			upLink="install-overview" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

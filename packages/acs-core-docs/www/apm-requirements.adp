@@ -9,16 +9,16 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="subsites-design" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="apm-design" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="apm-requirements" id="apm-requirements"></a>Package Manager Requirements</h2></div></div></div><div class="authorblurb">
+<a name="apm-requirements"></a>Package Manager Requirements</h2></div></div></div><div class="authorblurb">
 <p>By Bryan Quinn and Todd Nightingale</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-requirements-intro" id="apm-requirements-intro"></a>Introduction</h3></div></div></div><p>The following is a requirements document for the OpenACS Package
+<a name="apm-requirements-intro"></a>Introduction</h3></div></div></div><p>The following is a requirements document for the OpenACS Package
 Manager (APM), version 4.0 (APM4). APM4 offers a superset of APM
 v3.3 functionality with the following specific enhancements:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>A public procedural API. (v 3.3 only has web-based UI)</p></li><li class="listitem"><p>Support for dependency checking.</p></li><li class="listitem"><p>Support for compound packages (to support installation
@@ -35,7 +35,8 @@ PERL&#39;s CPAN in the development of the ideas behind this
 document.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-requirements-vision" id="apm-requirements-vision"></a>Vision Statement</h3></div></div></div><p>A typical website will tend to offer its users a number of
+<a name="apm-requirements-vision"></a>Vision
+Statement</h3></div></div></div><p>A typical website will tend to offer its users a number of
 web-based services or applications, e.g. a bulletin board,
 calendaring, classified ads, etc. A website may also have
 underlying subsystems, such as a permission system, content
@@ -55,7 +56,7 @@ software in a consistent, user-friendly, and subsite-aware
 manner.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-requirements-system-overview" id="apm-requirements-system-overview"></a>System Overview</h3></div></div></div><p>The OpenACS Package Manager (APM) consists of:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="apm-requirements-system-overview"></a>System Overview</h3></div></div></div><p>The OpenACS Package Manager (APM) consists of:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem">
 <p>
 <span class="strong"><strong>A standard format for APM
@@ -95,7 +96,7 @@ level.</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-requirements-use-cases" id="apm-requirements-use-cases"></a>Use-cases and User-scenarios</h3></div></div></div><p>The APM is intended for the following classes of users, which
+<a name="apm-requirements-use-cases"></a>Use-cases and User-scenarios</h3></div></div></div><p>The APM is intended for the following classes of users, which
 may or may not overlap:</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>
 <span class="strong"><strong>Developers</strong></span>
@@ -180,14 +181,15 @@ procedural API to check if KM version 1.0 is installed or version
 exhibits different behavior.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-requirements-links" id="apm-requirements-links"></a>Related Links</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="apm-requirements-links"></a>Related
+Links</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p><a class="ulink" href="apm-design" target="_top">APM 3.3 Design
 document</a></p></li><li class="listitem"><p><a class="ulink" href="packages" target="_top">Five minute guide
 to packaging a module</a></p></li><li class="listitem"><p><a class="ulink" href="subsites-requirements" target="_top">Sub-sites</a></p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-requirements-data-model" id="apm-requirements-data-model"></a>Requirements: Data Model</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="apm-requirements-data-model"></a>Requirements: Data Model</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem">
 <p>
 <span class="strong"><strong>4.500.0 Package
@@ -221,7 +223,8 @@ that allows download of a specific version of the package.</p>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-requirements-api" id="apm-requirements-api"></a>Requirements: API</h3></div></div></div><p>The API for APM v3 is explicitly a private API. However, it
+<a name="apm-requirements-api"></a>Requirements:
+API</h3></div></div></div><p>The API for APM v3 is explicitly a private API. However, it
 would be useful to obtain information from the APM through a
 procedural API. Implementing the API specified below is quite easy
 given that there are pages that already do all of the below in raw
@@ -262,7 +265,7 @@ API.</p>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-requirements-security" id="apm-requirements-security"></a>Requirements: Security</h3></div></div></div><p>Provisions will be made to assure that packages are securely
+<a name="apm-requirements-security"></a>Requirements: Security</h3></div></div></div><p>Provisions will be made to assure that packages are securely
 identified.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>
 <span class="strong"><strong>4.600.1</strong></span> Each
@@ -274,13 +277,14 @@ stamps information before a package install.</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-requirements-ui" id="apm-requirements-ui"></a>Requirements: The User Interface</h3></div></div></div><p>The user interface is a set of HTML pages that are used to drive
+<a name="apm-requirements-ui"></a>Requirements:
+The User Interface</h3></div></div></div><p>The user interface is a set of HTML pages that are used to drive
 the underlying API. It is restricted to site-wide administrators
 because the actions taken here can dramatically affect the state of
 the running OpenACS.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-requirements-dev-interface" id="apm-requirements-dev-interface"></a>Requirements: The
+<a name="apm-requirements-dev-interface"></a>Requirements: The
 Developer&#39;s Interface</h3></div></div></div><p>The intent of the developer&#39;s interface is to enable the
 developer to construct and maintain APM packages. It will be
 possible to disable the developer&#39;s interface for production
@@ -445,7 +449,7 @@ on the sub-package.</p>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-requirements-admin-interface" id="apm-requirements-admin-interface"></a>Requirements: The Site-Wide
+<a name="apm-requirements-admin-interface"></a>Requirements: The Site-Wide
 Administrator&#39;s Interface</h3></div></div></div><p>The requirement of the administrator&#39;s interface is to
 enable the administrator to install, enable, upgrade, disable,
 deinstall, and delete packages.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
@@ -604,7 +608,7 @@ installed packages.</p>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-requirements-sub-admin-intf" id="apm-requirements-sub-admin-intf"></a>Requirements: The Sub-Site
+<a name="apm-requirements-sub-admin-intf"></a>Requirements: The Sub-Site
 Administrator&#39;s Interface</h3></div></div></div><p>If the developer is in charge of creating packages and the
 administrator for installing them, then the sub-site administrator
 is responsible for configuring and enabling packages. In order for
@@ -665,7 +669,7 @@ consequences. Reviewer comments appreciated.</p>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-requirements-implementation" id="apm-requirements-implementation"></a>Implementation notes</h3></div></div></div><p>Despite the fact that requirements are meant to be
+<a name="apm-requirements-implementation"></a>Implementation notes</h3></div></div></div><p>Despite the fact that requirements are meant to be
 design/implementation neutral, the following thoughts were in our
 head when specifying these requirements. You must be familiar with
 the new object design for this to be comprehensible.</p><p>When a package is installed system-wide, a corresponding
@@ -678,7 +682,7 @@ attribute values. Consequently, the implementation of these
 features should be quite straightforward.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="apm-requirements-rev-history" id="apm-requirements-rev-history"></a>Revision History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
+<a name="apm-requirements-rev-history"></a>Revision History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
 <colgroup>
 <col><col><col><col>
 </colgroup><tbody>
@@ -707,4 +711,4 @@ template.</td><td>8/18/2000</td><td>Kai Wu</td>
 			rightLink="apm-design" rightLabel="Next" rightTitle="Package Manager Design"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

@@ -9,12 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial-schedule-procs" leftLabel="Prev"
 			title="
-Chapter 10. Advanced Topics"
+ChapterÂ 10.Â Advanced Topics"
 			rightLink="tutorial-parameters" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="tutorial-wysiwyg-editor" id="tutorial-wysiwyg-editor"></a>Enabling
-WYSIWYG</h2></div></div></div><div class="authorblurb">
+<a name="tutorial-wysiwyg-editor"></a>Enabling WYSIWYG</h2></div></div></div><div class="authorblurb">
 <p>by <a class="ulink" href="mailto:nima.mazloumi\@gmx.de" target="_top">Nima Mazloumi</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
@@ -146,4 +145,4 @@ ad_page_contract {
 package"
 			homeLink="index" homeLabel="Home" 
 			upLink="tutorial-advanced" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

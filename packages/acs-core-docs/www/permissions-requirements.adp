@@ -9,22 +9,22 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="object-system-design" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="permissions-design" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="permissions-requirements" id="permissions-requirements"></a>Permissions Requirements</h2></div></div></div><div class="authorblurb">
+<a name="permissions-requirements"></a>Permissions Requirements</h2></div></div></div><div class="authorblurb">
 <p>By John McClary Prevost</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="permissions-requirements-intro" id="permissions-requirements-intro"></a>Introduction</h3></div></div></div><p>This document records requirements for the OpenACS 4 Permissions
+<a name="permissions-requirements-intro"></a>Introduction</h3></div></div></div><p>This document records requirements for the OpenACS 4 Permissions
 system, a component of the OpenACS 4 Kernel. The Permissions system
 is meant to unify and centralize the handling of access and control
 on a given OpenACS 4 system.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="permissions-requirements-vision" id="permissions-requirements-vision"></a>Vision Statement</h3></div></div></div><p>Any multi-user software system must address the general problem
+<a name="permissions-requirements-vision"></a>Vision Statement</h3></div></div></div><p>Any multi-user software system must address the general problem
 of permissions, or "who can do what, on what." On web
 services, which typically involve large numbers of users belonging
 to different groups, permissions handling is a critical need:
@@ -52,7 +52,7 @@ OpenACS 4 to provide a unified, consistent permission system that
 both programmers and administrators can readily use.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="permissions-requirements-system-overview" id="permissions-requirements-system-overview"></a>System Overview</h3></div></div></div><p>The OpenACS 4 Permissions system has two main pieces: first, an
+<a name="permissions-requirements-system-overview"></a>System Overview</h3></div></div></div><p>The OpenACS 4 Permissions system has two main pieces: first, an
 API for developers to readily handle access control in their
 applications. The second piece of the system is a UI meant
 primarily for (subsite) administrators to grant and revoke
@@ -64,7 +64,8 @@ not so flexible that pieces will go unused or fall outside the
 common administrative interfaces.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="permissions-requirements-" id="permissions-requirements-"></a>Use Cases and User Scenarios</h3></div></div></div><p><span class="strong"><strong>Terminology</strong></span></p><p>The primary question an access control system must answer is a
+<a name="permissions-requirements-"></a>Use Cases
+and User Scenarios</h3></div></div></div><p><span class="strong"><strong>Terminology</strong></span></p><p>The primary question an access control system must answer is a
 three-way relation, like that between the parts of most simple
 sentences. A simple sentence generally has three parts, a subject,
 an object, and a verb - in the context of OpenACS Permissions, our
@@ -87,10 +88,10 @@ the Boston office (a party) within the VirtuaCorp intranet/website
 create its own news instance?</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="permissions-requirements-links" id="permissions-requirements-links"></a>Related Links</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;"><li class="listitem"><p><a class="xref" href="permissions-design" title="Permissions Design">OpenACS 4 Permissions Design</a></p></li></ul></div>
+<a name="permissions-requirements-links"></a>Related Links</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;"><li class="listitem"><p><a class="xref" href="permissions-design" title="Permissions Design">OpenACS 4 Permissions Design</a></p></li></ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="permissions-requirements-func-req" id="permissions-requirements-func-req"></a>Functional
+<a name="permissions-requirements-func-req"></a>Functional
 Requirements</h3></div></div></div><p><span class="strong"><strong>10.0
 Granularity</strong></span></p><p>The system must support access control down to the level of a
 single entity (this would imply down to the level of a row in the
@@ -114,7 +115,7 @@ targets may party P perform operation O?"</p>
 </blockquote></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="permissions-requirements-behave-req" id="permissions-requirements-behave-req"></a>Behavioral
+<a name="permissions-requirements-behave-req"></a>Behavioral
 Requirements</h3></div></div></div><p><span class="strong"><strong>40.0 Scale of
 Privileges</strong></span></p><p>Privileges must be designed with appropriate scope for a given
 OpenACS package. Some privileges are of general utility (e.g.
@@ -172,7 +173,7 @@ should be fairly small and simple.</p><p>In particular, constraining a <code cla
 has access to should not add more than one line to a query.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="permissions-requirements-history" id="permissions-requirements-history"></a>Revision History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
+<a name="permissions-requirements-history"></a>Revision History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
 <colgroup>
 <col><col><col><col>
 </colgroup><tbody>
@@ -199,4 +200,4 @@ pending freeze.</td><td>8/26/2000</td><td>Kai Wu</td>
 			rightLink="permissions-design" rightLabel="Next" rightTitle="Permissions Design"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

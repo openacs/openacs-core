@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="eng-standards-filenaming" leftLabel="Prev"
 			title="
-Chapter 12. Engineering Standards"
+ChapterÂ 12.Â Engineering Standards"
 			rightLink="variables" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="eng-standards-plsql" id="eng-standards-plsql"></a>PL/SQL Standards</h2></div></div></div><div class="authorblurb">
+<a name="eng-standards-plsql"></a>PL/SQL Standards</h2></div></div></div><div class="authorblurb">
 <p>By Richard Li and Yon Feldman</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><p>Like any other part of the OpenACS, PL/SQL (or pl/pgsql) code
@@ -24,7 +24,7 @@ the current people building and maintaining it are around.
 Following are some standards and guidelines that will help us
 achieve this goal:</p><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-plsql-general" id="eng-standards-plsql-general"></a>General</h3></div></div></div><div class="orderedlist"><ol class="orderedlist" type="1">
+<a name="eng-standards-plsql-general"></a>General</h3></div></div></div><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>All PL/SQL code must be well documented. We must write code that
 is maintainable by others, this is especially true in our case
 because we are building an open source toolkit than anyone can
@@ -37,7 +37,7 @@ an application, not just within one file.</p></li>
 </ol></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-plsql-code" id="eng-standards-plsql-code"></a>Code</h3></div></div></div><div class="orderedlist"><ol class="orderedlist" type="1">
+<a name="eng-standards-plsql-code"></a>Code</h3></div></div></div><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>Encapsulation of related functionality is key to maintainability
 and upgradeability of our software. Try to bundle your code into
 <a class="ulink" href="https://docs.oracle.com/database/121/LNPLS/packages.htm#LNPLS009" target="_top">packages</a> whenever possible. This will make
@@ -139,7 +139,7 @@ object with that <code class="computeroutput">object_id</code>.</p>
 </ol></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-style" id="eng-standards-style"></a>Style</h3></div></div></div><p>Some general style guidelines to follow for the purpose of
+<a name="eng-standards-style"></a>Style</h3></div></div></div><p>Some general style guidelines to follow for the purpose of
 consistency across applications.</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>Standard indentation is 4 spaces. Our PL/SQL code is not only
 viewable in the SQL files but also through our SQL and PL/SQL
@@ -156,4 +156,4 @@ Standards"
 			rightLink="variables" rightLabel="Next" rightTitle="Variables"
 			homeLink="index" homeLabel="Home" 
 			upLink="eng-standards" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

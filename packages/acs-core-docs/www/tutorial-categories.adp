@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial-admin-pages" leftLabel="Prev"
 			title="
-Chapter 10. Advanced Topics"
+ChapterÂ 10.Â Advanced Topics"
 			rightLink="profile-code" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="tutorial-categories" id="tutorial-categories"></a>Categories</h2></div></div></div><div class="authorblurb">
+<a name="tutorial-categories"></a>Categories</h2></div></div></div><div class="authorblurb">
 <p>extended by <a class="ulink" href="mailto:nima.mazloumi\@gmx.de" target="_top">Nima Mazloumi</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
@@ -43,7 +43,7 @@ file:</p><pre class="programlisting">
           
 </pre><p>and the following snippet to your <code class="computeroutput">/var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/packages/myfirstpackage/www/admin/index.adp</code>
 file:</p><pre class="programlisting">
-                  &lt;a href="\@category_map_url\@"&gt;#­categories.Site_wide_Categories#&lt;/a&gt;
+                  &lt;a href="\@category_map_url\@"&gt;#Â­categories.Site_wide_Categories#&lt;/a&gt;
           
 </pre><p>The link created by the above code (<code class="computeroutput">category_map_url</code>) will take the admin to
 the generic admin UI where he can pick category trees that make
@@ -140,7 +140,7 @@ and the default value "<code class="computeroutput">0</code>".</p><p>Add the fol
 </pre><p>Change your to this:</p><pre class="programlisting">
                         &lt;a href=configure?&lt;%=[export_vars -url {return_url}]%&gt;&gt;Configure&lt;/a&gt;
                         &lt;if \@use_categories_p\@&gt;
-                        &lt;a href="\@category_map_url\@"&gt;#­categories.Site_wide_Categories#&lt;/a&gt;
+                        &lt;a href="\@category_map_url\@"&gt;#Â­categories.Site_wide_Categories#&lt;/a&gt;
                         &lt;/if&gt;
           
 </pre><p>Now create a configure page</p><pre class="programlisting">
@@ -295,4 +295,4 @@ to this category are displayed.</p>
 			rightLink="profile-code" rightLabel="Next" rightTitle="Profile your code"
 			homeLink="index" homeLabel="Home" 
 			upLink="tutorial-advanced" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

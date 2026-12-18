@@ -1,16 +1,20 @@
 
-<property name="context">{/doc/acs-core-docs {ACS Core Documentation}} {Install Full Text Search using OpenFTS (deprecated see
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Install Full Text Search using OpenFTS (deprecated see
 tsearch2)}</property>
 <property name="doc(title)">Install Full Text Search using OpenFTS (deprecated see
 tsearch2)</property>
 <master>
+<style>
+div.sect2 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 16px;}
+div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
+</style>              
 <include src="/packages/acs-core-docs/lib/navheader"
-		    leftLink="install-full-text-search-tsearch2" leftLabel="Prev"
-		    title="
+			leftLink="install-full-text-search-tsearch2" leftLabel="Prev"
+			title="
 Appendix B. Install additional supporting
 software"
-		    rightLink="install-nsopenssl" rightLabel="Next">
-		<div class="sect1">
+			rightLink="install-nsopenssl" rightLabel="Next">
+		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
 <a name="install-full-text-search-openfts" id="install-full-text-search-openfts"></a>Install Full Text Search
 using OpenFTS (deprecated see tsearch2)</h2></div></div></div><div class="authorblurb">
@@ -259,9 +263,9 @@ enabled.</p>
 </div>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
-		    leftLink="install-full-text-search-tsearch2" leftLabel="Prev" leftTitle="Install Full Text Search using
+			leftLink="install-full-text-search-tsearch2" leftLabel="Prev" leftTitle="Install Full Text Search using
 Tsearch2"
-		    rightLink="install-nsopenssl" rightLabel="Next" rightTitle="Install nsopenssl"
-		    homeLink="index" homeLabel="Home" 
-		    upLink="install-more-software" upLabel="Up"> 
-		
+			rightLink="install-nsopenssl" rightLabel="Next" rightTitle="Install nsopenssl"
+			homeLink="index" homeLabel="Home" 
+			upLink="install-more-software" upLabel="Up"> 
+		    

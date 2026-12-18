@@ -9,14 +9,14 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="bootstrap-acs" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="releasing-openacs" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="ext-auth-requirements" id="ext-auth-requirements"></a>External
-Authentication Requirements</h2></div></div></div><div class="sect2">
+<a name="ext-auth-requirements"></a>External Authentication
+Requirements</h2></div></div></div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="id1391" id="id1391"></a>Vision</h3></div></div></div><p>People have plenty of usernames and passwords already, we
+<a name="id1393"></a>Vision</h3></div></div></div><p>People have plenty of usernames and passwords already, we
 don&#39;t want them to have yet another. We want people to be able
 to log in to OpenACS with the same password they use to log in to
 any other system.</p><p>Besides, administrators have better things to do than create
@@ -28,8 +28,7 @@ generally can&#39;t remember all those passwords, so they tend to
 keep them all the same and never change them.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="Design_Goal" id="Design_Goal"></a>Design
-Goals</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="Design_Goal"></a>Design Goals</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>Transparent: Users don&#39;t have to do anything special to get
 an account on the local OpenACS system, if they already have an
 account on the external authentication server.</p></li><li class="listitem"><p>Fall-back: Users who don&#39;t have an account on the external
@@ -60,7 +59,7 @@ hand very modular to enable a start with minimal requirements
 Each has a section below.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="Terminology" id="Terminology"></a>Terminology</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="Terminology"></a>Terminology</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>Authority: The name of an authority trusted to authenticate
 users.</p></li><li class="listitem"><p>Authentication Driver: An implementation of the authentication
 service contract, which talks to an authentication of a certain
@@ -72,13 +71,12 @@ authentication drivers implement.</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="Diagram" id="Diagram"></a>Conceptual
-Pictures</h3></div></div></div><p>Authentication:</p><p><span class="inlinemediaobject"><img src="images/ext-auth.png"></span></p><p>Account Management (NO PICTURE YET)</p><p>Batch Synchronization (NO PICTURE YET)</p>
+<a name="Diagram"></a>Conceptual Pictures</h3></div></div></div><p>Authentication:</p><p><span class="inlinemediaobject"><img src="images/ext-auth.png"></span></p><p>Account Management (NO PICTURE YET)</p><p>Batch Synchronization (NO PICTURE YET)</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="Requirements" id="Requirements"></a>Requirements</h3></div></div></div><div class="sect3">
+<a name="Requirements"></a>Requirements</h3></div></div></div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="id1392" id="id1392"></a>New API</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
+<a name="id1394"></a>New API</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
 </tr><thead><tr><th>New API</th></tr></thead><tbody>
@@ -95,7 +93,7 @@ Pictures</h3></div></div></div><p>Authentication:</p><p><span class="inlinemedia
 </table></div>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Login" id="Login"></a>Login</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
+<a name="Login"></a>Login</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
 </tr><thead><tr><th>Login</th></tr></thead><tbody>
@@ -140,7 +138,7 @@ Authority: [URZ   ]
 the authority drop-down element at all.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Configuratio" id="Configuratio"></a>Configuration</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
+<a name="Configuratio"></a>Configuration</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
 </tr><thead><tr><th>Configuration</th></tr></thead><tbody><tr class="seglistitem">
@@ -214,7 +212,7 @@ normal using the local users table. This will, just like any other
 authority, be implemented using a service contract.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Synchronizing_and_Linking_User" id="Synchronizing_and_Linking_User"></a>Synchronizing and Linking
+<a name="Synchronizing_and_Linking_User"></a>Synchronizing and Linking
 Users</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
@@ -284,7 +282,8 @@ message for us, which could say "The account should be
 available tomorrow. If not, contact X."</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Account_Registratio" id="Account_Registratio"></a>Account Registration</h4></div></div></div><p>If a user doesn&#39;t have an account, the site-wide
+<a name="Account_Registratio"></a>Account
+Registration</h4></div></div></div><p>If a user doesn&#39;t have an account, the site-wide
 configuration can allow the user to register for one, as defined in
 the configuration discussed above. This section is about normal
 account registration through an authority driver.</p><p>The account creation service contract implementation will need
@@ -306,7 +305,8 @@ default local account creation above, also store the password in
 hashed form.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Password_Managemen" id="Password_Managemen"></a>Password Management</h4></div></div></div><p>Password management is about changing password, retrieving
+<a name="Password_Managemen"></a>Password
+Management</h4></div></div></div><p>Password management is about changing password, retrieving
 password, and resetting password.</p><p>It&#39;s up to the authority driver implementation to decide
 whether to support any or all of these features, and to say so
 using the CanXXX methods (see driver API below).</p><p>Additionally, the authority can be configured with a URL to
@@ -314,7 +314,8 @@ redirect to in the case of forgotten passwords, or when the user
 desires to change password.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Login_Pages_Over_HTTP" id="Login_Pages_Over_HTTP"></a>Login Pages Over HTTPS</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
+<a name="Login_Pages_Over_HTTP"></a>Login Pages
+Over HTTPS</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
 </tr><thead><tr><th>EXT-AUTH-20</th></tr></thead><tbody><tr class="seglistitem">
@@ -327,7 +328,8 @@ believe that this requires some (minor) changes to the current
 session handling code.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Email_Verificatio" id="Email_Verificatio"></a>Email Verification</h4></div></div></div><p>Email verification needs to be handled both at registration and
+<a name="Email_Verificatio"></a>Email
+Verification</h4></div></div></div><p>Email verification needs to be handled both at registration and
 at login.</p><p>In both cases, it&#39;ll be handled by the driver sending
 automatically sending the email containing a link for the user to
 verify his account. Then the driver will return an account status
@@ -338,15 +340,14 @@ their own page, most likely on the authority&#39;s own server.</p>
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="Other_Item" id="Other_Item"></a>Other
-Items</h3></div></div></div><p>There are a number of items which touch on external
+<a name="Other_Item"></a>Other Items</h3></div></div></div><p>There are a number of items which touch on external
 authentication and session management. And even though they&#39;re
 not directly linked to external authentication, I would recommend
 that we handle a number of them, either because they&#39;re
 important for security, or because it makes sense to fix them while
 we&#39;re messing with this part of the codebase anyway.</p><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Recommended__Untrusted_Logins_and_Login_Leve" id="Recommended__Untrusted_Logins_and_Login_Leve"></a>Recommended:
+<a name="Recommended__Untrusted_Logins_and_Login_Leve"></a>Recommended:
 Untrusted Logins and Login Levels</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
@@ -392,7 +393,7 @@ be set to the user_id for all login levels.</p><p>This should ensure that we get
 while leaving all current code just as secure as it was before.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Recommended__Make_Non-Persistent_Login_Wor" id="Recommended__Make_Non-Persistent_Login_Wor"></a>Recommended: Make
+<a name="Recommended__Make_Non-Persistent_Login_Wor"></a>Recommended: Make
 Non-Persistent Login Work</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
@@ -413,7 +414,7 @@ like an hour or so.</p><p>This will require looking into and changing the design
 current session handling code.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Recommended__Single-Sign-O" id="Recommended__Single-Sign-O"></a>Recommended: Single-Sign-On</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
+<a name="Recommended__Single-Sign-O"></a>Recommended: Single-Sign-On</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
 </tr><thead><tr><th>EXT-AUTH-23</th></tr></thead><tbody><tr class="seglistitem">
@@ -428,7 +429,7 @@ but put a button which says "Login using X", where X is
 the redirection-based external authority.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Recommended__Expire_All_Login" id="Recommended__Expire_All_Login"></a>Recommended: Expire All
+<a name="Recommended__Expire_All_Login"></a>Recommended: Expire All
 Logins</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
@@ -453,7 +454,7 @@ check it when refreshing the session cookie, which, I believe,
 normally happens every 10 minutes or so.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Recommended__Email_account_owner_on_password" id="Recommended__Email_account_owner_on_password"></a>Recommended:
+<a name="Recommended__Email_account_owner_on_password"></a>Recommended:
 Email account owner on password change</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
@@ -465,7 +466,8 @@ account&#39;s email address whenever the password is changed, so
 that he/she is at least alerted to the fact.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Optional__Password_polic" id="Optional__Password_polic"></a>Optional: Password policy</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
+<a name="Optional__Password_polic"></a>Optional:
+Password policy</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
 </tr><thead><tr><th>EXT-AUTH-25</th></tr></thead><tbody><tr class="seglistitem">
@@ -480,7 +482,7 @@ numbers, special chars, etc.</p><p>It would good to extend the current maximum p
 10 to at least 32 characters.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Optional__Login_Without_Explicit_Domai" id="Optional__Login_Without_Explicit_Domai"></a>Optional: Login
+<a name="Optional__Login_Without_Explicit_Domai"></a>Optional: Login
 Without Explicit Authority</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
@@ -519,7 +521,8 @@ if { ![auth::split_username -username_var username -authority_var authority] } {
 </pre>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Optional__Whois_Onlin" id="Optional__Whois_Onlin"></a>Optional: Who&#39;s Online</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
+<a name="Optional__Whois_Onlin"></a>Optional:
+Who&#39;s Online</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
 </tr><thead><tr><th>EXT-AUTH-27</th></tr></thead><tbody><tr class="seglistitem">
@@ -542,8 +545,8 @@ haven&#39;t quite finished the work and put it back into the
 tree.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Optional__Subsite-level_configuratio" id="Optional__Subsite-level_configuratio"></a>Optional:
-Subsite-level configuration</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
+<a name="Optional__Subsite-level_configuratio"></a>Optional: Subsite-level
+configuration</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
 </tr><thead><tr><th>EXT-AUTH-28</th></tr></thead><tbody><tr class="seglistitem">
@@ -556,7 +559,7 @@ defined site-wide, and change the sort order.</p><p>I think we should leave this
 it, someone who&#39;d need it.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Future__Making_the_Authentication_API_itself" id="Future__Making_the_Authentication_API_itself"></a>Future: Making
+<a name="Future__Making_the_Authentication_API_itself"></a>Future: Making
 the Authentication API itself a service contract</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
@@ -580,7 +583,7 @@ public Authentication API (<code class="literal">auth::require_login</code> and 
 service contract.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Future__Authenticating_against_multiple_serv" id="Future__Authenticating_against_multiple_serv"></a>Future:
+<a name="Future__Authenticating_against_multiple_serv"></a>Future:
 Authenticating against multiple servers simultaneously</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
@@ -603,7 +606,8 @@ that are ready. We have some who are on the steps, but let&#39;s
 wait till they&#39;re there.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Implement_Specific_Driver" id="Implement_Specific_Driver"></a>Implement Specific Drivers</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
+<a name="Implement_Specific_Driver"></a>Implement
+Specific Drivers</h4></div></div></div><div class="segmentedlist"><table border="1" cellpadding="3" cellspacing="0" width="90%">
 <tr>
 <th width="15%">Feature</th><th width="8%">Status</th><th width="77%">Description</th>
 </tr><thead><tr><th>Implement specific drivers</th></tr></thead><tbody>
@@ -635,7 +639,7 @@ supported by PAM (I&#39;m not entirely sure what is and is not
 supported).</p></li><li class="listitem"><p>RADIUS</p></li><li class="listitem"><p>LDAP</p></li>
 </ul></div><div class="sect4">
 <div class="titlepage"><div><div><h5 class="title">
-<a name="RADIU" id="RADIU"></a>RADIUS</h5></div></div></div><p>RADIUS is a simple username/password-type authentication
+<a name="RADIU"></a>RADIUS</h5></div></div></div><p>RADIUS is a simple username/password-type authentication
 server.</p><p>It also supports sending a challenge to which the user must
 respond with the proper answer (e.g. mother&#39;s maiden name, or
 could be additional password), but we will not support this
@@ -645,11 +649,11 @@ feature.</p><p>A RADIUS client <a class="ulink" href="http://cvs.sourceforge.net
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="Feedbac" id="Feedbac"></a>Feedback</h3></div></div></div><p>We&#39;d really appreciate feedback on this proposal. Please
+<a name="Feedbac"></a>Feedback</h3></div></div></div><p>We&#39;d really appreciate feedback on this proposal. Please
 follow up at <a class="ulink" href="http://openacs.org/forums/message-view?message_id=97341" target="_top">this openacs.org forums thread</a>.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="Reference" id="Reference"></a>References</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="Reference"></a>References</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p><a class="ulink" href="https://www.imsglobal.org/enterprise/index.html/" target="_top">IMS Enterprise</a></p></li><li class="listitem"><p>
 <a class="ulink" href="http://openacs.org/projects/openacs/packages/ex-auth/" target="_top">Threads and links</a> collected by Carl Blesius.</p></li><li class="listitem"><p><a class="ulink" href="http://java.sun.com/security/jaas/doc/pam.html" target="_top">Solaris/Linux PAM specification</a></p></li><li class="listitem"><p>
 <a class="ulink" href="http://openacs.org/new-file-storage/download/oacs-pam.html?version_id=687" target="_top">Draft Proposal</a> by Andrew Grumet.</p></li><li class="listitem"><p>
@@ -658,7 +662,8 @@ Passport.</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="ext-auth-revision-history" id="ext-auth-revision-history"></a>Revision History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
+<a name="ext-auth-revision-history"></a>Revision
+History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
 <colgroup>
 <col><col><col><col>
 </colgroup><tbody>
@@ -677,7 +682,7 @@ at Collaboraid.</td><td>20 Aug 2003</td><td>Joel Aufrecht</td>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="bootstrap-acs" leftLabel="Prev" leftTitle="Bootstrapping OpenACS"
 			rightLink="releasing-openacs" rightLabel="Next" rightTitle="
-Chapter 16. Releasing OpenACS"
+ChapterÂ 16.Â Releasing OpenACS"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="i18n-introduction" leftLabel="Prev"
 			title="
-Chapter 14. Internationalization"
+ChapterÂ 14.Â Internationalization"
 			rightLink="i18n-design" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="i18n-convert" id="i18n-convert"></a>How to Internationalize a Package</h2></div></div></div><div class="tip" style="margin-left: 0.5in; margin-right: 0.5in;">
+<a name="i18n-convert"></a>How to Internationalize a Package</h2></div></div></div><div class="tip" style="margin-left: 0.5in; margin-right: 0.5in;">
 <h3 class="title">Tip</h3><p>For multilingual websites we recommend using the UTF8 charset.
 In order for AOLserver to use utf8 you need to set the config
 parameters OutputCharset and URLCharset to utf-8 in your AOLserver
@@ -27,7 +27,7 @@ acs-core-docs/www/files/nds-oracle.txt template file).</p>
 <li class="listitem">
 <p>
 <strong>Replace all text with temporary message
-tags. </strong>From<code class="computeroutput">/acs-admin/apm/</code>, select a package and then
+tags.Â </strong>From<code class="computeroutput">/acs-admin/apm/</code>, select a package and then
 click on <code class="computeroutput">Internationalization</code>,
 then <code class="computeroutput">Convert ADP, Tcl, and SQL files
 to using the message catalog.</code>. This pass only changes the
@@ -37,7 +37,7 @@ The UI shows you the intended changes and lets you edit or cancel
 them key by key.</p><div class="mediaobject" align="center"><img src="images/i18n-2.png" align="middle"></div>
 </li><li class="listitem"><p>
 <strong>Replace the temporary message tags in ADP
-files. </strong>From the same <code class="computeroutput">Convert ADP ...</code> page in <code class="computeroutput">/acs-admin/apm</code> as in the last step, repeat
+files.Â </strong>From the same <code class="computeroutput">Convert ADP ...</code> page in <code class="computeroutput">/acs-admin/apm</code> as in the last step, repeat
 the process but deselect <code class="computeroutput">Find human
 language text ...</code> and select <code class="computeroutput">Replace &lt;# ... #&gt; tags ...</code> and click
 OK. This step replaces all of the temporary tags with
@@ -46,7 +46,7 @@ the database message catalog, and then writes that catalog out to
 an XML file.</p></li><li class="listitem">
 <p>
 <strong>Replace human-readable text in Tcl files with temporary
-tags. </strong>Examine all of the Tcl files in the
+tags.Â </strong>Examine all of the Tcl files in the
 packages for human-readable text and replace it with temporary
 tags. The temporary tags in Tcl are slightly different from those
 in ADP. If the first character in the temporary tag is an
@@ -71,8 +71,8 @@ substitute variables, would have been very confusing</p>
 </li><li class="listitem">
 <p>
 <strong>Replace the temporary message tags in Tcl
-files. </strong>Repeat step 2 for Tcl files. Here is
-the example Tcl file after conversion:</p><pre class="programlisting">
+files.Â </strong>Repeat step 2 for Tcl files. Here is the
+example Tcl file after conversion:</p><pre class="programlisting">
 set title [_ simulation.admin_title]
 set context [list [list . [_ simulation.SimPlay]] \
                   [list [export_vars -base case-admin { case_id }] \
@@ -80,14 +80,14 @@ set context [list [list . [_ simulation.SimPlay]] \
                   [_ simulation.lt_Messages_for_role_pre]]
 </pre>
 </li><li class="listitem"><p>
-<strong>Internationalize SQL Code. </strong>If there
+<strong>Internationalize SQL Code.Â </strong>If there
 is any user-visible Tcl code in the .sql or .xql files,
 internationalize that the same way as for the Tcl files.</p></li><li class="listitem"><p>
 <strong>Internationalize Package
-Parameters. </strong> See <a class="xref" href="i18n-introduction" title="APM Parameters">Multilingual APM Parameters</a>
+Parameters.Â </strong> See <a class="xref" href="i18n-introduction" title="APM Parameters">Multilingual APM Parameters</a>
 </p></li><li class="listitem">
 <p><strong>Internationalize Date and Time
-queries. </strong></p><div class="orderedlist"><ol class="orderedlist" type="a">
+queries.Â </strong></p><div class="orderedlist"><ol class="orderedlist" type="a">
 <li class="listitem">
 <p>Find datetime in .xql files. Use command line tools to find
 suspect SQL code:</p><pre class="programlisting">
@@ -131,24 +131,24 @@ strftime</code>).</p>
 </li>
 </ol></div>
 </li><li class="listitem"><p>
-<strong>Internationalize Numbers. </strong> To
+<strong>Internationalize Numbers.Â </strong> To
 internationalize numbers, use <code class="computeroutput">lc_numeric $value</code>, which formats the number
 using the appropriate decimal point and thousand separator for the
 locale.</p></li><li class="listitem"><p>
-<strong>Internationalizing Forms. </strong>When
+<strong>Internationalizing Forms.Â </strong>When
 coding forms, remember to use message keys for each piece of text
 that is user-visible, including form option labels and button
 labels.</p></li><li class="listitem">
 <p>
-<a name="catalog-consistency-check" id="catalog-consistency-check"></a><strong>Checking the Consistency of
-Catalog Files. </strong> This section describes how to
-check that the set of keys used in message lookups in tcl, adp, and
-info files and the set of keys in the catalog file are identical.
-The scripts below assume that message lookups in adp and info files
-are on the format \#package_key.message_key\#, and that message
-lookups in Tcl files are always is done with one of the valid
-lookups described above. The script further assumes that you have
-perl installed and in your path. Run the script like this:
+<a name="catalog-consistency-check"></a><strong>Checking the
+Consistency of Catalog Files.Â </strong> This section
+describes how to check that the set of keys used in message lookups
+in tcl, adp, and info files and the set of keys in the catalog file
+are identical. The scripts below assume that message lookups in adp
+and info files are on the format \#package_key.message_key\#, and
+that message lookups in Tcl files are always is done with one of
+the valid lookups described above. The script further assumes that
+you have perl installed and in your path. Run the script like this:
 <code class="computeroutput">acs-lang/bin/check-catalog.sh
 package_key</code>
 </p><p>where package_key is the key of the package that you want to
@@ -158,12 +158,12 @@ its checks primarily on en_US XML catalog files.</p>
 </li>
 </ol></div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="id1390" id="id1390"></a>Avoiding common
-i18n mistakes</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="id1392"></a>Avoiding common i18n
+mistakes</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem">
 <p>
 <strong>Replace complicated keys with longer, simpler
-keys. </strong>When writing in one language, it is
+keys.Â </strong>When writing in one language, it is
 possible to create clever code to make correct text. In English,
 for example, you can put an <code class="computeroutput">if</code>
 command at the end of a word which adds "s" if a count is
@@ -228,7 +228,7 @@ begins.
   &lt;/if&gt;
 
 &lt;if \@components.view_bugs_url\@ not nil&gt;
-&lt;a href="\@components.view_bugs_url\@" title="#­bug-tracker.View_the_bug_fo_component#"&gt;
+&lt;a href="\@components.view_bugs_url\@" title="#Â­bug-tracker.View_the_bug_fo_component#"&gt;
 &lt;/if&gt;
 \@components.num_bugs\@ 
 &lt;if \@components.num_bugs\@ eq 1&gt;
@@ -243,16 +243,16 @@ begins.
 </pre><p>It would probably be better to do this as something like:</p><pre class="programlisting">
 &lt;if \@components.view_bugs_url\@ not nil&gt;
   &lt;if \@components.num_bugs\@ eq 1&gt;
-    &lt;a href="\@components.view_bugs_url\@" title="#­bug-tracker.View_the_bug_fo_component#"&gt;#­bug-tracker.one_bug#&lt;/a&gt;
+    &lt;a href="\@components.view_bugs_url\@" title="#Â­bug-tracker.View_the_bug_fo_component#"&gt;#Â­bug-tracker.one_bug#&lt;/a&gt;
   &lt;/if&gt;&lt;else&gt;
-    &lt;a href="\@components.view_bugs_url\@" title="#­bug-tracker.View_the_bug_fo_component#"&gt;#­bug-tracker.N_bugs#&lt;/a&gt;
+    &lt;a href="\@components.view_bugs_url\@" title="#Â­bug-tracker.View_the_bug_fo_component#"&gt;#Â­bug-tracker.N_bugs#&lt;/a&gt;
   &lt;/else&gt;
 &lt;/if&gt;
 </pre>
 </li><li class="listitem">
 <p>
 <strong>Don&#39;t combine keys in display
-text. </strong>Converting a phrase from one language to
+text.Â </strong>Converting a phrase from one language to
 another is usually more complicated than simply replacing each word
 with an equivalent. When several keys are concatenated, the
 resulting word order will not be correct for every language.
@@ -269,13 +269,13 @@ multirow append links "[_ bug-tracker.New_Bug]" "${url_prefix}bug-add"
 translators more control over the phrase.</p><p>In this example of bad i18n, full name is created by
 concatenating first and last name (admittedly this is pervasive in
 the toolkit):</p><pre class="programlisting">
-&lt;a href="\@past_version.maintainer_url\@" title="#­bug-tracker.Email# \@past_version.maintainer_email\@"&gt;
+&lt;a href="\@past_version.maintainer_url\@" title="#Â­bug-tracker.Email# \@past_version.maintainer_email\@"&gt;
 \@past_version.maintainer_first_names\@ \@past_version.maintainer_last_name\@&lt;/a&gt;
 </pre>
 </li><li class="listitem">
 <p>
 <strong>Avoid unnecessary duplicate
-keys. </strong>When phrases are exactly the same in
+keys.Â </strong>When phrases are exactly the same in
 several places, use a single key.</p><p>For common words such as Yes and No, you can use a library of
 keys at <a class="ulink" href="/acs-lang/admin/message-list?package%5fkey=acs%2dkernel&amp;locale=en%5fUS" target="_top">acs-kernel</a>. For example, instead of using
 <code class="computeroutput">myfirstpackage.Yes</code>, you can use
@@ -288,7 +288,7 @@ may not be consistent across different locales.</p><p>Additional discussion: <a 
 </li><li class="listitem">
 <p>
 <strong>Don&#39;t internationalize internal code
-words. </strong>Many packages use code words or key
+words.Â </strong>Many packages use code words or key
 words, such as "open" and "closed", which will
 never be shown to the user. They may match key values in the
 database, or be used in a switch or if statement. Don&#39;t change
@@ -313,9 +313,9 @@ text that should not have been internationalized:</p><pre class="programlisting"
 </li><li class="listitem">
 <p>
 <strong>Fix automatic truncated message
-keys. </strong>The automatic converter may create
-unique but crytic message keys. Watch out for these and replace
-them with more descriptive keys. For example:</p><pre class="programlisting">
+keys.Â </strong>The automatic converter may create unique
+but crytic message keys. Watch out for these and replace them with
+more descriptive keys. For example:</p><pre class="programlisting">
 &lt;msg key="You"&gt;You can filter by this %component_name% by viisting %filter_url_string%&lt;/msg&gt;
 &lt;msg key="You_1"&gt;You do not have permission to map this patch to a bug. Only the submitter of the patch 
 and users with write permission on this Bug Tracker project (package instance) may do so.&lt;/msg&gt;
@@ -339,9 +339,9 @@ component maintainer</code> was converted to <code class="computeroutput">[_ bug
 should be <code class="computeroutput">bug_tracker_component_maintainer</code>.</p>
 </li><li class="listitem"><p>
 <strong>Translations in Avoid "clever" message
-reuse. </strong>Translations may need to differ
+reuse.Â </strong>Translations may need to differ
 depending on the context in which the message appears.</p></li><li class="listitem"><p>
-<strong>Avoid plurals. </strong>Different languages
+<strong>Avoid plurals.Â </strong>Different languages
 create plurals differently. Try to avoid keys which will change
 based on the value of a number. OpenACS does not currently support
 internationalization of plurals. If you use two different keys, a
@@ -350,7 +350,7 @@ properly for locales which use different rules or have more than
 two forms of plurals.</p></li><li class="listitem">
 <p>
 <strong>Quoting in the message catalog for
-tcl. </strong>Watch out for quoting and escaping when
+tcl.Â </strong>Watch out for quoting and escaping when
 editing text that is also code. For example, the original
 string</p><pre class="programlisting">
 set title "Patch \"$patch_summary\" is nice."
@@ -365,11 +365,11 @@ even be recognized so you get the literal %var;noquote% in the
 output).</p>
 </li><li class="listitem">
 <p>
-<strong>Be careful with curly
-brackets. </strong>Code within curly brackets isn&#39;t
-evaluated. Tcl uses curly brackets as an alternative way to build
-lists. But Tcl also uses curly brackets as an alternative to
-quotation marks for quoting text. So this original code</p><pre class="programlisting">
+<strong>Be careful with curly brackets.Â </strong>Code
+within curly brackets isn&#39;t evaluated. Tcl uses curly brackets
+as an alternative way to build lists. But Tcl also uses curly
+brackets as an alternative to quotation marks for quoting text. So
+this original code</p><pre class="programlisting">
 array set names { key "Pretty" ...} 
 </pre><p>... if converted to</p><pre class="programlisting">
 array set names { key "[_bug-tracker.Pretty]" ...} 
@@ -387,4 +387,4 @@ works in OpenACS"
 			rightLink="i18n-design" rightLabel="Next" rightTitle="Design Notes"
 			homeLink="index" homeLabel="Home" 
 			upLink="i18n" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

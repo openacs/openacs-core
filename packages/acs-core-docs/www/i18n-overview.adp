@@ -9,14 +9,14 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="i18n" leftLabel="Prev"
 			title="
-Chapter 14. Internationalization"
+ChapterÂ 14.Â Internationalization"
 			rightLink="i18n-introduction" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="i18n-overview" id="i18n-overview"></a>Internationalization and Localization
+<a name="i18n-overview"></a>Internationalization and Localization
 Overview</h2></div></div></div><div class="table">
-<a name="i18n-l10n-process" id="i18n-l10n-process"></a><p class="title"><strong>Table 14.1. Internationalization
-and Localization Overview</strong></p><div class="table-contents"><table class="table" summary="Internationalization and Localization Overview" cellspacing="0" border="1">
+<a name="i18n-l10n-process"></a><p class="title"><strong>TableÂ 14.1.Â Internationalization and
+Localization Overview</strong></p><div class="table-contents"><table class="table" summary="Internationalization and Localization Overview" cellspacing="0" border="1">
 <colgroup>
 <col class="step"><col class="description"><col class="who">
 </colgroup><thead><tr>
@@ -57,9 +57,9 @@ translations, if they exist, are not overwritten.</td><td>Site Administrators</t
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="i18n" leftLabel="Prev" leftTitle="
-Chapter 14. Internationalization"
+ChapterÂ 14.Â Internationalization"
 			rightLink="i18n-introduction" rightLabel="Next" rightTitle="How Internationalization/Localization
 works in OpenACS"
 			homeLink="index" homeLabel="Home" 
 			upLink="i18n" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

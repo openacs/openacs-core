@@ -1,73 +1,43 @@
-<?xml version='1.0' ?>
-<!DOCTYPE book PUBLIC "-//OASIS//DTD DocBook XML V4.4//EN"
-               "http://www.oasis-open.org/docbook/xml/4.4/docbookx.dtd" [
-<!ENTITY % myvars SYSTEM "../variables.ent">
-%myvars;
-]>
-  <sect1 id="tutorial-pages">
+<?xml version="1.0" encoding="UTF-8"?>
+<sect1 id="tutorial-pages">
   <title>Creating Web Pages</title>
-  
-  <authorblurb>
-    <para>by <ulink url="mailto:joel@aufrecht.org">Joel Aufrecht</ulink></para>
-  </authorblurb>
-  
+  <authorblurb><para>Original tutorial by Joel Aufrecht; updated for the Content Repository Tcl API.</para></authorblurb>
   <sect2>
-    <title>Install some API</title>
-    <para>As a workaround for missing content-repository functionality, copy a provided file into the directory for Tcl files:</para>
-    <screen>
-    <action>cp /var/lib/aolserver/<replaceable>$OPENACS_SERVICE_NAME</replaceable>/packages/acs-core-docs/www/files/tutorial/note-procs.tcl /var/lib/aolserver/<replaceable>$OPENACS_SERVICE_NAME</replaceable>/packages/myfirstpackage/tcl/</action></screen>
-    <para>To make this file take effect, go to the <ulink url="/acs-admin/apm">APM</ulink> and choose "Reload changed" for "MyFirstPackage".</para>
+    <title>Add an application API</title>
+    <para>The Content Repository provides Tcl APIs for items and revisions. We wrap them in a small application API in <filename>myfirstpackage/tcl/note-procs.tcl</filename>. The wrappers keep type and application-instance checks in one place. Page controllers perform authorization before calling the mutation procedures.</para>
+<programlisting><xi:include href="../../files/tutorial/note-procs.tcl" parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"/></programlisting>
+    <para>The internal item name is a UUID, so two notes may have the same display title. Creation makes exactly one live revision. Editing adds a revision and marks it live without deleting earlier revisions. The package ID and permission context associate the item with its mounted application, and the CR API records the authenticated creator.</para>
   </sect2>
   <sect2>
-    <title>Page Map</title>
-    <para>Our package will have two visible pages.  The first shows a list of all objects; the second shows a single object in view or edit mode, and can also be used to add an object.  The index page will display the list, but since we might reuse the list later, we&#39;ll put it in a separate file and include it on the index page.</para>
-      <figure>
-        <title>Page Map</title>
-        <mediaobject>
-          <imageobject>
-            <imagedata fileref="images/tutorial-page-map.png" format="PNG" align="center"/>
-          </imageobject>
-        </mediaobject>
-      </figure>
+    <title>Build the index and reusable list</title>
+    <para>A Tcl controller prepares variables and checks permissions; an ADP template renders the page. Put public controllers and templates under <filename>myfirstpackage/www</filename>. Reusable includes belong under <filename>myfirstpackage/lib</filename>. Database-specific queries, when needed, go in <filename>-postgresql.xql</filename> or <filename>-oracle.xql</filename> files.</para>
+    <para>Save these as <filename>www/index.tcl</filename> and <filename>www/index.adp</filename>:</para>
+<programlisting><xi:include href="../../files/tutorial/index.tcl" parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"/></programlisting><programlisting><xi:include href="../../files/tutorial/index.adp" parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"/></programlisting>
+    <para>Save these as <filename>lib/note-list.tcl</filename> and <filename>lib/note-list.adp</filename>:</para>
+<programlisting><xi:include href="../../files/tutorial/note-list.tcl" parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"/></programlisting><programlisting><xi:include href="../../files/tutorial/note-list.adp" parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"/></programlisting>
+    <para>The query lists only notes from the current instance on which the current user has read permission. Add, edit, and delete links reflect the user's privileges; the target pages check permissions again. Hiding a link is not an authorization check.</para>
   </sect2>
   <sect2>
-    <title>Build the "Index" page</title>
-      <para>Each user-visible page in your package has, typically,
-      three parts.  The  <computeroutput>tcl</computeroutput> file
-      holds the procedural logic for the page, including Tcl and
-      database-independent SQL code, and does things like
-      check permissions, invoke the database queries, and modify
-      variables, and the <computeroutput>adp</computeroutput> page
-      holds html.  The <computeroutput>-postgres.xql</computeroutput>
-      and <computeroutput>-oracle.xql</computeroutput> files contains
-      database-specific SQL.  The default page in any directory is
-      <computeroutput>index</computeroutput>, so we&#39;ll build that
-      first, starting with the Tcl file:</para>
-      <screen>[$OPENACS_SERVICE_NAME postgresql]$<userinput> cd /var/lib/aolserver/<replaceable>$OPENACS_SERVICE_NAME</replaceable>/packages/myfirstpackages/www</userinput>
-[$OPENACS_SERVICE_NAME www]$ <userinput>emacs index.tcl</userinput></screen>
-      <para>Paste this into the file.</para>      
-      <programlisting><xi:include href="../../files/tutorial/index.tcl" xi:parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"><xi:fallback>example missing</xi:fallback></xi:include></programlisting>
-    <para>Now <computeroutput>index.adp</computeroutput>:</para>
-      <programlisting><xi:include href="../../files/tutorial/index.adp" xi:parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"><xi:fallback>example missing</xi:fallback></xi:include></programlisting>
-      <para>The index page includes the list page, which we put in /lib instead of /www to designate that it&#39;s available for reuse by other packages.</para>
-      <screen>[$OPENACS_SERVICE_NAME www]$<userinput> mkdir /var/lib/aolserver/<replaceable>$OPENACS_SERVICE_NAME</replaceable>/packages/myfirstpackage/lib</userinput>
-[$OPENACS_SERVICE_NAME www]$<userinput> cd /var/lib/aolserver/<replaceable>$OPENACS_SERVICE_NAME</replaceable>/packages/myfirstpackage/lib</userinput>
-[$OPENACS_SERVICE_NAME lib]$ <userinput>emacs note-list.tcl</userinput></screen>
-      <programlisting><xi:include href="../../files/tutorial/note-list.tcl" xi:parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"><xi:fallback>example missing</xi:fallback></xi:include></programlisting>
-<screen>[$OPENACS_SERVICE_NAME lib]$ <userinput>emacs note-list.adp</userinput></screen>
-<programlisting><xi:include href="../../files/tutorial/note-list.adp" xi:parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"><xi:fallback>example missing</xi:fallback></xi:include></programlisting>
-<para>You can test your work by viewing the page /myfirstpackage on your installation.</para>
-      <para>Create the add/edit page.  If note_id is passed in,
-      it display that note, and can change to edit mode if appropriate.  Otherwise, it presents a form for adding notes.</para>
-    <screen>[$OPENACS_SERVICE_NAME lib]$<userinput> cd /var/lib/aolserver/<replaceable>$OPENACS_SERVICE_NAME</replaceable>/packages/myfirstpackage/www</userinput>
-[$OPENACS_SERVICE_NAME www]$ <userinput>emacs note-edit.tcl</userinput></screen>
-      <programlisting><xi:include href="../../files/tutorial/note-edit.tcl" xi:parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"><xi:fallback>example missing</xi:fallback></xi:include></programlisting>
-<screen>[$OPENACS_SERVICE_NAME www]$ <userinput>emacs note-edit.adp</userinput></screen>
-      <programlisting><xi:include href="../../files/tutorial/note-edit.adp" xi:parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"><xi:fallback>example missing</xi:fallback></xi:include></programlisting>
-     <para>And the delete page.  Since it has no UI, there is only a
-     Tcl page, and no adp page.</para>
-<screen>[$OPENACS_SERVICE_NAME www]$ <userinput>emacs note-delete.tcl</userinput></screen>
-      <programlisting><xi:include href="../../files/tutorial/note-delete.tcl" xi:parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"><xi:fallback>example missing</xi:fallback></xi:include></programlisting>
-    </sect2>
-  </sect1>
-
+    <title>Add and edit notes</title>
+    <para>Save these as <filename>www/note-edit.tcl</filename> and <filename>www/note-edit.adp</filename>. The optional <literal>item_id</literal> selects an existing note. Otherwise the form creates a new note.</para>
+<programlisting><xi:include href="../../files/tutorial/note-edit.tcl" parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"/></programlisting><programlisting><xi:include href="../../files/tutorial/note-edit.adp" parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"/></programlisting>
+    <para>Require login on every request. Check permissions when displaying the form and again in the submission blocks. The form enables CSRF protection. The CR API allocates the real content item ID; the form's generated key is not used as that ID.</para>
+  </sect2>
+  <sect2>
+    <title>Confirm deletion</title>
+    <para>Save these as <filename>www/note-delete.tcl</filename> and <filename>www/note-delete.adp</filename>:</para>
+<programlisting><xi:include href="../../files/tutorial/note-delete.tcl" parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"/></programlisting><programlisting><xi:include href="../../files/tutorial/note-delete.adp" parse="text" xmlns:xi="http://www.w3.org/2001/XInclude"/></programlisting>
+    <para>Following the delete link displays a confirmation form. Only its validated POST submission deletes the note and its revisions. The controller checks application membership and delete permission before displaying the form and before deletion.</para>
+  </sect2>
+  <sect2>
+    <title>Test as an ordinary user</title>
+    <orderedlist>
+      <listitem><para>Grant a test user the intended application privileges. Log in as that user, create two notes with the same title, and confirm both appear.</para></listitem>
+      <listitem><para>Edit a note and verify the new title. Inspect <literal>cr_revisions</literal> to see that the earlier revision remains.</para></listitem>
+      <listitem><para>Visit the delete confirmation page and cancel; the note must remain. Confirm deletion and verify that it disappears.</para></listitem>
+      <listitem><para>Mount a second instance. Notes from the first instance must not appear there, and using their IDs in its edit or delete URLs must fail.</para></listitem>
+      <listitem><para>Test a user without write/delete privileges and a logged-out user. Check that submissions cannot bypass the permission checks.</para></listitem>
+    </orderedlist>
+    <para>The following testing chapter uses the same API. Its example tests should run against this revised package, including the confirmation-based deletion flow.</para>
+  </sect2>
+</sect1>

@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="releasing-openacs-core" leftLabel="Prev"
 			title="
-Chapter 16. Releasing OpenACS"
+ChapterÂ 16.Â Releasing OpenACS"
 			rightLink="releasing-package" rightLabel="Next">
 		    <div class="section">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="update-repository" id="update-repository"></a>How to Update the OpenACS.org
+<a name="update-repository"></a>How to Update the OpenACS.org
 repository</h2></div></div></div><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>Setup a local OpenACS server running 5.0 or better.</p></li><li class="listitem"><p>Edit <code class="computeroutput">packages/acs-admin/www/apm/build-repository.tcl</code>
 and adjust the Configuration Settings.</p></li><li class="listitem"><p>Request /acs-admin/apm/build-repository on your new server.</p></li><li class="listitem"><div class="orderedlist"><ol class="orderedlist" type="a">
@@ -57,4 +57,4 @@ fi
 Package"
 			homeLink="index" homeLabel="Home" 
 			upLink="releasing-openacs" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

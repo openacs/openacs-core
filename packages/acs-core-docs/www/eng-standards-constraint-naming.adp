@@ -9,17 +9,17 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="eng-standards-versioning" leftLabel="Prev"
 			title="
-Chapter 12. Engineering Standards"
+ChapterÂ 12.Â Engineering Standards"
 			rightLink="eng-standards-filenaming" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="eng-standards-constraint-naming" id="eng-standards-constraint-naming"></a>Constraint naming
+<a name="eng-standards-constraint-naming"></a>Constraint naming
 standard</h2></div></div></div><div class="authorblurb">
 <p>By Michael Bryzek</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-constraint-naming-big-picture" id="eng-standards-constraint-naming-big-picture"></a>The Big
+<a name="eng-standards-constraint-naming-big-picture"></a>The Big
 Picture</h3></div></div></div><p>Constraint naming standard is important for one reason: The
 SYS_* name oracle assigns to unnamed constraints is not very
 understandable. By correctly naming all constraints, we can quickly
@@ -32,7 +32,7 @@ characters, which is hardly enough for a human readable constraint
 name.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-constraint-naming-abbr" id="eng-standards-constraint-naming-abbr"></a>Abbreviations</h3></div></div></div><p>We propose the following naming convention for all constraints,
+<a name="eng-standards-constraint-naming-abbr"></a>Abbreviations</h3></div></div></div><p>We propose the following naming convention for all constraints,
 with the following abbreviations taken from Oracle Docs. Note that
 we shortened all of the constraint abbreviations to two characters
 to save room.</p><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
@@ -58,8 +58,8 @@ to save room.</p><div class="informaltable"><table class="informaltable" cellspa
 </table></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-constraint-naming-format" id="eng-standards-constraint-naming-format"></a>Format of
-constraint name</h3></div></div></div><p>&lt;table name&gt;_&lt;column_name&gt;_&lt;constraint
+<a name="eng-standards-constraint-naming-format"></a>Format of constraint
+name</h3></div></div></div><p>&lt;table name&gt;_&lt;column_name&gt;_&lt;constraint
 abbreviation&gt;</p><p>In reality, this won&#39;t be possible because of the character
 limitation on names inside oracle. When the name is too long, we
 will follow these two steps in order:</p><div class="orderedlist"><ol class="orderedlist" type="1">
@@ -73,7 +73,7 @@ the two column names evenly</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-constraint-naming-example" id="eng-standards-constraint-naming-example"></a>Example</h3></div></div></div><pre class="programlisting">
+<a name="eng-standards-constraint-naming-example"></a>Example</h3></div></div></div><pre class="programlisting">
 create table example_topics (
        topic_id    integer
                    constraint example_topics_topic_id_pk
@@ -100,7 +100,7 @@ create table constraint_naming_example (
 </pre>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-constraint-naming-pk" id="eng-standards-constraint-naming-pk"></a>Why it&#39;s good to name
+<a name="eng-standards-constraint-naming-pk"></a>Why it&#39;s good to name
 primary keys</h3></div></div></div><p>Naming primary keys might not have any obvious advantages.
 However, here&#39;s an example where naming the primary key really
 helps (and this is by no means a rare case!</p><pre class="programlisting">
@@ -121,7 +121,7 @@ in the trace and know exactly which table oracle is using at each
 step?</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-constraint-naming-nn" id="eng-standards-constraint-naming-nn"></a>Naming not null
+<a name="eng-standards-constraint-naming-nn"></a>Naming not null
 constraints is optional...</h3></div></div></div><p>People disagree on whether or not we should be naming not null
 constraints. So, if you want to name them, please do so and follow
 the above naming standard. But, naming not null constraints is not
@@ -139,4 +139,4 @@ naming of all constraints.</p><div class="cvstag">($&zwnj;Id: constraint-naming.
 Standards"
 			homeLink="index" homeLabel="Home" 
 			upLink="eng-standards" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

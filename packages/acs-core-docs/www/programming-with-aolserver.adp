@@ -9,16 +9,17 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="object-identity" leftLabel="Prev"
 			title="
-Chapter 11. Development Reference"
-			rightLink="form-builder" rightLabel="Next">
+ChapterÂ 11.Â Development Reference"
+			rightLink="diagram-rendering" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="programming-with-aolserver" id="programming-with-aolserver"></a>Programming with AOLserver</h2></div></div></div><div class="authorblurb">
+<a name="programming-with-aolserver"></a>Programming with AOLserver</h2></div></div></div><div class="authorblurb">
 <p>By Michael Yoon, Jon Salz and Lars Pind.</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="programming-aolserver-global" id="programming-aolserver-global"></a>The <code class="computeroutput">global</code> command</h3></div></div></div><p>When using AOLserver, remember that there are effectively
+<a name="programming-aolserver-global"></a>The
+<code class="computeroutput">global</code> command</h3></div></div></div><p>When using AOLserver, remember that there are effectively
 <span class="emphasis"><em>two</em></span> types of global
 namespace, not one:</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>
@@ -50,7 +51,7 @@ Given AOLserver&#39;s behavior, however, "script-global"
 is a more appropriate term.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="programming-aolserver-sched-procs" id="programming-aolserver-sched-procs"></a>Threads and Scheduled
+<a name="programming-aolserver-sched-procs"></a>Threads and Scheduled
 Procedures</h3></div></div></div><p>
 <code class="computeroutput">ns_schedule_proc</code> and
 <code class="computeroutput">ad_schedule_proc</code> each take a
@@ -71,7 +72,8 @@ procedure table have changed since startup (e.g. using the
 reflected in the scheduled thread.</em></span></p></blockquote></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="programming-aolserver-return" id="programming-aolserver-return"></a>Using <code class="computeroutput">return</code>
+<a name="programming-aolserver-return"></a>Using
+<code class="computeroutput">return</code>
 </h3></div></div></div><p>The <code class="computeroutput">return</code> command in Tcl
 returns control to the caller procedure. This definition allows
 nested procedures to work properly. However, this definition also
@@ -92,7 +94,7 @@ circumstances where the procedure will only be called from two
 levels deep.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="programming-aolserver-more-values" id="programming-aolserver-more-values"></a>Returning More Than One
+<a name="programming-aolserver-more-values"></a>Returning More Than One
 Value From a Function</h3></div></div></div><p>Many functions have a single return value. For instance,
 <a class="ulink" href="/api-doc/proc-view?proc=util_email_valid_p" target="_top"><code class="computeroutput">util_email_valid_p</code></a> returns a number: 1
 or 0. Other functions need to return a composite value. For
@@ -239,8 +241,7 @@ number of entries is large.</p><div class="cvstag">($&zwnj;Id: programming-with-
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="object-identity" leftLabel="Prev" leftTitle="Object Identity"
-			rightLink="form-builder" rightLabel="Next" rightTitle="Using Form Builder: building html
-forms dynamically"
+			rightLink="diagram-rendering" rightLabel="Next" rightTitle="Rendering DOT and D2 diagrams"
 			homeLink="index" homeLabel="Home" 
 			upLink="dev-guide" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

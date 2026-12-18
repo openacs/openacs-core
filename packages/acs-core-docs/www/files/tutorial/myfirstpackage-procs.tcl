@@ -54,99 +54,71 @@ aa_register_case \
 
 aa_register_case \
     -cats {web smoke} \
-    -libraries tclwebtest \
-    mfp_web_basic_test \
-    {
-        A simple tclwebtest test case for the tutorial demo package.
-        
-        @author Peter Marklund
+    -procs {mfp::note::add mfp::note::edit mfp::note::delete} \
+    mfp_web_basic_test {
+        An ordinary user creates, edits, and confirms deletion of a note.
+        Requires a mounted myfirstpackage instance. HTTP requests must not
+        run inside a rollback transaction: they use other connections.
     } {
-        # we need to get a user_id here so that it's available throughout
-        # this proc
-        set user_id [db_nextval acs_object_id_seq]
-
-        set note_title [ad_generate_random_string]
-
-        # NOTE: Never use the aa_run_with_teardown with the rollback switch
-        # when running Tclwebtest tests since this will put the test code in
-        # a transaction and changes won't be visible across HTTP requests.
-        
+        set package_id [db_string mounted_instance {
+            select min(p.package_id) from apm_packages p
+              join site_nodes n on n.object_id=p.package_id
+             where p.package_key='myfirstpackage'
+        }]
+        if {$package_id eq ""} { error "Mount My First Package before running this web test" }
+        set package_uri [lindex [site_node::get_url_from_object_id -object_id $package_id] 0]
+        set user_info [acs::test::user::create]
+        set user_id [dict get $user_info user_id]
+        set item_id ""
+        set note_title "Test note [ns_uuid]"
         aa_run_with_teardown -test_code {
-            
-            #-------------------------------------------------------------
-            # Login
-            #-------------------------------------------------------------
-            
-            # Make a site-wide admin user for this test
-            # We use an admin to avoid permission issues
-            array set user_info [acs::test::user::create -admin -user_id $user_id]
-            
-            # Login the user
-            twt::user::login $user_info(email) $user_info(password)
-            
-            #-------------------------------------------------------------
-            # New Note
-            #-------------------------------------------------------------
-            
-            # Request note-edit page
-            set package_uri [apm_package_url_from_key myfirstpackage]
+            foreach privilege {read create write delete} {
+                permission::grant -object_id $package_id -party_id $user_id -privilege $privilege
+            }
             set edit_uri "${package_uri}note-edit"
-            aa_log [acs::test::url]$edit_uri
-            twt::do_request [acs::test::url]$edit_uri
-            
-            # Submit a new note
-
-            tclwebtest::form find ~n note
-            tclwebtest::field find ~n title
-            tclwebtest::field fill $note_title
-            tclwebtest::form submit
-            
-            #-------------------------------------------------------------
-            # Retrieve note
-            #-------------------------------------------------------------
-            
-            # Request index page and verify that note is in listing
-            tclwebtest::do_request $package_uri                 
-            aa_true "New note with title \"$note_title\" is found in index page" \
-                [string match "*${note_title}*" [tclwebtest::response body]]
-            
-            #-------------------------------------------------------------
-            # Delete Note
-            #-------------------------------------------------------------
-            # Delete all notes
-
-            # Three options to delete the note
-            # 1) go directly to the database to get the id
-            # 2) require an API function that takes name and returns ID
-            # 3) screen-scrape for the ID
-            # all options are problematic.  We'll do #1 in this example:
-
-            set note_id [db_string get_note_id_from_name {
-                select item_id 
-                  from cr_items 
-                 where name = :note_title  
-                   and content_type = 'mfp_note'
-            } -default 0]
-
-            aa_log "Deleting note with id $note_id"
-
-            set delete_uri "${package_uri}note-delete?item_id=${note_id}"
-            twt::do_request $delete_uri
-            
-            # Request index page and verify that note is in listing
-            tclwebtest::do_request $package_uri                 
-            aa_true "Note with title \"$note_title\" is not found in index page after deletion." \
-                ![string match "*${note_title}*" [tclwebtest::response body]]
-            
+            set d [acs::test::http -user_id $user_id $edit_uri]
+            aa_equals "Add form loads" [dict get $d status] 200
+            set form [acs::test::get_form [dict get $d body] {//form[@id='note']}]
+            set d [acs::test::form_reply -last_request $d -form $form \
+                       -url $edit_uri -update [list title $note_title]]
+            aa_equals "Creation redirects" [dict get $d status] 302
+            set item_id [db_string created_note {
+                select ci.item_id from cr_items ci
+                  join acs_objects o on o.object_id=ci.item_id
+                  join cr_revisions r on r.revision_id=ci.live_revision
+                 where o.package_id=:package_id and r.title=:note_title
+                   and ci.content_type='mfp_note'
+            }]
+            aa_equals "One initial revision" [db_string initial_revisions {
+                select count(*) from cr_revisions where item_id=:item_id
+            }] 1
+            set d [acs::test::http -last_request $d "${edit_uri}?item_id=$item_id"]
+            set form [acs::test::get_form [dict get $d body] {//form[@id='note']}]
+            set d [acs::test::form_reply -last_request $d -form $form \
+                       -url $edit_uri -update [list title "Edited $note_title"]]
+            aa_equals "Editing redirects" [dict get $d status] 302
+            aa_equals "Editing preserves the previous revision" [db_string edited_revisions {
+                select count(*) from cr_revisions where item_id=:item_id
+            }] 2
+            set delete_uri "${package_uri}note-delete?item_id=$item_id"
+            set d [acs::test::http -last_request $d $delete_uri]
+            aa_equals "Delete confirmation loads" [dict get $d status] 200
+            aa_equals "GET did not delete the note" [db_string item_exists {
+                select count(*) from cr_items where item_id=:item_id
+            }] 1
+            set form [acs::test::get_form [dict get $d body] {//form[@id='delete_note']}]
+            set d [acs::test::form_reply -last_request $d -form $form -url $delete_uri]
+            aa_equals "Deletion redirects" [dict get $d status] 302
+            aa_equals "Note deleted" [db_string item_deleted {
+                select count(*) from cr_items where item_id=:item_id
+            }] 0
         } -teardown_code {
-            
+            if {$item_id ne "" && [db_string cleanup_exists {
+                select count(*) from cr_items where item_id=:item_id
+            }]} { content::item::delete -item_id $item_id }
+            foreach privilege {read create write delete} {
+                permission::revoke -object_id $package_id -party_id $user_id -privilege $privilege
+            }
             acs::test::user::delete -user_id $user_id
         }
     }
-
-
-# Local variables:
-#    mode: tcl
-#    tcl-indent-level: 4
-#    indent-tabs-mode: nil
-# End:

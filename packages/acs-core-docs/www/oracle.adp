@@ -9,16 +9,17 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="unix-installation" leftLabel="Prev"
 			title="
-Chapter 3. Complete Installation"
+ChapterÂ 3.Â Complete Installation"
 			rightLink="postgres" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="oracle" id="oracle"></a>Install Oracle 8.1.7</h2></div></div></div><div class="authorblurb">
+<a name="oracle"></a>Install
+Oracle 8.1.7</h2></div></div></div><div class="authorblurb">
 <p>By <a class="ulink" href="mailto:vinod\@kurup.com" target="_top">Vinod Kurup</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><p>If you are installing PostgreSQL instead of Oracle, skip this
-section.</p><p>OpenACS 5.9.0 will install with Oracle 9i but has not been
+section.</p><p>OpenACS 5.10.1 will install with Oracle 9i but has not been
 extensively tested so may still have bugs or tuning issues. See
 <a class="ulink" href="http://www.piskorski.com/docs/oracle.html" target="_top">Andrew Piskorski&#39;s Oracle 9i notes</a> for
 guidance.</p><p>This installation guide attempts to present all of the
@@ -39,7 +40,8 @@ are:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-typ
 <li class="listitem"><p><a class="ulink" href="https://www.dizwell.com/wordpress/technical-articles/oracle/" target="_top">Dizwell - on Oracle on Linux</a></p></li><li class="listitem"><p><a class="ulink" href="http://puschitz.com/" target="_top">Werner Puschitz - Oracle on Red Hat Linux</a></p></li><li class="listitem"><p><a class="ulink" href="http://www.suse.com/us/business/certifications/certified_software/oracle/" target="_top">SuSE/Oracle Support matrix</a></p></li>
 </ul></div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-oracle-getit" id="install-oracle-getit"></a>Acquire Oracle</h3></div></div></div><p>Production Oracle systems should run on certified platforms.
+<a name="install-oracle-getit"></a>Acquire
+Oracle</h3></div></div></div><p>Production Oracle systems should run on certified platforms.
 Follow the <a class="ulink" href="http://metalink.oracle.com/metalink/plsql/ml2_documents.showDocument?p_database_id=NOT&amp;p_id=223718.1" target="_top">metalink note 223718.1</a>to find certified
 platforms. If you don&#39;t have metalink access, take a look at
 the Oracle on Linux FAQ: <a class="ulink" href="http://www.orafaq.com/wiki/Linux_FAQ" target="_top">Which Linux
@@ -56,7 +58,8 @@ account on <a class="ulink" href="http://metalink.oracle.com" target="_top">Meta
 by following <a class="ulink" href="http://openacs.org/forums/message-view?message_id=33004" target="_top">Andrew&#39;s suggestion</a>.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-oracle-keepinmind" id="install-oracle-keepinmind"></a>Things to Keep in Mind</h3></div></div></div><p>Oracle is very well-documented software, the <a class="ulink" href="http://tahiti.oracle.com" target="_top">online
+<a name="install-oracle-keepinmind"></a>Things to
+Keep in Mind</h3></div></div></div><p>Oracle is very well-documented software, the <a class="ulink" href="http://tahiti.oracle.com" target="_top">online
 documentation</a> comes with printable PDFs and full-text search.
 Altogether there is more than 20.000 pages of documentation, so do
 not expect to understand Oracle within in a few hours. The best
@@ -91,7 +94,7 @@ nls_date_format = "YYYY-MM-DD"
 <a class="ulink" href="http://openacs.org/forums/message-view?message_id=28829" target="_top">thread</a> and <a class="ulink" href="http://openacs.org/forums/message-view?message_id=67108" target="_top">Andrew Piskorski&#39;s mini-guide</a>.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-oracle-preinstall" id="install-oracle-preinstall"></a>Pre-Installation Tasks</h3></div></div></div><p>Though Oracle 8.1.7 has an automated installer, we still need to
+<a name="install-oracle-preinstall"></a>Pre-Installation Tasks</h3></div></div></div><p>Though Oracle 8.1.7 has an automated installer, we still need to
 perform several manual, administrative tasks before we can launch
 it. You must perform all of these steps as the <code class="computeroutput">root</code> user. We recommend entering the X
 window system as a normal user and then doing a <code class="computeroutput">su -</code>. This command gives you full root
@@ -211,7 +214,8 @@ statement above to <code class="computeroutput">PATH=$PATH:/usr/local/bin:$ORACL
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-oracle-install" id="install-oracle-install"></a>Installing Oracle 8.1.7 Server</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="install-oracle-install"></a>Installing
+Oracle 8.1.7 Server</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem">
 <p>Log in as <code class="computeroutput">oracle</code> and start X
 if not already running. Start a new terminal:</p><pre class="programlisting">
@@ -438,7 +442,8 @@ However, you still need to create a database which can take about
 an hour of noninteractive time, so don&#39;t quit yet.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-oracle-create" id="install-oracle-create"></a>Creating the First Database</h3></div></div></div><p>This step will take you through the steps of creating a
+<a name="install-oracle-create"></a>Creating the
+First Database</h3></div></div></div><p>This step will take you through the steps of creating a
 customized database. Be warned that this process takes about an
 hour on a Pentium II with 128 MB of RAM.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem">
@@ -533,7 +538,8 @@ meantime, relax, you&#39;ve earned it.</p>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="istall-oracle-test" id="istall-oracle-test"></a>Acceptance Test</h3></div></div></div><p>For this step, open up a terminal and <code class="computeroutput">su</code> to <code class="computeroutput">oracle</code> as usual. You should be running X
+<a name="istall-oracle-test"></a>Acceptance
+Test</h3></div></div></div><p>For this step, open up a terminal and <code class="computeroutput">su</code> to <code class="computeroutput">oracle</code> as usual. You should be running X
 and Netscape (or other web browser) for this phase.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>You need to download the "Oracle Acceptance Test"
 file. It&#39;s available <a class="ulink" href="files/acceptance-sql.txt" target="_top">here</a> and at <a class="ulink" href="http://philip.greenspun.com/wtr/oracle/acceptance-sql.txt" target="_top">http://philip.greenspun.com/wtr/oracle/acceptance-sql.txt</a>.
@@ -598,7 +604,7 @@ Oracle installation is working.</p>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-oracle-automating" id="install-oracle-automating"></a>Automating Startup &amp;
+<a name="install-oracle-automating"></a>Automating Startup &amp;
 Shutdown</h3></div></div></div><p>You will want to automate the database startup and shutdown
 process. It&#39;s probably best to have Oracle spring to life when
 you boot up your machine.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
@@ -871,7 +877,7 @@ SQL&gt; exit
 complete.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-oracle-troubleshooting" id="install-oracle-troubleshooting"></a>Troubleshooting Oracle
+<a name="install-oracle-troubleshooting"></a>Troubleshooting Oracle
 Dates</h3></div></div></div><p>Oracle has an internal representation for storing the data based
 on the number of seconds elapsed since some date. However, for the
 purposes of inputing dates into Oracle and getting them back out,
@@ -917,7 +923,8 @@ can ask for advice in our <a class="ulink" href="http://www.openacs.org/forums/"
 forums</a>.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-oracle-procs" id="install-oracle-procs"></a>Useful Procedures</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;"><li class="listitem">
+<a name="install-oracle-procs"></a>Useful
+Procedures</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;"><li class="listitem">
 <p>Dropping a tablespace</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;">
 <li class="listitem">
 <p>Run sqlplus as the dba:</p><pre class="programlisting">
@@ -940,12 +947,13 @@ SQL&gt; drop tablespace <span class="emphasis"><em>table_space_name</em></span> 
 </li></ul></div><p>For more information on Oracle, please consult the <a class="ulink" href="https://docs.oracle.com/en/database/" target="_top">documentation</a>.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="oracle-next-steps" id="oracle-next-steps"></a>Oracle Next Steps</h3></div></div></div><p><a class="xref" href="maint-performance" title="Creating an appropriate tuning and monitoring environment">the
+<a name="oracle-next-steps"></a>Oracle Next
+Steps</h3></div></div></div><p><a class="xref" href="maint-performance" title="Creating an appropriate tuning and monitoring environment">the
 section called &ldquo;Creating an appropriate tuning
 and monitoring environment&rdquo;</a></p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-oracle-defaults" id="install-oracle-defaults"></a>Defaults</h3></div></div></div><p>We used the following defaults while installing Oracle.</p><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
+<a name="install-oracle-defaults"></a>Defaults</h3></div></div></div><p>We used the following defaults while installing Oracle.</p><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
 <colgroup>
 <col><col><col>
 </colgroup><thead><tr>
@@ -977,4 +985,4 @@ supporting software"
 			rightLink="postgres" rightLabel="Next" rightTitle="Install PostgreSQL"
 			homeLink="index" homeLabel="Home" 
 			upLink="complete-install" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

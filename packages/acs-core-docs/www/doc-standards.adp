@@ -1,7 +1,7 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Chapter 13. Documentation
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {ChapterÂ 13.Â Documentation
 Standards}</property>
-<property name="doc(title)">Chapter 13. Documentation
+<property name="doc(title)">ChapterÂ 13.Â Documentation
 Standards</property>
 <master>
 <style>
@@ -10,13 +10,12 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="automated-testing-best-practices" leftLabel="Prev"
-			title="
-Part III. For OpenACS Package
-Developers"
+			title="PartÂ III.Â For
+OpenACS Package Developers"
 			rightLink="docbook-primer" rightLabel="Next">
 		    <div class="chapter">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="doc-standards" id="doc-standards"></a>Chapter 13. Documentation
+<a name="doc-standards"></a>ChapterÂ 13.Â Documentation
 Standards</h2></div></div></div><div class="toc">
 <p><strong>Table of Contents</strong></p><dl class="toc">
 <dt><span class="sect1"><a href="docbook-primer">OpenACS
@@ -33,4 +32,4 @@ Template</a></span></dt>
 			rightLink="docbook-primer" rightLabel="Next" rightTitle="OpenACS Documentation Guide"
 			homeLink="index" homeLabel="Home" 
 			upLink="acs-package-dev" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

@@ -9,12 +9,12 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-pam-radius" leftLabel="Prev"
 			title="
-Appendix B. Install additional supporting
+AppendixÂ B.Â Install additional supporting
 software"
 			rightLink="aolserver" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="install-ldap-radius" id="install-ldap-radius"></a>Install LDAP for use as external
+<a name="install-ldap-radius"></a>Install LDAP for use as external
 authentication</h2></div></div></div><div class="authorblurb">
 <p>By <a class="ulink" href="mailto:openacs\@sussdorff.de" target="_top">Malte Sussdorff</a>
 </p>
@@ -24,8 +24,8 @@ authentication using the LDAP bind command, which differs from the
 approach usually taken by auth-ldap. Both will be dealt with in
 these section</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem">
-<a name="install-openldap" id="install-openldap"></a><p>
-<strong>Install openldap. </strong>Download and
+<a name="install-openldap"></a><p>
+<strong>Install openldap.Â </strong>Download and
 install ns_ldap</p><pre class="screen">
 [root aolserver]# <strong class="userinput"><code>cd /usr/local/src/</code></strong>
           [root src]# <strong class="userinput"><code>wget ftp://ftp.openldap.org/pub/OpenLDAP/openldap-release/openldap-2.2.17.tgz</code></strong>
@@ -43,8 +43,8 @@ make install
 </span></span>
 </pre>
 </li><li class="listitem">
-<a name="install-ns_ldap" id="install-ns_ldap"></a><p>
-<strong>Install ns_ldap. </strong>Download and
+<a name="install-ns_ldap"></a><p>
+<strong>Install ns_ldap.Â </strong>Download and
 install ns_ldap</p><pre class="screen">
 [root aolserver]# <strong class="userinput"><code>cd /usr/local/src/aolserver/</code></strong>
           [root aolserver]# <strong class="userinput"><code>wget http://www.sussdorff.de/resources/nsldap.tgz</code></strong>
@@ -60,9 +60,9 @@ make install LDAP=/usr/local/openldap INST=/usr/local/aolserver
 </span></span>
 </pre>
 </li><li class="listitem">
-<a name="configure-ns_ldap" id="configure-ns_ldap"></a><p>
+<a name="configure-ns_ldap"></a><p>
 <strong>Configure ns_ldap for traditional
-use. </strong>Traditionally OpenACS has supported
+use.Â </strong>Traditionally OpenACS has supported
 ns_ldap for authentication by storing the OpenACS password in an
 encrypted field within the LDAP server called
 "userPassword". Furthermore, a CN field was used for
@@ -75,9 +75,9 @@ the <span class="emphasis"><em>#</em></span> in front of
 ${bindir}/nsldap.so</code> to enable the loading of the ns_ldap
 module.</p></li></ul></div>
 </li><li class="listitem">
-<a name="configure-ns_ldap-bind" id="configure-ns_ldap-bind"></a><p>
+<a name="configure-ns_ldap-bind"></a><p>
 <strong>Configure ns_ldap for use with LDAP
-bind. </strong>LDAP authentication usually is done by
+bind.Â </strong>LDAP authentication usually is done by
 trying to bind (aka login) a user with the LDAP server. The
 password of the user is not stored in any field of the LDAP server,
 but kept internally. The latest version of ns_ldap supports this
@@ -99,4 +99,4 @@ authentication"
 			rightLink="aolserver" rightLabel="Next" rightTitle="Install AOLserver 3.3oacs1"
 			homeLink="index" homeLabel="Home" 
 			upLink="install-more-software" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

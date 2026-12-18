@@ -1,6 +1,6 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Install OpenACS 5.9.0}</property>
-<property name="doc(title)">Install OpenACS 5.9.0</property>
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Install OpenACS 5.10.1}</property>
+<property name="doc(title)">Install OpenACS 5.10.1</property>
 <master>
 <style>
 div.sect2 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 16px;}
@@ -9,18 +9,19 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="aolserver4" leftLabel="Prev"
 			title="
-Chapter 3. Complete Installation"
+ChapterÂ 3.Â Complete Installation"
 			rightLink="win2k-installation" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="openacs" id="openacs"></a>Install OpenACS 5.9.0</h2></div></div></div><div class="authorblurb">
+<a name="openacs"></a>Install
+OpenACS 5.10.1</h2></div></div></div><div class="authorblurb">
 <p>by <a class="ulink" href="mailto:vinod\@kurup.com" target="_top">Vinod Kurup</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-aolserver-user-accounts" id="install-aolserver-user-accounts"></a>Set up a user account for
-each site.</h3></div></div></div><p>AOLserver needs to be started as the root user if you want to
+<a name="install-aolserver-user-accounts"></a>Set
+up a user account for each site.</h3></div></div></div><p>AOLserver needs to be started as the root user if you want to
 use port 80. Once it starts, though, it will drop the root
 privileges and run as another user, which you must specify on the
 command line. It&#39;s important that this user has as few
@@ -61,8 +62,8 @@ pw useradd -n <span class="replaceable"><span class="replaceable">$OPENACS_SERVI
 </pre>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="openacs-setup" id="openacs-setup"></a>Set up the filesystem for one or more OpenACS
-Sites</h3></div></div></div><p>For Linux Standard Base compliance and ease of backup, all of
+<a name="openacs-setup"></a>Set up the filesystem
+for one or more OpenACS Sites</h3></div></div></div><p>For Linux Standard Base compliance and ease of backup, all of
 the files in each OpenACS site are stored in a subdirectory of
 <code class="computeroutput">/var/lib/aolserver</code>, one
 subdirectory per site. The first time you install an OpenACS site
@@ -78,8 +79,8 @@ chmod 770 /var/lib/aolserver</span></span>
 </pre>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-with-script" id="install-with-script"></a>Installation Option 1: Use automated
-script</h3></div></div></div><p>A bash script is available to automate all of the steps for the
+<a name="install-with-script"></a>Installation
+Option 1: Use automated script</h3></div></div></div><p>A bash script is available to automate all of the steps for the
 rest of this section. It requires <a class="link" href="install-tclwebtest" title="Install tclwebtest.">tclwebtest</a>. The automated script can
 greatly accelerate the install process, but is very sensitive to
 the install environment. We recommend that you run the automated
@@ -130,15 +131,15 @@ admin password: xxxx
 called &ldquo;Next Steps&rdquo;</a>.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-from-tarball" id="install-from-tarball"></a>Installation Option 2: Install from
-tarball</h3></div></div></div><p>You should already have downloaded the OpenACS tarball to the
+<a name="install-from-tarball"></a>Installation
+Option 2: Install from tarball</h3></div></div></div><p>You should already have downloaded the OpenACS tarball to the
 <code class="computeroutput">/var/tmp</code> directory. If not,
 <a class="link" href="individual-programs">download the OpenACS
 tarball</a> and save it in <code class="computeroutput">/var/tmp</code> and proceed:</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem">
 <p>
-<a name="install-openacs-download" id="install-openacs-download"></a>Unpack the OpenACS tarball and
-rename it to <code class="computeroutput">$OPENACS_SERVICE_NAME</code>. Secure the directory
+<a name="install-openacs-download"></a>Unpack the OpenACS
+tarball and rename it to <code class="computeroutput">$OPENACS_SERVICE_NAME</code>. Secure the directory
 so that only the owner can access it. Check the permissions by
 listing the directory.</p><p>FreeBSD note: Change the period in <strong class="userinput"><code>chown -R
 $OPENACS_SERVICE_NAME.$OPENACS_SERVICE_NAME
@@ -149,8 +150,8 @@ $OPENACS_SERVICE_NAME</code></strong>
 [root root]# <strong class="userinput"><code>su - <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
 </code></strong>
 [$OPENACS_SERVICE_NAME $OPENACS_SERVICE_NAME]$ <strong class="userinput"><code>cd /var/lib/aolserver</code></strong>
-[$OPENACS_SERVICE_NAME aolserver]$ <strong class="userinput"><code>tar xzf /var/tmp/openacs-5.9.0.tgz</code></strong>
-[$OPENACS_SERVICE_NAME aolserver]$ <strong class="userinput"><code>mv openacs-5.9.0 <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
+[$OPENACS_SERVICE_NAME aolserver]$ <strong class="userinput"><code>tar xzf /var/tmp/openacs-5.10.1.tgz</code></strong>
+[$OPENACS_SERVICE_NAME aolserver]$ <strong class="userinput"><code>mv openacs-5.10.1 <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
 </code></strong>
 [$OPENACS_SERVICE_NAME aolserver]$ <strong class="userinput"><code>chmod -R 775 <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
 </code></strong>
@@ -166,8 +167,8 @@ logout
 [root root]#
 <span class="action"><span class="action">su - $OPENACS_SERVICE_NAME
 cd /var/lib/aolserver
-tar xzf /var/tmp/openacs-5.9.0.tgz
-mv openacs-5.9.0 $OPENACS_SERVICE_NAME
+tar xzf /var/tmp/openacs-5.10.1.tgz
+mv openacs-5.10.1 $OPENACS_SERVICE_NAME
 chmod -R 755 $OPENACS_SERVICE_NAME
 chown -R $OPENACS_SERVICE_NAME.$OPENACS_SERVICE_NAME $OPENACS_SERVICE_NAME
 exit</span></span>
@@ -178,9 +179,9 @@ exit</span></span>
 <p>Prepare the database</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem">
 <p>
-<a name="install-openacs-prepare-oracle" id="install-openacs-prepare-oracle"></a><strong>Prepare Oracle for
-OpenACS. </strong>If you won&#39;t be using Oracle,
-skip to <a class="xref" href="openacs" title="Prepare PostgreSQL for an OpenACS Service">Prepare PostgreSQL for
+<a name="install-openacs-prepare-oracle"></a><strong>Prepare
+Oracle for OpenACS.Â </strong>If you won&#39;t be using
+Oracle, skip to <a class="xref" href="openacs" title="Prepare PostgreSQL for an OpenACS Service">Prepare PostgreSQL for
 an OpenACS Service</a>
 </p><p>You should be sure that your user account (e.g. <code class="computeroutput"><span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span></code>) is in the
 <code class="computeroutput">dba</code> group.</p><div class="orderedlist"><ol class="orderedlist" type="a">
@@ -297,12 +298,12 @@ Dates&rdquo;</a>
 </ol></div>
 </li><li class="listitem">
 <p>
-<a name="install-openacs-prepare-postgres" id="install-openacs-prepare-postgres"></a><strong>Prepare PostgreSQL
-for an OpenACS Service. </strong>
+<a name="install-openacs-prepare-postgres"></a><strong>Prepare
+PostgreSQL for an OpenACS Service.Â </strong>
 </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;">
 <li class="listitem">
 <p>
-<a name="create-service-db-user" id="create-service-db-user"></a>PostgreSQL:</p><p>Create a user in the database matching the service name. With
+<a name="create-service-db-user"></a>PostgreSQL:</p><p>Create a user in the database matching the service name. With
 default PostgreSQL authentication, a system user connecting locally
 automatically authenticates as the postgres user of the same name,
 if one exists. We currently use postgres "super-users"
@@ -319,8 +320,8 @@ logout
 </pre>
 </li><li class="listitem">
 <p>
-<a name="create-database" id="create-database"></a>Create a
-database with the same name as our service name, <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>. The full
+<a name="create-database"></a>Create a database with the same
+name as our service name, <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>. The full
 pathname for <code class="computeroutput">createdb</code> needs to
 be used, since the pgsql directory has not been added to the
 $OPENACS_SERVICE_NAME bash profile.</p><pre class="screen">
@@ -340,7 +341,7 @@ cleans out discarded data from the database. A quick way to
 automate vacuuming is to edit the cron file for the database user.
 Recommended: <code class="computeroutput">VACUUM ANALYZE</code>
 every hour and <code class="computeroutput">VACUUM FULL
-ANALYZE</code> every day.</p><a class="indexterm" name="id5573" id="id5573"></a><pre class="screen">
+ANALYZE</code> every day.</p><a class="indexterm" name="id5570"></a><pre class="screen">
 [$OPENACS_SERVICE_NAME $OPENACS_SERVICE_NAME]$ <strong class="userinput"><code>export EDITOR=emacs;crontab -e</code></strong>
 </pre><p>Add these lines to the file. The vacuum command cleans up
 temporary structures within a PostgreSQL database, and can improve
@@ -358,23 +359,23 @@ each crontab line</p>
 </li><li class="listitem"><p>
 <a class="link" href="">Add Full Text Search Support</a>
 (OPTIONAL)</p></li><li class="listitem"><p>
-<a name="db-setup-exit" id="db-setup-exit"></a> At this point
-the database should be ready for installing OpenACS.</p></li>
+<a name="db-setup-exit"></a> At this point the database should
+be ready for installing OpenACS.</p></li>
 </ul></div>
 </li>
 </ul></div>
 </li><li class="listitem">
-<a name="install-openacs-configure-aol" id="install-openacs-configure-aol"></a><p><strong>Configure an AOLserver Service for
-OpenACS. </strong></p><div class="orderedlist"><ol class="orderedlist" type="a">
+<a name="install-openacs-configure-aol"></a><p><strong>Configure an AOLserver Service for
+OpenACS.Â </strong></p><div class="orderedlist"><ol class="orderedlist" type="a">
 <li class="listitem">
 <p>
-<a name="configure-config-tcl" id="configure-config-tcl"></a>
-The AOLserver architecture lets you run an arbitrary number of
-virtual servers. A virtual server is an HTTP service running on a
-specific port, e.g. port 80. In order for OpenACS to work, you need
-to configure a virtual server. The Reference Platform uses a
-configuration file included in the OpenACS tarball, <code class="computeroutput">/var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/etc/config.tcl</code>.
-Open it in an editor to adjust the parameters.</p><a class="indexterm" name="id5599" id="id5599"></a><pre class="screen">
+<a name="configure-config-tcl"></a> The AOLserver architecture
+lets you run an arbitrary number of virtual servers. A virtual
+server is an HTTP service running on a specific port, e.g. port 80.
+In order for OpenACS to work, you need to configure a virtual
+server. The Reference Platform uses a configuration file included
+in the OpenACS tarball, <code class="computeroutput">/var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/etc/config.tcl</code>.
+Open it in an editor to adjust the parameters.</p><a class="indexterm" name="id5596"></a><pre class="screen">
 [root root]# <strong class="userinput"><code>su - <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
 </code></strong>
 [$OPENACS_SERVICE_NAME $OPENACS_SERVICE_NAME]$ <strong class="userinput"><code>cd /var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/etc</code></strong>
@@ -425,13 +426,13 @@ started, but for more options, read the <a class="ulink" href="http://aolserver.
 for SSL support.</a> (OPTIONAL)</p></li>
 </ol></div>
 </li><li class="listitem">
-<a name="verify-aolserver-startup" id="verify-aolserver-startup"></a><p><strong>Verify AOLserver startup. </strong></p><div class="orderedlist"><ol class="orderedlist" type="a">
+<a name="verify-aolserver-startup"></a><p><strong>Verify AOLserver startup.Â </strong></p><div class="orderedlist"><ol class="orderedlist" type="a">
 <li class="listitem">
 <p>
-<a name="start-aolserver" id="start-aolserver"></a> Kill any
-current running AOLserver processes and start a new one. The
-recommended way to start an AOLserver process is by running the
-included script, <code class="computeroutput">/var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/etc/daemontools/run</code>.
+<a name="start-aolserver"></a> Kill any current running
+AOLserver processes and start a new one. The recommended way to
+start an AOLserver process is by running the included script,
+<code class="computeroutput">/var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/etc/daemontools/run</code>.
 If you are not using the default file paths and names, you will
 need to edit <code class="computeroutput">run</code>.</p><p>If you want to use port 80, there are complications. AOLserver
 must be root to use system ports such as 80, but refuses to run as
@@ -458,9 +459,9 @@ nsd: no process killed
 </pre>
 </li><li class="listitem">
 <p>
-<a name="connect-to-aolserver" id="connect-to-aolserver"></a>
-Attempt to connect to the service from a web browser. You should
-specify a URL like: <code class="computeroutput">http://<span class="replaceable"><span class="replaceable">yourserver.test</span></span>:8000</code>
+<a name="connect-to-aolserver"></a> Attempt to connect to the
+service from a web browser. You should specify a URL like:
+<code class="computeroutput">http://<span class="replaceable"><span class="replaceable">yourserver.test</span></span>:8000</code>
 </p><p>You should see a page that looks like <a class="ulink" href="files/openacs-start" target="_top">this</a>. If you <a class="link" href="cvs-tips" title="Add the Service to CVS - OPTIONAL">imported your files into
 cvs</a>, now that you know it worked you can erase the temp
 directory with <code class="computeroutput">rm -rf
@@ -478,10 +479,10 @@ nsd</code></strong>.</p>
 keepalive</a> (OPTIONAL)</p></li>
 </ol></div>
 </li><li class="listitem">
-<a name="install-openacs-using-installer" id="install-openacs-using-installer"></a><p>
+<a name="install-openacs-using-installer"></a><p>
 <strong>Configure a Service with the OpenACS
-Installer. </strong> Now that you&#39;ve got AOLserver
-up and running, let&#39;s install OpenACS 5.9.0.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+Installer.Â </strong> Now that you&#39;ve got AOLserver
+up and running, let&#39;s install OpenACS 5.10.1.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>You should see a page from the webserver titled <code class="computeroutput">OpenACS Installation: Welcome</code>. You will be
 warned if your version of the database driver is out of date, if
 AOLserver cannot connect to the database, if any modules are
@@ -519,25 +520,27 @@ service.</p><pre class="screen">
 </pre>
 </li><li class="listitem"><p>Give the server a few minutes to start up. Then reload the final
 page above. You should see the front page, with an area to login
-near the upper right. Congratulations, OpenACS 5.9.0 is now up and
+near the upper right. Congratulations, OpenACS 5.10.1 is now up and
 running!</p></li>
 </ul></div>
 </li>
 </ol></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-from-cvs" id="install-from-cvs"></a>Installation Option 3: Install from CVS</h3></div></div></div><p>If you want to track fresh code developments between releases,
+<a name="install-from-cvs"></a>Installation
+Option 3: Install from CVS</h3></div></div></div><p>If you want to track fresh code developments between releases,
 or you are an OpenACS core developer, you may want to install from
 CVS. This is identical to Option 2 except that you get the files
 from CVS instead of the tarball: <a class="ulink" href="/xowiki/Get_the_Code" target="_top">CVS Checkout Instructions</a>.
 In short, instead of <code class="computeroutput"><strong class="userinput"><code>tar xzf
-/var/tmp/openacs-5.9.0.tgz</code></strong></code>, use <code class="computeroutput"><strong class="userinput"><code>cvs -z3 -d
-:pserver:anonymous\@openacs.org:/cvsroot co
+/var/tmp/openacs-5.10.1.tgz</code></strong></code>, use
+<code class="computeroutput"><strong class="userinput"><code>cvs
+-z3 -d :pserver:anonymous\@openacs.org:/cvsroot co
 acs-core</code></strong></code> to obtain an ACS core
 installation.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-next-steps" id="install-next-steps"></a>Next Steps</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="install-next-steps"></a>Next Steps</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>Use daemontools <code class="computeroutput">supervise</code>
 and <code class="computeroutput">svc</code>, or <code class="computeroutput">inittab</code>, to <a class="link" href="install-openacs-inittab" title="AOLserver keepalive with inittab">automate server startup and
 shutdown.</a>
@@ -547,8 +550,8 @@ Full Text Search Engine package in the OpenACS service.</p></li><li class="listi
 a production site, you should set up <a class="link" href="automated-backup" title="Automated Backup">automatic nightly
 backups</a>.</p></li><li class="listitem"><p>If you want traffic reports, <a class="link" href="analog-setup" title="Set up Log Analysis Reports">set up
 analog</a> or another log processing program.</p></li><li class="listitem"><p>Follow the instruction on the home page to change the appearance
-of your service or add more packages. (<a class="link" href="configuring-new-site" title="Chapter 4. Configuring a new OpenACS Site">more
-information</a>)</p></li><li class="listitem"><p>Proceed to the <a class="link" href="tutorial" title="Chapter 9. Development Tutorial">tutorial</a>
+of your service or add more packages. (<a class="link" href="configuring-new-site" title="ChapterÂ 4.Â Configuring a new OpenACS Site">more
+information</a>)</p></li><li class="listitem"><p>Proceed to the <a class="link" href="tutorial" title="ChapterÂ 9.Â Development Tutorial">tutorial</a>
 to learn how to develop your own packages.</p></li><li class="listitem">
 <p>Set up database environment variables for the site user.
 Depending on how you installed Oracle or PostgreSQL, these settings
@@ -609,10 +612,9 @@ ORA_NLS33=$ORACLE_HOME/ocommon/nls/admin/data
 </pre>
 </li>
 </ul></div>
-</li><li class="listitem"><p>Test your <a class="link" href="backup-recovery" title="Chapter 8. Backup and Recovery">backup and
+</li><li class="listitem"><p>Test your <a class="link" href="backup-recovery" title="ChapterÂ 8.Â Backup and Recovery">backup and
 recovery</a> procedure.</p></li><li class="listitem"><p>Set up <a class="xref" href="uptime" title="External uptime validation">the section called
-&ldquo;External uptime
-validation&rdquo;</a>.</p></li>
+&ldquo;External uptime validation&rdquo;</a>.</p></li>
 </ul></div><div class="cvstag">($&zwnj;Id: openacs.xml,v 1.35 2024/09/11 06:15:47
 gustafn Exp $)</div>
 </div>
@@ -623,4 +625,4 @@ gustafn Exp $)</div>
 Windows"
 			homeLink="index" homeLabel="Home" 
 			upLink="complete-install" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

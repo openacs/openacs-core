@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="db-api-detailed" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="security-requirements" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="i18n-requirements" id="i18n-requirements"></a>OpenACS Internationalization
+<a name="i18n-requirements"></a>OpenACS Internationalization
 Requirements</h2></div></div></div><div class="authorblurb">
 <p>by Henry Minsky, <a class="ulink" href="mailto:yon\@openforce.net" target="_top">Yon Feldman</a>, <a class="ulink" href="mailto:lars\@collaboraid.biz" target="_top">Lars
 Pind</a>, <a class="ulink" href="mailto:peter\@collaboraid.biz" target="_top">Peter Marklund</a>, <a class="ulink" href="mailto:christian\@collaboraid.biz" target="_top">Christian
@@ -21,14 +21,14 @@ Hvid</a>, and others.</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="i18n-requirements-introduction" id="i18n-requirements-introduction"></a>Introduction</h3></div></div></div><p>This document describes the requirements for functionality in
+<a name="i18n-requirements-introduction"></a>Introduction</h3></div></div></div><p>This document describes the requirements for functionality in
 the OpenACS platform to support globalization of the core and
 optional modules. The goal is to make it possible to support
 delivery of applications which work properly in multiple locales
 with the lowest development and maintenance cost.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="i18n-requirements-definitions" id="i18n-requirements-definitions"></a>Definitions</h3></div></div></div><div class="variablelist"><dl class="variablelist">
+<a name="i18n-requirements-definitions"></a>Definitions</h3></div></div></div><div class="variablelist"><dl class="variablelist">
 <dt><span class="term">internationalization (i18n)</span></dt><dd><p>The provision within a computer program of the capability of
 making itself adaptable to the requirements of different native
 languages, local customs and coded character sets.</p></dd><dt><span class="term">locale</span></dt><dd><p>The definition of the subset of a user&#39;s environment that
@@ -40,7 +40,8 @@ of internationalization and localization.</p></dd>
 </dl></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="II._Vision_Statement" id="II._Vision_Statement"></a>Vision Statement</h3></div></div></div><p>The Mozilla project suggests keeping two catchy phrases in mind
+<a name="II._Vision_Statement"></a>Vision
+Statement</h3></div></div></div><p>The Mozilla project suggests keeping two catchy phrases in mind
 when thinking about globalization:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>One code base for the world</p></li><li class="listitem"><p>English is just another language</p></li>
 </ul></div><p>Building an application often involves making a number of
@@ -61,7 +62,7 @@ cleanly back into the code base, it would require making a new fork
 of the source code for each locale.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="system-application-overview" id="system-application-overview"></a>System/Application Overview</h3></div></div></div><p>A globalized application will perform some or all of the
+<a name="system-application-overview"></a>System/Application Overview</h3></div></div></div><p>A globalized application will perform some or all of the
 following steps to handle a page request for a specific locale:</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>Decide what the target locale is for an incoming page
 request</p></li><li class="listitem"><p>Decide which character set encoding the output should be
@@ -89,7 +90,7 @@ them where possible, in order to make it easier to maintain Tcl and
 Java OpenACS versions.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="IV._Use-cases_and_User-scenarios" id="IV._Use-cases_and_User-scenarios"></a>Use-cases and
+<a name="IV._Use-cases_and_User-scenarios"></a>Use-cases and
 User-scenarios</h3></div></div></div><p>Here are the cases that we need to be able to handle
 efficiently:</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem">
@@ -120,15 +121,16 @@ presentation.</p></li>
 </ol></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="Competitive_Analysis" id="Competitive_Analysis"></a>Competitive Analysis</h3></div></div></div><p>Other application servers: ATG Dyanmo, Broadvision, Vignette,
+<a name="Competitive_Analysis"></a>Competitive
+Analysis</h3></div></div></div><p>Other application servers: ATG Dyanmo, Broadvision, Vignette,
 ... ? Anyone know how they deal with i18n ?</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="V._Related_Links" id="V._Related_Links"></a>Related Links</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="V._Related_Links"></a>Related Links</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p><span class="emphasis"><em>System/Package "coversheet"
 - where all documentation for this software is linked off
 of</em></span></p></li><li class="listitem"><p><span class="emphasis"><em><a class="link" href="i18n-design" title="Design Notes">Design
-document</a></em></span></p></li><li class="listitem"><p><span class="emphasis"><em><a class="link" href="i18n" title="Chapter 14. Internationalization">Developer&#39;s
+document</a></em></span></p></li><li class="listitem"><p><span class="emphasis"><em><a class="link" href="i18n" title="ChapterÂ 14.Â Internationalization">Developer&#39;s
 guide</a></em></span></p></li><li class="listitem"><p><span class="emphasis"><em>User&#39;s guide</em></span></p></li><li class="listitem">
 <p><span class="emphasis"><em>Other-cool-system-related-to-this-one
 document</em></span></p><p><a class="ulink" href="http://www.li18nux.net/" target="_top">LI18NUX 2000 Globalization Specification:
@@ -140,13 +142,13 @@ of countries and their subdivisions Part 1: Country codes</a></p><p><a class="ul
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="VI_Requirements" id="VI_Requirements"></a>Requirements</h3></div></div></div><p>Because the requirements for globalization affect many areas of
+<a name="VI_Requirements"></a>Requirements</h3></div></div></div><p>Because the requirements for globalization affect many areas of
 the system, we will break up the requirements into phases, with a
 base required set of features, and then stages of increasing
 functionality.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="VI.A_Locales" id="VI.A_Locales"></a>Locales</h3></div></div></div><p><span class="emphasis"><em>10.0</em></span></p><p>A standard representation of locale will be used throughout the
+<a name="VI.A_Locales"></a>Locales</h3></div></div></div><p><span class="emphasis"><em>10.0</em></span></p><p>A standard representation of locale will be used throughout the
 system. A locale refers to a language and territory, and is
 uniquely identified by a combination of ISO language and ISO
 country abbreviations.</p><div class="blockquote"><blockquote class="blockquote">
@@ -173,7 +175,7 @@ manually.</span></em>
 </blockquote></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="VI.B_Associating_a_Locale_with_a_Request" id="VI.B_Associating_a_Locale_with_a_Request"></a>Associating a Locale
+<a name="VI.B_Associating_a_Locale_with_a_Request"></a>Associating a Locale
 with a Request</h3></div></div></div><p><span class="emphasis"><em>20.0</em></span></p><p>The request processor must have a mechanism for associating a
 locale with each request. This locale is then used to select the
 appropriate template for a request, and will also be passed as the
@@ -193,7 +195,8 @@ provided for getting the current request locale from the
 </blockquote></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="resource-bundles" id="resource-bundles"></a>Resource Bundles / Content Repository</h3></div></div></div><p><span class="emphasis"><em>30.0</em></span></p><p>A mechanism must be provided for a developer to group a set of
+<a name="resource-bundles"></a>Resource Bundles /
+Content Repository</h3></div></div></div><p><span class="emphasis"><em>30.0</em></span></p><p>A mechanism must be provided for a developer to group a set of
 arbitrary content resources together, keyed by a unique identifier
 and a locale.</p><p>For example, what approaches could be used to implement a
 localizable nav-bar mechanism for a site? A navigation bar might be
@@ -208,7 +211,7 @@ convention assigning a common prefix to key strings in the message
 catalog.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="VI.D_Message_Catalog_for_String_Translation" id="VI.D_Message_Catalog_for_String_Translation"></a>Message Catalog
+<a name="VI.D_Message_Catalog_for_String_Translation"></a>Message Catalog
 for String Translation</h3></div></div></div><p><span class="emphasis"><em>40.0</em></span></p><p>A message catalog facility will provide a database of
 translations for constant strings for multilingual applications. It
 must support the following:</p><div class="blockquote"><blockquote class="blockquote">
@@ -250,7 +253,7 @@ delivery of pages.</p>
 </blockquote></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="VI.E_Character_Set_Encoding" id="VI.E_Character_Set_Encoding"></a>Character Set Encoding</h3></div></div></div><p><span class="emphasis"><em>Character Sets</em></span></p><p>
+<a name="VI.E_Character_Set_Encoding"></a>Character Set Encoding</h3></div></div></div><p><span class="emphasis"><em>Character Sets</em></span></p><p>
 <span class="emphasis"><em>50.0</em></span> A locale will have a
 primary associated character set which is used to encode text in
 the language. When given a locale, we can query the system for the
@@ -274,8 +277,8 @@ assumes the file is iso-8859-1. If the output charset
 acs-templating assumes it&#39;s that charset.</p></li>
 </ul></div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Tcl_Source_File_Character_Set" id="Tcl_Source_File_Character_Set"></a>Tcl Source File Character
-Set</h4></div></div></div><div class="blockquote"><blockquote class="blockquote">
+<a name="Tcl_Source_File_Character_Set"></a>Tcl
+Source File Character Set</h4></div></div></div><div class="blockquote"><blockquote class="blockquote">
 <p>There are two classes of Tcl files loaded by the system; library
 files loaded at server startup, and page script files, which are
 run on each page request.</p><p><span class="emphasis"><em>Should we require all Tcl files be
@@ -292,7 +295,7 @@ probably from the filename.</p>
 </blockquote></div>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Submitted_Form_Data_Character_Set" id="Submitted_Form_Data_Character_Set"></a>Submitted Form Data
+<a name="Submitted_Form_Data_Character_Set"></a>Submitted Form Data
 Character Set</h4></div></div></div><p>
 <span class="emphasis"><em>50.30</em></span> Data which is
 submitted with an HTTP request using a GET or POST method may be in
@@ -312,7 +315,8 @@ auto-detection of the character set, because buggy browsers may
 submit form data in an unexpected alternate encoding.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Output_Character_Set" id="Output_Character_Set"></a>Output Character Set</h4></div></div></div><div class="blockquote"><blockquote class="blockquote">
+<a name="Output_Character_Set"></a>Output
+Character Set</h4></div></div></div><div class="blockquote"><blockquote class="blockquote">
 <p>
 <span class="emphasis"><em>50.40</em></span> The output
 character set for a page request will be determined by default by
@@ -324,7 +328,8 @@ encoding for a request using an API function.</p>
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="VI.F_ACS_Kernel_Issues" id="VI.F_ACS_Kernel_Issues"></a>ACS Kernel Issues</h3></div></div></div><div class="blockquote"><blockquote class="blockquote">
+<a name="VI.F_ACS_Kernel_Issues"></a>ACS Kernel
+Issues</h3></div></div></div><div class="blockquote"><blockquote class="blockquote">
 <p>
 <span class="emphasis"><em>60.10</em></span> All OpenACS error
 messages must use the message catalog and the request locale to
@@ -340,7 +345,7 @@ system.</p>
 </blockquote></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="VI.G_Templates" id="VI.G_Templates"></a>Templates</h3></div></div></div><div class="blockquote"><blockquote class="blockquote">
+<a name="VI.G_Templates"></a>Templates</h3></div></div></div><div class="blockquote"><blockquote class="blockquote">
 <p>
 <span class="emphasis"><em>70.0</em></span> For a given abstract
 URL, the designer may create multiple locale-specific template
@@ -359,7 +364,7 @@ which character set a template file contains, so it can properly
 process it.</p>
 </blockquote></div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Formatting_Datasource_Output_in_Templates" id="Formatting_Datasource_Output_in_Templates"></a>Formatting
+<a name="Formatting_Datasource_Output_in_Templates"></a>Formatting
 Datasource Output in Templates</h4></div></div></div><p>
 <span class="emphasis"><em>70.50</em></span> The properties of a
 datasource column may include a datatype so that the templating
@@ -370,7 +375,7 @@ format string, for example: a date column might be specified as
 "YYYY-Mon-DD"'</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="Forms" id="Forms"></a>Forms</h4></div></div></div><div class="blockquote"><blockquote class="blockquote">
+<a name="Forms"></a>Forms</h4></div></div></div><div class="blockquote"><blockquote class="blockquote">
 <p>
 <span class="emphasis"><em>70.60</em></span> The forms API must
 support construction of locale-specific HTML form widgets, such as
@@ -386,7 +391,8 @@ to uploading data to the content repository as well</em></span></p>
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="VI.H_Sorting_and_Searching" id="VI.H_Sorting_and_Searching"></a>Sorting and Searching</h3></div></div></div><div class="blockquote"><blockquote class="blockquote">
+<a name="VI.H_Sorting_and_Searching"></a>Sorting
+and Searching</h3></div></div></div><div class="blockquote"><blockquote class="blockquote">
 <p>
 <span class="emphasis"><em>80.10</em></span> Support API for
 correct collation (sorting order) on lists of strings in
@@ -402,7 +408,7 @@ handle full-text search in any supported language.</p>
 </blockquote></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="VI.G_Time_Zones" id="VI.G_Time_Zones"></a>Time Zones</h3></div></div></div><div class="blockquote"><blockquote class="blockquote">
+<a name="VI.G_Time_Zones"></a>Time Zones</h3></div></div></div><div class="blockquote"><blockquote class="blockquote">
 <p>
 <span class="emphasis"><em>90.10</em></span> Provide API support
 for specifying a timezone</p><p>
@@ -425,7 +431,7 @@ some universal timezone such as GMT.</p>
 </blockquote></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="VI.H_Database" id="VI.H_Database"></a>Database</h3></div></div></div><div class="blockquote"><blockquote class="blockquote"><p>
+<a name="VI.H_Database"></a>Database</h3></div></div></div><div class="blockquote"><blockquote class="blockquote"><p>
 <span class="emphasis"><em>100.10</em></span> Since UTF8 strings
 can use up to three (UCS2) or six (UCS4) bytes per character, make
 sure that column size declarations in the schema are large enough
@@ -436,7 +442,8 @@ Oracle.</span></em>
 </p></blockquote></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="VI.I_Email_and_Messaging" id="VI.I_Email_and_Messaging"></a>Email and Messaging</h3></div></div></div><p>When sending an email message, just as when delivering the
+<a name="VI.I_Email_and_Messaging"></a>Email and
+Messaging</h3></div></div></div><p>When sending an email message, just as when delivering the
 content in web page over an HTTP connection, it is necessary to be
 able to specify what character set encoding to use, defaulting to
 UTF-8.</p><div class="blockquote"><blockquote class="blockquote">
@@ -462,13 +469,13 @@ and message subject?</p></li><li class="listitem"><p>Incoming mail should be loc
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="i18n-requirements-implementation-notes" id="i18n-requirements-implementation-notes"></a>Implementation
+<a name="i18n-requirements-implementation-notes"></a>Implementation
 Notes</h3></div></div></div><p>Because globalization touches many different parts of the
 system, we want to reduce the implementation risk by breaking the
 implementation into phases.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="i18n-requirements-revision-history" id="i18n-requirements-revision-history"></a>Revision History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
+<a name="i18n-requirements-revision-history"></a>Revision History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
 <colgroup>
 <col><col><col><col>
 </colgroup><tbody>
@@ -500,4 +507,4 @@ University in Germany</td><td>12 September 2002</td><td>Peter Marklund</td>
 			rightLink="security-requirements" rightLabel="Next" rightTitle="Security Requirements"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

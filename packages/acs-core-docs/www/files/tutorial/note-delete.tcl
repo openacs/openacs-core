@@ -1,24 +1,25 @@
 ad_page_contract {
-    This deletes a note
-
-    @author Your Name (you@example.com)
-    @cvs-id $Id$
- 
-    @param item_id The item_id of the note to delete
+    Confirm deletion of a note; only a validated POST deletes it.
 } {
-    item_id:integer
+    item_id:naturalnum,notnull
 }
 
-permission::require_write_permission -object_id $item_id
-set title [content::item::get_title -item_id $item_id]
-mfp::note::delete -item_id $item_id
+auth::require_login
+mfp::note::require_permission -item_id $item_id -privilege delete
+mfp::note::get -item_id $item_id -array note_array
+set page_title "Delete a Note"
+set context [list $page_title]
+set title $note_array(title)
 
-ad_returnredirect "."
-# stop running this code, since we're redirecting
-ad_script_abort
-
-# Local variables:
-#    mode: tcl
-#    tcl-indent-level: 4
-#    indent-tabs-mode: nil
-# End:
+ad_form -name delete_note -csrf_protection_p 1 -cancel_url . -export {item_id} -form {
+    {confirm:text(submit) {label "Delete note"}}
+} -on_submit {
+    if {[ns_conn method] ne "POST"} {
+        ad_return_forbidden "Invalid request" "Use the confirmation form to delete a note."
+        ad_script_abort
+    }
+    mfp::note::require_permission -item_id $item_id -privilege delete
+    mfp::note::delete -item_id $item_id
+    ad_returnredirect "."
+    ad_script_abort
+}

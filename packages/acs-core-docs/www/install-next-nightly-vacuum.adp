@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-openacs-delete-tablespace" leftLabel="Prev"
 			title="
-Chapter 7. Database Management"
+ChapterÂ 7.Â Database Management"
 			rightLink="backup-recovery" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="install-next-nightly-vacuum" id="install-next-nightly-vacuum"></a>Vacuum Postgres nightly</h2></div></div></div><p>The "vacuum" command must be run periodically to
+<a name="install-next-nightly-vacuum"></a>Vacuum Postgres nightly</h2></div></div></div><p>The "vacuum" command must be run periodically to
 reclaim space in versions of PostgreSQL before 7.4. The
 "vacuum analyze" form additionally collects statistics on
 the disbursion of columns in the database, which the optimizer uses
@@ -37,7 +37,7 @@ following line:</p><pre class="programlisting">
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="install-openacs-delete-tablespace" leftLabel="Prev" leftTitle="Deleting a tablespace"
 			rightLink="backup-recovery" rightLabel="Next" rightTitle="
-Chapter 8. Backup and Recovery"
+ChapterÂ 8.Â Backup and Recovery"
 			homeLink="index" homeLabel="Home" 
 			upLink="database-management" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

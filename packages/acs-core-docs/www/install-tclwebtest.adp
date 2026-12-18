@@ -9,12 +9,12 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-nsopenssl" leftLabel="Prev"
 			title="
-Appendix B. Install additional supporting
+AppendixÂ B.Â Install additional supporting
 software"
 			rightLink="install-php" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="install-tclwebtest" id="install-tclwebtest"></a>Install tclwebtest.</h2></div></div></div><p>Download the <a class="link" href="individual-programs">tclwebtest source</a>,
+<a name="install-tclwebtest"></a>Install tclwebtest.</h2></div></div></div><p>Download the <a class="link" href="individual-programs">tclwebtest source</a>,
 unpack it, and put it an appropriate place. (tclwebtest 1.0 will be
 required for auto-tests in OpenACS 5.1. When it exists, the cvs
 command here will be replaced with
@@ -33,4 +33,4 @@ ln -s /usr/local/tclwebtest/tclwebtest /usr/local/bin
 			rightLink="install-php" rightLabel="Next" rightTitle="Install PHP for use in AOLserver"
 			homeLink="index" homeLabel="Home" 
 			upLink="install-more-software" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

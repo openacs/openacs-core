@@ -1,7 +1,7 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Part II. Administrator&#39;s
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {PartÂ II.Â Administrator&#39;s
 Guide}</property>
-<property name="doc(title)">Part II. Administrator&#39;s
+<property name="doc(title)">PartÂ II.Â Administrator&#39;s
 Guide</property>
 <master>
 <style>
@@ -14,7 +14,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 			rightLink="install-overview" rightLabel="Next">
 		    <div class="part">
 <div class="titlepage"><div><div><h1 class="title">
-<a name="acs-admin" id="acs-admin"></a>Part II. Administrator&#39;s
+<a name="acs-admin"></a>PartÂ II.Â Administrator&#39;s
 Guide</h1></div></div></div><div class="toc">
 <p><strong>Table of Contents</strong></p><dl class="toc">
 <dt><span class="chapter"><a href="install-overview">2.
@@ -28,7 +28,7 @@ Unix-like system and supporting software</a></span></dt><dt><span class="sect1">
 8.1.7</a></span></dt><dt><span class="sect1"><a href="postgres">Install
 PostgreSQL</a></span></dt><dt><span class="sect1"><a href="aolserver4">Install AOLserver
 4</a></span></dt><dt><span class="sect1"><a href="openacs">Install OpenACS
-5.9.0</a></span></dt><dt><span class="sect1"><a href="win2k-installation">OpenACS
+5.10.1</a></span></dt><dt><span class="sect1"><a href="win2k-installation">OpenACS
 Installation Guide for Windows</a></span></dt><dt><span class="sect1"><a href="mac-installation">OpenACS
 Installation Guide for macOS</a></span></dt>
 </dl></dd><dt><span class="chapter"><a href="configuring-new-site">4.
@@ -105,7 +105,7 @@ Information</a></span></dt><dt><span class="section"><a href="install-resources"
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="release-notes" leftLabel="Prev" leftTitle="OpenACS Release Notes"
 			rightLink="install-overview" rightLabel="Next" rightTitle="
-Chapter 2. Installation Overview"
+ChapterÂ 2.Â Installation Overview"
 			homeLink="index" homeLabel="Home" 
 			upLink="index" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

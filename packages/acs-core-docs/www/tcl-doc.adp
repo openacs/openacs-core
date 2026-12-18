@@ -9,18 +9,19 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="rp-design" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="bootstrap-acs" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="tcl-doc" id="tcl-doc"></a>Documenting Tcl Files: Page Contracts and
+<a name="tcl-doc"></a>Documenting Tcl Files: Page Contracts and
 Libraries</h2></div></div></div><div class="authorblurb">
 <p>By <a class="ulink" href="mailto:jsalz\@mit.edu" target="_top">Jon Salz</a> on 3 July 2000</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;"><li class="listitem"><p>Tcl procedures:
 /packages/acs-kernel/tcl-documentation-procs.tcl</p></li></ul></div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="tcl-doc-bigpicture" id="tcl-doc-bigpicture"></a>The Big Picture</h3></div></div></div><p>In versions of the OpenACS prior to 3.4, <a class="ulink" href="/doc/standards" target="_top">the standard place</a> to document
+<a name="tcl-doc-bigpicture"></a>The Big
+Picture</h3></div></div></div><p>In versions of the OpenACS prior to 3.4, <a class="ulink" href="/doc/standards" target="_top">the standard place</a> to document
 Tcl files (both Tcl pages and Tcl library files) was in a comment
 at the top of the file:</p><pre class="programlisting">
 #
@@ -63,7 +64,7 @@ this for now - it&#39;s not complete for ACS 3.4.)</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="tcl-doc-ad-page-contract" id="tcl-doc-ad-page-contract"></a>ad_page_contract</h3></div></div></div><p>Currently <code class="computeroutput">ad_page_contract</code>
+<a name="tcl-doc-ad-page-contract"></a>ad_page_contract</h3></div></div></div><p>Currently <code class="computeroutput">ad_page_contract</code>
 serves mostly as a replacement for <code class="computeroutput">ad_page_variables</code>. Eventually, it will be
 integrated closely with the documents API so that each script&#39;s
 contract will document precisely the set of properties available to
@@ -188,7 +189,7 @@ but highly recommended!</p>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="tcl-doc-ad-library" id="tcl-doc-ad-library"></a>ad_library</h3></div></div></div><p>
+<a name="tcl-doc-ad-library"></a>ad_library</h3></div></div></div><p>
 <code class="computeroutput">ad_library</code> provides a
 replacement for the informal documentation (described above) found
 at the beginning of every Tcl page. Instead of:</p><pre class="programlisting">
@@ -235,4 +236,4 @@ gustafn Exp $)</div>
 			rightLink="bootstrap-acs" rightLabel="Next" rightTitle="Bootstrapping OpenACS"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial-wysiwyg-editor" leftLabel="Prev"
 			title="
-Chapter 10. Advanced Topics"
+ChapterÂ 10.Â Advanced Topics"
 			rightLink="tutorial-upgrade-scripts" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="tutorial-parameters" id="tutorial-parameters"></a>Adding in parameters for your
+<a name="tutorial-parameters"></a>Adding in parameters for your
 package</h2></div></div></div><p>Each instance of a package can have parameters associated with
 it. These are like preferences, and they can be set by the
 administrator for each application to change the behavior of your
@@ -27,4 +27,4 @@ parameter::get procedure.</p>
 			rightLink="tutorial-upgrade-scripts" rightLabel="Next" rightTitle="Writing upgrade scripts"
 			homeLink="index" homeLabel="Home" 
 			upLink="tutorial-advanced" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

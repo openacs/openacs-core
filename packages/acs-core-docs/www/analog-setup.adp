@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-ssl" leftLabel="Prev"
 			title="
-Chapter 6. Production Environments"
+ChapterÂ 6.Â Production Environments"
 			rightLink="uptime" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="analog-setup" id="analog-setup"></a>Set up Log Analysis Reports</h2></div></div></div><p>Analog is a program with processes webserver access logs,
+<a name="analog-setup"></a>Set up Log Analysis Reports</h2></div></div></div><p>Analog is a program with processes webserver access logs,
 performs DNS lookup, and outputs HTML reports. Analog should
 <a class="link" href="analog-install" title="Install Analog web file analyzer">already be installed.</a> A
 modified configuration file is included in the OpenACS tarball.</p><div class="orderedlist"><ol class="orderedlist" type="1">
@@ -73,4 +73,4 @@ service"
 			rightLink="uptime" rightLabel="Next" rightTitle="External uptime validation"
 			homeLink="index" homeLabel="Home" 
 			upLink="maintenance-web" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

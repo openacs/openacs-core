@@ -1,7 +1,7 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Appendix A. Install Red Hat
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {AppendixÂ A.Â Install Red Hat
 8/9}</property>
-<property name="doc(title)">Appendix A. Install Red Hat
+<property name="doc(title)">AppendixÂ A.Â Install Red Hat
 8/9</property>
 <master>
 <style>
@@ -11,12 +11,12 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="backups-with-cvs" leftLabel="Prev"
 			title="
-Part II. Administrator&#39;s Guide"
+PartÂ II.Â Administrator&#39;s Guide"
 			rightLink="install-more-software" rightLabel="Next">
 		    <div class="appendix">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="install-redhat" id="install-redhat"></a>Appendix A. Install
-Red Hat 8/9</h2></div></div></div><div class="authorblurb">
+<a name="install-redhat"></a>AppendixÂ A.Â Install Red
+Hat 8/9</h2></div></div></div><div class="authorblurb">
 <p>by <a class="ulink" href="mailto:joel\@aufrecht.org" target="_top">Joel Aufrecht</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
@@ -39,13 +39,12 @@ mv,</code> and <code class="computeroutput">cd</code>
 if anything goes wrong it may take extra time to understand and
 correct the problem. <a class="link" href="install-resources" title="Resources">Some useful UNIX resources</a>.</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>
-<a name="install-first-step" id="install-first-step"></a>Unplug
-the network cable from your computer. We don&#39;t want to connect
-to the network until we&#39;re sure the computer is secure.
-<a class="indexterm" name="id7397" id="id7397"></a> (Wherever you
-see the word secure, you should always read it as, "secure
-enough for our purposes, given the amount of work we&#39;re willing
-to exert and the estimated risk and consequences.")</p></li><li class="listitem"><p>Insert Red Hat 8.0 or 9.0 Disk 1 into the CD-ROM and reboot the
+<a name="install-first-step"></a>Unplug the network cable from
+your computer. We don&#39;t want to connect to the network until
+we&#39;re sure the computer is secure. <a class="indexterm" name="id7394"></a> (Wherever you see the word secure, you should always
+read it as, "secure enough for our purposes, given the amount
+of work we&#39;re willing to exert and the estimated risk and
+consequences.")</p></li><li class="listitem"><p>Insert Red Hat 8.0 or 9.0 Disk 1 into the CD-ROM and reboot the
 computer</p></li><li class="listitem"><p>At the <code class="computeroutput"><span class="guilabel"><span class="guilabel">boot:</span></span></code>
 prompt, press Enter for a graphical install. The text install is
 fairly different, so if you need to do that instead proceed with
@@ -80,10 +79,11 @@ HARD DRIVE.</p></li><li class="listitem"><p>Click <code class="computeroutput"><
 screen</p></li>
 </ol></div>
 </li><li class="listitem">
-<p>Configure Networking. <a class="indexterm" name="id7465" id="id7465"></a> Again, if you know what you&#39;re doing, do this
-step yourself, being sure to note the firewall holes. Otherwise,
-follow the instructions in this step to set up a computer directly
-connected to the internet with a dedicated IP address.</p><div class="orderedlist"><ol class="orderedlist" type="a">
+<p>Configure Networking. <a class="indexterm" name="id7462"></a>
+Again, if you know what you&#39;re doing, do this step yourself,
+being sure to note the firewall holes. Otherwise, follow the
+instructions in this step to set up a computer directly connected
+to the internet with a dedicated IP address.</p><div class="orderedlist"><ol class="orderedlist" type="a">
 <li class="listitem"><p>DHCP is a system by which a computer that joins a network (such
 as on boot) can request a temporary IP address and other network
 information. Assuming the machine has a dedicated IP address (if it
@@ -108,9 +108,9 @@ Click <code class="computeroutput"><span class="guibutton"><span class="guibutto
 development server we&#39;ll be setting up.</p></li>
 </ol></div>
 </li><li class="listitem"><p>
-<a class="indexterm" name="id7504" id="id7504"></a>Select any
-additional languages you want the computer to support and then
-click <code class="computeroutput"><span class="guibutton"><span class="guibutton">
+<a class="indexterm" name="id7501"></a>Select any additional
+languages you want the computer to support and then click
+<code class="computeroutput"><span class="guibutton"><span class="guibutton">
 <u><span class="accel">N</span></u>ext</span></span></code>
 </p></li><li class="listitem"><p>Choose your timezone and click <code class="computeroutput"><span class="guibutton"><span class="guibutton">
 <u><span class="accel">N</span></u>ext</span></span></code>.</p></li><li class="listitem"><p>Type in a root password, twice.</p></li><li class="listitem">
@@ -125,11 +125,11 @@ firewall, or a resource hog. Just don&#39;t install a database or
 web server, because that would conflict with the database and web
 server we&#39;ll install later.</p><table border="0" summary="Simple list" class="simplelist">
 <tr><td>check <code class="computeroutput"><span class="guilabel"><span class="guilabel">Editors</span></span></code>
-(this installs emacs<a class="indexterm" name="id7523" id="id7523"></a>),</td></tr><tr><td>click <code class="computeroutput"><span class="guilabel"><span class="guilabel">Details</span></span></code> next
+(this installs emacs<a class="indexterm" name="id7520"></a>),</td></tr><tr><td>click <code class="computeroutput"><span class="guilabel"><span class="guilabel">Details</span></span></code> next
 to <code class="computeroutput"><span class="guilabel"><span class="guilabel">Text-based Internet</span></span></code>, check
 <code class="computeroutput"><span class="guilabel"><span class="guilabel">lynx</span></span></code>, and click <code class="computeroutput"><span class="guibutton"><span class="guibutton">
 <u><span class="accel">O</span></u>K</span></span></code>;</td></tr><tr><td>check <code class="computeroutput"><span class="guilabel"><span class="guilabel">Authoring and
-Publishing</span></span></code> (<a class="indexterm" name="id7539" id="id7539"></a>this installs docbook),</td></tr><tr><td>uncheck <code class="computeroutput"><span class="guilabel"><span class="guilabel">Server Configuration
+Publishing</span></span></code> (<a class="indexterm" name="id7536"></a>this installs docbook),</td></tr><tr><td>uncheck <code class="computeroutput"><span class="guilabel"><span class="guilabel">Server Configuration
 Tools</span></span></code>,</td></tr><tr><td>uncheck <code class="computeroutput"><span class="guilabel"><span class="guilabel">Web
 Server</span></span></code>,</td></tr><tr><td>uncheck <code class="computeroutput"><span class="guilabel"><span class="guilabel">Windows File
 Server</span></span></code>,</td></tr><tr><td>check <code class="computeroutput"><span class="guilabel"><span class="guilabel">SQL Database
@@ -153,7 +153,7 @@ View</span></span></code> and wait. In a minute, a list of packages
 will appear.</p><table border="0" summary="Simple list" class="simplelist">
 <tr><td>uncheck <code class="computeroutput"><span class="guilabel"><span class="guilabel">apmd</span></span></code>
 (monitors power, not very useful for servers),</td></tr><tr><td>check <code class="computeroutput"><span class="guilabel"><span class="guilabel">ImageMagick</span></span></code>
-(required for the <a class="indexterm" name="id7582" id="id7582"></a>photo-album packages,</td></tr><tr><td>uncheck<code class="computeroutput"><span class="guilabel"><span class="guilabel">isdn4k-utils</span></span></code>
+(required for the <a class="indexterm" name="id7579"></a>photo-album packages,</td></tr><tr><td>uncheck<code class="computeroutput"><span class="guilabel"><span class="guilabel">isdn4k-utils</span></span></code>
 (unless you are using isdn, this installs a useless daemon),</td></tr><tr><td>check <code class="computeroutput"><span class="guilabel"><span class="guilabel">mutt</span></span></code> (a mail
 program that reads Maildir),</td></tr><tr><td>uncheck <code class="computeroutput"><span class="guilabel"><span class="guilabel">nfs-utils</span></span></code>
 (nfs is a major security risk),</td></tr><tr><td>uncheck <code class="computeroutput"><span class="guilabel"><span class="guilabel">pam-devel</span></span></code> (I
@@ -200,12 +200,12 @@ step.</p></li><li class="listitem">
 <p>Lock down SSH</p><div class="orderedlist"><ol class="orderedlist" type="a">
 <li class="listitem">
 <p>
-<a class="indexterm" name="id7667" id="id7667"></a> SSH is the
-protocol we use to connect securely to the computer (replacing
-telnet, which is insecure). sshd is the daemon that listens for
-incoming ssh connections. As a security precaution, we are now
-going to tell ssh not to allow anyone to connect directly to this
-computer as root. Type this into the shell:</p><pre class="screen"><strong class="userinput"><code>emacs /etc/ssh/sshd_config</code></strong></pre>
+<a class="indexterm" name="id7664"></a> SSH is the protocol we
+use to connect securely to the computer (replacing telnet, which is
+insecure). sshd is the daemon that listens for incoming ssh
+connections. As a security precaution, we are now going to tell ssh
+not to allow anyone to connect directly to this computer as root.
+Type this into the shell:</p><pre class="screen"><strong class="userinput"><code>emacs /etc/ssh/sshd_config</code></strong></pre>
 </li><li class="listitem"><p>Search for the word "root" by typing <strong class="userinput"><code>C-s</code></strong> (that&#39;s emacs-speak for
 control-s) and then <strong class="userinput"><code>root</code></strong>.</p></li><li class="listitem">
 <p>Make the following changes:</p><table border="0" summary="Simple list" class="simplelist">
@@ -312,8 +312,8 @@ reboot</span></span>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="backups-with-cvs" leftLabel="Prev" leftTitle="Using CVS for backup-recovery"
 			rightLink="install-more-software" rightLabel="Next" rightTitle="
-Appendix B. Install additional supporting
+AppendixÂ B.Â Install additional supporting
 software"
 			homeLink="index" homeLabel="Home" 
 			upLink="acs-admin" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

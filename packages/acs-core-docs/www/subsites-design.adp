@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="subsites-requirements" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="apm-requirements" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="subsites-design" id="subsites-design"></a>Subsites Design Document</h2></div></div></div><div class="authorblurb">
+<a name="subsites-design"></a>Subsites Design Document</h2></div></div></div><div class="authorblurb">
 <p>By <a class="ulink" href="http://planitia.org" target="_top">Rafael H. Schloming</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
@@ -21,10 +21,10 @@ OpenACS documentation staff.</div><p><span class="emphasis"><em>*Note* This docu
 through the any of the required QA process yet. It is being tagged
 as stable due to high demand.</em></span></p><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-design-essentials" id="subsites-design-essentials"></a>Essentials</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;"><li class="listitem"><p><a class="xref" href="subsites-requirements" title="Subsites Requirements">OpenACS 4 Subsites Requirements</a></p></li></ul></div>
+<a name="subsites-design-essentials"></a>Essentials</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;"><li class="listitem"><p><a class="xref" href="subsites-requirements" title="Subsites Requirements">OpenACS 4 Subsites Requirements</a></p></li></ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-design-intro" id="subsites-design-intro"></a>Introduction</h3></div></div></div><p>An OpenACS 4 subsite is a managed suite of applications that
+<a name="subsites-design-intro"></a>Introduction</h3></div></div></div><p>An OpenACS 4 subsite is a managed suite of applications that
 work together for a particular user community. This definition
 covers a very broad range of requirements: from a Geocities style
 homepage where a user can install whatever available application he
@@ -42,7 +42,7 @@ is, in fact, a discussion of how core OpenACS 4 components
 implicitly support subsites as a whole.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-design-hist-considerations" id="subsites-design-hist-considerations"></a>Historical
+<a name="subsites-design-hist-considerations"></a>Historical
 Considerations</h3></div></div></div><p>The subsites problem actually has several quite diverse origins.
 It was originally recognized as a toolkit feature in the form of
 "scoping". The basic concept behind scoping was to allow
@@ -64,10 +64,10 @@ module. Because this theme is so dominant, this is the primary
 problem that the OpenACS4 implementation of subsites addresses.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-design-competitors" id="subsites-design-competitors"></a>Competitive Analysis</h3></div></div></div><p>...</p>
+<a name="subsites-design-competitors"></a>Competitive Analysis</h3></div></div></div><p>...</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-design-design-tradeoffs" id="subsites-design-design-tradeoffs"></a>Design Tradeoffs</h3></div></div></div><p>The current implementation of package instances and subsites
+<a name="subsites-design-design-tradeoffs"></a>Design Tradeoffs</h3></div></div></div><p>The current implementation of package instances and subsites
 allows extremely flexible URL configurations. This has the benefit
 of allowing multiple instances of the same package to be installed
 in one subsite, but can potentially complicate the process of
@@ -78,7 +78,7 @@ configuration options than normal since hard-coding the URLs would
 not be feasible anymore.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-design-api" id="subsites-design-api"></a>API</h3></div></div></div><p>This section will cover all the APIs relevant to subsites, and
+<a name="subsites-design-api"></a>API</h3></div></div></div><p>This section will cover all the APIs relevant to subsites, and
 so will consist of portions of the APIs of several systems.</p><p><span class="strong"><strong>Packages</strong></span></p><p>The following package is provided for instantiation of packages.
 The apm_package.new function can be used to create a package of any
 type known to the system. The apm_package_types table can be
@@ -223,12 +223,14 @@ package instance.</p><pre class="programlisting"><code class="computeroutput">[a
 </code></pre>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-design-data-model" id="subsites-design-data-model"></a>Data Model Discussion</h3></div></div></div><p>The subsites implementation doesn&#39;t really have it&#39;s own
+<a name="subsites-design-data-model"></a>Data
+Model Discussion</h3></div></div></div><p>The subsites implementation doesn&#39;t really have it&#39;s own
 data model, although it depends heavily on the site-nodes data
 model, and the APM data model.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-design-ui" id="subsites-design-ui"></a>User Interface</h3></div></div></div><p>The primary elements of the subsite user interface consist of
+<a name="subsites-design-ui"></a>User
+Interface</h3></div></div></div><p>The primary elements of the subsite user interface consist of
 the subsite admin pages. These pages are divided up into two areas:
 Group administration, and the site map. The group administration
 pages allow a subsite administrator to create and modify groups.
@@ -238,11 +240,11 @@ interface is the primary point of entry for most of the things a
 subsite administrator would want to do.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-design-config" id="subsites-design-config"></a>Configuration/Parameters</h3></div></div></div><p>...</p>
+<a name="subsites-design-config"></a>Configuration/Parameters</h3></div></div></div><p>...</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-design-future" id="subsites-design-future"></a>Future Improvements/Areas of Likely
-Change</h3></div></div></div><p>The current subsites implementation addresses the most basic
+<a name="subsites-design-future"></a>Future
+Improvements/Areas of Likely Change</h3></div></div></div><p>The current subsites implementation addresses the most basic
 functionality required for subsites. It is likely that as
 developers begin to use the subsites system for more sophisticated
 projects, it will become necessary to develop tools to help build
@@ -258,7 +260,7 @@ more in demand since more problems will be solvable by
 configuration instead of coding.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="subsites-design-authors" id="subsites-design-authors"></a>Authors</h3></div></div></div><p><a class="ulink" href="mailto:rhs\@mit.edu" target="_top">rhs\@mit.edu</a></p>
+<a name="subsites-design-authors"></a>Authors</h3></div></div></div><p><a class="ulink" href="mailto:rhs\@mit.edu" target="_top">rhs\@mit.edu</a></p>
 </div>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
@@ -266,4 +268,4 @@ configuration instead of coding.</p>
 			rightLink="apm-requirements" rightLabel="Next" rightTitle="Package Manager Requirements"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

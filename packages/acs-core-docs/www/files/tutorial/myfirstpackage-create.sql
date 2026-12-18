@@ -14,5 +14,6 @@ select content_type__create_type(
     null                           -- name_method
 );
 
--- necessary to work around limitation of content repository:
+-- Allow notes in the shared CR root folder. Items have unique internal
+-- names and use their application package as their permission context.
 select content_folder__register_content_type(-100,'mfp_note','t');

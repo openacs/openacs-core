@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="releasing-package" leftLabel="Prev"
 			title="
-Chapter 16. Releasing OpenACS"
+ChapterÂ 16.Â Releasing OpenACS"
 			rightLink="ix01" rightLabel="Next">
 		    <div class="section">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="update-translations" id="update-translations"></a>How to Update the translations</h2></div></div></div><div class="orderedlist"><ol class="orderedlist" type="1">
+<a name="update-translations"></a>How to Update the translations</h2></div></div></div><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem">
 <p>Identify any new locales that have been created. For each new
 locale, check the parameters, especially that the locale is in the
@@ -63,4 +63,4 @@ Package"
 			rightLink="ix01" rightLabel="Next" rightTitle="Index"
 			homeLink="index" homeLabel="Home" 
 			upLink="releasing-openacs" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

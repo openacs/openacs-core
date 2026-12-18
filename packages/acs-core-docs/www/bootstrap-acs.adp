@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tcl-doc" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="ext-auth-requirements" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="bootstrap-acs" id="bootstrap-acs"></a>Bootstrapping OpenACS</h2></div></div></div><div class="authorblurb">
+<a name="bootstrap-acs"></a>Bootstrapping OpenACS</h2></div></div></div><div class="authorblurb">
 <p>By <a class="ulink" href="mailto:jsalz\@mit.edu" target="_top">Jon Salz</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
@@ -21,7 +21,8 @@ OpenACS documentation staff.</div><div class="itemizedlist"><ul class="itemizedl
 /packages/acs-bootstrap-installer/bootstrap.tcl</p></li></ul></div><p>This document describes the startup (bootstrapping) process for
 an AOLserver running OpenACS.</p><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="bootstrap-acs-bigpicture" id="bootstrap-acs-bigpicture"></a>The Big Picture</h3></div></div></div><p>Before OpenACS 3.3, the OpenACS startup process was extremely
+<a name="bootstrap-acs-bigpicture"></a>The Big
+Picture</h3></div></div></div><p>Before OpenACS 3.3, the OpenACS startup process was extremely
 simple: after AOLserver performed its internal initialization
 (reading the configuration file, loading shared libraries and
 module code, etc.) it scanned through the Tcl library directory
@@ -36,7 +37,8 @@ for new packages.</p></li><li class="listitem"><p>Initialize enabled packages by
 AOLserver/OpenACS startup.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="bootstrap-acs-startup-process" id="bootstrap-acs-startup-process"></a>The Startup Process</h3></div></div></div><p>When <code class="computeroutput">nsd</code> is started, it
+<a name="bootstrap-acs-startup-process"></a>The
+Startup Process</h3></div></div></div><p>When <code class="computeroutput">nsd</code> is started, it
 reads its configuration file and <code class="computeroutput">chroot</code>s itself if necessary. It then loads
 the configured modules (e.g., Database and network drivers, Tcl
 module files). This step is, and has always been, the same for all
@@ -110,4 +112,4 @@ and Libraries"
 Requirements"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

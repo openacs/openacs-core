@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="apm-design" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="i18n-requirements" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="db-api-detailed" id="db-api-detailed"></a>Database Access API</h2></div></div></div><div class="authorblurb">
+<a name="db-api-detailed"></a>Database Access API</h2></div></div></div><div class="authorblurb">
 <p>By <a class="ulink" href="mailto:jsalz\@mit.edu" target="_top">Jon Salz</a>. Revised and expanded by Roberto Mello (rmello
 at fslc dot usu dot edu), July 2002.</p>
 OpenACS docs are written by the named authors, and may be edited by
@@ -21,7 +21,8 @@ OpenACS documentation staff.</div><div class="itemizedlist"><ul class="itemizedl
 <li class="listitem"><p>Tcl procedures: /packages/acs-kernel/10-database-procs.tcl</p></li><li class="listitem"><p>Tcl initialization: /packages/acs-kernel/database-init.tcl</p></li>
 </ul></div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="db-api-detailed-bigpicture" id="db-api-detailed-bigpicture"></a>The Big Picture</h3></div></div></div><p>One of OpenACS&#39;s great strengths is that code written for it
+<a name="db-api-detailed-bigpicture"></a>The Big
+Picture</h3></div></div></div><p>One of OpenACS&#39;s great strengths is that code written for it
 is very close to the database. It is very easy to interact with the
 database from anywhere within OpenACS. Our goal is to develop a
 coherent API for database access which makes this even easier.</p><p>There were four significant problems with the way OpenACS
@@ -104,7 +105,7 @@ for bind variables will already require code that uses 3.3.0
 version of the API to be updated.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="db-api-detailed-set-var-aft-query" id="db-api-detailed-set-var-aft-query"></a>The Bell Tolls for
+<a name="db-api-detailed-set-var-aft-query"></a>The Bell Tolls for
 <code class="computeroutput">set_variables_after_query</code>
 </h3></div></div></div><p>
 <code class="computeroutput">set_variables_after_query</code> is
@@ -147,7 +148,8 @@ db_foreach select_names "select first_names, last_name from users where last_nam
 </pre>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="db-api-detailed-handles" id="db-api-detailed-handles"></a>Handle Management</h3></div></div></div><p>The new API keeps track of which handles are in use, and
+<a name="db-api-detailed-handles"></a>Handle
+Management</h3></div></div></div><p>The new API keeps track of which handles are in use, and
 automatically allocates new handles when they are necessary (e.g.,
 to perform subqueries while a select is active). For example:</p><pre class="programlisting">
 
@@ -175,7 +177,8 @@ the script terminates).</p><p>Note that there is no analogue to <code class="com
 automatically allocated the first time it&#39;s needed.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="db-api-detailed-bindvars" id="db-api-detailed-bindvars"></a>Bind Variables</h3></div></div></div><p><span class="strong"><strong>Introduction</strong></span></p><p>Most SQL statements require that the code invoking the statement
+<a name="db-api-detailed-bindvars"></a>Bind
+Variables</h3></div></div></div><p><span class="strong"><strong>Introduction</strong></span></p><p>Most SQL statements require that the code invoking the statement
 pass along data associated with that statement, usually obtained
 from the user. For instance, in order to delete a WimpyPoint
 presentation, a Tcl script might use the SQL statement</p><pre class="programlisting">
@@ -305,7 +308,7 @@ db_foreach user_group_memberships_by_role {
 }
 
 </pre><p><span class="strong"><strong>
-<a name="kernel.dbapi_nulls_and_bind_vars" id="kernel.dbapi_nulls_and_bind_vars"></a>Nulls and Bind
+<a name="kernel.dbapi_nulls_and_bind_vars"></a>Nulls and Bind
 Variables</strong></span></p><p>When processing a DML statement, Oracle coerces empty strings
 into <code class="computeroutput">null</code>. (This coercion does
 <span class="emphasis"><em>not</em></span> occur in the
@@ -341,14 +344,15 @@ db_dml foo_create {insert into foo(bar, baz) values(:bar, :baz)}
 </pre>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="db-api-detailed-sql-abstraction" id="db-api-detailed-sql-abstraction"></a>SQL Abstraction</h3></div></div></div><p>We now require that each SQL statement be assigned a logical
+<a name="db-api-detailed-sql-abstraction"></a>SQL
+Abstraction</h3></div></div></div><p>We now require that each SQL statement be assigned a logical
 name for the statement that is unique to the procedure or page in
 which it is defined. This is so that (eventually) we can implement
 logically named statements with alternative SQL for non-Oracle
 databases (e.g., Postgres). More on this later.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="db-api-detailed-placing-values" id="db-api-detailed-placing-values"></a>Placing Column Values in
+<a name="db-api-detailed-placing-values"></a>Placing Column Values in
 Arrays and Sets</h3></div></div></div><p>Normally, <code class="computeroutput">db_foreach</code>,
 <code class="computeroutput">db_0or1row</code>, and <code class="computeroutput">db_1row</code> places the results of queries in
 Tcl variables, so you can say:</p><pre class="programlisting">
@@ -378,17 +382,17 @@ db_foreach users_select "select first_names, last_name from users" -column_set c
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="dp-api-detailed-api" id="dp-api-detailed-api"></a>API</h3></div></div></div><p>Note that you never have to use <code class="computeroutput">ns_db</code> anymore (including <code class="computeroutput">ns_db gethandle</code>)! Just start doing stuff,
+<a name="dp-api-detailed-api"></a>API</h3></div></div></div><p>Note that you never have to use <code class="computeroutput">ns_db</code> anymore (including <code class="computeroutput">ns_db gethandle</code>)! Just start doing stuff,
 and (if you want) call <code class="computeroutput">db_release_unused_handles</code> when you&#39;re
 done as a hint to release the database handle.</p><div class="variablelist"><dl class="variablelist">
 <dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_null" id="kernel.dbapi_db_null"></a>db_null</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_null"></a>db_null</code></strong></span></span></dt><dd>
 <pre class="programlisting"><span class="strong"><strong><code class="computeroutput">db_null</code></strong></span></pre><p>Returns a value which can be used in a bind variable to
 represent the SQL value <code class="computeroutput">null</code>.
 See <a class="link" href="db-api" title="Nulls and Bind Variables">Nulls and Bind Variables</a>
 above.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_foreach" id="kernel.dbapi_db_foreach"></a>db_foreach</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_foreach"></a>db_foreach</code></strong></span></span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_foreach</strong></span><span class="emphasis"><em> statement-name sql</em></span> [ -bind <span class="emphasis"><em>bind_set_id</em></span> | -bind <span class="emphasis"><em>bind_value_list</em></span> ] \
     [ -column_array <span class="emphasis"><em>array_name</em></span> | -column_set <span class="emphasis"><em>set_name</em></span> ] \
@@ -409,7 +413,7 @@ db_foreach select_foo "select foo, bar from greeble" {
 and flush the database handle) and <code class="computeroutput">continue</code> statements (which continue to the
 next row of the loop).</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_1row" id="kernel.dbapi_db_1row"></a>db_1row</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_1row"></a>db_1row</code></strong></span></span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_1row</strong></span><span class="emphasis"><em> statement-name sql</em></span> [ -bind <span class="emphasis"><em>bind_set_id</em></span> | -bind <span class="emphasis"><em>bind_value_list</em></span> ] \
     [ -column_array <span class="emphasis"><em>array_name</em></span> | -column_set <span class="emphasis"><em>set_name</em></span> ]
@@ -423,7 +427,7 @@ db_1row select_foo "select foo, bar from greeble where greeble_id = $greeble_id"
 
 </pre>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_0or1row" id="kernel.dbapi_db_0or1row"></a>db_0or1row</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_0or1row"></a>db_0or1row</code></strong></span></span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_0or1row</strong></span><span class="emphasis"><em> statement-name
 sql</em></span> [ -bind <span class="emphasis"><em>bind_set_id</em></span> | -bind <span class="emphasis"><em>bind_value_list</em></span> ] \
@@ -432,7 +436,7 @@ sql</em></span> [ -bind <span class="emphasis"><em>bind_set_id</em></span> | -bi
 variables to column values and returns 1. If no rows are returned,
 returns 0. If more than one row is returned, throws an error.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_string" id="kernel.dbapi_db_string"></a>db_string</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_string"></a>db_string</code></strong></span></span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_string</strong></span><span class="emphasis"><em> statement-name sql</em></span> [ -default <span class="emphasis"><em>default</em></span> ] [ -bind <span class="emphasis"><em>bind_set_id</em></span> | -bind <span class="emphasis"><em>bind_value_list</em></span> ]
 </pre><p>Returns the first column of the result of SQL query <span class="emphasis"><em><code class="computeroutput">sql</code></em></span>.
@@ -441,7 +445,7 @@ returns <span class="emphasis"><em><code class="computeroutput">default</code></
 <span class="emphasis"><em><code class="computeroutput">default</code></em></span> is unspecified).
 Analogous to <code class="computeroutput">database_to_tcl_string</code> and <code class="computeroutput">database_to_tcl_string_or_null</code>.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_nextval" id="kernel.dbapi_db_nextval"></a>db_nextval</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_nextval"></a>db_nextval</code></strong></span></span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_nextval</strong></span><span class="emphasis"><em> sequence-name</em></span>
 </pre><p>Returns the next value for the sequence <span class="emphasis"><em>sequence-name</em></span> (using a SQL statement
@@ -449,7 +453,7 @@ like <code class="computeroutput">SELECT</code><span class="emphasis"><em><code 
 enabled for the sequence, transparently uses a value from the pool
 if available to save a round-trip to the database.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_list" id="kernel.dbapi_db_list"></a>db_list</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_list"></a>db_list</code></strong></span></span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_list</strong></span><span class="emphasis"><em> statement-name sql</em></span> [ -bind <span class="emphasis"><em>bind_set_id</em></span> | -bind <span class="emphasis"><em>bind_value_list</em></span> ]
 </pre><p>Returns a Tcl list of the values in the first column of the
@@ -457,7 +461,7 @@ result of SQL query <span class="emphasis"><em><code class="computeroutput">sql<
 doesn&#39;t return any rows, returns an empty list. Analogous to
 <code class="computeroutput">database_to_tcl_list</code>.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_list_of_lists" id="kernel.dbapi_db_list_of_lists"></a>db_list_of_lists</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_list_of_lists"></a>db_list_of_lists</code></strong></span></span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_list_of_lists</strong></span><span class="emphasis"><em>
 statement-name sql</em></span> [ -bind <span class="emphasis"><em>bind_set_id</em></span> | -bind <span class="emphasis"><em>bind_value_list</em></span> ]
@@ -466,7 +470,7 @@ column values in a row of the result of SQL query <span class="emphasis"><em><co
 If <span class="emphasis"><em><code class="computeroutput">sql</code></em></span> doesn&#39;t return any
 rows, returns an empty list. (Analogous to <code class="computeroutput">database_to_tcl_list_list</code>.)</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_list_of_ns_sets" id="kernel.dbapi_db_list_of_ns_sets"></a>db_list_of_ns_sets</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_list_of_ns_sets"></a>db_list_of_ns_sets</code></strong></span></span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_list_of_ns_sets</strong></span><span class="emphasis"><em>
 statement-name sql</em></span> [ -bind <span class="emphasis"><em>bind_set_id</em></span> | -bind <span class="emphasis"><em>bind_value_list</em></span> ]
@@ -474,7 +478,7 @@ statement-name sql</em></span> [ -bind <span class="emphasis"><em>bind_set_id</e
 row returned by the <code class="computeroutput">sql</code> query
 specified.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_dml" id="kernel.dbapi_db_dml"></a>db_dml</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_dml"></a>db_dml</code></strong></span></span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_dml</strong></span><span class="emphasis"><em> statement-name sql</em></span> \
     [ -bind <span class="emphasis"><em>bind_set_id</em></span> | -bind <span class="emphasis"><em>bind_value_list</em></span> ] \
@@ -501,11 +505,11 @@ files <code class="computeroutput">/var/tmp/the_photo</code> and
 <code class="computeroutput">image</code> and <code class="computeroutput">thumbnail</code> columns, respectively.</p>
 </dd><dt><span class="term">
 <span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_write_clob" id="kernel.dbapi_db_write_clob"></a>db_write_clob</code></strong></span>,
+<a name="kernel.dbapi_db_write_clob"></a>db_write_clob</code></strong></span>,
 <span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_write_blob" id="kernel.dbapi_db_write_blob"></a>db_write_blob</code></strong></span>,
+<a name="kernel.dbapi_db_write_blob"></a>db_write_blob</code></strong></span>,
 <span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_blob_get_file" id="kernel.dbapi_db_blob_get_file"></a>db_blob_get_file</code></strong></span>
+<a name="kernel.dbapi_db_blob_get_file"></a>db_blob_get_file</code></strong></span>
 </span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_write_clob</strong></span><span class="emphasis"><em>
@@ -519,10 +523,10 @@ statement-name sql</em></span> [ -bind <span class="emphasis"><em>bind_set_id</e
 </pre><p>Analogous to <code class="computeroutput">ns_ora
 write_clob/write_blob/blob_get_file</code>.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_release_unused_handles" id="kernel.dbapi_db_release_unused_handles"></a>db_release_unused_handles</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_release_unused_handles"></a>db_release_unused_handles</code></strong></span></span></dt><dd>
 <pre class="programlisting"><span class="strong"><strong>db_release_unused_handles</strong></span></pre><p>Releases any allocated, unused database handles.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_transaction" id="kernel.dbapi_db_transaction"></a>db_transaction</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_transaction"></a>db_transaction</code></strong></span></span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_transaction</strong></span><span class="emphasis"><em> code_block</em></span> [ on_error { <span class="emphasis"><em>code_block</em></span> } ]
 </pre><p>Executes <span class="emphasis"><em><code class="computeroutput">code_block</code></em></span> transactionally.
@@ -565,13 +569,13 @@ print_the_foo ; # Writes out "foo is 8"
 
 </pre>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_abort_transaction" id="kernel.dbapi_db_abort_transaction"></a>db_abort_transaction</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_abort_transaction"></a>db_abort_transaction</code></strong></span></span></dt><dd>
 <pre class="programlisting"><span class="strong"><strong>db_abort_transaction</strong></span></pre><p>Aborts all levels of a transaction. That is if this is called
 within several nested transactions, all of them are terminated. Use
 this instead of <code class="computeroutput">db_dml
 "abort" "abort transaction"</code>.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_multirow" id="kernel.dbapi_db_multirow"></a>db_multirow</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_multirow"></a>db_multirow</code></strong></span></span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_multirow</strong></span> [ -local ] [ -append ] [ -extend <span class="emphasis"><em>column_list</em></span> ] \
     <span class="emphasis"><em>var-name</em></span><span class="emphasis"><em> statement-name sql</em></span> \
@@ -619,11 +623,11 @@ db_multirow -extend { user_url } users users_query {
     
 </pre>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_resultrows" id="kernel.dbapi_db_resultrows"></a>db_resultrows</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_resultrows"></a>db_resultrows</code></strong></span></span></dt><dd>
 <pre class="programlisting"><span class="strong"><strong>db_resultrows</strong></span></pre><p>Returns the number of rows affected or returned by the previous
 statement.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_with_handle" id="kernel.dbapi_db_with_handle"></a>db_with_handle</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_with_handle"></a>db_with_handle</code></strong></span></span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_with_handle</strong></span><span class="emphasis"><em> var code_block</em></span>
 </pre><p>Places a database handle into the variable <span class="emphasis"><em><code class="computeroutput">var</code></em></span>
@@ -649,22 +653,22 @@ db_with_handle db {
 
 </pre>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_name" id="kernel.dbapi_db_name"></a>db_name</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_name"></a>db_name</code></strong></span></span></dt><dd>
 <pre class="programlisting"><span class="strong"><strong><code class="computeroutput">db_name</code></strong></span></pre><p>Returns the name of the database, as returned by the driver.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_type" id="kernel.dbapi_db_type"></a>db_type</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_type"></a>db_type</code></strong></span></span></dt><dd>
 <pre class="programlisting"><span class="strong"><strong><code class="computeroutput">db_type</code></strong></span></pre><p>Returns the RDBMS type (i.e. oracle, postgresql) this OpenACS
 installation is using. The nsv ad_database_type is set up during
 the bootstrap process.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_compatible_rdbms_p" id="kernel.dbapi_db_compatible_rdbms_p"></a>db_compatible_rdbms_p</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_compatible_rdbms_p"></a>db_compatible_rdbms_p</code></strong></span></span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_compatible_rdbms_p</strong></span> db_type
                 
 </pre><p>Returns 1 if the given db_type is compatible with the current
 RDBMS.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_package_supports_rdbms_p" id="kernel.dbapi_db_package_supports_rdbms_p"></a>db_package_supports_rdbms_p</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_package_supports_rdbms_p"></a>db_package_supports_rdbms_p</code></strong></span></span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_package_supports_rdbms_p</strong></span> db_type_list
                 
@@ -673,7 +677,7 @@ package intended to run with a given RDBMS must note this in
 it&#39;s package info file regardless of whether or not it actually
 uses the database.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_legacy_package_p" id="kernel.dbapi_db_legacy_package_p"></a>db_legacy_package_p</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_legacy_package_p"></a>db_legacy_package_p</code></strong></span></span></dt><dd>
 <pre class="programlisting">
 <span class="strong"><strong>db_legacy_package_p</strong></span> db_type_list
                 
@@ -681,14 +685,14 @@ uses the database.</p>
 for certain if it explicitly supports Oracle 8.1.6 rather than the
 OpenACS more general oracle.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_version" id="kernel.dbapi_db_version"></a>db_version</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_version"></a>db_version</code></strong></span></span></dt><dd>
 <pre class="programlisting"><span class="strong"><strong>db_version</strong></span></pre><p>Returns the RDBMS version (i.e. 8.1.6 is a recent Oracle
 version; 7.1 a recent PostgreSQL version.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_current_rdbms" id="kernel.dbapi_db_current_rdbms"></a>db_current_rdbms</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_current_rdbms"></a>db_current_rdbms</code></strong></span></span></dt><dd>
 <pre class="programlisting"><span class="strong"><strong>db_current_rdbms</strong></span></pre><p>Returns the current rdbms type and version.</p>
 </dd><dt><span class="term"><span class="strong"><strong><code class="computeroutput">
-<a name="kernel.dbapi_db_known_database_types" id="kernel.dbapi_db_known_database_types"></a>db_known_database_types</code></strong></span></span></dt><dd>
+<a name="kernel.dbapi_db_known_database_types"></a>db_known_database_types</code></strong></span></span></dt><dd>
 <pre class="programlisting"><span class="strong"><strong>db_known_database_types</strong></span></pre><p>Returns a list of three-element lists describing the database
 engines known to OpenACS. Each sublist contains the internal
 database name (used in file paths, etc), the driver name, and a
@@ -707,4 +711,4 @@ gustafn Exp $)</div>
 Requirements"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

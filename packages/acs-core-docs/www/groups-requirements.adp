@@ -9,16 +9,16 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="permissions-design" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="groups-design" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="groups-requirements" id="groups-requirements"></a>Groups Requirements</h2></div></div></div><div class="authorblurb">
+<a name="groups-requirements"></a>Groups Requirements</h2></div></div></div><div class="authorblurb">
 <p>By <a class="ulink" href="http://planitia.org" target="_top">Rafael H. Schloming</a>, Mark Thomas</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-requirements-intro" id="groups-requirements-intro"></a>Introduction</h3></div></div></div><p>Almost all database-backed websites have users, and need to
+<a name="groups-requirements-intro"></a>Introduction</h3></div></div></div><p>Almost all database-backed websites have users, and need to
 model the grouping of users. The OpenACS 4 Parties and Groups
 system is intended to provide the flexibility needed to model
 complex real-world organizational structures, particularly to
@@ -27,7 +27,8 @@ installation can support what appears to the user as distinct web
 services for different user communities.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-requirements-vision" id="groups-requirements-vision"></a>Vision Statement</h3></div></div></div><p>A powerful web service that can meet the needs of large
+<a name="groups-requirements-vision"></a>Vision
+Statement</h3></div></div></div><p>A powerful web service that can meet the needs of large
 enterprises must be able to model the real world&#39;s very rich
 organizational structures and many ways of decomposing the same
 organization. For example, a corporation can be broken into
@@ -65,12 +66,12 @@ complex relationships that exist among groups in the real
 world.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-requirements-user-scenarios" id="groups-requirements-user-scenarios"></a>User Scenarios</h3></div></div></div><p>Pat Developer has a client project and wants to model the
+<a name="groups-requirements-user-scenarios"></a>User Scenarios</h3></div></div></div><p>Pat Developer has a client project and wants to model the
 company, its offices, its divisions, and its departments as groups
 and the employees as users.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-requirements-system-overview" id="groups-requirements-system-overview"></a>System Overview</h3></div></div></div><p>We start with <span class="strong"><strong>Groups</strong></span>, which contain members; the
+<a name="groups-requirements-system-overview"></a>System Overview</h3></div></div></div><p>We start with <span class="strong"><strong>Groups</strong></span>, which contain members; the
 <span class="strong"><strong>member can be either a person or
 another group</strong></span> (i.e. a member is a party).</p><p>In addition to membership, the party and groups system defines a
 <span class="strong"><strong>composition</strong></span>
@@ -137,10 +138,11 @@ member of <span class="strong"><strong>G<sub>P</sub>
 </strong></span>.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-requirements-links" id="groups-requirements-links"></a>Related Links</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;"><li class="listitem"><p><a class="xref" href="groups-design" title="Groups Design">OpenACS 4 Groups Design</a></p></li></ul></div>
+<a name="groups-requirements-links"></a>Related
+Links</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;"><li class="listitem"><p><a class="xref" href="groups-design" title="Groups Design">OpenACS 4 Groups Design</a></p></li></ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-requirements-data-model" id="groups-requirements-data-model"></a>Requirements: Data Model</h3></div></div></div><p>The data model for the parties and groups system must provide
+<a name="groups-requirements-data-model"></a>Requirements: Data Model</h3></div></div></div><p>The data model for the parties and groups system must provide
 support for the following types of entities:</p><div class="variablelist"><dl class="variablelist">
 <dt><span class="term"><span class="strong"><strong>10.0
 Parties</strong></span></span></dt><dd>
@@ -163,7 +165,7 @@ Objects.</p>
 Persons</strong></span></span></dt><dd>
 <p>A <span class="strong"><strong>person</strong></span> represents
 an actual human being, past or present.</p><p>
-<a name="groups-requirements-30-10" id="groups-requirements-30-10"></a><span class="strong"><strong>30.10.</strong></span> A person must have an
+<a name="groups-requirements-30-10"></a><span class="strong"><strong>30.10.</strong></span> A person must have an
 associated name.</p>
 </dd><dt><span class="term"><span class="strong"><strong>40.0
 Users</strong></span></span></dt><dd>
@@ -218,7 +220,7 @@ Relationships.</p>
 </dd>
 </dl></div><div class="variablelist"><dl class="variablelist">
 <dt><span class="term">
-<a name="groups-requirements-60-0" id="groups-requirements-60-0"></a><span class="strong"><strong>60.0
+<a name="groups-requirements-60-0"></a><span class="strong"><strong>60.0
 Composition</strong></span>
 </span></dt><dd>
 <p>A group <span class="strong"><strong>G<sub>C</sub>
@@ -255,7 +257,7 @@ Relationships.</p>
 </dl></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-requirements-api" id="groups-requirements-api"></a>Requirements: API</h3></div></div></div><p>The API should let programmers accomplish the following
+<a name="groups-requirements-api"></a>Requirements: API</h3></div></div></div><p>The API should let programmers accomplish the following
 tasks:</p><div class="variablelist"><dl class="variablelist">
 <dt><span class="term"><span class="strong"><strong>70.10 Create a
 group</strong></span></span></dt><dd><p>The parties and groups system provides a well defined API call
@@ -340,7 +342,7 @@ and simple.</p></dd>
 </dl></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-requirements-ui" id="groups-requirements-ui"></a>Requirements: User Interface</h3></div></div></div><p>The user interface is a set of HTML pages that are used to drive
+<a name="groups-requirements-ui"></a>Requirements: User Interface</h3></div></div></div><p>The user interface is a set of HTML pages that are used to drive
 the underlying API. The user interface may provide the following
 functions:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>
@@ -361,7 +363,7 @@ membership and composition checks outlined in 130.x to 165.x</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="groups-requirements-rev-history" id="groups-requirements-rev-history"></a>Revision History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
+<a name="groups-requirements-rev-history"></a>Revision History</h3></div></div></div><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
 <colgroup>
 <col><col><col><col>
 </colgroup><tbody>
@@ -393,4 +395,4 @@ Notes</strong></span></td><td><span class="strong"><strong>When?</strong></span>
 			rightLink="groups-design" rightLabel="Next" rightTitle="Groups Design"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

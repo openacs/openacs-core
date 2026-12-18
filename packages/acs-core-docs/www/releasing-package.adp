@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="update-repository" leftLabel="Prev"
 			title="
-Chapter 16. Releasing OpenACS"
+ChapterÂ 16.Â Releasing OpenACS"
 			rightLink="update-translations" rightLabel="Next">
 		    <div class="section">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="releasing-package" id="releasing-package"></a>How to package and release an OpenACS
+<a name="releasing-package"></a>How to package and release an OpenACS
 Package</h2></div></div></div><p>In this example, we are packaging and releasing <code class="computeroutput">myfirstpackage</code> as version 1.0.0, which is
 compatible with OpenACS 5.0.x.</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>Update the version number, release date, and <a class="ulink" href="http://openacs.org/forums/message-view?message_id=161393" target="_top">package maturity</a> of your package in the <a class="ulink" href="/acs-admin/apm/" target="_top">APM</a>.</p></li><li class="listitem"><p>Make sure all changes are committed.</p></li><li class="listitem">
@@ -32,4 +32,4 @@ repository"
 			rightLink="update-translations" rightLabel="Next" rightTitle="How to Update the translations"
 			homeLink="index" homeLabel="Home" 
 			upLink="releasing-openacs" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

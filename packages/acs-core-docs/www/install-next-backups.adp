@@ -9,12 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="backup-recovery" leftLabel="Prev"
 			title="
-Chapter 8. Backup and Recovery"
+ChapterÂ 8.Â Backup and Recovery"
 			rightLink="snapshot-backup" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="install-next-backups" id="install-next-backups"></a>Backup
-Strategy</h2></div></div></div><p>The purpose of backup is to enable recovery. Backup and recovery
+<a name="install-next-backups"></a>Backup Strategy</h2></div></div></div><p>The purpose of backup is to enable recovery. Backup and recovery
 are always risky; here are some steps that minimize the chance
 recovery is necessary:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>Store everything on a fault-tolerant disk array (RAID 1 or 5 or
@@ -36,8 +35,8 @@ then you can apply standard file-based backup strategies to
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="backup-recovery" leftLabel="Prev" leftTitle="
-Chapter 8. Backup and Recovery"
+ChapterÂ 8.Â Backup and Recovery"
 			rightLink="snapshot-backup" rightLabel="Next" rightTitle="Manual backup and recovery"
 			homeLink="index" homeLabel="Home" 
 			upLink="backup-recovery" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

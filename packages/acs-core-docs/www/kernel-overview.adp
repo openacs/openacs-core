@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="kernel-doc" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="object-system-requirements" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="kernel-overview" id="kernel-overview"></a>Overview</h2></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="kernel-overview"></a>Overview</h2></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>The <span class="emphasis"><em>OpenACS Kernel</em></span>, which
 handles system-wide necessities such as metadata, security, users
 and groups, subsites, and package management and deployment.</p></li><li class="listitem"><p>The <span class="emphasis"><em>OpenACS Core</em></span>, which
@@ -32,8 +32,8 @@ package. <a class="ulink" href="index" target="_top">Documentation for other pac
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="kernel-doc" leftLabel="Prev" leftTitle="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="object-system-requirements" rightLabel="Next" rightTitle="Object Model Requirements"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

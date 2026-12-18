@@ -1,7 +1,7 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Part III. For OpenACS Package
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {PartÂ III.Â For OpenACS Package
 Developers}</property>
-<property name="doc(title)">Part III. For OpenACS Package
+<property name="doc(title)">PartÂ III.Â For OpenACS Package
 Developers</property>
 <master>
 <style>
@@ -14,7 +14,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 			rightLink="tutorial" rightLabel="Next">
 		    <div class="part">
 <div class="titlepage"><div><div><h1 class="title">
-<a name="acs-package-dev" id="acs-package-dev"></a>Part III. For OpenACS
+<a name="acs-package-dev"></a>PartÂ III.Â For OpenACS
 Package Developers</h1></div></div></div><div class="partintro">
 <p>Tutorials and reference material for creating new OpenACS
 packages.</p><div class="toc">
@@ -57,7 +57,8 @@ Application Pages</a></span></dt><dt><span class="sect1"><a href="parties">Parti
 OpenACS</a></span></dt><dt><span class="sect1"><a href="permissions-tediously-explained">OpenACS Permissions
 Tediously Explained</a></span></dt><dt><span class="sect1"><a href="object-identity">Object
 Identity</a></span></dt><dt><span class="sect1"><a href="programming-with-aolserver">Programming with
-AOLserver</a></span></dt><dt><span class="sect1"><a href="form-builder">Using Form
+AOLserver</a></span></dt><dt><span class="sect1"><a href="diagram-rendering">Rendering
+DOT and D2 diagrams</a></span></dt><dt><span class="sect1"><a href="form-builder">Using Form
 Builder: building html forms dynamically</a></span></dt>
 </dl></dd><dt><span class="chapter"><a href="eng-standards">12.
 Engineering Standards</a></span></dt><dd><dl>
@@ -93,7 +94,7 @@ with an OpenACS Site</a></span></dt>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="install-resources" leftLabel="Prev" leftTitle="Resources"
 			rightLink="tutorial" rightLabel="Next" rightTitle="
-Chapter 9. Development Tutorial"
+ChapterÂ 9.Â Development Tutorial"
 			homeLink="index" homeLabel="Home" 
 			upLink="index" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

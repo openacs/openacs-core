@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="security-design" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="rp-requirements" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="security-notes" id="security-notes"></a>Security Notes</h2></div></div></div><div class="authorblurb">
+<a name="security-notes"></a>Security Notes</h2></div></div></div><div class="authorblurb">
 <p>By Richard Li</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><p>The security system was designed for security. Thus, decisions
@@ -21,8 +21,8 @@ requiring trade-offs between ease-of-use and security tend to
 result in a system that may not be as easy to use but is more
 secure.</p><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="security-notes-https-sessions" id="security-notes-https-sessions"></a>HTTPS and the sessions
-system</h3></div></div></div><p>If a user switches to HTTPS after logging into the system via
+<a name="security-notes-https-sessions"></a>HTTPS
+and the sessions system</h3></div></div></div><p>If a user switches to HTTPS after logging into the system via
 HTTP, the user must obtain a secure token. To ensure security, the
 <span class="emphasis"><em>only way</em></span> to obtain a secure
 token in the security system is to authenticate yourself via
@@ -81,4 +81,4 @@ performance reasons, as it is called by the request processor.</p><div class="cv
 			rightLink="rp-requirements" rightLabel="Next" rightTitle="Request Processor Requirements"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

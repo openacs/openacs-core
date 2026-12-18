@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="cvs-guidelines" leftLabel="Prev"
 			title="
-Chapter 12. Engineering Standards"
+ChapterÂ 12.Â Engineering Standards"
 			rightLink="eng-standards-constraint-naming" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="eng-standards-versioning" id="eng-standards-versioning"></a>Release Version Numbering</h2></div></div></div><div class="authorblurb">
+<a name="eng-standards-versioning"></a>Release Version Numbering</h2></div></div></div><div class="authorblurb">
 <div class="cvstag">($&zwnj;Id: eng-standards-versioning.xml,v 1.13
 2024/09/11 06:15:47 gustafn Exp $)</div><p>By Ron Henderson, Revised by Joel Aufrecht</p>
 OpenACS docs are written by the named authors, and may be edited by
@@ -100,14 +100,14 @@ description:
 </pre><p>In the future, OpenACS packages should follow this same
 convention on version numbers.</p><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-transition-rules" id="eng-standards-transition-rules"></a>Transition Rules</h3></div></div></div><p>So what distinguishes an <span class="emphasis"><em>alpha</em></span> release from a <span class="emphasis"><em>beta</em></span> release? Or from a production
+<a name="eng-standards-transition-rules"></a>Transition Rules</h3></div></div></div><p>So what distinguishes an <span class="emphasis"><em>alpha</em></span> release from a <span class="emphasis"><em>beta</em></span> release? Or from a production
 release? We follow a specific set of rules for how OpenACS makes
 the transition from one state of maturity to the next. These rules
 are fine-tuned with each release; an example is <a class="ulink" href="http://openacs.org/projects/openacs/5.0/milestones" target="_top">5.0.0 Milestones and Milestone Criteria</a>
 </p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="eng-standards-package-maturity" id="eng-standards-package-maturity"></a>Package Maturity</h3></div></div></div><p>Each package has a maturity level. Maturity level is recorded in
+<a name="eng-standards-package-maturity"></a>Package Maturity</h3></div></div></div><p>Each package has a maturity level. Maturity level is recorded in
 the .info file for each major-minor release of OpenACS, and is set
 to the appropriate value for that release of the package.</p><pre class="programlisting">
     &lt;version ...&gt;
@@ -147,7 +147,8 @@ description should point to a preferred version.</p></li>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="naming-upgrade-scripts" id="naming-upgrade-scripts"></a>Naming Database Upgrade Scripts</h3></div></div></div><p>Database upgrade scripts must be named very precisely in order
+<a name="naming-upgrade-scripts"></a>Naming
+Database Upgrade Scripts</h3></div></div></div><p>Database upgrade scripts must be named very precisely in order
 for the Package Manager to run the correct script at the correct
 time.</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>Upgrade scripts should be named <code class="computeroutput">/packages/<span class="replaceable"><span class="replaceable">myfirstpackage</span></span>/sql/<span class="replaceable"><span class="replaceable">postgresql</span></span>/upgrade/upgrade-<span class="replaceable"><span class="replaceable">OLDVERSION</span></span>-<span class="replaceable"><span class="replaceable">NEWVERSION</span></span>.sql</code>
@@ -180,4 +181,4 @@ which overlap like that. Instead, use <code class="computeroutput">upgrade-5.1.0
 			rightLink="eng-standards-constraint-naming" rightLabel="Next" rightTitle="Constraint naming standard"
 			homeLink="index" homeLabel="Home" 
 			upLink="eng-standards" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

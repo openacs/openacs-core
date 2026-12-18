@@ -1,8 +1,8 @@
 
 <property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {
-Chapter 14. Internationalization}</property>
+ChapterÂ 14.Â Internationalization}</property>
 <property name="doc(title)">
-Chapter 14. Internationalization</property>
+ChapterÂ 14.Â Internationalization</property>
 <master>
 <style>
 div.sect2 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 16px;}
@@ -10,13 +10,12 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="requirements-template" leftLabel="Prev"
-			title="
-Part III. For OpenACS Package
-Developers"
+			title="PartÂ III.Â For
+OpenACS Package Developers"
 			rightLink="i18n-overview" rightLabel="Next">
 		    <div class="chapter">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="i18n" id="i18n"></a>Chapter 14. Internationalization</h2></div></div></div><div class="toc">
+<a name="i18n"></a>ChapterÂ 14.Â Internationalization</h2></div></div></div><div class="toc">
 <p><strong>Table of Contents</strong></p><dl class="toc">
 <dt><span class="sect1"><a href="i18n-overview">Internationalization and Localization
 Overview</a></span></dt><dt><span class="sect1"><a href="i18n-introduction">How
@@ -37,4 +36,4 @@ Template"
 Overview"
 			homeLink="index" homeLabel="Home" 
 			upLink="acs-package-dev" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

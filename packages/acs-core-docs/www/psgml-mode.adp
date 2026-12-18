@@ -9,18 +9,18 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="docbook-primer" leftLabel="Prev"
 			title="
-Chapter 13. Documentation Standards"
+ChapterÂ 13.Â Documentation Standards"
 			rightLink="nxml-mode" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="psgml-mode" id="psgml-mode"></a>Using PSGML mode in Emacs</h2></div></div></div><div class="authorblurb">
+<a name="psgml-mode"></a>Using PSGML mode in Emacs</h2></div></div></div><div class="authorblurb">
 <p>By David Lutterkort</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><p>Note: <code class="computeroutput">nxml</code> mode replaces
 and/or complements psgml mode. <a class="ulink" href="http://www.xmlhack.com/read.php?item=2061" target="_top">More
 information</a>.</p><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="psgml-mode-whatisit" id="psgml-mode-whatisit"></a>What it is</h3></div></div></div><p>PSGML Mode is a mode for editing, umm, SGML and XML documents in
+<a name="psgml-mode-whatisit"></a>What it is</h3></div></div></div><p>PSGML Mode is a mode for editing, umm, SGML and XML documents in
 emacs. It can parse a DTD and help you insert the right tags in the
 right place, knows about tags' attributes and can tell you in
 which contexts a tag can be used. <span class="emphasis"><em>If</em></span> you give it the right DTD, that is.
@@ -29,7 +29,8 @@ But even without a DTD, it can save you some typing since pressing
 automatically.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="psgml-mode-getit" id="psgml-mode-getit"></a>Where to get it</h3></div></div></div><p>Most newer emacsen come with PSGML mode preinstalled. You can
+<a name="psgml-mode-getit"></a>Where to get
+it</h3></div></div></div><p>Most newer emacsen come with PSGML mode preinstalled. You can
 find out whether your emacs has it with the <code class="computeroutput">locate-library</code> command. In Emacs, type
 <code class="computeroutput">M-x locate-library</code> and enter
 <code class="computeroutput">psgml</code>. Emacs will tell you if
@@ -40,7 +41,8 @@ instructions.</p></li>
 </ol></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="psgml-mode-catalogs" id="psgml-mode-catalogs"></a>Using <code class="computeroutput">CATALOG</code> files</h3></div></div></div><p>The easiest way to teach PSGML mode about a DTD is by adding it
+<a name="psgml-mode-catalogs"></a>Using
+<code class="computeroutput">CATALOG</code> files</h3></div></div></div><p>The easiest way to teach PSGML mode about a DTD is by adding it
 to your own <code class="computeroutput">CATALOG</code>. Here is an
 example of how you can set that up for the Docbook XML DTD.</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>Get the <a class="ulink" href="http://docbook.org/xml/index.html" target="_top">Docbook XML
@@ -65,7 +67,8 @@ mode and that funky <code class="computeroutput">CATALOG</code>
 </p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="psgml-mode-tell-emacs" id="psgml-mode-tell-emacs"></a>What to tell emacs</h3></div></div></div><p>If you installed PSGML mode in a non-standard location, e.g.,
+<a name="psgml-mode-tell-emacs"></a>What to tell
+emacs</h3></div></div></div><p>If you installed PSGML mode in a non-standard location, e.g.,
 somewhere in your home directory, you need to add this to the
 <code class="computeroutput">load-path</code> by adding this line
 to your <code class="computeroutput">.emacs</code> file:</p><pre class="programlisting">
@@ -102,7 +105,8 @@ lines into the <code class="computeroutput">.emacs</code> file:</p><pre class="p
 </pre>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="psgml-mode-doctype" id="psgml-mode-doctype"></a>What is a <code class="computeroutput">DOCTYPE</code> ?</h3></div></div></div><p>All SGML and XML documents that should conform to a DTD have to
+<a name="psgml-mode-doctype"></a>What is a
+<code class="computeroutput">DOCTYPE</code> ?</h3></div></div></div><p>All SGML and XML documents that should conform to a DTD have to
 declare a doctype. For the docbook XML, all your <code class="computeroutput">.xml</code> files would start with the line</p><pre class="programlisting">
       &lt;!DOCTYPE book PUBLIC "-//OASIS//DTD DocBook XML V4.4//EN" "docbookx.dtd"&gt;
    
@@ -123,7 +127,7 @@ in the parent that will enclose the current document is a
 file&#39;s topmost element is a <code class="computeroutput">sect1</code>.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="psgml-mode-usage" id="psgml-mode-usage"></a>How to use it</h3></div></div></div><p>Of course, you should read the emacs texinfo pages that come
+<a name="psgml-mode-usage"></a>How to use it</h3></div></div></div><p>Of course, you should read the emacs texinfo pages that come
 with PSGML mode from start to finish. Barring that, here are some
 handy commands:</p><div class="informaltable"><table class="informaltable" cellspacing="0" border="0">
 <colgroup>
@@ -146,9 +150,9 @@ parents, what its contents can be and lists its attributes.</td>
 </table></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="psgml-mode-reading" id="psgml-mode-reading"></a>Further reading</h3></div></div></div><p>Start with the <a class="xref" href="docbook-primer" title="OpenACS Documentation Guide">the section called
-&ldquo;OpenACS Documentation
-Guide&rdquo;</a>
+<a name="psgml-mode-reading"></a>Further
+reading</h3></div></div></div><p>Start with the <a class="xref" href="docbook-primer" title="OpenACS Documentation Guide">the section called
+&ldquo;OpenACS Documentation Guide&rdquo;</a>
 </p><div class="cvstag">($&zwnj;Id: psgml-mode.xml,v 1.11 2024/09/11 06:15:47
 gustafn Exp $)</div>
 </div>
@@ -158,4 +162,4 @@ gustafn Exp $)</div>
 			rightLink="nxml-mode" rightLabel="Next" rightTitle="Using nXML mode in Emacs"
 			homeLink="index" homeLabel="Home" 
 			upLink="doc-standards" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

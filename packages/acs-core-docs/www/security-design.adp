@@ -9,19 +9,19 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="security-requirements" leftLabel="Prev"
 			title="
-Chapter 15. Kernel Documentation"
+ChapterÂ 15.Â Kernel Documentation"
 			rightLink="security-notes" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="security-design" id="security-design"></a>Security Design</h2></div></div></div><div class="authorblurb">
+<a name="security-design"></a>Security Design</h2></div></div></div><div class="authorblurb">
 <p>By Richard Li and Archit Shah</p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="security-design-essentials" id="security-design-essentials"></a>Essentials</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;"><li class="listitem"><p><a class="xref" href="security-requirements" title="Security Requirements">OpenACS 4 Security Requirements</a></p></li></ul></div>
+<a name="security-design-essentials"></a>Essentials</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;"><li class="listitem"><p><a class="xref" href="security-requirements" title="Security Requirements">OpenACS 4 Security Requirements</a></p></li></ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="security-design-intro" id="security-design-intro"></a>Introduction</h3></div></div></div><p>This document explains security model design for OpenACS 4. The
+<a name="security-design-intro"></a>Introduction</h3></div></div></div><p>This document explains security model design for OpenACS 4. The
 security system with the OpenACS core must authenticate users in
 both secure and insecure environments. In addition, this subsystem
 provides sessions on top of the stateless HTTP protocol. This
@@ -48,9 +48,9 @@ secure transport.</p>
 </ul></div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="security-design-design" id="security-design-design"></a>Design</h3></div></div></div><div class="sect3">
+<a name="security-design-design"></a>Design</h3></div></div></div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="sessions" id="sessions"></a>Sessions</h4></div></div></div><p>A session is defined as a series of clicks in which no two
+<a name="sessions"></a>Sessions</h4></div></div></div><p>A session is defined as a series of clicks in which no two
 clicks are separated by more than some constant. This constant is
 the parameter SessionTimeout. Using the expiration time on the
 signatures of the signed cookies, we can verify when the cookie was
@@ -60,7 +60,7 @@ protocol is not trusted. Only the time inserted by the signed
 cookie mechanism is trusted.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="authentication" id="authentication"></a>Authentication</h4></div></div></div><p>Two levels of access can be granted: insecure and secure. This
+<a name="authentication"></a>Authentication</h4></div></div></div><p>Two levels of access can be granted: insecure and secure. This
 grant lasts for the remainder of the particular session. Secure
 authentication tokens are only issued over secured connections.</p><p>One consequence of this security design is that secure tokens
 are not automatically issued to users who authenticate themselves
@@ -78,7 +78,7 @@ to a more secure authentication system by forcing all logins to
 occur over HTTPS.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="authentication-details" id="authentication-details"></a>Details</h4></div></div></div><p>The authentication system issues up to four signed cookies (see
+<a name="authentication-details"></a>Details</h4></div></div></div><p>The authentication system issues up to four signed cookies (see
 below), with each cookie serving a different purpose. These cookies
 are:</p><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">
 <colgroup>
@@ -118,7 +118,7 @@ secure hash</p></li><li class="listitem"><p>user_id is extraneous</p></li>
 </ul></div>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="authentication-process" id="authentication-process"></a>Authentication Process</h4></div></div></div><p>The Tcl function (<code class="computeroutput">sec_handler</code>) is called by the request
+<a name="authentication-process"></a>Authentication Process</h4></div></div></div><p>The Tcl function (<code class="computeroutput">sec_handler</code>) is called by the request
 processor to authenticate the user. It first checks the
 <code class="computeroutput">ad_session_id</code> cookie. If there
 is no valid session in progress, a new session is created with
@@ -133,7 +133,8 @@ the user_id and session_id are pulled from it and put into
 ad_conn.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="secure-connections" id="secure-connections"></a>Authenticating Secure Connections</h4></div></div></div><p>Secure connections are authenticated slightly differently. The
+<a name="secure-connections"></a>Authenticating
+Secure Connections</h4></div></div></div><p>Secure connections are authenticated slightly differently. The
 function <code class="computeroutput">ad_secure_conn_p</code> is
 used to determine whether or not the URL being accessed is requires
 a secure login. The function simply checks if the location begins
@@ -154,7 +155,7 @@ authentication is not required. If <code class="computeroutput">ad_login_page</c
 authentication is not required.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="login-process" id="login-process"></a>Login Process</h4></div></div></div><p>The Tcl function <code class="computeroutput">ad_user_login</code> does two things. First it
+<a name="login-process"></a>Login Process</h4></div></div></div><p>The Tcl function <code class="computeroutput">ad_user_login</code> does two things. First it
 performs the appropriate manipulation of the permanent login
 cookies, and then it updates the current session to reflect the new
 user_id. The manipulation of the permanent login cookies is based
@@ -207,7 +208,8 @@ out by deleting all 4 cookies that are used by the authentication
 system.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="session-creation" id="session-creation"></a>Session Creation</h4></div></div></div><p>The creation and setup of sessions is handled in <code class="computeroutput">sec_setup_session</code>, which is called either
+<a name="session-creation"></a>Session
+Creation</h4></div></div></div><p>The creation and setup of sessions is handled in <code class="computeroutput">sec_setup_session</code>, which is called either
 to create a new session from <code class="computeroutput">sec_handler</code> or from <code class="computeroutput">ad_user_login</code> when there is a change in
 authorization level. The session management code must do two
 things: ensure that session-level data does not float between
@@ -223,7 +225,7 @@ called when an existing session is assigned a nonzero user_id, or
 when a session is created with a nonzero user_id.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="passwords" id="passwords"></a>Passwords</h4></div></div></div><p>
+<a name="passwords"></a>Passwords</h4></div></div></div><p>
 <code class="computeroutput">ad_user_login</code> assumes a
 password check has already been performed (this will change in the
 future). The actual check is done by <code class="computeroutput">ad_check_password</code>. The database stores a
@@ -233,7 +235,7 @@ a new salt (ns_time) concatenating and rehashing. Both the salt and
 the hashed password field are updated.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="performance-enhancements" id="performance-enhancements"></a>Performance Enhancements</h4></div></div></div><p>A session is labeled by a session_id sequence. Creating a
+<a name="performance-enhancements"></a>Performance Enhancements</h4></div></div></div><p>A session is labeled by a session_id sequence. Creating a
 session merely requires incrementing the session_id sequence. We do
 two things to improve the performance of this process. First,
 sequence values are precomputed and cached in the Oracle SGA. In
@@ -259,7 +261,8 @@ that these parameters cannot be dynamically changed at run time and
 require a server restart.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="session-properties" id="session-properties"></a>Session Properties</h4></div></div></div><p>Session properties are stored in a single table that maps
+<a name="session-properties"></a>Session
+Properties</h4></div></div></div><p>Session properties are stored in a single table that maps
 session IDs to named session properties and values. This table is
 periodically purged. For maximum performance, the table is created
 with nologging turned on and new extents are allocated in 50MB
@@ -270,15 +273,16 @@ default) ago. Session properties are removed through that same
 process with cascading delete.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="secure-session-properties" id="secure-session-properties"></a>Secure Session Properties</h4></div></div></div><p>Session properties can be set as secure. In this case,
+<a name="secure-session-properties"></a>Secure
+Session Properties</h4></div></div></div><p>Session properties can be set as secure. In this case,
 <code class="computeroutput">ad_set_client_property</code> will
 fail if the connection is not secure. <code class="computeroutput">ad_get_client_property</code> will behave as if
 the property had not been set if the property was not set
 securely.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="digital-signatures" id="digital-signatures"></a>Digital Signatures &amp; Signed
-Cookies</h4></div></div></div><p>Signed cookies are implemented using the generic secure digital
+<a name="digital-signatures"></a>Digital
+Signatures &amp; Signed Cookies</h4></div></div></div><p>Signed cookies are implemented using the generic secure digital
 signature mechanism. This mechanism guarantees that the user can
 not tamper with (or construct a value of his choice) without
 detection. In addition, it provides the optional facility of timing
@@ -321,7 +325,7 @@ contact the server when transmitting the cookie. If a secure cookie
 is returned to the client over https, then the cookie will never be
 transmitted over insecure means.</p><div class="sect4">
 <div class="titlepage"><div><div><h5 class="title">
-<a name="signature-performance" id="signature-performance"></a>Performance</h5></div></div></div><p>Performance is a key goal of this implementation of signed
+<a name="signature-performance"></a>Performance</h5></div></div></div><p>Performance is a key goal of this implementation of signed
 cookies. To maximize performance, we will use the following
 architecture. At the lowest level, we will use the <code class="computeroutput">secret_tokens</code> table as the canonical set of
 secret tokens. This table is necessary for multiple servers to
@@ -350,7 +354,7 @@ because there is no cache eviction policy per se -- the cache is
 cleared when the thread is destroyed by AOLserver.</p>
 </div><div class="sect4">
 <div class="titlepage"><div><div><h5 class="title">
-<a name="signature-security" id="signature-security"></a>Security</h5></div></div></div><p>Storing information on a client always presents an additional
+<a name="signature-security"></a>Security</h5></div></div></div><p>Storing information on a client always presents an additional
 security risk.</p><p>Since we are only validating the information and not trying to
 protect it as a secret, we don&#39;t use salt. Cryptographic salt
 is useful if you are trying to protect information from being read
@@ -358,7 +362,7 @@ is useful if you are trying to protect information from being read
 </div>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="external-ssl" id="external-ssl"></a>External SSL</h4></div></div></div><p>External SSL mechanisms (firewall, dedicated hardware, etc.) can
+<a name="external-ssl"></a>External SSL</h4></div></div></div><p>External SSL mechanisms (firewall, dedicated hardware, etc.) can
 be used by creating two pools of AOLservers. In one pool the
 servers should be configured with the location parameter of nssock
 module set to "https://yourservername". The servers in
@@ -367,7 +371,7 @@ should direct SSL queries to the pool of secure servers, and it
 should direct non-SSL queries to the insecure servers.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="PRNG" id="PRNG"></a>PRNG</h4></div></div></div><p>The pseudorandom number generator depends primarily on ns_rand,
+<a name="PRNG"></a>PRNG</h4></div></div></div><p>The pseudorandom number generator depends primarily on ns_rand,
 but is also seeded with ns_time and the number of page requests
 served since the server was started. The PRNG takes the
 SHA1(seed,ns_rand,ns_time,requests,clicks), and saves the first 40
@@ -377,9 +381,9 @@ rehashed to produce 160 bits of output.</p>
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="security-design-api" id="security-design-api"></a>API</h3></div></div></div><div class="sect3">
+<a name="security-design-api"></a>API</h3></div></div></div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="login-password-api" id="login-password-api"></a>Login/Password</h4></div></div></div><p>
+<a name="login-password-api"></a>Login/Password</h4></div></div></div><p>
 <span class="strong"><strong>ad_user_login <span class="emphasis"><em>user_id</em></span>
 </strong></span> Logs the user in
 as user <span class="emphasis"><em>user_id</em></span>. Optional
@@ -394,7 +398,8 @@ password</em></span>
 </strong></span></p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="signature-api" id="signature-api"></a>Digital Signatures and Signed Cookies</h4></div></div></div><p>
+<a name="signature-api"></a>Digital Signatures
+and Signed Cookies</h4></div></div></div><p>
 <span class="strong"><strong>ad_sign <span class="emphasis"><em>value</em></span>
 </strong></span> Returns the
 digital signature of this value. Optional parameters allow for the
@@ -419,7 +424,8 @@ error if the cookie has been tampered with, or if its expiration
 time has passed.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="session-property-api" id="session-property-api"></a>Session Properties</h4></div></div></div><p>
+<a name="session-property-api"></a>Session
+Properties</h4></div></div></div><p>
 <span class="strong"><strong>ad_set_client_property <span class="emphasis"><em>module</em></span><span class="emphasis"><em>name</em></span><span class="emphasis"><em>data</em></span>
 </strong></span> Sets a session
 property with <span class="emphasis"><em>name</em></span> to value
@@ -440,7 +446,7 @@ There is also an optional <span class="emphasis"><em>session_id</em></span> flag
 sessions other than the current one.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="parameters" id="parameters"></a>Parameters</h4></div></div></div><p>
+<a name="parameters"></a>Parameters</h4></div></div></div><p>
 <span class="strong"><strong>SessionTimeout</strong></span> the
 maximum time in seconds (default 1200) between requests that are
 part of the same session</p><p>
@@ -459,22 +465,22 @@ number of secret tokens to cache. (default 100)</p>
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="security-design-future" id="security-design-future"></a>Future Improvements</h3></div></div></div><div class="sect3">
+<a name="security-design-future"></a>Future
+Improvements</h3></div></div></div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="PRNG-impl" id="PRNG-impl"></a>PRNG
-implementation</h4></div></div></div><p>The pseudorandom number generator used in the OpenACS is
+<a name="PRNG-impl"></a>PRNG implementation</h4></div></div></div><p>The pseudorandom number generator used in the OpenACS is
 cryptographically weak, and depends primarily on the randomness of
 the <code class="computeroutput">ns_rand</code> function for its
 randomness. The implementation of the PRNG could be substantially
 improved.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="ad_user_login" id="ad_user_login"></a><code class="computeroutput">ad_user_login</code>
+<a name="ad_user_login"></a><code class="computeroutput">ad_user_login</code>
 </h4></div></div></div><p>Add a password argument. It is non-optimal to make the default
 behavior to assume that the password was provided.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="secret-tokens" id="secret-tokens"></a>Secret Tokens</h4></div></div></div><p>The secret tokens pool is currently static. Ideally, this pool
+<a name="secret-tokens"></a>Secret Tokens</h4></div></div></div><p>The secret tokens pool is currently static. Ideally, this pool
 should be changed on a random but regular basis, and the number of
 secret_tokens increased as the number of users come to the web
 site.</p><p>Since the security of the entire system depends on the secret
@@ -484,7 +490,7 @@ revoking standard SQL permissions on the table for the AOLserver
 user and giving those permissions to a PL/SQL package.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="robots" id="robots"></a>Robots</h4></div></div></div><p>Deferring session to creation until the second hit from a
+<a name="robots"></a>Robots</h4></div></div></div><p>Deferring session to creation until the second hit from a
 browser seems to be a good way of preventing a lot of overhead
 processing for robots. If we do this, send cookie on first hit to
 test if cookies are accepted, then actually allocate on second hit.
@@ -494,7 +500,8 @@ usca_p (user session cookie attempted) is used in OpenACS 3.x
 ecommerce.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="client-property-future" id="client-property-future"></a>Client properties</h4></div></div></div><p>Currently there are only session properties. Because sessions
+<a name="client-property-future"></a>Client
+properties</h4></div></div></div><p>Currently there are only session properties. Because sessions
 have a maximum life, properties have a maximum life. It would be
 nice to expand the interface to allow for more persistent
 properties. In the past, there was a sec_browser_properties table
@@ -510,7 +517,8 @@ deletion patterns, but should not be able to ignore the amount of
 data stored.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="session-information" id="session-information"></a>Session information</h4></div></div></div><p>It would be nice to keep some info about sessions: first hit,
+<a name="session-information"></a>Session
+information</h4></div></div></div><p>It would be nice to keep some info about sessions: first hit,
 last hit, and URLs visited come to mind. Both logging and API for
 accessing this info would be nice. WimpyPoint is an application
 that already wants to use this information to show how long the
@@ -521,7 +529,8 @@ the database at all is probably too big a hammer. Certainly putting
 it into the database on every hit is too big a hammer.</p>
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="cookieless-sessions" id="cookieless-sessions"></a>Cookieless Sessions</h4></div></div></div><p>Two trends drive the requirement for removing cookie dependence.
+<a name="cookieless-sessions"></a>Cookieless
+Sessions</h4></div></div></div><p>Two trends drive the requirement for removing cookie dependence.
 WAP browsers that do not have cookies, and public perceptions of
 cookies as an invasion of privacy. The rely on the cookies
 mechanism in HTTP to distinguish one request from the next, and we
@@ -543,7 +552,7 @@ secure sessions are only allowed over cookied HTTP.</p>
 </div>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="security-design-vulnerability" id="security-design-vulnerability"></a>Vulnerability Analysis</h3></div></div></div><p>This section is not meant to be a comprehensive analysis of the
+<a name="security-design-vulnerability"></a>Vulnerability Analysis</h3></div></div></div><p>This section is not meant to be a comprehensive analysis of the
 vulnerabilities of the security system. Listed below are possible
 attack points for the system; these vulnerabilities are currently
 theoretical in nature. The major cryptographic vulnerability of the
@@ -572,4 +581,4 @@ system is dependent upon this function.</p></li>
 			rightLink="security-notes" rightLabel="Next" rightTitle="Security Notes"
 			homeLink="index" homeLabel="Home" 
 			upLink="kernel-doc" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

@@ -1,6 +1,6 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Chapter 5. Upgrading}</property>
-<property name="doc(title)">Chapter 5. Upgrading</property>
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {ChapterÂ 5.Â Upgrading}</property>
+<property name="doc(title)">ChapterÂ 5.Â Upgrading</property>
 <master>
 <style>
 div.sect2 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 16px;}
@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="how-do-I" leftLabel="Prev"
 			title="
-Part II. Administrator&#39;s Guide"
+PartÂ II.Â Administrator&#39;s Guide"
 			rightLink="upgrade-overview" rightLabel="Next">
 		    <div class="chapter">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="upgrade" id="upgrade"></a>Chapter 5. Upgrading</h2></div></div></div><div class="toc">
+<a name="upgrade"></a>ChapterÂ 5.Â Upgrading</h2></div></div></div><div class="toc">
 <p><strong>Table of Contents</strong></p><dl class="toc">
 <dt><span class="sect1"><a href="upgrade-overview">Overview</a></span></dt><dt><span class="sect1"><a href="upgrade-4.5-to-4.6">Upgrading
 4.5 or higher to 4.6.3</a></span></dt><dt><span class="sect1"><a href="upgrade-4.6.3-to-5">Upgrading
@@ -33,4 +33,4 @@ OpenACS documentation staff.</div>
 			rightLink="upgrade-overview" rightLabel="Next" rightTitle="Overview"
 			homeLink="index" homeLabel="Home" 
 			upLink="acs-admin" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

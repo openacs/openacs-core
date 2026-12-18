@@ -9,12 +9,12 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="general-documents" leftLabel="Prev"
 			title="
-Chapter 1. High level information: What is
+ChapterÂ 1.Â High level information: What is
 OpenACS?"
 			rightLink="release-notes" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="openacs-overview" id="openacs-overview"></a>Overview</h2></div></div></div><p>OpenACS (Open Architecture Community System) is an advanced
+<a name="openacs-overview"></a>Overview</h2></div></div></div><p>OpenACS (Open Architecture Community System) is an advanced
 toolkit for building scalable, community-oriented web applications.
 If you&#39;re thinking of building an enterprise-level web
 application, OpenACS is a solid, scalable framework for building
@@ -49,10 +49,9 @@ help you in your endeavors with the system. Visit our <a class="ulink" href="htt
 feel free to <a class="ulink" href="http://openacs.org/forums/" target="_top">ask questions or provide feedback</a>.</p>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
-			leftLink="general-documents" leftLabel="Prev" leftTitle="
-Chapter 1. High level information: What is
-OpenACS?"
+			leftLink="general-documents" leftLabel="Prev" leftTitle="ChapterÂ 1.Â High
+level information: What is OpenACS?"
 			rightLink="release-notes" rightLabel="Next" rightTitle="OpenACS Release Notes"
 			homeLink="index" homeLabel="Home" 
 			upLink="general-documents" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

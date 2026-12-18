@@ -9,20 +9,20 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="configuring-configuring-packages" leftLabel="Prev"
 			title="
-Chapter 4. Configuring a new OpenACS
+ChapterÂ 4.Â Configuring a new OpenACS
 Site"
 			rightLink="how-do-I" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="configuring-configuring-permissions" id="configuring-configuring-permissions"></a>Setting Permissions on an
+<a name="configuring-configuring-permissions"></a>Setting Permissions on an
 OpenACS package</h2></div></div></div><div class="authorblurb">
 <p>by <a class="ulink" href="mailto:jade\@rubick.com" target="_top">Jade Rubick</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="id1346" id="id1346"></a>Setting
-Permission on an OpenACS package</h3></div></div></div><p>After you&#39;ve installed and mounted your package, you can
+<a name="id1346"></a>Setting Permission on an
+OpenACS package</h3></div></div></div><p>After you&#39;ve installed and mounted your package, you can
 configure each instance to act as you would like.</p><p>This is done from the Applications page. Log in, go to the Admin
 or Control Panel, click on the subsite the application is in, and
 click on Applications. If you click on the 'Permissions'
@@ -41,4 +41,4 @@ registered for the site.</p>
 			rightLink="how-do-I" rightLabel="Next" rightTitle="How Do I?"
 			homeLink="index" homeLabel="Home" 
 			upLink="configuring-new-site" upLabel="Up"> 
-		    
+		    <a name="comments"></a>

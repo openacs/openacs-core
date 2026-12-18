@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="uptime" leftLabel="Prev"
 			title="
-Chapter 6. Production Environments"
+ChapterÂ 6.Â Production Environments"
 			rightLink="database-management" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
-<a name="maint-performance" id="maint-performance"></a>Diagnosing Performance Problems</h2></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<a name="maint-performance"></a>Diagnosing Performance Problems</h2></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>Did performance problems happen overnight, or did they sneak up
 on you? Any clue what caused the performance problems (e.g. loading
 20K users into .LRN)</p></li><li class="listitem"><p>Is the filesystem out of space? Is the machine swapping to disk
@@ -36,7 +36,7 @@ Information" at the bottom of the page.</p></li><li class="listitem">
 <p>This should return a list of database queries on the page,
 including the exact query (so it can be cut-paste into psql or
 oracle) and the time each query took.</p><div class="figure">
-<a name="id1405" id="id1405"></a><p class="title"><strong>Figure 6.8. Query
+<a name="id1407"></a><p class="title"><strong>FigureÂ 6.8.Â Query
 Analysis example</strong></p><div class="figure-contents"><div class="mediaobject"><img src="images/query-duration.png" alt="Query Analysis example"></div></div>
 </div><br class="figure-break">
 </li>
@@ -111,8 +111,8 @@ openacs.org=&gt;
 </li>
 </ul></div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
-<a name="install-oracle-monitoring" id="install-oracle-monitoring"></a>Creating an appropriate tuning and
-monitoring environment</h3></div></div></div><p>The first task is to create an appropriate environment for
+<a name="install-oracle-monitoring"></a>Creating
+an appropriate tuning and monitoring environment</h3></div></div></div><p>The first task is to create an appropriate environment for
 finding out what is going on inside Oracle. Oracle provides
 Statspack, a package to monitor and save the state of the v$
 performance views. These reports help finding severe problems by
@@ -127,8 +127,8 @@ about 1% per Oracle Support information.</p><p>To be able to get a overview of h
 query, install "autotrace". I usually follow the
 instructions here <a class="ulink" href="http://asktom.oracle.com/~tkyte/article1/autotrace.html" target="_top">http://asktom.oracle.com/~tkyte/article1/autotrace.html</a>.</p><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
-<a name="id1360" id="id1360"></a>Make sure that
-the Oracle CBO works with adequate statistics</h4></div></div></div><p>The Oracle Cost Based optimizer is a piece of software that
+<a name="id1360"></a>Make sure that the Oracle
+CBO works with adequate statistics</h4></div></div></div><p>The Oracle Cost Based optimizer is a piece of software that
 tries to find the "optimal" execution plan for a given
 SQL statement. For that it estimates the costs of running a SQL
 query in a particular way (by default up to 80.000 permutations are
@@ -141,7 +141,7 @@ CBO needs to have adequate statistics. For that Oracle supplies the
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="uptime" leftLabel="Prev" leftTitle="External uptime validation"
 			rightLink="database-management" rightLabel="Next" rightTitle="
-Chapter 7. Database Management"
+ChapterÂ 7.Â Database Management"
 			homeLink="index" homeLabel="Home" 
 			upLink="maintenance-web" upLabel="Up"> 
-		    
+		    <a name="comments"></a>
