@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-ldap-radius" leftLabel="Prev"
 			title="
-AppendixÂ B.Â Install additional supporting
+Appendix B. Install additional supporting
 software"
 			rightLink="credits" rightLabel="Next">
 		    <div class="sect1">
@@ -27,7 +27,7 @@ but if not, you should stick to installing from source.</p><div class="orderedli
 <li class="listitem">
 <a name="aolserver-tarball"></a><p>
 <strong>Unpack the Aolserver
-tarball.Â </strong>Download the <a class="link" href="individual-programs">aolserver tarball</a>
+tarball. </strong>Download the <a class="link" href="individual-programs">aolserver tarball</a>
 and unpack it.</p><pre class="screen">
 [root root]# <strong class="userinput"><code>cd /usr/local/src</code></strong>
 [root src]# <strong class="userinput"><code>wget --passive http://uptime.openacs.org/aolserver-openacs/aolserver3.3oacs1.tar.gz</code></strong>
@@ -51,7 +51,7 @@ get with <a class="xref" href="openacs-unpack" title="Unpack the OpenACS tarball
 &ldquo;Unpack the OpenACS tarball&rdquo;</a>.</p>
 </li><li class="listitem">
 <a name="install-aolserver-compile"></a><p>
-<strong>Compile AOLserver.Â </strong>Compile and
+<strong>Compile AOLserver. </strong>Compile and
 install AOLserver. First, prepare the installation directory and
 the source code. The message about BUILD-MODULES can be
 ignored.</p><pre class="screen">
@@ -116,7 +116,7 @@ build errors.</p>
 </li><li class="listitem">
 <a name="aolserver-db-wrapper"></a><p>
 <strong>Add a database-specific wrapper
-script.Â </strong>This script sets database environment
+script. </strong>This script sets database environment
 variables before starting AOLserver; this allows the AOLserver
 instance can communicate with the database. There is one script
 each for Oracle and PostgreSQL. They don&#39;t conflict, so if you
@@ -145,7 +145,7 @@ chmod 755 nsd-postgres</span></span>
 </ul></div>
 </li><li class="listitem">
 <a name="install-tdom"></a><p>
-<strong>Install tDOM.Â </strong>Download the <a class="link" href="individual-programs">tDOM
+<strong>Install tDOM. </strong>Download the <a class="link" href="individual-programs">tDOM
 tarball</a>, unpack it, adjust the configuration file to match our
 patched distribution of AOLserver, and compile it.</p><pre class="screen">
 [root root]# <strong class="userinput"><code>cd /usr/local/src</code></strong>
@@ -210,7 +210,7 @@ ln -s libtdom0.7.8.so libtdom.so</span></span>
 OpenFTS</a> (OPTIONAL)</p></li><li class="listitem"><p>
 <a class="link" href="install-nspam" title="Install nspam">Install nspam</a> (OPTIONAL)</p></li><li class="listitem">
 <a name="install-aolserver-permissions"></a><p>
-<strong>Test AOLserver.Â </strong>In order to test
+<strong>Test AOLserver. </strong>In order to test
 AOLserver, we&#39;ll run it using the sample-config.tcl file
 provided in the AOLserver distribution, under the nobody user and
 <code class="computeroutput">web</code> group. The
@@ -279,7 +279,7 @@ the <a class="xref" href="install-openacs-keepalive" title="Starting and Stoppin
 alive</a> section.</p>
 </li><li class="listitem">
 <a name="install-aolserver-troubleshooting"></a><p>
-<strong>Troubleshooting.Â </strong>If you can&#39;t
+<strong>Troubleshooting. </strong>If you can&#39;t
 view the welcome page, it&#39;s likely there&#39;s a problem with
 your server configuration. Start by viewing your AOLserver log,
 which is in <code class="computeroutput">/usr/local/aolserver/log/server.log</code>. You
@@ -312,7 +312,7 @@ gustafn Exp $)</div>
 			leftLink="install-ldap-radius" leftLabel="Prev" leftTitle="Install LDAP for use as external
 authentication"
 			rightLink="credits" rightLabel="Next" rightTitle="
-AppendixÂ C.Â Credits"
+Appendix C. Credits"
 			homeLink="index" homeLabel="Home" 
 			upLink="install-more-software" upLabel="Up"> 
 		    <a name="comments"></a>

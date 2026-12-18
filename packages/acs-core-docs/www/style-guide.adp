@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="eng-standards" leftLabel="Prev"
 			title="
-ChapterÂ 12.Â Engineering Standards"
+Chapter 12. Engineering Standards"
 			rightLink="cvs-guidelines" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -38,58 +38,58 @@ line we have advanced these guidelines.</p>
 OpenACS should follow...</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>
 <strong>Follow the file naming and the package structure
-rules.Â </strong> Some of the file naming rules are
+rules. </strong> Some of the file naming rules are
 requirements for things to function correctly (for example data
 model creation scripts and Tcl library files must be named properly
 to be used), while some are suggestions (the <span class="emphasis"><em>object-verb</em></span> naming convention) which if
 ignored won&#39;t break anything, but if you follow the rules
 people will be able to understand your package much more
 easily.</p></li><li class="listitem"><p>
-<strong>Be literate in your programming.Â </strong>
+<strong>Be literate in your programming. </strong>
 Use ad_proc, ad_library, and ad_page_contract to provide
 documentation for your code, use comments on your datamodel,
 explain what things mean and how they should work.</p></li><li class="listitem"><p>
-<strong>Test.Â </strong> Write test cases for your API
+<strong>Test. </strong> Write test cases for your API
 and data model; test negative cases as well as positive; document
 your tests. Provide tests for bugs which are not yet fixed. Test,
 Test, Test.</p></li><li class="listitem"><p>
-<strong>Use namespaces.Â </strong> For new packages
+<strong>Use namespaces. </strong> For new packages
 choose a namespace and place all procedures in it and in oracle
 create packages.</p></li><li class="listitem"><p>
 <strong>Follow the constraint naming and the PL/SQL and PL/pgSQL
-rules.Â </strong> Naming constraints is important for
+rules. </strong> Naming constraints is important for
 upgradability and for consistency. Also, named constraints can be
 immensely helpful in developing good error handling. Following the
 PL/SQL and PL/pgSQL rules ensure that the procedures created can be
 handled similarly across both Oracle and PostgreSQL databases.</p></li><li class="listitem"><p>
 <strong>Follow the code formatting
-guidelines.Â </strong> The code base is very large and if
+guidelines. </strong> The code base is very large and if
 things are formatted consistently it is easier to read. Also, if it
 conforms to the standard it won&#39;t be reformatted (which can
 mask the change history and making tracking down bugs much harder).
 Using spaces rather than tabs makes patches easier to read and
 manage and does not force other programmers to decipher what tab
 settings you had in place in your editor.</p></li><li class="listitem"><p>
-<strong>Use the standard APIs.Â </strong> Don&#39;t
+<strong>Use the standard APIs. </strong> Don&#39;t
 reinvent the wheel. Prefer extending an existing core API to
 creating your own. If something in the core does not meet your
 particular needs it probably won&#39;t meet others as well and
 fleshing out the core API&#39;s makes the toolkit more useful for
 everyone and more easily extended.</p></li><li class="listitem"><p>
 <strong>Make sure your datamodel create/drop scripts
-work.Â </strong> Break the table creation out from the
+work. </strong> Break the table creation out from the
 package/stored procedure creation and use <code class="computeroutput">create or replace</code> where possible so that
 scripts can be sourced more than once. Make sure your drop script
 works if data has been inserted (and permissioned and notifications
 have been attached etc).</p></li><li class="listitem">
 <p>
-<strong>Practice CVS/Bug Tracker Hygiene.Â </strong>
+<strong>Practice CVS/Bug Tracker Hygiene. </strong>
 Commit your work. commit with sensible messages and include patch
 and bug numbers in your commit messages.</p><p>Create bug tracker tickets for things you are going to work on
 yourself (just in case you don&#39;t get to it and to act as a
 pointer for others who might encounter the same problem).</p>
 </li><li class="listitem"><p>
-<strong>Solicit code reviews.Â </strong> Ask others to
+<strong>Solicit code reviews. </strong> Ask others to
 look over your code and provide feedback and do the same for
 others.</p></li>
 </ol></div>
@@ -110,7 +110,7 @@ gustafn Exp $)</div>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="eng-standards" leftLabel="Prev" leftTitle="
-ChapterÂ 12.Â Engineering Standards"
+Chapter 12. Engineering Standards"
 			rightLink="cvs-guidelines" rightLabel="Next" rightTitle="CVS Guidelines"
 			homeLink="index" homeLabel="Home" 
 			upLink="eng-standards" upLabel="Up"> 

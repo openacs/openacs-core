@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="win2k-installation" leftLabel="Prev"
 			title="
-ChapterÂ 3.Â Complete Installation"
+Chapter 3. Complete Installation"
 			rightLink="configuring-new-site" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -21,7 +21,7 @@ gustafn Exp $)</div>
 			leftLink="win2k-installation" leftLabel="Prev" leftTitle="OpenACS Installation Guide for
 Windows"
 			rightLink="configuring-new-site" rightLabel="Next" rightTitle="
-ChapterÂ 4.Â Configuring a new OpenACS
+Chapter 4. Configuring a new OpenACS
 Site"
 			homeLink="index" homeLabel="Home" 
 			upLink="complete-install" upLabel="Up"> 

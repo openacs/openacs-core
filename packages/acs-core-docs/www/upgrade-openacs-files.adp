@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="upgrade-5-0-dot" leftLabel="Prev"
 			title="
-ChapterÂ 5.Â Upgrading"
+Chapter 5. Upgrading"
 			rightLink="upgrade-supporting" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -35,7 +35,7 @@ files</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" s
 <li class="listitem">
 <p>
 <strong>Upgrading files for a site which is not in a CVS
-repository.Â </strong>Unpack the tarball into a new
+repository. </strong>Unpack the tarball into a new
 directory and copy its contents on top of your working directory.
 Or just 'install software', select remote repository, and
 upgrade your files from there.</p><pre class="screen">
@@ -60,13 +60,13 @@ how to upgrade your local CVS repository with the latest OpenACS
 version, without overriding your own local customizations.</p><p>This diagram explains the basic idea. However, the labels are
 incorrect. Step 1(a) has been removed, and Step 1(b) should be
 labelled Step 1.</p><div class="figure">
-<a name="id1399"></a><p class="title"><strong>FigureÂ 5.2.Â Upgrading a local CVS
+<a name="id1399"></a><p class="title"><strong>Figure 5.2. Upgrading a local CVS
 repository</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/upgrade-cvs.png" align="middle" alt="Upgrading a local CVS repository"></div></div>
 </div><br class="figure-break"><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;">
 <li class="listitem">
 <p>
 <strong>Step 0: Set up a working CVS
-checkout.Â </strong>To get your OpenACS code into your
+checkout. </strong>To get your OpenACS code into your
 local CVS repository, you will set up a working CVS checkout of
 OpenACS. When you want to update your site, you&#39;ll update the
 working CVS checkout, import those changes into your local CVS
@@ -102,10 +102,10 @@ tree. You might want to start over, remove your working CVS
 checkout, and try again.</p>
 </li><li class="listitem">
 <p><strong>Step 1: Import new OpenACS
-code.Â </strong></p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: square;">
+code. </strong></p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: square;">
 <li class="listitem">
 <p>
-<strong>Update CVS.Â </strong>Update your local CVS
+<strong>Update CVS. </strong>Update your local CVS
 working checkout (unless you just set it up).</p><pre class="screen">
 [root root]# <strong class="userinput"><code>su - <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
 </code></strong>
@@ -116,7 +116,7 @@ working checkout (unless you just set it up).</p><pre class="screen">
 </li><li class="listitem">
 <p>
 <strong>Update a single package via cvs working
-checkout.Â </strong>You can add or upgrade a single
+checkout. </strong>You can add or upgrade a single
 package at a time, if you already have a cvs working directory.</p><pre class="screen">
 [root root]# <strong class="userinput"><code>su - <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
 </code></strong>
@@ -130,7 +130,7 @@ package.</p>
 </ul></div>
 </li><li class="listitem">
 <p>
-<strong>Step 2: Merge New OpenACS code.Â </strong>Now
+<strong>Step 2: Merge New OpenACS code. </strong>Now
 that you have a local copy of the new OpenACS code, you need to
 import it into your local CVS repository and resolve any conflicts
 that occur.</p><p>Import the new files into your cvs repository; where they match
@@ -177,7 +177,7 @@ local tree.</p><pre class="screen">
 </li><li class="listitem">
 <p>
 <strong>Step 3: Upgrade your local staging
-site.Â </strong>Update your working tree with the new
+site. </strong>Update your working tree with the new
 files. The CVS flags ensure that new directories are created and
 pruned directories destroyed.</p><pre class="screen">
 [$OPENACS_SERVICE_NAME <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>-upgrade]$ <strong class="userinput"><code>cd /var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>

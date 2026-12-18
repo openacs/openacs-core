@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="diagram-rendering" leftLabel="Prev"
 			title="
-ChapterÂ 11.Â Development Reference"
+Chapter 11. Development Reference"
 			rightLink="eng-standards" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -32,7 +32,7 @@ one value.</p><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
 <a name="id1383"></a>SELECT elements</h4></div></div></div><div class="orderedlist"><ol class="orderedlist" type="1"><li class="listitem">
 <p>
-<strong>Creating the form element.Â </strong>Populate
+<strong>Creating the form element. </strong>Populate
 a list of lists with values for the option list.</p><pre class="programlisting">
 set foo_options [db_list_of_lists foo_option_list "
     select foo,
@@ -118,7 +118,7 @@ values</h4></div></div></div><p>This generally happens when there is an error in
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="diagram-rendering" leftLabel="Prev" leftTitle="Rendering DOT and D2 diagrams"
 			rightLink="eng-standards" rightLabel="Next" rightTitle="
-ChapterÂ 12.Â Engineering Standards"
+Chapter 12. Engineering Standards"
 			homeLink="index" homeLabel="Home" 
 			upLink="dev-guide" upLabel="Up"> 
 		    <a name="comments"></a>

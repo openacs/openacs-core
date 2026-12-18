@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="parties" leftLabel="Prev"
 			title="
-ChapterÂ 11.Â Development Reference"
+Chapter 11. Development Reference"
 			rightLink="object-identity" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -133,7 +133,7 @@ are discussed in the following sections.</p>
 <div class="titlepage"><div><div><h3 class="title">
 <a name="permissions-tedious-context-hierarchy"></a>Context Hierarchy</h3></div></div></div><p>Suppose objects <span class="emphasis"><em>A</em></span>,
 <span class="emphasis"><em>B</em></span>, ..., and <span class="emphasis"><em>F</em></span> form the following hierarchy.</p><div class="table">
-<a name="id1417"></a><p class="title"><strong>TableÂ 11.2.Â Context
+<a name="id1417"></a><p class="title"><strong>Table 11.2. Context
 Hierarchy Example</strong></p><div class="table-contents"><table class="table" summary="Context Hierarchy Example" cellspacing="0" border="1">
 <colgroup>
 <col align="center" class="c1"><col align="center" class="c2"><col align="center" class="c3">
@@ -159,7 +159,7 @@ Hierarchy Example</strong></p><div class="table-contents"><table class="table" s
 </table></div>
 </div><br class="table-break"><p>This can be represented in the <a class="xref" href="permissions-tediously-explained">acs_objects</a>
 table by the following entries:</p><div class="table">
-<a name="id1418"></a><p class="title"><strong>TableÂ 11.3.Â acs_objects example
+<a name="id1418"></a><p class="title"><strong>Table 11.3. acs_objects example
 data</strong></p><div class="table-contents"><table class="table" summary="acs_objects example data" cellspacing="0" border="1">
 <colgroup>
 <col align="center" class="c1"><col align="center" class="c2">
@@ -306,27 +306,27 @@ the following example, Joe does not have the read permissions on
 <col align="center" class="c1"><col align="center" class="c2"><col align="center" class="c3">
 </colgroup><tbody>
 <tr><td colspan="3" align="center"><div class="literallayout"><p>
-<br><span class="bold"><strong>A</strong></span><br><code class="computeroutput">object_id=10</code><br><span class="emphasis"><em>readableÂ byÂ Joe</em></span><br>
+<br><span class="bold"><strong>A</strong></span><br><code class="computeroutput">object_id=10</code><br><span class="emphasis"><em>readable by Joe</em></span><br>
 
-Â Â Â Â Â Â </p></div></td></tr><tr>
+      </p></div></td></tr><tr>
 <td colspan="2" align="center"><div class="literallayout"><p>
-<br><span class="bold"><strong>B</strong></span><br><code class="computeroutput">object_id=20</code><br><span class="emphasis"><em>readableÂ byÂ Joe</em></span><br>
+<br><span class="bold"><strong>B</strong></span><br><code class="computeroutput">object_id=20</code><br><span class="emphasis"><em>readable by Joe</em></span><br>
 
-Â Â Â Â Â Â Â Â Â Â Â Â Â Â </p></div></td><td align="center"><div class="literallayout"><p>
+              </p></div></td><td align="center"><div class="literallayout"><p>
 <br><span class="bold"><strong>C</strong></span><br><code class="computeroutput">object_id=30</code><br>
-security_inherit_pÂ =Â 'f'<br><span class="emphasis"><em>notÂ readableÂ byÂ Joe</em></span><br>
+security_inherit_p = 'f'<br><span class="emphasis"><em>not readable by Joe</em></span><br>
 
-Â Â Â Â Â Â </p></div></td>
+      </p></div></td>
 </tr><tr>
 <td align="center"><div class="literallayout"><p>
 <br><span class="bold"><strong>D</strong></span><br><code class="computeroutput">object_id=40</code><br>
-Â Â Â Â Â Â </p></div></td><td align="center"><div class="literallayout"><p>
+      </p></div></td><td align="center"><div class="literallayout"><p>
 <br><span class="bold"><strong>E</strong></span><br><code class="computeroutput">object_id=50</code><br>
-Â Â Â Â Â Â </p></div></td><td align="center"><div class="literallayout"><p>
+      </p></div></td><td align="center"><div class="literallayout"><p>
 <br><span class="bold"><strong>F</strong></span><br><code class="computeroutput">object_id=60</code><br>
-security_inherit_pÂ =Â 'f'<br><span class="emphasis"><em>notÂ readableÂ byÂ Joe</em></span><br>
+security_inherit_p = 'f'<br><span class="emphasis"><em>not readable by Joe</em></span><br>
 
-Â Â Â Â Â Â </p></div></td>
+      </p></div></td>
 </tr>
 </tbody>
 </table></div>

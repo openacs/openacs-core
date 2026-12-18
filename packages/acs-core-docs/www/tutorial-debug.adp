@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial-pages" leftLabel="Prev"
 			title="
-ChapterÂ 9.Â Development Tutorial"
+Chapter 9. Development Tutorial"
 			rightLink="tutorial-advanced" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -194,7 +194,7 @@ user.</p>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="tutorial-pages" leftLabel="Prev" leftTitle="Creating Web Pages"
 			rightLink="tutorial-advanced" rightLabel="Next" rightTitle="
-ChapterÂ 10.Â Advanced Topics"
+Chapter 10. Advanced Topics"
 			homeLink="index" homeLabel="Home" 
 			upLink="tutorial" upLabel="Up"> 
 		    <a name="comments"></a>

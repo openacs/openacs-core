@@ -1,7 +1,7 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {AppendixÂ A.Â Install Red Hat
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Appendix A. Install Red Hat
 8/9}</property>
-<property name="doc(title)">AppendixÂ A.Â Install Red Hat
+<property name="doc(title)">Appendix A. Install Red Hat
 8/9</property>
 <master>
 <style>
@@ -11,11 +11,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="backups-with-cvs" leftLabel="Prev"
 			title="
-PartÂ II.Â Administrator&#39;s Guide"
+Part II. Administrator&#39;s Guide"
 			rightLink="install-more-software" rightLabel="Next">
 		    <div class="appendix">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="install-redhat"></a>AppendixÂ A.Â Install Red
+<a name="install-redhat"></a>Appendix A. Install Red
 Hat 8/9</h2></div></div></div><div class="authorblurb">
 <p>by <a class="ulink" href="mailto:joel\@aufrecht.org" target="_top">Joel Aufrecht</a>
 </p>
@@ -312,7 +312,7 @@ reboot</span></span>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="backups-with-cvs" leftLabel="Prev" leftTitle="Using CVS for backup-recovery"
 			rightLink="install-more-software" rightLabel="Next" rightTitle="
-AppendixÂ B.Â Install additional supporting
+Appendix B. Install additional supporting
 software"
 			homeLink="index" homeLabel="Home" 
 			upLink="acs-admin" upLabel="Up"> 

@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial-advanced" leftLabel="Prev"
 			title="
-ChapterÂ 10.Â Advanced Topics"
+Chapter 10. Advanced Topics"
 			rightLink="tutorial-cvs" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -69,7 +69,7 @@ changes by browsing to <code class="computeroutput">http://<span class="replacea
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="tutorial-advanced" leftLabel="Prev" leftTitle="
-ChapterÂ 10.Â Advanced Topics"
+Chapter 10. Advanced Topics"
 			rightLink="tutorial-cvs" rightLabel="Next" rightTitle="Add the new package to CVS"
 			homeLink="index" homeLabel="Home" 
 			upLink="tutorial-advanced" upLabel="Up"> 

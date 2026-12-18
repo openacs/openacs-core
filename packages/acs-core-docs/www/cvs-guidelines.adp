@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="style-guide" leftLabel="Prev"
 			title="
-ChapterÂ 12.Â Engineering Standards"
+Chapter 12. Engineering Standards"
 			rightLink="eng-standards-versioning" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -277,16 +277,16 @@ to do this step.) On any machine, in a temporary directory:</p><pre class="scree
 cd CVSROOT
 emacs modules</span></span></pre><p>Add a line of the form:</p><pre class="programlisting">
 <span class="replaceable"><span class="replaceable">photo-album-portlet</span></span> openacs-4/packages/<span class="replaceable"><span class="replaceable">photo-album-portlet</span></span>
-</pre><p>Commit the change:</p><pre class="screen"><span class="action"><span class="action">cvs commit -m "added alias for package <span class="replaceable"><span class="replaceable">newpackage</span></span>" modules</span></span></pre><p>This should print something like:</p><div class="literallayout"><p>cvsÂ commit:Â ExaminingÂ .<br>
-****Â AccessÂ allowed:Â PersonalÂ KarmaÂ exceedsÂ EnvironmentalÂ Karma.<br>
+</pre><p>Commit the change:</p><pre class="screen"><span class="action"><span class="action">cvs commit -m "added alias for package <span class="replaceable"><span class="replaceable">newpackage</span></span>" modules</span></span></pre><p>This should print something like:</p><div class="literallayout"><p>cvs commit: Examining .<br>
+**** Access allowed: Personal Karma exceeds Environmental Karma.<br>
 
-CheckingÂ inÂ modules;<br>
-/cvsroot/CVSROOT/modules,vÂ Â &lt;--Â Â modules<br>
+Checking in modules;<br>
+/cvsroot/CVSROOT/modules,v  &lt;--  modules<br>
 
-newÂ revision:Â 1.94;Â previousÂ revision:Â 1.93<br>
+new revision: 1.94; previous revision: 1.93<br>
 
 done<br>
-cvsÂ commit:Â RebuildingÂ administrativeÂ fileÂ database</p></div>
+cvs commit: Rebuilding administrative file database</p></div>
 </li><li class="listitem">
 <p>Although you should add your package on HEAD, you should do
 package development on the latest release branch that your code is

@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="eng-standards-filenaming" leftLabel="Prev"
 			title="
-ChapterÂ 12.Â Engineering Standards"
+Chapter 12. Engineering Standards"
 			rightLink="variables" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">

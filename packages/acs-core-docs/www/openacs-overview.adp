@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="general-documents" leftLabel="Prev"
 			title="
-ChapterÂ 1.Â High level information: What is
+Chapter 1. High level information: What is
 OpenACS?"
 			rightLink="release-notes" rightLabel="Next">
 		    <div class="sect1">
@@ -49,7 +49,7 @@ help you in your endeavors with the system. Visit our <a class="ulink" href="htt
 feel free to <a class="ulink" href="http://openacs.org/forums/" target="_top">ask questions or provide feedback</a>.</p>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
-			leftLink="general-documents" leftLabel="Prev" leftTitle="ChapterÂ 1.Â High
+			leftLink="general-documents" leftLabel="Prev" leftTitle="Chapter 1. High
 level information: What is OpenACS?"
 			rightLink="release-notes" rightLabel="Next" rightTitle="OpenACS Release Notes"
 			homeLink="index" homeLabel="Home" 

@@ -1,7 +1,7 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {PartÂ IV.Â For OpenACS Platform
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Part IV. For OpenACS Platform
 Developers}</property>
-<property name="doc(title)">PartÂ IV.Â For OpenACS Platform
+<property name="doc(title)">Part IV. For OpenACS Platform
 Developers</property>
 <master>
 <style>
@@ -14,7 +14,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 			rightLink="kernel-doc" rightLabel="Next">
 		    <div class="part">
 <div class="titlepage"><div><div><h1 class="title">
-<a name="acs-plat-dev"></a>PartÂ IV.Â For OpenACS
+<a name="acs-plat-dev"></a>Part IV. For OpenACS
 Platform Developers</h1></div></div></div><div class="toc">
 <p><strong>Table of Contents</strong></p><dl class="toc">
 <dt><span class="chapter"><a href="kernel-doc">15. Kernel
@@ -49,10 +49,10 @@ Update the translations</a></span></dt>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="cvs-tips" leftLabel="Prev" leftTitle="
-AppendixÂ D.Â Using CVS with an OpenACS
+Appendix D. Using CVS with an OpenACS
 Site"
 			rightLink="kernel-doc" rightLabel="Next" rightTitle="
-ChapterÂ 15.Â Kernel Documentation"
+Chapter 15. Kernel Documentation"
 			homeLink="index" homeLabel="Home" 
 			upLink="index" upLabel="Up"> 
 		    <a name="comments"></a>

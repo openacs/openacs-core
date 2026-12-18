@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-more-software" leftLabel="Prev"
 			title="
-AppendixÂ B.Â Install additional supporting
+Appendix B. Install additional supporting
 software"
 			rightLink="install-cvs" rightLabel="Next">
 		    <div class="sect1">
@@ -37,7 +37,7 @@ mv openacs-4 openacs-5.0.0a4</span></span>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="install-more-software" leftLabel="Prev" leftTitle="
-AppendixÂ B.Â Install additional supporting
+Appendix B. Install additional supporting
 software"
 			rightLink="install-cvs" rightLabel="Next" rightTitle="Initialize CVS (OPTIONAL)"
 			homeLink="index" homeLabel="Home" 

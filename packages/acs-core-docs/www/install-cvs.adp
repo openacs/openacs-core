@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="openacs-unpack" leftLabel="Prev"
 			title="
-AppendixÂ B.Â Install additional supporting
+Appendix B. Install additional supporting
 software"
 			rightLink="psgml-for-emacs" rightLabel="Next">
 		    <div class="sect1">

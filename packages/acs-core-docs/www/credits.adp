@@ -1,6 +1,6 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {AppendixÂ C.Â Credits}</property>
-<property name="doc(title)">AppendixÂ C.Â Credits</property>
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Appendix C. Credits}</property>
+<property name="doc(title)">Appendix C. Credits</property>
 <master>
 <style>
 div.sect2 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 16px;}
@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="aolserver" leftLabel="Prev"
 			title="
-PartÂ II.Â Administrator&#39;s Guide"
+Part II. Administrator&#39;s Guide"
 			rightLink="install-origins" rightLabel="Next">
 		    <div class="appendix">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="credits"></a>AppendixÂ C.Â Credits</h2></div></div></div><div class="toc">
+<a name="credits"></a>Appendix C. Credits</h2></div></div></div><div class="toc">
 <p><strong>Table of Contents</strong></p><dl class="toc">
 <dt><span class="section"><a href="install-origins">Where did
 this document come from?</a></span></dt><dt><span class="section"><a href="os-install">Linux Install

@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="db-api-detailed" leftLabel="Prev"
 			title="
-ChapterÂ 15.Â Kernel Documentation"
+Chapter 15. Kernel Documentation"
 			rightLink="security-requirements" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -130,7 +130,7 @@ Analysis</h3></div></div></div><p>Other application servers: ATG Dyanmo, Broadvi
 <li class="listitem"><p><span class="emphasis"><em>System/Package "coversheet"
 - where all documentation for this software is linked off
 of</em></span></p></li><li class="listitem"><p><span class="emphasis"><em><a class="link" href="i18n-design" title="Design Notes">Design
-document</a></em></span></p></li><li class="listitem"><p><span class="emphasis"><em><a class="link" href="i18n" title="ChapterÂ 14.Â Internationalization">Developer&#39;s
+document</a></em></span></p></li><li class="listitem"><p><span class="emphasis"><em><a class="link" href="i18n" title="Chapter 14. Internationalization">Developer&#39;s
 guide</a></em></span></p></li><li class="listitem"><p><span class="emphasis"><em>User&#39;s guide</em></span></p></li><li class="listitem">
 <p><span class="emphasis"><em>Other-cool-system-related-to-this-one
 document</em></span></p><p><a class="ulink" href="http://www.li18nux.net/" target="_top">LI18NUX 2000 Globalization Specification:

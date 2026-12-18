@@ -1,7 +1,7 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {AppendixÂ B.Â Install additional
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Appendix B. Install additional
 supporting software}</property>
-<property name="doc(title)">AppendixÂ B.Â Install additional
+<property name="doc(title)">Appendix B. Install additional
 supporting software</property>
 <master>
 <style>
@@ -11,11 +11,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-redhat" leftLabel="Prev"
 			title="
-PartÂ II.Â Administrator&#39;s Guide"
+Part II. Administrator&#39;s Guide"
 			rightLink="openacs-unpack" rightLabel="Next">
 		    <div class="appendix">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="install-more-software"></a>AppendixÂ B.Â Install
+<a name="install-more-software"></a>Appendix B. Install
 additional supporting software</h2></div></div></div><div class="toc">
 <p><strong>Table of Contents</strong></p><dl class="toc">
 <dt><span class="sect1"><a href="openacs-unpack">Unpack the
@@ -49,7 +49,7 @@ commands they refer to.</p>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="install-redhat" leftLabel="Prev" leftTitle="
-AppendixÂ A.Â Install Red Hat 8/9"
+Appendix A. Install Red Hat 8/9"
 			rightLink="openacs-unpack" rightLabel="Next" rightTitle="Unpack the OpenACS tarball"
 			homeLink="index" homeLabel="Home" 
 			upLink="acs-admin" upLabel="Up"> 

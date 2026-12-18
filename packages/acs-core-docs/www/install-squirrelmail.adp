@@ -11,7 +11,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-php" leftLabel="Prev"
 			title="
-AppendixÂ B.Â Install additional supporting
+Appendix B. Install additional supporting
 software"
 			rightLink="install-pam-radius" rightLabel="Next">
 		    <div class="sect1">

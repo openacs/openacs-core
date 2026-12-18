@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="openacs-overview" leftLabel="Prev"
 			title="
-ChapterÂ 1.Â High level information: What is
+Chapter 1. High level information: What is
 OpenACS?"
 			rightLink="acs-admin" rightLabel="Next">
 		    <div class="sect1">
@@ -25,10 +25,10 @@ secure and with the most tested code since ever.</p><p>Altogether, OpenACS 5.10.
 following statistics</p><pre class="programlisting">
         3038 files changed, 1291141 insertions(+), 354533 deletions(-)
 </pre><p>These changes were contributed by 8 committers (Antonio Pisano,
-Gustaf Neumann, GÃ¼nter Ernst, HÃ©ctor
-Romojaro, Michael Aram, RaÃºl RodrÃ­guez,
+Gustaf Neumann, Günter Ernst, Héctor
+Romojaro, Michael Aram, Raúl Rodríguez,
 Sebastian Scheder, and Thomas Renner) and additional 8 patch/bugfix
-providers (Felix MÃ¶dritscher, Frank Bergmann, Franz
+providers (Felix Mödritscher, Frank Bergmann, Franz
 Penz, Josue Cardona, Keith Paskett, Markus Moser, Marty Israelsen,
 and Monika Andergassen) - all sorted by the first names.</p><p>In terms of changes, the release contains the largest amount of
 changes of the releases in the last 10 years. The packages with the
@@ -121,11 +121,11 @@ deactivate caching via the <code class="literal">ns_cache</code>
 infrastructure when the NaviServer configuration variable
 <code class="literal">cachingmode</code> is set to <code class="literal">none</code>. The change modifies <code class="literal">per_thread_cache</code> to behave like a <code class="literal">per_connection_cache</code>. This option is useful for
 cluster configurations, when legacy components do not handle cache
-coherency (e.g.Â via <code class="literal">acs::clusterwide</code>)</p></li><li class="listitem"><p>
+coherency (e.g. via <code class="literal">acs::clusterwide</code>)</p></li><li class="listitem"><p>
 <span class="strong"><strong>Support for Cloud Identity
 Providers</strong></span> (commit e506dee05, fd7af8d17, 06954d83b).
 Additional Identity providers can be added as secondary registries
-(e.g., MS Azure via oauth2), to support e.g.Â logins via
+(e.g., MS Azure via oauth2), to support e.g. logins via
 the classical <code class="literal">register</code> page and via a
 cloud registry (requires package xooauth for full
 functionality)</p></li><li class="listitem"><p>
@@ -210,7 +210,7 @@ checks.</li><li class="listitem">New API <code class="literal">ad_mktmpdir</code
 (ecdsa) when the lets-encrypt module from NaviServer is used
 (commit 2c40f1d9d).</li><li class="listitem">Hardened page contracts, added many
 constraints to address potential SQI and XQL etc. attacks (many
-commits, e.g.Â 8eee6a932, d4846d106)</li><li class="listitem">Warn warning when <code class="literal">parametersecret</code> is not set (commit
+commits, e.g. 8eee6a932, d4846d106)</li><li class="listitem">Warn warning when <code class="literal">parametersecret</code> is not set (commit
 0ec8f0183).</li><li class="listitem">Safe creation of temporary directories (commit
 d25ff6593).</li><li class="listitem">Upgraded internal use of JavaScript and HTML
 standards to improve security and performance (commit
@@ -240,7 +240,7 @@ Refactoring</strong></span><div class="itemizedlist"><ul class="itemizedlist" st
 <li class="listitem">Added a new procedure <code class="literal">ad_log_deprecated</code> for unified logging of
 deprecated usages (commit 0e03b3358).</li><li class="listitem">Improved configurability of LockfreeCache
 (commit 9bc412576).</li><li class="listitem">Reform of site-nodes-procs for improved
-clarity and ease of maintenance, esp.Â Oracle (commit
+clarity and ease of maintenance, esp. Oracle (commit
 3fe93032e).</li><li class="listitem">Update of SQL function calls via API, made it
 callable during initial bootstrap (commit ad97aa747).</li><li class="listitem">Modernization of idioms and cleanup of
 deprecated code (e.g., commit a5c537515, e68a73c92,
@@ -303,7 +303,7 @@ in the test that are supposed to fail)</li>
 <div class="titlepage"><div><div><h4 class="title">
 <a name="version-requirements"></a>Minimal
 Version Requirements</h4></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
-<li class="listitem">Require NaviServer (i.e.Â drop
+<li class="listitem">Require NaviServer (i.e. drop
 AOLserver support). Rationale: AOLserver cannot be compiled with
 the required modules with recent Tcl versions. Trying to backport
 NaviServer compatibility functions for all new features is an
@@ -930,7 +930,7 @@ Tcl sorts (commit 6effe16)</li>
 <div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;">
 <li class="listitem">Free explicitly answer <code class="literal">ns_set</code> in database <span class="quote">&ldquo;<span class="quote">sets</span>&rdquo;</span> method (commit
 158a831)</li><li class="listitem">Free <code class="literal">ns_set</code>
-storage more eager (when e.g.Â large queries are used in
+storage more eager (when e.g. large queries are used in
 longer loops) (commit 3d6b05a)</li>
 </ul></div>
 </li><li class="listitem">Compatibility Fixes for Oracle 19c (commit
@@ -948,7 +948,7 @@ de4a9a5, 88f8521, 1408e2b)</li>
 <div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;">
 <li class="listitem">Improved prepared-statement handling (commit
 fac52ce)</li><li class="listitem">Various other changes such as
-e.g.Â d22121d</li>
+e.g. d22121d</li>
 </ul></div>
 </li><li class="listitem">Unified package parameter handing between xo*
 and oacs-core (commit 66ee181)</li><li class="listitem">Reduced verbosity of logging for streamlined
@@ -1110,7 +1110,7 @@ admin pages for xowf (cbb3bc8).</li><li class="listitem">Improved Performance: A
 workflow definitions (2628b6f).</li><li class="listitem">Improved GUI:
 <div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;">
 <li class="listitem">Improved support for Bootstrap5
-(e.g.Â commits 8623ebd and a5e1f6c).</li><li class="listitem">Enhanced usability and styling for inclass
+(e.g. commits 8623ebd and a5e1f6c).</li><li class="listitem">Enhanced usability and styling for inclass
 exams and workflows (3d33b2a).</li>
 </ul></div>
 </li>
@@ -1341,7 +1341,7 @@ size of the blueprint is reduced</p></li><li class="listitem"><p>xowf: loading o
 </ul></div>
 </li><li class="listitem">
 <p>Security improvements:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: square;">
-<li class="listitem"><p>Strengthened page contracts</p></li><li class="listitem"><p>CSP support for application packages</p></li><li class="listitem"><p>CSP fine tuning Â </p></li>
+<li class="listitem"><p>Strengthened page contracts</p></li><li class="listitem"><p>CSP support for application packages</p></li><li class="listitem"><p>CSP fine tuning  </p></li>
 </ul></div>
 </li><li class="listitem">
 <p>Better exception handling based on Tcl 8.6 exception handlers
@@ -1513,9 +1513,9 @@ implementation for xowf</p></li>
 following statistics</p><pre class="programlisting">
  3445 files changed, 215464 insertions(+), 193642 deletions(-) 
 </pre><p>contributed by 7 committers (Antonio Pisano, Gustaf Neumann,
-GÃ¼nter Ernst, Hector Romojaro, Michael Aram, Stefan
+Günter Ernst, Hector Romojaro, Michael Aram, Stefan
 Sobernig, Thomas Renner) and additional 13 patch/bugfix providers
-(Felix MÃ¶dritscher, Florian MosbÃ¶ck, Frank
+(Felix Mödritscher, Florian Mosböck, Frank
 Bergmann, Franz Penz, Hanifa Hasan, Keith Paskett, Markus Moser,
 Maurizio Martignano, Monika Andergassen, Nathan Coulter, Rainer
 Bachleitner, Stephan Adelsberger, Tony Kirkham). All packages of
@@ -1934,8 +1934,8 @@ following statistics</p><pre class="programlisting">
     
 </pre><p>contributed by 5 committers (Michael Aram, Gustaf Neumann,
 Antonio Pisano, Hector Romojaro, Thomas Renner) and 8 patch/bugfix
-providers (Frank Bergmann, GÃ¼nter Ernst, Brian Fenton,
-Felix MÃ¶dritscher, Marcus Moser, Franz Penz, Stefan
+providers (Frank Bergmann, Günter Ernst, Brian Fenton,
+Felix Mödritscher, Marcus Moser, Franz Penz, Stefan
 Sobernig, Michael Steigman). All packages of the release were
 tested with PostgreSQL 9.6.* and Tcl 8.5.*.</p><p>For more details, consult the <a class="ulink" href="" target="_top">raw ChangeLog</a>.</p>
 </div><div class="sect2">
@@ -2039,7 +2039,7 @@ following statistics</p><pre class="programlisting">
     
 </pre><p>contributed by 4 committers (Michael Aram, Victor Guerra, Gustaf
 Neumann, Antonio Pisano) and patch/bugfix providers (Frank
-Bergmann, Andrew Helsley, Felix MÃ¶dritscher, Markus
+Bergmann, Andrew Helsley, Felix Mödritscher, Markus
 Moser, Franz Penz, Thomas Renner). These are significantly more
 changes as the differences in the last releases. All packages of
 the release were tested with PostgreSQL 9.4.* and Tcl 8.5.*.</p><p>For more details, consult the <a class="ulink" href="" target="_top">raw ChangeLog</a>.</p>
@@ -2372,7 +2372,7 @@ glob list of files and is defaulted to "*/CVS/* *~")</p></li>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="openacs-overview" leftLabel="Prev" leftTitle="Overview"
 			rightLink="acs-admin" rightLabel="Next" rightTitle="
-PartÂ II.Â Administrator&#39;s Guide"
+Part II. Administrator&#39;s Guide"
 			homeLink="index" homeLabel="Home" 
 			upLink="general-documents" upLabel="Up"> 
 		    <a name="comments"></a>

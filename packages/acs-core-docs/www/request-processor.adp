@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="objects" leftLabel="Prev"
 			title="
-ChapterÂ 11.Â Development Reference"
+Chapter 11. Development Reference"
 			rightLink="db-api" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">

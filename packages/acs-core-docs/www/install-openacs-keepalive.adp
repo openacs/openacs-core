@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="maintenance-web" leftLabel="Prev"
 			title="
-ChapterÂ 6.Â Production Environments"
+Chapter 6. Production Environments"
 			rightLink="install-openacs-inittab" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -116,7 +116,7 @@ in another window, so you can see what happens when you type these
 commands.</p><p>More information can be found on the <a class="ulink" href="http://panoptic.com/wiki/aolserver/How_to_start_stop_AOLserver_using_Daemontools" target="_top">AOLserver Daemontools</a> page.</p>
 </li>
 </ol></div><div class="table">
-<a name="id1414"></a><p class="title"><strong>TableÂ 6.1.Â How it
+<a name="id1414"></a><p class="title"><strong>Table 6.1. How it
 Works</strong></p><div class="table-contents"><table class="table" summary="How it Works" cellspacing="0" border="1">
 <colgroup>
 <col><col><col><col><col><col>
@@ -124,12 +124,12 @@ Works</strong></p><div class="table-contents"><table class="table" summary="How 
 <th align="center">Program</th><th align="center">Invoked by this program ...</th><th align="center">... using this file</th><th align="center">Where to find errors</th><th align="center">Log goes to</th><th align="center">Use these commands to control it</th>
 </tr></thead><tbody>
 <tr>
-<td align="center">svscanboot</td><td align="center">init</td><td align="center">/etc/inittab</td><td align="center">ps -auxw | grep readproctitle</td><td align="center">n/a</td><td align="center">Â </td>
+<td align="center">svscanboot</td><td align="center">init</td><td align="center">/etc/inittab</td><td align="center">ps -auxw | grep readproctitle</td><td align="center">n/a</td><td align="center"> </td>
 </tr><tr>
 <td align="center">aolserver</td><td align="center">supervise (a child of svscanboot)</td><td align="center">/service/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/run</td><td align="center">/var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/log/error.log</td><td align="center">/var/lib/aolserver/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/log/$OPENACS_SERVICE_NAME.log</td><td align="center">svc -k /service/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>
 </td>
 </tr><tr>
-<td align="center">postgresql</td><td align="center">Redhat init scripts during boot</td><td align="center">/etc/init.d/postgresql</td><td align="center">/usr/local/pgsql/data/server.log</td><td align="center">Â </td><td align="center">service postgresql start (Red Hat),
+<td align="center">postgresql</td><td align="center">Redhat init scripts during boot</td><td align="center">/etc/init.d/postgresql</td><td align="center">/usr/local/pgsql/data/server.log</td><td align="center"> </td><td align="center">service postgresql start (Red Hat),
 /etc/init.d/postgresql start (Debian)</td>
 </tr>
 </tbody>
@@ -138,7 +138,7 @@ Works</strong></p><div class="table-contents"><table class="table" summary="How 
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="maintenance-web" leftLabel="Prev" leftTitle="
-ChapterÂ 6.Â Production Environments"
+Chapter 6. Production Environments"
 			rightLink="install-openacs-inittab" rightLabel="Next" rightTitle="AOLserver keepalive with inittab"
 			homeLink="index" homeLabel="Home" 
 			upLink="maintenance-web" upLabel="Up"> 

@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="configuring-new-site" leftLabel="Prev"
 			title="
-ChapterÂ 4.Â Configuring a new OpenACS
+Chapter 4. Configuring a new OpenACS
 Site"
 			rightLink="configuring-mounting-packages" rightLabel="Next">
 		    <div class="sect1">
@@ -50,7 +50,7 @@ post your error on the OpenACS forums</p><p>Once the package has been installed,
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="configuring-new-site" leftLabel="Prev" leftTitle="
-ChapterÂ 4.Â Configuring a new OpenACS
+Chapter 4. Configuring a new OpenACS
 Site"
 			rightLink="configuring-mounting-packages" rightLabel="Next" rightTitle="Mounting OpenACS packages"
 			homeLink="index" homeLabel="Home" 

@@ -9,26 +9,26 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="upgrade-4.5-to-4.6" leftLabel="Prev"
 			title="
-ChapterÂ 5.Â Upgrading"
+Chapter 5. Upgrading"
 			rightLink="upgrade-5-0-dot" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
 <a name="upgrade-4.6.3-to-5"></a>Upgrading OpenACS 4.6.3 to 5.0</h2></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>
-<strong>Oracle.Â </strong>This forum posting documents
+<strong>Oracle. </strong>This forum posting documents
 <a class="ulink" href="http://openacs.org/forums/message-view?message_id=201394" target="_top">how to upgrade an Oracle installation from OpenACS 4.6.3 to
 5</a> .</p></li><li class="listitem">
 <p>
-<strong>PostgreSQL.Â </strong>You must use PostgreSQL
+<strong>PostgreSQL. </strong>You must use PostgreSQL
 7.3.x or newer to upgrade OpenACS beyond 4.6.3. See <a class="link" href="upgrade-supporting" title="Upgrading from PostgreSQL 7.2 to 7.3">Upgrade PostgreSQL to
-7.3</a>; <a class="xref" href="individual-programs" title="TableÂ 2.2.Â Version Compatibility Matrix">TableÂ 2.2,
+7.3</a>; <a class="xref" href="individual-programs" title="Table 2.2. Version Compatibility Matrix">Table 2.2,
 &ldquo;Version Compatibility
 Matrix&rdquo;</a>
 </p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p><a class="link" href="snapshot-backup" title="Manual backup and recovery">Back up the database and
 filesystem.</a></p></li><li class="listitem"><p>
 <strong>Upgrade the filesystem for
-packages/acs-kernel.Â </strong><a class="xref" href="upgrade-openacs-files" title="Upgrading the OpenACS files">the section called
+packages/acs-kernel. </strong><a class="xref" href="upgrade-openacs-files" title="Upgrading the OpenACS files">the section called
 &ldquo;Upgrading the OpenACS files&rdquo;</a>
 </p></li><li class="listitem">
 <p>Upgrade the kernel manually. (There is a script to do most of

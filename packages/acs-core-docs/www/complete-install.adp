@@ -1,7 +1,7 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {ChapterÂ 3.Â Complete
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Chapter 3. Complete
 Installation}</property>
-<property name="doc(title)">ChapterÂ 3.Â Complete
+<property name="doc(title)">Chapter 3. Complete
 Installation</property>
 <master>
 <style>
@@ -11,11 +11,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="individual-programs" leftLabel="Prev"
 			title="
-PartÂ II.Â Administrator&#39;s Guide"
+Part II. Administrator&#39;s Guide"
 			rightLink="unix-installation" rightLabel="Next">
 		    <div class="chapter">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="complete-install"></a>ChapterÂ 3.Â Complete
+<a name="complete-install"></a>Chapter 3. Complete
 Installation</h2></div></div></div><div class="toc">
 <p><strong>Table of Contents</strong></p><dl class="toc">
 <dt><span class="sect1"><a href="unix-installation">Install a

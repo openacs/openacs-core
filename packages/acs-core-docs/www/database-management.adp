@@ -1,6 +1,6 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {ChapterÂ 7.Â Database Management}</property>
-<property name="doc(title)">ChapterÂ 7.Â Database Management</property>
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Chapter 7. Database Management}</property>
+<property name="doc(title)">Chapter 7. Database Management</property>
 <master>
 <style>
 div.sect2 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 16px;}
@@ -9,11 +9,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="maint-performance" leftLabel="Prev"
 			title="
-PartÂ II.Â Administrator&#39;s Guide"
+Part II. Administrator&#39;s Guide"
 			rightLink="remote-postgres" rightLabel="Next">
 		    <div class="chapter">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="database-management"></a>ChapterÂ 7.Â Database
+<a name="database-management"></a>Chapter 7. Database
 Management</h2></div></div></div><div class="toc">
 <p><strong>Table of Contents</strong></p><dl class="toc">
 <dt><span class="sect1"><a href="remote-postgres">Running a

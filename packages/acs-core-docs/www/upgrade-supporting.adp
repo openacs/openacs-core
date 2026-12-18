@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="upgrade-openacs-files" leftLabel="Prev"
 			title="
-ChapterÂ 5.Â Upgrading"
+Chapter 5. Upgrading"
 			rightLink="maintenance-web" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -73,7 +73,7 @@ exit</span></span>
 </li><li class="listitem">
 <p>
 <strong>OPTIONAL: Install the new OpenFTS
-Engine.Â </strong>If you want to upgrade the OpenFTS
+Engine. </strong>If you want to upgrade the OpenFTS
 Engine, do these steps. (You must have already upgraded the OpenFTS
 driver to 0.3.2.)</p><div class="orderedlist"><ol class="orderedlist" type="a">
 <li class="listitem"><p>Browse to <code class="computeroutput">http://<span class="replaceable"><span class="replaceable">yourserver</span></span>/admin/site-map</code>
@@ -151,7 +151,7 @@ instructions</a>.</p></li>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="upgrade-openacs-files" leftLabel="Prev" leftTitle="Upgrading the OpenACS files"
 			rightLink="maintenance-web" rightLabel="Next" rightTitle="
-ChapterÂ 6.Â Production Environments"
+Chapter 6. Production Environments"
 			homeLink="index" homeLabel="Home" 
 			upLink="upgrade" upLabel="Up"> 
 		    <a name="comments"></a>

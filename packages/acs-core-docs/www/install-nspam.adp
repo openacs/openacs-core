@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="analog-install" leftLabel="Prev"
 			title="
-AppendixÂ B.Â Install additional supporting
+Appendix B. Install additional supporting
 software"
 			rightLink="install-full-text-search-tsearch2" rightLabel="Next">
 		    <div class="sect1">

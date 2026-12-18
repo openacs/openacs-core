@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="backup-recovery" leftLabel="Prev"
 			title="
-ChapterÂ 8.Â Backup and Recovery"
+Chapter 8. Backup and Recovery"
 			rightLink="snapshot-backup" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -35,7 +35,7 @@ then you can apply standard file-based backup strategies to
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="backup-recovery" leftLabel="Prev" leftTitle="
-ChapterÂ 8.Â Backup and Recovery"
+Chapter 8. Backup and Recovery"
 			rightLink="snapshot-backup" rightLabel="Next" rightTitle="Manual backup and recovery"
 			homeLink="index" homeLabel="Home" 
 			upLink="backup-recovery" upLabel="Up"> 

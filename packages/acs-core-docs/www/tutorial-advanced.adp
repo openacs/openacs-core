@@ -1,6 +1,6 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {ChapterÂ 10.Â Advanced Topics}</property>
-<property name="doc(title)">ChapterÂ 10.Â Advanced Topics</property>
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Chapter 10. Advanced Topics}</property>
+<property name="doc(title)">Chapter 10. Advanced Topics</property>
 <master>
 <style>
 div.sect2 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 16px;}
@@ -8,12 +8,12 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial-debug" leftLabel="Prev"
-			title="PartÂ III.Â For
+			title="Part III. For
 OpenACS Package Developers"
 			rightLink="tutorial-specs" rightLabel="Next">
 		    <div class="chapter">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="tutorial-advanced"></a>ChapterÂ 10.Â Advanced
+<a name="tutorial-advanced"></a>Chapter 10. Advanced
 Topics</h2></div></div></div><div class="toc">
 <p><strong>Table of Contents</strong></p><dl class="toc">
 <dt><span class="sect1"><a href="tutorial-specs">Write the

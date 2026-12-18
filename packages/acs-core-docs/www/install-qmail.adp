@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-daemontools" leftLabel="Prev"
 			title="
-AppendixÂ B.Â Install additional supporting
+Appendix B. Install additional supporting
 software"
 			rightLink="analog-install" rightLabel="Next">
 		    <div class="sect1">
@@ -19,7 +19,7 @@ Agent. It handles incoming and outgoing mail. Install qmail if you
 want your OpenACS server to send and receive mail, and you
 don&#39;t want to use an alternate MTA.</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>
-<strong>Install qmail.Â </strong>QMail is available as
+<strong>Install qmail. </strong>QMail is available as
 standard Debian/Ubuntu package, rpms for Fedora/Redhat/CenTOS are
 available from <a class="ulink" href="https://en.wikipedia.org/wiki/Qmail" target="_top">QMail wiki
 page</a>

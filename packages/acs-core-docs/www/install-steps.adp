@@ -9,17 +9,17 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-overview" leftLabel="Prev"
 			title="
-ChapterÂ 2.Â Installation Overview"
+Chapter 2. Installation Overview"
 			rightLink="individual-programs" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
 <a name="install-steps"></a>Basic Steps</h2></div></div></div><p>Most of the documentation in this section is kept as a
 reference. More up-to-date documentation is in the <a class="ulink" href="http://openacs.org/xowiki/openacs-system-install" target="_top">install sections in the Wiki</a>.</p><p>The basic steps for installing OpenACS are:</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>Install an OS and supporting software (see <a class="xref" href="unix-installation" title="Install a Unix-like system and supporting software">Install a
-Unix-like OS</a> or <a class="xref" href="install-redhat" title="AppendixÂ A.Â Install Red Hat 8/9">AppendixÂ A,
+Unix-like OS</a> or <a class="xref" href="install-redhat" title="Appendix A. Install Red Hat 8/9">Appendix A,
 <em>Install Red Hat 8/9</em>
 </a> for more details). See the
-<a class="xref" href="individual-programs" title="TableÂ 2.2.Â Version Compatibility Matrix">TableÂ 2.2,
+<a class="xref" href="individual-programs" title="Table 2.2. Version Compatibility Matrix">Table 2.2,
 &ldquo;Version Compatibility
 Matrix&rdquo;</a>.</p></li><li class="listitem"><p>Install a database (see <a class="xref" href="oracle" title="Install Oracle 8.1.7">the section called
 &ldquo;Install Oracle 8.1.7&rdquo;</a> or
@@ -100,7 +100,7 @@ createdb <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NA
 </span></span>
 </pre><p>
 <a name="cut-and-paste-name-var"></a><strong>Setting a global
-shell variable for cut and paste.Â </strong>In order to
+shell variable for cut and paste. </strong>In order to
 cut and paste the instructions into your shell, you must set the
 environment variable $OPENACS_SERVICE_NAME. In order to set it
 globally so that it works for any new users or special service
@@ -113,7 +113,7 @@ export OPENACS_SERVICE_NAME=<span class="replaceable"><span class="replaceable">
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
 <a name="id1342"></a>Paths and Users</h3></div></div></div><div class="table">
-<a name="id1412"></a><p class="title"><strong>TableÂ 2.1.Â Default
+<a name="id1412"></a><p class="title"><strong>Table 2.1. Default
 directories for a standard install</strong></p><div class="table-contents"><table class="table" summary="Default directories for a standard install" cellspacing="0" width="100%" border="1">
 <colgroup>
 <col><col>
@@ -196,7 +196,7 @@ gustafn Exp $)</div>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="install-overview" leftLabel="Prev" leftTitle="
-ChapterÂ 2.Â Installation Overview"
+Chapter 2. Installation Overview"
 			rightLink="individual-programs" rightLabel="Next" rightTitle="Prerequisite Software"
 			homeLink="index" homeLabel="Home" 
 			upLink="install-overview" upLabel="Up"> 

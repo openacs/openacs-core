@@ -1,7 +1,7 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {ChapterÂ 2.Â Installation
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Chapter 2. Installation
 Overview}</property>
-<property name="doc(title)">ChapterÂ 2.Â Installation
+<property name="doc(title)">Chapter 2. Installation
 Overview</property>
 <master>
 <style>
@@ -11,11 +11,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="acs-admin" leftLabel="Prev"
 			title="
-PartÂ II.Â Administrator&#39;s Guide"
+Part II. Administrator&#39;s Guide"
 			rightLink="install-steps" rightLabel="Next">
 		    <div class="chapter">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="install-overview"></a>ChapterÂ 2.Â Installation
+<a name="install-overview"></a>Chapter 2. Installation
 Overview</h2></div></div></div><div class="toc">
 <p><strong>Table of Contents</strong></p><dl class="toc">
 <dt><span class="sect1"><a href="install-steps">Basic
@@ -29,7 +29,7 @@ OpenACS documentation staff.</div>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="acs-admin" leftLabel="Prev" leftTitle="
-PartÂ II.Â Administrator&#39;s Guide"
+Part II. Administrator&#39;s Guide"
 			rightLink="install-steps" rightLabel="Next" rightTitle="Basic Steps"
 			homeLink="index" homeLabel="Home" 
 			upLink="acs-admin" upLabel="Up"> 

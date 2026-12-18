@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="remote-postgres" leftLabel="Prev"
 			title="
-ChapterÂ 7.Â Database Management"
+Chapter 7. Database Management"
 			rightLink="install-next-nightly-vacuum" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">

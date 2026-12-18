@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="snapshot-backup" leftLabel="Prev"
 			title="
-ChapterÂ 8.Â Backup and Recovery"
+Chapter 8. Backup and Recovery"
 			rightLink="backups-with-cvs" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">

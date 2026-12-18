@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="postgres" leftLabel="Prev"
 			title="
-ChapterÂ 3.Â Complete Installation"
+Chapter 3. Complete Installation"
 			rightLink="openacs" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -21,7 +21,7 @@ OpenACS documentation staff.</div><div class="orderedlist"><ol class="orderedlis
 <li class="listitem">
 <p>
 <strong>Check suitability of previously installed
-TCL.Â </strong>Start Tcl (type <strong class="userinput"><code>tclsh</code></strong> or find it using
+TCL. </strong>Start Tcl (type <strong class="userinput"><code>tclsh</code></strong> or find it using
 <strong class="userinput"><code>which tclsh</code></strong>).</p><pre class="screen">
 [root root]% <strong class="userinput"><code>info exists tcl_platform(threaded)</code></strong>
 1
@@ -36,7 +36,7 @@ info patchlevel
 threaded and the version is 8.4 or higher, then installing Tcl from
 source is optional.</p><p>
 <a name="tcl-download"></a><strong>Retrieve Tcl 8.4 (or
-higher).Â </strong>Download and install Tcl 8.4 from
+higher). </strong>Download and install Tcl 8.4 from
 source</p><p>Note for Debian users: you can apt-get install tcl8.4-dev if you
 have the right version (stable users will need to add tcl8.4 to
 their sources.list file as described on the <a class="link" href="postgres" title="Install PostgreSQL">Install Postgres</a>
@@ -66,7 +66,7 @@ make install</span></span>
 </pre>
 </li><li class="listitem">
 <a name="aolserver4-download"></a><p>
-<strong>Retrieve AOLserver.Â </strong>Download the
+<strong>Retrieve AOLserver. </strong>Download the
 AOLserver from CVS.</p><pre class="screen">
 [root root]# <strong class="userinput"><code>cd /usr/local/src</code></strong>
 [root src]# <strong class="userinput"><code>mkdir aolserver40r10</code></strong>
@@ -96,7 +96,7 @@ cvs -z3 -d:pserver:anonymous\@cvs.sourceforge.net:/cvsroot/tcllib co -r tcllib-1
 </li><li class="listitem">
 <a name="aolserver4-install"></a><p>
 <strong>Configure, compile and install
-AOLserver.Â </strong>Many people need to run more than
+AOLserver. </strong>Many people need to run more than
 one version of AOLserver in parallel. This section accommodates
 future upgrades by installing AOLserver 4 in <code class="computeroutput">/usr/local/aolserver40r9</code>.</p><pre class="screen">
 [root aolserver]# <strong class="userinput"><code>cd /usr/local/src/aolserver40r10/aolserver</code></strong>
@@ -116,7 +116,7 @@ they use the correct path.</p><pre class="screen">
 </pre>
 </li><li class="listitem">
 <a name="aolserver4-modules-install"></a><p><strong>Configure, compile and install the
-modules.Â </strong></p><div class="orderedlist"><ol class="orderedlist" type="a">
+modules. </strong></p><div class="orderedlist"><ol class="orderedlist" type="a">
 <li class="listitem">
 <p>
 <a name="aolserver4-nscache-install"></a>Install nscache</p><pre class="screen">
@@ -195,7 +195,7 @@ platforms (e.g. for Debian 3.0: --with-tcl=/usr/lib/tcl8.4)</p><p>Now you can co
 </li><li class="listitem">
 <a name="aolserver4-db-wrapper"></a><p>
 <strong>Add a database-specific wrapper
-script.Â </strong>This script sets database environment
+script. </strong>This script sets database environment
 variables before starting AOLserver; this allows the AOLserver
 instance to communicate with the database. There is one script for
 Oracle and one for PostgreSQL. They do not conflict. If you plan to
@@ -229,7 +229,7 @@ chmod 755 nsd-postgres</span></span>
 </ul></div><p>You may need to edit these scripts if you are not using
 /usr/local/aolserver as the directory of Aolserver4.</p>
 </li><li class="listitem"><p>
-<strong>Change startup script (optional).Â </strong>If
+<strong>Change startup script (optional). </strong>If
 you want to run AOLserver on a port below 1024 (normally, for a
 webserver you will use 80), you will have to change the
 <code class="computeroutput">/var/lib/aolserver/<span class="replaceable"><span class="replaceable">service0</span></span>/etc/daemontools/run</code>

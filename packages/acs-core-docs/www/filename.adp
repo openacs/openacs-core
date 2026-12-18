@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="nxml-mode" leftLabel="Prev"
 			title="
-ChapterÂ 13.Â Documentation Standards"
+Chapter 13. Documentation Standards"
 			rightLink="requirements-template" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">

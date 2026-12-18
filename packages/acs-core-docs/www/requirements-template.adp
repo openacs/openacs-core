@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="filename" leftLabel="Prev"
 			title="
-ChapterÂ 13.Â Documentation Standards"
+Chapter 13. Documentation Standards"
 			rightLink="i18n" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -139,7 +139,7 @@ programmers.</em></span></p>
 			leftLink="filename" leftLabel="Prev" leftTitle="Detailed Design Documentation
 Template"
 			rightLink="i18n" rightLabel="Next" rightTitle="
-ChapterÂ 14.Â Internationalization"
+Chapter 14. Internationalization"
 			homeLink="index" homeLabel="Home" 
 			upLink="doc-standards" upLabel="Up"> 
 		    <a name="comments"></a>

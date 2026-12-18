@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial-second-database" leftLabel="Prev"
 			title="
-ChapterÂ 10.Â Advanced Topics"
+Chapter 10. Advanced Topics"
 			rightLink="dev-guide" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -26,7 +26,7 @@ Programming FAQ</a>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="tutorial-second-database" leftLabel="Prev" leftTitle="Connect to a second database"
 			rightLink="dev-guide" rightLabel="Next" rightTitle="
-ChapterÂ 11.Â Development Reference"
+Chapter 11. Development Reference"
 			homeLink="index" homeLabel="Home" 
 			upLink="tutorial-advanced" upLabel="Up"> 
 		    <a name="comments"></a>

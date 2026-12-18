@@ -11,7 +11,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="i18n-overview" leftLabel="Prev"
 			title="
-ChapterÂ 14.Â Internationalization"
+Chapter 14. Internationalization"
 			rightLink="i18n-convert" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">

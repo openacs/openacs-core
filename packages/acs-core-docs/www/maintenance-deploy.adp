@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="high-avail" leftLabel="Prev"
 			title="
-ChapterÂ 6.Â Production Environments"
+Chapter 6. Production Environments"
 			rightLink="install-ssl" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -127,26 +127,26 @@ the database will be affected.</p><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
 <a name="id1357"></a>Simple A/B Deployment:
 Database is not changed</h4></div></div></div><div class="figure">
-<a name="id1401"></a><p class="title"><strong>FigureÂ 6.2.Â Simple
+<a name="id1401"></a><p class="title"><strong>Figure 6.2. Simple
 A/B Deployment - Step 1</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/simple-deploy-1.png" align="middle" alt="Simple A/B Deployment - Step 1"></div></div>
 </div><br class="figure-break"><div class="figure">
-<a name="id1402"></a><p class="title"><strong>FigureÂ 6.3.Â Simple
+<a name="id1402"></a><p class="title"><strong>Figure 6.3. Simple
 A/B Deployment - Step 2</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/simple-deploy-2.png" align="middle" alt="Simple A/B Deployment - Step 2"></div></div>
 </div><br class="figure-break"><div class="figure">
-<a name="id1403"></a><p class="title"><strong>FigureÂ 6.4.Â Simple
+<a name="id1403"></a><p class="title"><strong>Figure 6.4. Simple
 A/B Deployment - Step 3</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/simple-deploy-3.png" align="middle" alt="Simple A/B Deployment - Step 3"></div></div>
 </div><br class="figure-break">
 </div><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
 <a name="id1358"></a>Complex A/B Deployment:
 Database is changed</h4></div></div></div><div class="figure">
-<a name="id1404"></a><p class="title"><strong>FigureÂ 6.5.Â Complex
+<a name="id1404"></a><p class="title"><strong>Figure 6.5. Complex
 A/B Deployment - Step 1</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/complex-deploy-1.png" align="middle" alt="Complex A/B Deployment - Step 1"></div></div>
 </div><br class="figure-break"><div class="figure">
-<a name="id1405"></a><p class="title"><strong>FigureÂ 6.6.Â Complex
+<a name="id1405"></a><p class="title"><strong>Figure 6.6. Complex
 A/B Deployment - Step 2</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/complex-deploy-2.png" align="middle" alt="Complex A/B Deployment - Step 2"></div></div>
 </div><br class="figure-break"><div class="figure">
-<a name="id1406"></a><p class="title"><strong>FigureÂ 6.7.Â Complex
+<a name="id1406"></a><p class="title"><strong>Figure 6.7. Complex
 A/B Deployment - Step 3</strong></p><div class="figure-contents"><div class="mediaobject" align="center"><img src="images/complex-deploy-3.png" align="middle" alt="Complex A/B Deployment - Step 3"></div></div>
 </div><br class="figure-break">
 </div>

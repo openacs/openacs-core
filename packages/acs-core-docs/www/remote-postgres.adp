@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="database-management" leftLabel="Prev"
 			title="
-ChapterÂ 7.Â Database Management"
+Chapter 7. Database Management"
 			rightLink="install-openacs-delete-tablespace" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -37,7 +37,7 @@ and change</p><pre class="programlisting"></pre><p>to</p><pre class="programlist
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="database-management" leftLabel="Prev" leftTitle="
-ChapterÂ 7.Â Database Management"
+Chapter 7. Database Management"
 			rightLink="install-openacs-delete-tablespace" rightLabel="Next" rightTitle="Deleting a tablespace"
 			homeLink="index" homeLabel="Home" 
 			upLink="database-management" upLabel="Up"> 

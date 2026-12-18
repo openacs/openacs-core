@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="uptime" leftLabel="Prev"
 			title="
-ChapterÂ 6.Â Production Environments"
+Chapter 6. Production Environments"
 			rightLink="database-management" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -36,7 +36,7 @@ Information" at the bottom of the page.</p></li><li class="listitem">
 <p>This should return a list of database queries on the page,
 including the exact query (so it can be cut-paste into psql or
 oracle) and the time each query took.</p><div class="figure">
-<a name="id1407"></a><p class="title"><strong>FigureÂ 6.8.Â Query
+<a name="id1407"></a><p class="title"><strong>Figure 6.8. Query
 Analysis example</strong></p><div class="figure-contents"><div class="mediaobject"><img src="images/query-duration.png" alt="Query Analysis example"></div></div>
 </div><br class="figure-break">
 </li>
@@ -141,7 +141,7 @@ CBO needs to have adequate statistics. For that Oracle supplies the
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="uptime" leftLabel="Prev" leftTitle="External uptime validation"
 			rightLink="database-management" rightLabel="Next" rightTitle="
-ChapterÂ 7.Â Database Management"
+Chapter 7. Database Management"
 			homeLink="index" homeLabel="Home" 
 			upLink="maintenance-web" upLabel="Up"> 
 		    <a name="comments"></a>

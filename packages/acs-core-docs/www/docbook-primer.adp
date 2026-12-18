@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="doc-standards" leftLabel="Prev"
 			title="
-ChapterÂ 13.Â Documentation Standards"
+Chapter 13. Documentation Standards"
 			rightLink="psgml-mode" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -819,7 +819,7 @@ that gets you most of the way.</p></li>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="doc-standards" leftLabel="Prev" leftTitle="
-ChapterÂ 13.Â Documentation Standards"
+Chapter 13. Documentation Standards"
 			rightLink="psgml-mode" rightLabel="Next" rightTitle="Using PSGML mode in Emacs"
 			homeLink="index" homeLabel="Home" 
 			upLink="doc-standards" upLabel="Up"> 

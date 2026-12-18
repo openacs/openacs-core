@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-steps" leftLabel="Prev"
 			title="
-ChapterÂ 2.Â Installation Overview"
+Chapter 2. Installation Overview"
 			rightLink="complete-install" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -21,7 +21,7 @@ OpenACS documentation staff.</div><p>OpenACS requires, at a minimum, an operatin
 and webserver to work. Many additional programs, such as a build
 environment, Mail Transport Agent, and source control system, are
 also needed for a fully effective installation.</p><div class="table">
-<a name="compatibility-matrix"></a><p class="title"><strong>TableÂ 2.2.Â Version
+<a name="compatibility-matrix"></a><p class="title"><strong>Table 2.2. Version
 Compatibility Matrix</strong></p><div class="table-contents"><table class="table" summary="Version Compatibility Matrix" cellspacing="0" border="1">
 <colgroup>
 <col class="c1"><col class="c2"><col class="3.2.5"><col class="4.5"><col class="4.6"><col class="4.6.1"><col class="4.6.2"><col class="4.6.3"><col class="5.0"><col class="5.1">
@@ -85,30 +85,30 @@ software. The following external links are for reference only.</p><div class="it
 <li class="listitem">
 <a name="openacs-download"></a><p>
 <strong>
-<a class="ulink" href="http://openacs.org/projects/openacs/download/" target="_top">OpenACS 5.10.1</a>.Â </strong>The OpenACS tarball
+<a class="ulink" href="http://openacs.org/projects/openacs/download/" target="_top">OpenACS 5.10.1</a>. </strong>The OpenACS tarball
 comprises the core packages and many useful additional packages.
 This includes a full set of documentation. The tarball works with
 both PostgreSQL and Oracle. Some scripts require bash shell.</p>
 </li><li class="listitem">
 <p>
-<strong>Operating System.Â </strong>OpenACS is
+<strong>Operating System. </strong>OpenACS is
 designed for a Unix-like system. It is developed primarily in
 Linux. It can be run on macOS, and in Windows within VMWare.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;">
 <li class="listitem"><p>
-<strong>GNU/Linux.Â </strong>The installation assumes
+<strong>GNU/Linux. </strong>The installation assumes
 a linux kernel of 2.2.22 or newer, or 2.4.14 or newer.</p></li><li class="listitem"><p>
-<strong>FreeBSD.Â </strong><a class="ulink" href="https://web.archive.org/web/20011204174701/http://www.orchardlabs.com:80/freebsd/" target="_top">FreeBSD guide</a>. The OpenACS Reference Platform
+<strong>FreeBSD. </strong><a class="ulink" href="https://web.archive.org/web/20011204174701/http://www.orchardlabs.com:80/freebsd/" target="_top">FreeBSD guide</a>. The OpenACS Reference Platform
 uses shell scripts written for bash, which is the standard Linux
 shell. If you are using a different shell, you will need to
 substitute your shell&#39;s conventions for setting environment
 variables when appropriate, and install bash to work with the
 scripts. Substitute <strong class="userinput"><code>fetch</code></strong> when the instructions
 suggest you use <strong class="userinput"><code>wget</code></strong> to download software.</p></li><li class="listitem"><p>
-<strong>macOS.Â </strong><a class="xref" href="mac-installation" title="OpenACS Installation Guide for macOS">the section called
+<strong>macOS. </strong><a class="xref" href="mac-installation" title="OpenACS Installation Guide for macOS">the section called
 &ldquo;OpenACS Installation Guide for
 macOS&rdquo;</a>
 </p></li><li class="listitem"><p>
-<strong>Windows/VMWare.Â </strong><a class="xref" href="win2k-installation" title="OpenACS Installation Guide for Windows">the section called
+<strong>Windows/VMWare. </strong><a class="xref" href="win2k-installation" title="OpenACS Installation Guide for Windows">the section called
 &ldquo;OpenACS Installation Guide for
 Windows&rdquo;</a> The only way to run OpenACS on Windows is
 through the VMWare emulator. (Please let me know if you have
@@ -116,47 +116,47 @@ OpenACS running directly in Windows.)</p></li>
 </ul></div>
 </li><li class="listitem">
 <p>
-<strong>Build Environment.Â </strong>The Reference
+<strong>Build Environment. </strong>The Reference
 Platform installation compiles most programs from source code.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;">
 <li class="listitem"><p>
 <strong>
-<a class="ulink" href="http://www.gnu.org/software/libc/libc.html" target="_top">glibc</a> 2.2 or newer, REQUIRED.Â </strong>You
+<a class="ulink" href="http://www.gnu.org/software/libc/libc.html" target="_top">glibc</a> 2.2 or newer, REQUIRED. </strong>You
 need recent versions of these libraries for Oracle to work
 properly. For Unicode support, you need glibc 2.2 or newer. This
 should be included in your operating system distribution.</p></li><li class="listitem"><p>
 <strong>
 <a class="ulink" href="http://www.gnu.org/software/make/" target="_top">GNU Make</a>
-3.76.1 or newer, REQUIRED.Â </strong>PostgreSQL and
+3.76.1 or newer, REQUIRED. </strong>PostgreSQL and
 AOLserver require gmake to compile. Note that on most linux
 distributions, GNU Make is simply named <code class="computeroutput">make</code> and there is no <code class="computeroutput">gmake</code>, whereas on BSD distributions,
 <code class="computeroutput">make</code> and <code class="computeroutput">gmake</code> are different --use gmake.</p></li>
 </ul></div>
 </li><li class="listitem">
 <p><strong>
-<a class="ulink" href="http://www.tcl.tk/" target="_top">Tcl</a> 8.5.x.Â </strong></p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;">
+<a class="ulink" href="http://www.tcl.tk/" target="_top">Tcl</a> 8.5.x. </strong></p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;">
 <li class="listitem"><p>
 <strong>
-<a class="ulink" href="http://www.tcl.tk/" target="_top">Tcl</a> 8.5.x, REQUIRED.Â </strong>OpenACS is
+<a class="ulink" href="http://www.tcl.tk/" target="_top">Tcl</a> 8.5.x, REQUIRED. </strong>OpenACS is
 written in Tcl, an interpreted language. A threaded version of the
 Tcl interpreter must be installed for OpenACS to work. The Tcl
 interpreter that is included in most standard distributions may not
 be thread safe.</p></li><li class="listitem"><p>
 <strong>
 <a class="ulink" href="http://www.tcl.tk/" target="_top">Tcl</a> 8.5.x development headers and libraries,
-OPTIONAL.Â </strong> The site-wide-search service,
+OPTIONAL. </strong> The site-wide-search service,
 OpenFTS, requires these to compile. (Debian users: <code class="computeroutput">apt-get install tcl8.5-dev</code>). You need this
 to install OpenFTS.</p></li>
 </ul></div>
 </li><li class="listitem">
 <a name="source-tcllib"></a><p>
 <strong>
-<a class="ulink" href="http://tcllib.sourceforge.net/" target="_top">Tcllib</a>, REQUIRED.Â </strong> OpenACS
+<a class="ulink" href="http://tcllib.sourceforge.net/" target="_top">Tcllib</a>, REQUIRED. </strong> OpenACS
 5.10.1 uses those Tcl extensions to send e-mail out, among
 others.</p>
 </li><li class="listitem">
 <a name="source-tdom"></a><p>
 <strong>
-<a class="ulink" href="http://www.tdom.org/" target="_top">tDOM</a>, REQUIRED.Â </strong>OpenACS 5.10.1
+<a class="ulink" href="http://www.tdom.org/" target="_top">tDOM</a>, REQUIRED. </strong>OpenACS 5.10.1
 stores queries in XML files, so we use an AOLserver module called
 tDOM to parse these files. (This replaces libxml2, which was used
 prior to 4.6.4.)</p>
@@ -164,11 +164,11 @@ prior to 4.6.4.)</p>
 <a name="source-tclwebtest"></a><p>
 <strong>
 <a class="ulink" href="http://sourceforge.net/project/showfiles.php?group_id=31075" target="_top">tclwebtest</a>,
-OPTIONAL.Â </strong>tclwebtest is a tool for testing web
+OPTIONAL. </strong>tclwebtest is a tool for testing web
 interfaces via Tcl scripts.</p>
 </li><li class="listitem">
 <p>
-<strong>Web Server.Â </strong>The web server handles
+<strong>Web Server. </strong>The web server handles
 incoming HTTP requests, provides a run time environment for
 OpenACS&#39;s Tcl code, connects to the database, sends out HTTP
 responses, and logs requests and errors. OpenACS uses AOLserver;
@@ -176,7 +176,7 @@ responses, and logs requests and errors. OpenACS uses AOLserver;
 mod_nsd</a>.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;"><li class="listitem">
 <a name="source-aolserver"></a><p>
 <strong>
-<a class="ulink" href="http://aolserver.com/" target="_top">AOLserver</a> 4.x, REQUIRED.Â </strong>Provides
+<a class="ulink" href="http://aolserver.com/" target="_top">AOLserver</a> 4.x, REQUIRED. </strong>Provides
 the base HTTP server</p>
 </li></ul></div><p>Mat Kovach is graciously maintaining an AOLserver distribution
 that includes all the patches and modules needed to run OpenACS
@@ -198,7 +198,7 @@ available at <a class="ulink" href="http://sourceforge.net/tracker/index.php?fun
 </ul></div>
 </li><li class="listitem">
 <a name="nsopenssl-download"></a><p>
-<strong>nsopenssl, OPTIONAL.Â </strong>Provides SSL
+<strong>nsopenssl, OPTIONAL. </strong>Provides SSL
 capabilities for AOLserver. It requires OpenSSL. You need this if
 you want users to make secure (https) connections to your
 webserver. aolserver3.x requires <a class="ulink" href="http://www.scottg.net/download/nsopenssl-2.1a.tar.gz" target="_top">nsopenssl 2.1a</a>. aolserver4.x requires nsopenssl3; see
@@ -207,28 +207,28 @@ webserver. aolserver3.x requires <a class="ulink" href="http://www.scottg.net/do
 <a name="nspam-download"></a><p>
 <strong>
 <a class="ulink" href="http://wayback.archive.org/web/20050228071203/http://braindamage.alal.com/software/nspam.html" target="_top">ns_pam</a> 0.1 or newer,
-OPTIONAL.Â </strong>Provides PAM capabilities for
+OPTIONAL. </strong>Provides PAM capabilities for
 AOLserver. You need this if you want OpenACS users to authenticate
 through a PAM module (such as RADIUS).</p>
 </li><li class="listitem">
 <a name="pam-radius-download"></a><p>
 <strong>
 <a class="ulink" href="ftp://ftp.freeradius.org/pub/radius/pam_radius-1.3.16.tar" target="_top">pam_radius 1.3.16</a>,
-OPTIONAL.Â </strong>Provides RADIUS capabilities for PAM.
+OPTIONAL. </strong>Provides RADIUS capabilities for PAM.
 You need this if you want to use RADIUS authentication via PAM in
 OpenACS.</p>
 </li><li class="listitem">
 <a name="nsldap-download"></a><p>
 <strong>
 <a class="ulink" href="http://sourceforge.net/project/showfiles.php?group_id=3152" target="_top">ns_ldap 0.r8</a>,
-OPTIONAL.Â </strong>Provides LDAP capabilities for
+OPTIONAL. </strong>Provides LDAP capabilities for
 AOLserver. You need this if you want to use LDAP authentication in
 OpenACS.</p>
 </li><li class="listitem">
 <a name="openfts-download"></a><p>
 <strong>
 <a class="ulink" href="http://unc.dl.sourceforge.net/sourceforge/openfts/Search-OpenFTS-tcl-0.3.2.tar.gz" target="_top">OpenFTS Tcl 0.3.2</a>,
-OPTIONAL.Â </strong>Adds full-text-search to PostgreSQL
+OPTIONAL. </strong>Adds full-text-search to PostgreSQL
 and includes a driver for AOLserver. You need this if you want
 users to be able to search for any text on your site. For postgres
 7.4.x and higher, full text search is also available via
@@ -236,18 +236,18 @@ tsearch2.</p>
 </li><li class="listitem"><p>
 <a name="analog-download"></a><strong>
 <a class="ulink" href="http://www.analog.cx/" target="_top">Analog</a> 5.32 or newer,
-OPTIONAL.Â </strong>This program examines web server
+OPTIONAL. </strong>This program examines web server
 request logs, looks up DNS values, and produces a report. You need
 this if you want to see how much traffic your site is getting.</p></li><li class="listitem"><p>
 <a name="balance-download"></a><strong>
 <a class="ulink" href="http://sourceforge.net/projects/balance/" target="_top">Balance</a> 3.11 or newer,
-OPTIONAL.Â </strong>"Balance is a simple but
+OPTIONAL. </strong>"Balance is a simple but
 powerful generic tcp proxy with round robin load balancing and
 failover mechanisms." You need this or something equivalent if
 you are running a high-availability production site and do not have
 an external load balancing system.</p></li><li class="listitem">
 <p>
-<strong>Database.Â </strong>The data on your site (for
+<strong>Database. </strong>The data on your site (for
 example, usernames and passwords, calendar entries, and notes) is
 stored in the database. OpenACS separates the database with an
 abstraction layer, which means that several different databases all
@@ -256,31 +256,31 @@ supported database, not all contributed packages support all
 databases.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;">
 <li class="listitem"><p>
 <strong>Oracle 8.1.7 (Either this or PostgreSQL is
-REQUIRED).Â </strong>You can register and download Oracle
+REQUIRED). </strong>You can register and download Oracle
 from <a class="ulink" href="https://www.oracle.com/downloads/index.html" target="_top">Oracle
 TechNet</a>. You need this if you want to use an Oracle
 database.</p></li><li class="listitem"><p>
 <a name="source-postgresql"></a><strong>
 <a class="ulink" href="http://sourceforge.net/projects/pgsql/" target="_top">PostgreSQL</a> 7.4.x (Either this or Oracle is
-REQUIRED).Â </strong>You need this if you want to use a
+REQUIRED). </strong>You need this if you want to use a
 PostgreSQL database.</p></li>
 </ul></div>
 </li><li class="listitem">
 <p>
-<strong>Process Controller.Â </strong>This is software
+<strong>Process Controller. </strong>This is software
 that initiates other software, and restarts that software if it
 fails. On Linux, we recommend using Daemontools to control
 AOLserver and qmail.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;"><li class="listitem">
 <a name="daemontools-download"></a><p>
 <strong>
-<a class="ulink" href="http://cr.yp.to/daemontools/daemontools-0.76.tar.gz" target="_top">Daemontools 0.76</a>, OPTIONAL.Â </strong>You need
+<a class="ulink" href="http://cr.yp.to/daemontools/daemontools-0.76.tar.gz" target="_top">Daemontools 0.76</a>, OPTIONAL. </strong>You need
 this if you want AOLserver and qmail to run "supervised,"
 meaning that they are monitored and automatically restarted if they
 fail. An alternative would be to run the services from inittab.</p>
 </li></ul></div>
 </li><li class="listitem">
 <p>
-<strong>Mail Transport Agent.Â </strong>A Mail
+<strong>Mail Transport Agent. </strong>A Mail
 Transport Agent is a program that handles all incoming and outgoing
 mail. The Reference Platform uses Qmail; any MTA that provides a
 sendmail wrapper (that is, that can be invoked by calling the
@@ -289,22 +289,22 @@ be used.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style
 <li class="listitem"><p>
 <a name="qmail-download"></a><strong>
 <a class="ulink" href="http://www.qmail.org/netqmail/" target="_top">Netqmail 1.04</a>,
-OPTIONAL.Â </strong>You need this (or a different Mail
+OPTIONAL. </strong>You need this (or a different Mail
 Transport Agent) if you want your webserver to send and receive
 email.</p></li><li class="listitem"><p>
 <a name="ucspi-download"></a><strong>
-<a class="ulink" href="http://cr.yp.to/ucspi-tcp/ucspi-tcp-0.88.tar.gz" target="_top">ucspi-tcp 0.88</a>, OPTIONAL.Â </strong>This
+<a class="ulink" href="http://cr.yp.to/ucspi-tcp/ucspi-tcp-0.88.tar.gz" target="_top">ucspi-tcp 0.88</a>, OPTIONAL. </strong>This
 program listens for incoming TCP connections and hands them to a
 program. We use it instead of inetd, which is insecure. You need
 this if you are running qmail.</p></li>
 </ul></div>
 </li><li class="listitem"><p>
 <strong>
-<a class="ulink" href="http://www.docbook.org/" target="_top">DocBook</a>, OPTIONAL.Â </strong>(docbook-xml
+<a class="ulink" href="http://www.docbook.org/" target="_top">DocBook</a>, OPTIONAL. </strong>(docbook-xml
 v4.4, docbook-xsl v1.56, libxslt 1.0.21, xsltproc 1.0.21). You need
 this to write or edit documentation.</p></li><li class="listitem">
 <p>
-<strong>Source Control.Â </strong>A Source Control
+<strong>Source Control. </strong>A Source Control
 system keeps track of all of the old versions of your files. It
 lets you recover old files, compare versions of file, and identify
 specific versions of files. You can use any source control system;
@@ -312,7 +312,7 @@ the Reference Platform and the OpenACS.org repository (where you
 can get patched and development code in between releases) use
 cvs.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;"><li class="listitem"><p>
 <strong>
-<a class="ulink" href="https://www.cvshome.org/" target="_top">cvs</a> 1.11.18, OPTIONAL.Â </strong>cvs is
+<a class="ulink" href="https://www.cvshome.org/" target="_top">cvs</a> 1.11.18, OPTIONAL. </strong>cvs is
 included in most unix distributions. You need this if you want to
 track old versions of your files, do controlled deployment of code
 from development to production, or get or contribute development
@@ -324,7 +324,7 @@ gustafn Exp $)</div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="install-steps" leftLabel="Prev" leftTitle="Basic Steps"
 			rightLink="complete-install" rightLabel="Next" rightTitle="
-ChapterÂ 3.Â Complete Installation"
+Chapter 3. Complete Installation"
 			homeLink="index" homeLabel="Home" 
 			upLink="install-overview" upLabel="Up"> 
 		    <a name="comments"></a>

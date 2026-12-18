@@ -1,7 +1,7 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {AppendixÂ D.Â Using CVS with an OpenACS
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Appendix D. Using CVS with an OpenACS
 Site}</property>
-<property name="doc(title)">AppendixÂ D.Â Using CVS with an OpenACS
+<property name="doc(title)">Appendix D. Using CVS with an OpenACS
 Site</property>
 <master>
 <style>
@@ -10,19 +10,19 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="i18n-translators" leftLabel="Prev"
-			title="PartÂ III.Â For
+			title="Part III. For
 OpenACS Package Developers"
 			rightLink="acs-plat-dev" rightLabel="Next">
 		    <div class="appendix">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="cvs-tips"></a>AppendixÂ D.Â Using CVS with an
+<a name="cvs-tips"></a>Appendix D. Using CVS with an
 OpenACS Site</h2></div></div></div><div class="authorblurb">
 <p>By <a class="ulink" href="mailto:joel\@aufrecht.org" target="_top">Joel Aufrecht</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><p>
 <a name="cvs-service-import"></a><strong>Add the Service to CVS
-- OPTIONAL.Â </strong><a class="indexterm" name="id14053"></a>These steps take an existing OpenACS directory and
+- OPTIONAL. </strong><a class="indexterm" name="id14053"></a>These steps take an existing OpenACS directory and
 add it to a <a class="link" href="install-cvs" title="Initialize CVS (OPTIONAL)">CVS repository</a>.</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem">
 <p>Create and set permissions on a subdirectory in the local cvs
@@ -117,7 +117,7 @@ temporary copy of the uploaded files.</p></li>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="i18n-translators" leftLabel="Prev" leftTitle="Translator&#39;s Guide"
-			rightLink="acs-plat-dev" rightLabel="Next" rightTitle="PartÂ IV.Â For
+			rightLink="acs-plat-dev" rightLabel="Next" rightTitle="Part IV. For
 OpenACS Platform Developers"
 			homeLink="index" homeLabel="Home" 
 			upLink="acs-package-dev" upLabel="Up"> 

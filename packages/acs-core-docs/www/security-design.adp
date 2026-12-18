@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="security-requirements" leftLabel="Prev"
 			title="
-ChapterÂ 15.Â Kernel Documentation"
+Chapter 15. Kernel Documentation"
 			rightLink="security-notes" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">

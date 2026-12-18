@@ -1,7 +1,7 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {ChapterÂ 12.Â Engineering
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Chapter 12. Engineering
 Standards}</property>
-<property name="doc(title)">ChapterÂ 12.Â Engineering
+<property name="doc(title)">Chapter 12. Engineering
 Standards</property>
 <master>
 <style>
@@ -10,12 +10,12 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="form-builder" leftLabel="Prev"
-			title="PartÂ III.Â For
+			title="Part III. For
 OpenACS Package Developers"
 			rightLink="style-guide" rightLabel="Next">
 		    <div class="chapter">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="eng-standards"></a>ChapterÂ 12.Â Engineering
+<a name="eng-standards"></a>Chapter 12. Engineering
 Standards</h2></div></div></div><div class="toc">
 <p><strong>Table of Contents</strong></p><dl class="toc">
 <dt><span class="sect1"><a href="style-guide">OpenACS Style

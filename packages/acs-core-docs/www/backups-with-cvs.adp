@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="automated-backup" leftLabel="Prev"
 			title="
-ChapterÂ 8.Â Backup and Recovery"
+Chapter 8. Backup and Recovery"
 			rightLink="install-redhat" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -54,7 +54,7 @@ cvs up -r current</span></span>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="automated-backup" leftLabel="Prev" leftTitle="Automated Backup"
 			rightLink="install-redhat" rightLabel="Next" rightTitle="
-AppendixÂ A.Â Install Red Hat 8/9"
+Appendix A. Install Red Hat 8/9"
 			homeLink="index" homeLabel="Home" 
 			upLink="backup-recovery" upLabel="Up"> 
 		    <a name="comments"></a>

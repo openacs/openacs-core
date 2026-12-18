@@ -1,7 +1,7 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {ChapterÂ 6.Â Production
+<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Chapter 6. Production
 Environments}</property>
-<property name="doc(title)">ChapterÂ 6.Â Production
+<property name="doc(title)">Chapter 6. Production
 Environments</property>
 <master>
 <style>
@@ -11,11 +11,11 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="upgrade-supporting" leftLabel="Prev"
 			title="
-PartÂ II.Â Administrator&#39;s Guide"
+Part II. Administrator&#39;s Guide"
 			rightLink="install-openacs-keepalive" rightLabel="Next">
 		    <div class="chapter">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="maintenance-web"></a>ChapterÂ 6.Â Production
+<a name="maintenance-web"></a>Chapter 6. Production
 Environments</h2></div></div></div><div class="toc">
 <p><strong>Table of Contents</strong></p><dl class="toc">
 <dt><span class="sect1"><a href="install-openacs-keepalive">Starting and Stopping an OpenACS

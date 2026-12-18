@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="configuring-configuring-packages" leftLabel="Prev"
 			title="
-ChapterÂ 4.Â Configuring a new OpenACS
+Chapter 4. Configuring a new OpenACS
 Site"
 			rightLink="how-do-I" rightLabel="Next">
 		    <div class="sect1">

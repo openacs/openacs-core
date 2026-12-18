@@ -9,7 +9,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="configuring-configuring-permissions" leftLabel="Prev"
 			title="
-ChapterÂ 4.Â Configuring a new OpenACS
+Chapter 4. Configuring a new OpenACS
 Site"
 			rightLink="upgrade" rightLabel="Next">
 		    <div class="sect1">
@@ -81,7 +81,7 @@ housekeeping and provides a framework for special sitewide
 navigation "meta" elements such as Translator widgets and
 Admin widgets.</p></li>
 </ul></div><div class="figure">
-<a name="id1395"></a><p class="title"><strong>FigureÂ 4.1.Â Site
+<a name="id1395"></a><p class="title"><strong>Figure 4.1. Site
 Templates</strong></p><div class="figure-contents"><div class="mediaobject"><img src="images/site-templates.png" alt="Site Templates"></div></div>
 </div><br class="figure-break">
 </div><div class="sect2">
@@ -90,12 +90,12 @@ Templates</strong></p><div class="figure-contents"><div class="mediaobject"><img
 permissions problem?</h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem">
 <p>
-<strong>Steps to Reproduce.Â </strong>The events
+<strong>Steps to Reproduce. </strong>The events
 package does not allow users to register for new events.</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>Go to the http://yourserver.net/events as a visitor (ie, log out
 and, if necessary, clear cookies). This in on a 4.6.3 site with
 events version 0.1d3.</p></li><li class="listitem"><p>Select an available event</p></li><li class="listitem"><p>A link such as <code class="computeroutput">Registration:
-Deadline is 03/15/2004 10:00am. Â» Login or sign up to
+Deadline is 03/15/2004 10:00am. » Login or sign up to
 register for this event.</code> is visible. Click on "Login or
 sign up"</p></li><li class="listitem"><p>Complete a new registration. Afterwards, you should be
 redirected back to the same page.</p></li>
@@ -105,7 +105,7 @@ this event."</code>
 shown.</p>
 </li><li class="listitem">
 <p>
-<strong>Finding the problem.Â </strong>We start with
+<strong>Finding the problem. </strong>We start with
 the page that has the error. In the URL it&#39;s <code class="computeroutput">http://myserver.net/events/event-info.tcl</code>,
 so open the file <code class="computeroutput">/var/lib/aolserver/$OPENACS_SERVICE_NAME/packages/events/www/event-info.tcl</code>.
 It contains this line:</p><pre class="programlisting">
@@ -123,7 +123,7 @@ the whole package, they will have the write privilege on the
 event.</p>
 </li><li class="listitem">
 <p>
-<strong>Setting Permissions.Â </strong>A permission
+<strong>Setting Permissions. </strong>A permission
 has three parts: the privilege, the object of the privilege, and
 the subject being granted the privilege. In this case the privilege
 is "write," the object is the Events package, and the
@@ -131,12 +131,12 @@ subject is all Registered Users.</p><div class="orderedlist"><ol class="orderedl
 <li class="listitem"><p>To grant permissions on a package, start at the <a class="ulink" href="/admin/site-map" target="_top">site map</a>. Find the event
 package and click "Set permissions".</p></li><li class="listitem"><p>Click "Grant Permission"</p></li><li class="listitem">
 <p>Grant the write permission to Registered Users.</p><div class="figure">
-<a name="id1396"></a><p class="title"><strong>FigureÂ 4.2.Â Granting
+<a name="id1396"></a><p class="title"><strong>Figure 4.2. Granting
 Permissions</strong></p><div class="figure-contents"><div class="mediaobject"><img src="images/grant-perm-463.png" alt="Granting Permissions"></div></div>
 </div><br class="figure-break">
 </li>
 </ol></div><p>OpenACS 5.0 offers a prettier version at <a class="ulink" href="/admin/applications" target="_top">/admin/applications</a>.</p><div class="figure">
-<a name="id1397"></a><p class="title"><strong>FigureÂ 4.3.Â Granting
+<a name="id1397"></a><p class="title"><strong>Figure 4.3. Granting
 Permissions in 5.0</strong></p><div class="figure-contents"><div class="mediaobject"><img src="images/grant-perm-50.png" alt="Granting Permissions in 5.0"></div></div>
 </div><br class="figure-break">
 </li>
@@ -147,7 +147,7 @@ Permissions in 5.0</strong></p><div class="figure-contents"><div class="mediaobj
 			leftLink="configuring-configuring-permissions" leftLabel="Prev" leftTitle="Setting Permissions on an OpenACS
 package"
 			rightLink="upgrade" rightLabel="Next" rightTitle="
-ChapterÂ 5.Â Upgrading"
+Chapter 5. Upgrading"
 			homeLink="index" homeLabel="Home" 
 			upLink="configuring-new-site" upLabel="Up"> 
 		    <a name="comments"></a>
