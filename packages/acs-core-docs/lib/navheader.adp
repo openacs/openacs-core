@@ -1,4 +1,31 @@
 <style>
+/* Keep these documentation reading rules in sync with lib/navheader.adp
+ * and the www/openacs.css and www/xml/openacs.css stylesheet copies.
+ * Target only DocBook content following its navigation, not the site shell.
+ */
+.navheader ~ :is(.book, .part, .chapter, .sect1, .section,
+    .appendix, .preface, .reference, .refentry, .article,
+    .glossary, .bibliography, .index, .toc) {
+    box-sizing: border-box;
+    max-width: 75ch;
+    min-width: 0;
+    margin-inline: auto;
+    padding-inline: 1rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.navheader ~ :is(.book, .part, .chapter, .sect1, .section,
+    .appendix, .preface, .reference, .refentry, .article,
+    .glossary, .bibliography, .index, .toc) pre {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre;
+    overflow-wrap: normal;
+    line-height: 1.4;
+}
+
 .arrow_box {
 	position: relative;
 	background: #f3f1e9;
