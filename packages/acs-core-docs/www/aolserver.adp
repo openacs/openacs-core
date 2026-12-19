@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Install AOLserver 3.3oacs1}</property>
+<property name="context">{Install AOLserver 3.3oacs1}</property>
 <property name="doc(title)">Install AOLserver 3.3oacs1</property>
 <master>
 <style>
@@ -8,9 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-ldap-radius" leftLabel="Prev"
-			title="
-Appendix B. Install additional supporting
-software"
+			title="Appendix B. Install
+additional supporting software"
 			rightLink="credits" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -26,8 +25,8 @@ the time to debug these and submit what you did, that&#39;s great,
 but if not, you should stick to installing from source.</p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem">
 <a name="aolserver-tarball"></a><p>
-<strong>Unpack the Aolserver
-tarball. </strong>Download the <a class="link" href="individual-programs">aolserver tarball</a>
+<strong>Unpack the Aolserver tarball. </strong>Download the
+<a class="link" href="individual-programs">aolserver tarball</a>
 and unpack it.</p><pre class="screen">
 [root root]# <strong class="userinput"><code>cd /usr/local/src</code></strong>
 [root src]# <strong class="userinput"><code>wget --passive http://uptime.openacs.org/aolserver-openacs/aolserver3.3oacs1.tar.gz</code></strong>
@@ -47,14 +46,13 @@ Length: 3,858,074 [application/x-compressed]
 wget --passive http://uptime.openacs.org/aolserver-openacs/aolserver3.3oacs1.tar.gz
 tar xzf aolserver3.3oacs1.tar.gz</span></span>
 </pre><p>This section also relies on some OpenACS files, which you can
-get with <a class="xref" href="openacs-unpack" title="Unpack the OpenACS tarball">the section called
-&ldquo;Unpack the OpenACS tarball&rdquo;</a>.</p>
+get with <a class="xref" href="openacs-unpack" title="Unpack the OpenACS tarball">the section called “Unpack the OpenACS
+tarball”</a>.</p>
 </li><li class="listitem">
 <a name="install-aolserver-compile"></a><p>
-<strong>Compile AOLserver. </strong>Compile and
-install AOLserver. First, prepare the installation directory and
-the source code. The message about BUILD-MODULES can be
-ignored.</p><pre class="screen">
+<strong>Compile AOLserver. </strong>Compile and install
+AOLserver. First, prepare the installation directory and the source
+code. The message about BUILD-MODULES can be ignored.</p><pre class="screen">
 root\@yourserver root]# <strong class="userinput"><code>mkdir -p /usr/local/aolserver</code></strong>
 [root root]# <strong class="userinput"><code>cd /usr/local/src/aolserver</code></strong>
 [root aolserver]# <strong class="userinput"><code>./conf-clean</code></strong>
@@ -145,9 +143,9 @@ chmod 755 nsd-postgres</span></span>
 </ul></div>
 </li><li class="listitem">
 <a name="install-tdom"></a><p>
-<strong>Install tDOM. </strong>Download the <a class="link" href="individual-programs">tDOM
-tarball</a>, unpack it, adjust the configuration file to match our
-patched distribution of AOLserver, and compile it.</p><pre class="screen">
+<strong>Install tDOM. </strong>Download the <a class="link" href="individual-programs">tDOM tarball</a>,
+unpack it, adjust the configuration file to match our patched
+distribution of AOLserver, and compile it.</p><pre class="screen">
 [root root]# <strong class="userinput"><code>cd /usr/local/src</code></strong>
 [root src]# <strong class="userinput"><code>wget --passive http://www.tdom.org/tDOM-0.7.8.tar.gz</code></strong>
 --16:40:58--  http://www.tdom.org/tDOM-0.7.8.tar.gz
@@ -279,10 +277,10 @@ the <a class="xref" href="install-openacs-keepalive" title="Starting and Stoppin
 alive</a> section.</p>
 </li><li class="listitem">
 <a name="install-aolserver-troubleshooting"></a><p>
-<strong>Troubleshooting. </strong>If you can&#39;t
-view the welcome page, it&#39;s likely there&#39;s a problem with
-your server configuration. Start by viewing your AOLserver log,
-which is in <code class="computeroutput">/usr/local/aolserver/log/server.log</code>. You
+<strong>Troubleshooting. </strong>If you can&#39;t view the
+welcome page, it&#39;s likely there&#39;s a problem with your
+server configuration. Start by viewing your AOLserver log, which is
+in <code class="computeroutput">/usr/local/aolserver/log/server.log</code>. You
 should also try to find lines of the form:</p><pre class="screen">
 [01/Jun/2000:12:11:20][5914.4051][-nssock-] Notice: nssock: listening on http://localhost.localdomain:8000 (127.0.0.1:8000)
 [01/Jun/2000:12:11:20][5914.4051][-nssock-] Notice: accepting connections
@@ -311,8 +309,7 @@ gustafn Exp $)</div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="install-ldap-radius" leftLabel="Prev" leftTitle="Install LDAP for use as external
 authentication"
-			rightLink="credits" rightLabel="Next" rightTitle="
-Appendix C. Credits"
+			rightLink="credits" rightLabel="Next" rightTitle="Appendix C. Credits"
 			homeLink="index" homeLabel="Home" 
 			upLink="install-more-software" upLabel="Up"> 
 		    <a name="comments"></a>

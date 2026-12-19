@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Installing SSL Support for an OpenACS service}</property>
+<property name="context">{Installing SSL Support for an OpenACS service}</property>
 <property name="doc(title)">Installing SSL Support for an OpenACS service</property>
 <master>
 <style>
@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="maintenance-deploy" leftLabel="Prev"
-			title="
-Chapter 6. Production Environments"
+			title="Chapter 6. Production
+Environments"
 			rightLink="analog-setup" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">

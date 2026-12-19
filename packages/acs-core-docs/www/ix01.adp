@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Index}</property>
+<property name="context">Index</property>
 <property name="doc(title)">Index</property>
 <master>
 <style>

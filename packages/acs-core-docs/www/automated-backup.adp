@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Automated Backup}</property>
+<property name="context">{Automated Backup}</property>
 <property name="doc(title)">Automated Backup</property>
 <master>
 <style>
@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="snapshot-backup" leftLabel="Prev"
-			title="
-Chapter 8. Backup and Recovery"
+			title="Chapter 8. Backup and
+Recovery"
 			rightLink="backups-with-cvs" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">

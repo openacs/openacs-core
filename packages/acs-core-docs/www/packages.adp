@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {OpenACS Packages}</property>
+<property name="context">{OpenACS Packages}</property>
 <property name="doc(title)">OpenACS Packages</property>
 <master>
 <style>
@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="dev-guide" leftLabel="Prev"
-			title="
-Chapter 11. Development Reference"
+			title="Chapter 11. Development
+Reference"
 			rightLink="objects" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -30,8 +30,8 @@ and step by step instructions for creating a new package for the
 <a name="server-file-layout"></a>Server file
 layout</h3></div></div></div><p>Here is how an OpenACS 5 server is laid out starting from the
 Server root (ROOT):</p><div class="figure">
-<a name="id1410"></a><p class="title"><strong>Figure 11.1. Server
-file layout diagram</strong></p><div class="figure-contents"><pre class="programlisting">
+<a name="id1410"></a><p class="title"><strong>Figure 11.1. Server file layout
+diagram</strong></p><div class="figure-contents"><pre class="programlisting">
 ROOT/
     bin/
         Various executables and scripts for server maintenance.
@@ -71,8 +71,8 @@ removal. In OpenACS 5, this tool is called the <a class="link" href="packages" t
 <a class="indexterm" name="baby"></a> To illustrate the general
 structure of a package, let&#39;s see what the package for the
 "notes" application should look like.</p><div class="figure">
-<a name="id1411"></a><p class="title"><strong>Figure 11.2. Package
-file layout diagram</strong></p><div class="figure-contents"><pre class="programlisting">
+<a name="id1411"></a><p class="title"><strong>Figure 11.2. Package file layout
+diagram</strong></p><div class="figure-contents"><pre class="programlisting">
 ROOT/
   +-- packages/    APM Root
         |
@@ -415,8 +415,8 @@ gustafn Exp $)</div>
 </div>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
-			leftLink="dev-guide" leftLabel="Prev" leftTitle="
-Chapter 11. Development Reference"
+			leftLink="dev-guide" leftLabel="Prev" leftTitle="Chapter 11. Development
+Reference"
 			rightLink="objects" rightLabel="Next" rightTitle="OpenACS Data Models and the Object
 System"
 			homeLink="index" homeLabel="Home" 

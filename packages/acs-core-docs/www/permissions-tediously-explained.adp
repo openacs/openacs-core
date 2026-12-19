@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {OpenACS Permissions Tediously Explained}</property>
+<property name="context">{OpenACS Permissions Tediously Explained}</property>
 <property name="doc(title)">OpenACS Permissions Tediously Explained</property>
 <master>
 <style>
@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="parties" leftLabel="Prev"
-			title="
-Chapter 11. Development Reference"
+			title="Chapter 11. Development
+Reference"
 			rightLink="object-identity" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -133,8 +133,8 @@ are discussed in the following sections.</p>
 <div class="titlepage"><div><div><h3 class="title">
 <a name="permissions-tedious-context-hierarchy"></a>Context Hierarchy</h3></div></div></div><p>Suppose objects <span class="emphasis"><em>A</em></span>,
 <span class="emphasis"><em>B</em></span>, ..., and <span class="emphasis"><em>F</em></span> form the following hierarchy.</p><div class="table">
-<a name="id1417"></a><p class="title"><strong>Table 11.2. Context
-Hierarchy Example</strong></p><div class="table-contents"><table class="table" summary="Context Hierarchy Example" cellspacing="0" border="1">
+<a name="id1417"></a><p class="title"><strong>Table 11.2. Context Hierarchy
+Example</strong></p><div class="table-contents"><table class="table" summary="Context Hierarchy Example" cellspacing="0" border="1">
 <colgroup>
 <col align="center" class="c1"><col align="center" class="c2"><col align="center" class="c3">
 </colgroup><tbody>
@@ -307,15 +307,12 @@ the following example, Joe does not have the read permissions on
 </colgroup><tbody>
 <tr><td colspan="3" align="center"><div class="literallayout"><p>
 <br><span class="bold"><strong>A</strong></span><br><code class="computeroutput">object_id=10</code><br><span class="emphasis"><em>readable by Joe</em></span><br>
-
       </p></div></td></tr><tr>
 <td colspan="2" align="center"><div class="literallayout"><p>
 <br><span class="bold"><strong>B</strong></span><br><code class="computeroutput">object_id=20</code><br><span class="emphasis"><em>readable by Joe</em></span><br>
-
               </p></div></td><td align="center"><div class="literallayout"><p>
 <br><span class="bold"><strong>C</strong></span><br><code class="computeroutput">object_id=30</code><br>
 security_inherit_p = 'f'<br><span class="emphasis"><em>not readable by Joe</em></span><br>
-
       </p></div></td>
 </tr><tr>
 <td align="center"><div class="literallayout"><p>
@@ -325,7 +322,6 @@ security_inherit_p = 'f'<br><span class="emphasis"><em>not readable by Joe<
       </p></div></td><td align="center"><div class="literallayout"><p>
 <br><span class="bold"><strong>F</strong></span><br><code class="computeroutput">object_id=60</code><br>
 security_inherit_p = 'f'<br><span class="emphasis"><em>not readable by Joe</em></span><br>
-
       </p></div></td>
 </tr>
 </tbody>

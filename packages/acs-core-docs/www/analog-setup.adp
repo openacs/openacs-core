@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Set up Log Analysis Reports}</property>
+<property name="context">{Set up Log Analysis Reports}</property>
 <property name="doc(title)">Set up Log Analysis Reports</property>
 <master>
 <style>
@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-ssl" leftLabel="Prev"
-			title="
-Chapter 6. Production Environments"
+			title="Chapter 6. Production
+Environments"
 			rightLink="uptime" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">

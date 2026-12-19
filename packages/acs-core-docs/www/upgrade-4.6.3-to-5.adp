@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Upgrading OpenACS 4.6.3 to 5.0}</property>
+<property name="context">{Upgrading OpenACS 4.6.3 to 5.0}</property>
 <property name="doc(title)">Upgrading OpenACS 4.6.3 to 5.0</property>
 <master>
 <style>
@@ -8,8 +8,7 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="upgrade-4.5-to-4.6" leftLabel="Prev"
-			title="
-Chapter 5. Upgrading"
+			title="Chapter 5. Upgrading"
 			rightLink="upgrade-5-0-dot" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -19,17 +18,16 @@ Chapter 5. Upgrading"
 <a class="ulink" href="http://openacs.org/forums/message-view?message_id=201394" target="_top">how to upgrade an Oracle installation from OpenACS 4.6.3 to
 5</a> .</p></li><li class="listitem">
 <p>
-<strong>PostgreSQL. </strong>You must use PostgreSQL
-7.3.x or newer to upgrade OpenACS beyond 4.6.3. See <a class="link" href="upgrade-supporting" title="Upgrading from PostgreSQL 7.2 to 7.3">Upgrade PostgreSQL to
+<strong>PostgreSQL. </strong>You must use PostgreSQL 7.3.x
+or newer to upgrade OpenACS beyond 4.6.3. See <a class="link" href="upgrade-supporting" title="Upgrading from PostgreSQL 7.2 to 7.3">Upgrade PostgreSQL to
 7.3</a>; <a class="xref" href="individual-programs" title="Table 2.2. Version Compatibility Matrix">Table 2.2,
-&ldquo;Version Compatibility
-Matrix&rdquo;</a>
+“Version Compatibility Matrix”</a>
 </p><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p><a class="link" href="snapshot-backup" title="Manual backup and recovery">Back up the database and
 filesystem.</a></p></li><li class="listitem"><p>
 <strong>Upgrade the filesystem for
-packages/acs-kernel. </strong><a class="xref" href="upgrade-openacs-files" title="Upgrading the OpenACS files">the section called
-&ldquo;Upgrading the OpenACS files&rdquo;</a>
+packages/acs-kernel. </strong><a class="xref" href="upgrade-openacs-files" title="Upgrading the OpenACS files">the section called “Upgrading the
+OpenACS files”</a>
 </p></li><li class="listitem">
 <p>Upgrade the kernel manually. (There is a script to do most of
 the rest: <a class="ulink" href="http://cvs.openacs.org/browse/OpenACS/openacs-4/contrib/misc/upgrade_4.6_to_5.0.sh?r=1.6" target="_top">/contrib/misc/upgrade_4.6_to_5.0.sh on HEAD</a>).

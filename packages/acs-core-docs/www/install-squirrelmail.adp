@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Install Squirrelmail for use as a webmail system for
+<property name="context">{Install Squirrelmail for use as a webmail system for
 OpenACS}</property>
 <property name="doc(title)">Install Squirrelmail for use as a webmail system for
 OpenACS</property>
@@ -10,9 +10,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-php" leftLabel="Prev"
-			title="
-Appendix B. Install additional supporting
-software"
+			title="Appendix B. Install
+additional supporting software"
 			rightLink="install-pam-radius" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">

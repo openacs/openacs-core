@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Design Notes}</property>
+<property name="context">{Design Notes}</property>
 <property name="doc(title)">Design Notes</property>
 <master>
 <style>

@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Using Form Builder: building html forms dynamically}</property>
+<property name="context">{Using Form Builder: building html forms dynamically}</property>
 <property name="doc(title)">Using Form Builder: building html forms dynamically</property>
 <master>
 <style>
@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="diagram-rendering" leftLabel="Prev"
-			title="
-Chapter 11. Development Reference"
+			title="Chapter 11. Development
+Reference"
 			rightLink="eng-standards" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -32,8 +32,8 @@ one value.</p><div class="sect3">
 <div class="titlepage"><div><div><h4 class="title">
 <a name="id1383"></a>SELECT elements</h4></div></div></div><div class="orderedlist"><ol class="orderedlist" type="1"><li class="listitem">
 <p>
-<strong>Creating the form element. </strong>Populate
-a list of lists with values for the option list.</p><pre class="programlisting">
+<strong>Creating the form element. </strong>Populate a list
+of lists with values for the option list.</p><pre class="programlisting">
 set foo_options [db_list_of_lists foo_option_list "
     select foo,
            foo_id
@@ -117,8 +117,8 @@ values</h4></div></div></div><p>This generally happens when there is an error in
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="diagram-rendering" leftLabel="Prev" leftTitle="Rendering DOT and D2 diagrams"
-			rightLink="eng-standards" rightLabel="Next" rightTitle="
-Chapter 12. Engineering Standards"
+			rightLink="eng-standards" rightLabel="Next" rightTitle="Chapter 12. Engineering
+Standards"
 			homeLink="index" homeLabel="Home" 
 			upLink="dev-guide" upLabel="Up"> 
 		    <a name="comments"></a>

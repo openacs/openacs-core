@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Chapter 5. Upgrading}</property>
+<property name="context">Chapter 5. Upgrading</property>
 <property name="doc(title)">Chapter 5. Upgrading</property>
 <master>
 <style>

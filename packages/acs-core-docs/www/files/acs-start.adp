@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {ACS Installation: Welcome}</property>
+<property name="context">{ACS Installation: Welcome}</property>
 <property name="doc(title)">ACS Installation: Welcome</property>
 <master>
 <style>

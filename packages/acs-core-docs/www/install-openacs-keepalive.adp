@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Starting and Stopping an OpenACS instance.}</property>
+<property name="context">{Starting and Stopping an OpenACS instance.}</property>
 <property name="doc(title)">Starting and Stopping an OpenACS instance.</property>
 <master>
 <style>
@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="maintenance-web" leftLabel="Prev"
-			title="
-Chapter 6. Production Environments"
+			title="Chapter 6. Production
+Environments"
 			rightLink="install-openacs-inittab" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -137,8 +137,8 @@ Works</strong></p><div class="table-contents"><table class="table" summary="How 
 </div><br class="table-break">
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
-			leftLink="maintenance-web" leftLabel="Prev" leftTitle="
-Chapter 6. Production Environments"
+			leftLink="maintenance-web" leftLabel="Prev" leftTitle="Chapter 6. Production
+Environments"
 			rightLink="install-openacs-inittab" rightLabel="Next" rightTitle="AOLserver keepalive with inittab"
 			homeLink="index" homeLabel="Home" 
 			upLink="maintenance-web" upLabel="Up"> 

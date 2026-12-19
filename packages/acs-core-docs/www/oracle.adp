@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Install Oracle 8.1.7}</property>
+<property name="context">{Install Oracle 8.1.7}</property>
 <property name="doc(title)">Install Oracle 8.1.7</property>
 <master>
 <style>
@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="unix-installation" leftLabel="Prev"
-			title="
-Chapter 3. Complete Installation"
+			title="Chapter 3. Complete
+Installation"
 			rightLink="postgres" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -75,7 +75,7 @@ unless you know what you are doing. Subsequent documents will
 expect that you used the defaults, so a change made here will
 necessitate further changes later. For a guide to the defaults,
 please see <a class="xref" href="oracle" title="Defaults">the section
-called &ldquo;Defaults&rdquo;</a>.</p><p>In order for OpenACS to work properly you need to set the
+called “Defaults”</a>.</p><p>In order for OpenACS to work properly you need to set the
 environment appropriately.</p><pre class="programlisting">
 export ORACLE_BASE=/ora8/m01/app/oracle
 export ORACLE_HOME=$ORACLE_BASE/product/8.1.7
@@ -267,8 +267,8 @@ LD_ASSUME_KERNEL=2.2.5</strong></span>
 "(wherever you mounted the CDROM)<code class="computeroutput">/stage/products.jar</code>"</p></li><li class="listitem">
 <p>"destination" path says "<code class="computeroutput">/ora8/m01/app/oracle/product/8.1.7</code>"</p><p>If the destination is not correct it is because your environment
 variables are not set properly. Make sure you logged on as
-<code class="computeroutput">oracle</code> using <code class="computeroutput">su - oracle</code>. If so, edit the <code class="computeroutput">~/.bash_profile</code> as you did in <a class="xref" href="oracle" title="Pre-Installation Tasks">the section called
-&ldquo;Pre-Installation Tasks&rdquo;</a>
+<code class="computeroutput">oracle</code> using <code class="computeroutput">su - oracle</code>. If so, edit the <code class="computeroutput">~/.bash_profile</code> as you did in <a class="xref" href="oracle" title="Pre-Installation Tasks">the section called “Pre-Installation
+Tasks”</a>
 </p>
 </li><li class="listitem"><p>Click "Next" (a pop up window will display Loading
 Product information).</p></li>
@@ -571,9 +571,8 @@ SQL&gt; alter user ctxsys identified by alexisahunk;
 </li><li class="listitem">
 <p>Verify that your date settings are correct.</p><pre class="programlisting">
 SQL&gt; select sysdate from dual;
-</pre><p>If you don&#39;t see a date that fits the format <code class="computeroutput">YYYY-MM-DD</code>, please read <a class="xref" href="oracle" title="Troubleshooting Oracle Dates">the section called
-&ldquo;Troubleshooting Oracle
-Dates&rdquo;</a>.</p>
+</pre><p>If you don&#39;t see a date that fits the format <code class="computeroutput">YYYY-MM-DD</code>, please read <a class="xref" href="oracle" title="Troubleshooting Oracle Dates">the section called “Troubleshooting
+Oracle Dates”</a>.</p>
 </li><li class="listitem">
 <p>At this point we are going to hammer your database with an
 intense acceptance test. This usually takes around 30 minutes.</p><pre class="programlisting">
@@ -594,11 +593,11 @@ ORA-01450: maximum key length (758) exceeded
 usually suffered by people trying to load OpenACS into a
 pre-existing database. Unfortunately, the only solution is to
 create a new database with a block size of at least <code class="computeroutput">4096</code>. For instructions on how to do this,
-see <a class="xref" href="oracle" title="Creating the First Database">the section called
-&ldquo;Creating the First Database&rdquo;</a>
-above. You can set the parameter using the <code class="computeroutput">dbassist</code> program or by setting the
-<code class="computeroutput">DB_BLOCK_SIZE</code> parameter in your
-database&#39;s creation script.</p><p>If there were no errors, then consider yourself fortunate. Your
+see <a class="xref" href="oracle" title="Creating the First Database">the section called “Creating the
+First Database”</a> above. You can set the parameter using the
+<code class="computeroutput">dbassist</code> program or by setting
+the <code class="computeroutput">DB_BLOCK_SIZE</code> parameter in
+your database&#39;s creation script.</p><p>If there were no errors, then consider yourself fortunate. Your
 Oracle installation is working.</p>
 </li>
 </ul></div>
@@ -949,8 +948,8 @@ SQL&gt; drop tablespace <span class="emphasis"><em>table_space_name</em></span> 
 <div class="titlepage"><div><div><h3 class="title">
 <a name="oracle-next-steps"></a>Oracle Next
 Steps</h3></div></div></div><p><a class="xref" href="maint-performance" title="Creating an appropriate tuning and monitoring environment">the
-section called &ldquo;Creating an appropriate tuning
-and monitoring environment&rdquo;</a></p>
+section called “Creating an appropriate tuning and monitoring
+environment”</a></p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
 <a name="install-oracle-defaults"></a>Defaults</h3></div></div></div><p>We used the following defaults while installing Oracle.</p><div class="informaltable"><table class="informaltable" cellspacing="0" border="1">

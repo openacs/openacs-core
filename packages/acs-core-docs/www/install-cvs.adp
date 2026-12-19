@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Initialize CVS (OPTIONAL)}</property>
+<property name="context">{Initialize CVS (OPTIONAL)}</property>
 <property name="doc(title)">Initialize CVS (OPTIONAL)</property>
 <master>
 <style>
@@ -8,9 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="openacs-unpack" leftLabel="Prev"
-			title="
-Appendix B. Install additional supporting
-software"
+			title="Appendix B. Install
+additional supporting software"
 			rightLink="psgml-for-emacs" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">

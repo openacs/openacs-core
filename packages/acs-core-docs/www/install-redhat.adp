@@ -1,8 +1,6 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Appendix A. Install Red Hat
-8/9}</property>
-<property name="doc(title)">Appendix A. Install Red Hat
-8/9</property>
+<property name="context">{Appendix A. Install Red Hat 8/9}</property>
+<property name="doc(title)">Appendix A. Install Red Hat 8/9</property>
 <master>
 <style>
 div.sect2 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 16px;}
@@ -15,8 +13,7 @@ Part II. Administrator&#39;s Guide"
 			rightLink="install-more-software" rightLabel="Next">
 		    <div class="appendix">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="install-redhat"></a>Appendix A. Install Red
-Hat 8/9</h2></div></div></div><div class="authorblurb">
+<a name="install-redhat"></a>Appendix A. Install Red Hat 8/9</h2></div></div></div><div class="authorblurb">
 <p>by <a class="ulink" href="mailto:joel\@aufrecht.org" target="_top">Joel Aufrecht</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
@@ -311,9 +308,8 @@ reboot</span></span>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="backups-with-cvs" leftLabel="Prev" leftTitle="Using CVS for backup-recovery"
-			rightLink="install-more-software" rightLabel="Next" rightTitle="
-Appendix B. Install additional supporting
-software"
+			rightLink="install-more-software" rightLabel="Next" rightTitle="Appendix B. Install
+additional supporting software"
 			homeLink="index" homeLabel="Home" 
 			upLink="acs-admin" upLabel="Up"> 
 		    <a name="comments"></a>

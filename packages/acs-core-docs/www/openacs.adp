@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Install OpenACS 5.10.1}</property>
+<property name="context">{Install OpenACS 5.10.1}</property>
 <property name="doc(title)">Install OpenACS 5.10.1</property>
 <master>
 <style>
@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="aolserver4" leftLabel="Prev"
-			title="
-Chapter 3. Complete Installation"
+			title="Chapter 3. Complete
+Installation"
 			rightLink="win2k-installation" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -128,7 +128,7 @@ admin password: xxxx
 ######################################################################
 [root root]#
 </pre><p>You can proceed to <a class="xref" href="openacs" title="Next Steps">the section
-called &ldquo;Next Steps&rdquo;</a>.</p>
+called “Next Steps”</a>.</p>
 </div><div class="sect2">
 <div class="titlepage"><div><div><h3 class="title">
 <a name="install-from-tarball"></a>Installation
@@ -180,8 +180,8 @@ exit</span></span>
 <li class="listitem">
 <p>
 <a name="install-openacs-prepare-oracle"></a><strong>Prepare
-Oracle for OpenACS. </strong>If you won&#39;t be using
-Oracle, skip to <a class="xref" href="openacs" title="Prepare PostgreSQL for an OpenACS Service">Prepare PostgreSQL for
+Oracle for OpenACS. </strong>If you won&#39;t be using Oracle,
+skip to <a class="xref" href="openacs" title="Prepare PostgreSQL for an OpenACS Service">Prepare PostgreSQL for
 an OpenACS Service</a>
 </p><p>You should be sure that your user account (e.g. <code class="computeroutput"><span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span></code>) is in the
 <code class="computeroutput">dba</code> group.</p><div class="orderedlist"><ol class="orderedlist" type="a">
@@ -275,9 +275,8 @@ SVRMGR&gt; <strong class="userinput"><code>alter user <span class="replaceable">
 SVRMGR&gt; <strong class="userinput"><code>exit;</code></strong>
 </pre><p>Your table space is now ready. In case you are trying to delete
 a previous OpenACS installation, consult these commands in
-<a class="xref" href="install-openacs-delete-tablespace" title="Deleting a tablespace">the section called
-&ldquo;Deleting a tablespace&rdquo;</a>
-below.</p>
+<a class="xref" href="install-openacs-delete-tablespace" title="Deleting a tablespace">the section called “Deleting a
+tablespace”</a> below.</p>
 </li><li class="listitem">
 <p>Make sure that you can login to Oracle using your <span class="emphasis"><em>service_name</em></span> account:</p><pre class="programlisting">
 [$OPENACS_SERVICE_NAME ~]$ <strong class="userinput"><code>sqlplus <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>/<span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAMEpassword</span></span>
@@ -290,9 +289,8 @@ SQL&gt; <strong class="userinput"><code>exit;</code></strong>
 </pre><p>You should see today&#39;s date in a format
 'YYYY-MM-DD.' If you can&#39;t login, try redoing step 1
 again. If the date is in the wrong format, make sure you followed
-the steps outlined in <a class="xref" href="oracle" title="Troubleshooting Oracle Dates">the section called
-&ldquo;Troubleshooting Oracle
-Dates&rdquo;</a>
+the steps outlined in <a class="xref" href="oracle" title="Troubleshooting Oracle Dates">the section called “Troubleshooting
+Oracle Dates”</a>
 </p>
 </li>
 </ol></div>
@@ -481,8 +479,8 @@ keepalive</a> (OPTIONAL)</p></li>
 </li><li class="listitem">
 <a name="install-openacs-using-installer"></a><p>
 <strong>Configure a Service with the OpenACS
-Installer. </strong> Now that you&#39;ve got AOLserver
-up and running, let&#39;s install OpenACS 5.10.1.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+Installer. </strong> Now that you&#39;ve got AOLserver up and
+running, let&#39;s install OpenACS 5.10.1.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>You should see a page from the webserver titled <code class="computeroutput">OpenACS Installation: Welcome</code>. You will be
 warned if your version of the database driver is out of date, if
 AOLserver cannot connect to the database, if any modules are
@@ -551,8 +549,8 @@ a production site, you should set up <a class="link" href="automated-backup" tit
 backups</a>.</p></li><li class="listitem"><p>If you want traffic reports, <a class="link" href="analog-setup" title="Set up Log Analysis Reports">set up
 analog</a> or another log processing program.</p></li><li class="listitem"><p>Follow the instruction on the home page to change the appearance
 of your service or add more packages. (<a class="link" href="configuring-new-site" title="Chapter 4. Configuring a new OpenACS Site">more
-information</a>)</p></li><li class="listitem"><p>Proceed to the <a class="link" href="tutorial" title="Chapter 9. Development Tutorial">tutorial</a>
-to learn how to develop your own packages.</p></li><li class="listitem">
+information</a>)</p></li><li class="listitem"><p>Proceed to the <a class="link" href="tutorial" title="Chapter 9. Development Tutorial">tutorial</a> to learn
+how to develop your own packages.</p></li><li class="listitem">
 <p>Set up database environment variables for the site user.
 Depending on how you installed Oracle or PostgreSQL, these settings
 may be necessary for working with the database while logged in as
@@ -612,9 +610,9 @@ ORA_NLS33=$ORACLE_HOME/ocommon/nls/admin/data
 </pre>
 </li>
 </ul></div>
-</li><li class="listitem"><p>Test your <a class="link" href="backup-recovery" title="Chapter 8. Backup and Recovery">backup and
-recovery</a> procedure.</p></li><li class="listitem"><p>Set up <a class="xref" href="uptime" title="External uptime validation">the section called
-&ldquo;External uptime validation&rdquo;</a>.</p></li>
+</li><li class="listitem"><p>Test your <a class="link" href="backup-recovery" title="Chapter 8. Backup and Recovery">backup and recovery</a>
+procedure.</p></li><li class="listitem"><p>Set up <a class="xref" href="uptime" title="External uptime validation">the section called “External uptime
+validation”</a>.</p></li>
 </ul></div><div class="cvstag">($&zwnj;Id: openacs.xml,v 1.35 2024/09/11 06:15:47
 gustafn Exp $)</div>
 </div>

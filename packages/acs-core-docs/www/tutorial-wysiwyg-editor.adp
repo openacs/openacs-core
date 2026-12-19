@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Enabling WYSIWYG}</property>
+<property name="context">{Enabling WYSIWYG}</property>
 <property name="doc(title)">Enabling WYSIWYG</property>
 <master>
 <style>
@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial-schedule-procs" leftLabel="Prev"
-			title="
-Chapter 10. Advanced Topics"
+			title="Chapter 10. Advanced
+Topics"
 			rightLink="tutorial-parameters" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -19,9 +19,8 @@ Chapter 10. Advanced Topics"
 OpenACS docs are written by the named authors, and may be edited by
 OpenACS documentation staff.</div><p>Most of the forms in OpenACS are created using the form builder,
 see <a class="xref" href="form-builder" title="Using Form Builder: building html forms dynamically">the section
-called &ldquo;Using Form Builder: building html forms
-dynamically&rdquo;</a>. For detailed information on the API
-take a look <a class="ulink" href="/api-doc/proc-view?proc=ad_form" target="_top">here</a>.</p><p>The following section shows how you can modify your form to
+called “Using Form Builder: building html forms dynamically”</a>.
+For detailed information on the API take a look <a class="ulink" href="/api-doc/proc-view?proc=ad_form" target="_top">here</a>.</p><p>The following section shows how you can modify your form to
 allow WYSIWYG functionalities.</p><p>Convert your page to use <code class="code">ad_form</code> (some
 changes but worth it)</p><p>Here an examples. From:</p><pre class="programlisting">
         template::form create my_form

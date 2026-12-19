@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Install Analog web file analyzer}</property>
+<property name="context">{Install Analog web file analyzer}</property>
 <property name="doc(title)">Install Analog web file analyzer</property>
 <master>
 <style>
@@ -8,9 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-qmail" leftLabel="Prev"
-			title="
-Appendix B. Install additional supporting
-software"
+			title="Appendix B. Install
+additional supporting software"
 			rightLink="install-nspam" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -35,8 +34,8 @@ cd analog-5.32
 make
 cd ..
 mv analog-5.32 /usr/share/</span></span>
-</pre><p>See also <a class="xref" href="analog-setup" title="Set up Log Analysis Reports">the section called
-&ldquo;Set up Log Analysis Reports&rdquo;</a>
+</pre><p>See also <a class="xref" href="analog-setup" title="Set up Log Analysis Reports">the section called “Set up Log
+Analysis Reports”</a>
 </p>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"

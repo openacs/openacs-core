@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Running multiple services on one machine}</property>
+<property name="context">{Running multiple services on one machine}</property>
 <property name="doc(title)">Running multiple services on one machine</property>
 <master>
 <style>
@@ -8,15 +8,15 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-openacs-inittab" leftLabel="Prev"
-			title="
-Chapter 6. Production Environments"
+			title="Chapter 6. Production
+Environments"
 			rightLink="high-avail" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
 <a name="install-next-add-server"></a>Running multiple services on one
 machine</h2></div></div></div><p>
-<strong>Services on different ports. </strong>To run
-a different service on another port but the same ip, simply repeat
+<strong>Services on different ports. </strong>To run a
+different service on another port but the same ip, simply repeat
 <a class="xref" href="openacs" title="Install OpenACS 5.10.1">Install OpenACS 5.10.1</a> replacing
 <span class="replaceable"><span class="replaceable">$OPENACS_SERVICE_NAME</span></span>, and change
 the</p><pre class="programlisting">

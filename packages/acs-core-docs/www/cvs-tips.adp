@@ -1,8 +1,6 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Appendix D. Using CVS with an OpenACS
-Site}</property>
-<property name="doc(title)">Appendix D. Using CVS with an OpenACS
-Site</property>
+<property name="context">{Appendix D. Using CVS with an OpenACS Site}</property>
+<property name="doc(title)">Appendix D. Using CVS with an OpenACS Site</property>
 <master>
 <style>
 div.sect2 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 16px;}
@@ -10,13 +8,13 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="i18n-translators" leftLabel="Prev"
-			title="Part III. For
-OpenACS Package Developers"
+			title="Part III. For OpenACS
+Package Developers"
 			rightLink="acs-plat-dev" rightLabel="Next">
 		    <div class="appendix">
 <div class="titlepage"><div><div><h2 class="title">
-<a name="cvs-tips"></a>Appendix D. Using CVS with an
-OpenACS Site</h2></div></div></div><div class="authorblurb">
+<a name="cvs-tips"></a>Appendix D. Using CVS with an OpenACS
+Site</h2></div></div></div><div class="authorblurb">
 <p>By <a class="ulink" href="mailto:joel\@aufrecht.org" target="_top">Joel Aufrecht</a>
 </p>
 OpenACS docs are written by the named authors, and may be edited by
@@ -117,8 +115,8 @@ temporary copy of the uploaded files.</p></li>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="i18n-translators" leftLabel="Prev" leftTitle="Translator&#39;s Guide"
-			rightLink="acs-plat-dev" rightLabel="Next" rightTitle="Part IV. For
-OpenACS Platform Developers"
+			rightLink="acs-plat-dev" rightLabel="Next" rightTitle="Part IV. For OpenACS
+Platform Developers"
 			homeLink="index" homeLabel="Home" 
 			upLink="acs-package-dev" upLabel="Up"> 
 		    <a name="comments"></a>

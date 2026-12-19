@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Write the Requirements and Design Specs}</property>
+<property name="context">{Write the Requirements and Design Specs}</property>
 <property name="doc(title)">Write the Requirements and Design Specs</property>
 <master>
 <style>
@@ -8,16 +8,15 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial-advanced" leftLabel="Prev"
-			title="
-Chapter 10. Advanced Topics"
+			title="Chapter 10. Advanced
+Topics"
 			rightLink="tutorial-cvs" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
 <a name="tutorial-specs"></a>Write the Requirements and Design Specs</h2></div></div></div><p>Before you get started you should make yourself familiar with
 the tags that are used to write your documentation. For tips on
 editing SGML files in emacs, see <a class="xref" href="docbook-primer" title="OpenACS Documentation Guide">the
-section called &ldquo;OpenACS Documentation
-Guide&rdquo;</a>.</p><p>It&#39;s time to document. For the tutorial we&#39;ll use
+section called “OpenACS Documentation Guide”</a>.</p><p>It&#39;s time to document. For the tutorial we&#39;ll use
 pre-written documentation. When creating a package from scratch,
 start by copying the documentation template from <code class="computeroutput">/var/lib/aolserver/openacs-dev/packages/acs-core-docs/xml/docs/xml/package-documentation-template.xml</code>
 to <code class="computeroutput">myfirstpackage/www/docs/xml/index.xml</code>.</p><p>You then edit that file with emacs to write the requirements and
@@ -68,8 +67,8 @@ changes by browsing to <code class="computeroutput">http://<span class="replacea
 </p>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
-			leftLink="tutorial-advanced" leftLabel="Prev" leftTitle="
-Chapter 10. Advanced Topics"
+			leftLink="tutorial-advanced" leftLabel="Prev" leftTitle="Chapter 10. Advanced
+Topics"
 			rightLink="tutorial-cvs" rightLabel="Next" rightTitle="Add the new package to CVS"
 			homeLink="index" homeLabel="Home" 
 			upLink="tutorial-advanced" upLabel="Up"> 

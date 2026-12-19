@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {OpenACS Core and .LRN}</property>
+<property name="context">{OpenACS Core and .LRN}</property>
 <property name="doc(title)">OpenACS Core and .LRN</property>
 <master>
 <style>
@@ -8,16 +8,15 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="releasing-openacs" leftLabel="Prev"
-			title="
-Chapter 16. Releasing OpenACS"
+			title="Chapter 16. Releasing
+OpenACS"
 			rightLink="update-repository" rightLabel="Next">
 		    <div class="section">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
 <a name="releasing-openacs-core"></a>OpenACS Core and .LRN</h2></div></div></div><div class="orderedlist"><ol class="orderedlist" type="1">
 <li class="listitem"><p>
-<strong>Update Translations. </strong><a class="xref" href="update-translations" title="How to Update the translations">the section called
-&ldquo;How to Update the
-translations&rdquo;</a>
+<strong>Update Translations. </strong><a class="xref" href="update-translations" title="How to Update the translations">the section called “How to Update
+the translations”</a>
 </p></li><li class="listitem">
 <p>
 <strong>Rebuild the Changelog. </strong>Rebuild the
@@ -65,8 +64,8 @@ automated tests pass.</p></li><li class="listitem"><p>Commit changes to CVS</p><
 </ol></div>
 </li><li class="listitem">
 <p>
-<strong>Tag the files in CVS. </strong>The steps to
-this point should have ensured that the head of the current branch
+<strong>Tag the files in CVS. </strong>The steps to this
+point should have ensured that the head of the current branch
 contains the full set of code to release. Now we need to tag it as
 the code to be released.</p><div class="orderedlist"><ol class="orderedlist" type="a">
 <li class="listitem">
@@ -166,19 +165,18 @@ tar cz -f <span class="replaceable"><span class="replaceable">dotlrn-2.0.0a1.tar
 </li>
 </ul></div>
 </li><li class="listitem"><p>
-<strong>Test the new tarball(s). </strong>Download
-the tarballs just created and install them and make sure everything
+<strong>Test the new tarball(s). </strong>Download the
+tarballs just created and install them and make sure everything
 looks okay and that automated tests pass.</p></li><li class="listitem">
 <p>
-<strong>Update Web site. </strong>Update the
-different places on OpenACS.org where we track status.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
+<strong>Update Web site. </strong>Update the different
+places on OpenACS.org where we track status.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>Release Status for the current version - something like
 http://openacs.org/projects/openacs/5.0/milestones</p></li><li class="listitem"><p>Home page of openacs.org</p></li><li class="listitem"><p>Post a new news item</p></li>
 </ul></div>
 </li><li class="listitem">
 <p>
-<strong>Clean Up. </strong>Clean up after
-yourself.</p><pre class="screen"><span class="action"><span class="action">cd /var/tmp
+<strong>Clean Up. </strong>Clean up after yourself.</p><pre class="screen"><span class="action"><span class="action">cd /var/tmp
 rm -rf tarball dotlrn-tarball dotlrn-packages openacs-<span class="replaceable"><span class="replaceable">5.0.0a1</span></span>
 rm -rf /var/tmp/openacs-4</span></span></pre>
 </li>
@@ -191,8 +189,8 @@ release script missing
 06:15:47 gustafn Exp $)</div>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
-			leftLink="releasing-openacs" leftLabel="Prev" leftTitle="
-Chapter 16. Releasing OpenACS"
+			leftLink="releasing-openacs" leftLabel="Prev" leftTitle="Chapter 16. Releasing
+OpenACS"
 			rightLink="update-repository" rightLabel="Next" rightTitle="How to Update the OpenACS.org
 repository"
 			homeLink="index" homeLabel="Home" 

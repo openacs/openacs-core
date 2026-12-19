@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Running a PostgreSQL database on another server}</property>
+<property name="context">{Running a PostgreSQL database on another server}</property>
 <property name="doc(title)">Running a PostgreSQL database on another server</property>
 <master>
 <style>
@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="database-management" leftLabel="Prev"
-			title="
-Chapter 7. Database Management"
+			title="Chapter 7. Database
+Management"
 			rightLink="install-openacs-delete-tablespace" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -36,8 +36,8 @@ and change</p><pre class="programlisting"></pre><p>to</p><pre class="programlist
 </ul></div>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
-			leftLink="database-management" leftLabel="Prev" leftTitle="
-Chapter 7. Database Management"
+			leftLink="database-management" leftLabel="Prev" leftTitle="Chapter 7. Database
+Management"
 			rightLink="install-openacs-delete-tablespace" rightLabel="Next" rightTitle="Deleting a tablespace"
 			homeLink="index" homeLabel="Home" 
 			upLink="database-management" upLabel="Up"> 

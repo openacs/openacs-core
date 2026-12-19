@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Diagnosing Performance Problems}</property>
+<property name="context">{Diagnosing Performance Problems}</property>
 <property name="doc(title)">Diagnosing Performance Problems</property>
 <master>
 <style>
@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="uptime" leftLabel="Prev"
-			title="
-Chapter 6. Production Environments"
+			title="Chapter 6. Production
+Environments"
 			rightLink="database-management" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -20,9 +20,8 @@ on you? Any clue what caused the performance problems (e.g. loading
 constantly?</p></li><li class="listitem">
 <p>Isolating and solving database problems.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle;">
 <li class="listitem"><p>Without daily internal maintenance, most databases slowly
-degrade in performance. For PostgreSQL, see <a class="xref" href="install-next-nightly-vacuum" title="Vacuum Postgres nightly">the section called
-&ldquo;Vacuum Postgres nightly&rdquo;</a>. For
-Oracle, use <code class="computeroutput">exec
+degrade in performance. For PostgreSQL, see <a class="xref" href="install-next-nightly-vacuum" title="Vacuum Postgres nightly">the section called “Vacuum Postgres
+nightly”</a>. For Oracle, use <code class="computeroutput">exec
 dbms_stats.gather_schema_stats('SCHEMA_NAME')</code>
 (<a class="ulink" href="http://www.piskorski.com/docs/oracle.html" target="_top">Andrew Piskorski&#39;s Oracle notes</a>).</p></li><li class="listitem">
 <p>You can track the exact amount of time each database query on a
@@ -36,8 +35,8 @@ Information" at the bottom of the page.</p></li><li class="listitem">
 <p>This should return a list of database queries on the page,
 including the exact query (so it can be cut-paste into psql or
 oracle) and the time each query took.</p><div class="figure">
-<a name="id1407"></a><p class="title"><strong>Figure 6.8. Query
-Analysis example</strong></p><div class="figure-contents"><div class="mediaobject"><img src="images/query-duration.png" alt="Query Analysis example"></div></div>
+<a name="id1407"></a><p class="title"><strong>Figure 6.8. Query Analysis
+example</strong></p><div class="figure-contents"><div class="mediaobject"><img src="images/query-duration.png" alt="Query Analysis example"></div></div>
 </div><br class="figure-break">
 </li>
 </ol></div>
@@ -140,8 +139,8 @@ CBO needs to have adequate statistics. For that Oracle supplies the
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="uptime" leftLabel="Prev" leftTitle="External uptime validation"
-			rightLink="database-management" rightLabel="Next" rightTitle="
-Chapter 7. Database Management"
+			rightLink="database-management" rightLabel="Next" rightTitle="Chapter 7. Database
+Management"
 			homeLink="index" homeLabel="Home" 
 			upLink="maintenance-web" upLabel="Up"> 
 		    <a name="comments"></a>

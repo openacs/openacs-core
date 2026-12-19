@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Install PAM Radius for use as external
+<property name="context">{Install PAM Radius for use as external
 authentication}</property>
 <property name="doc(title)">Install PAM Radius for use as external
 authentication</property>
@@ -10,9 +10,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-squirrelmail" leftLabel="Prev"
-			title="
-Appendix B. Install additional supporting
-software"
+			title="Appendix B. Install
+additional supporting software"
 			rightLink="install-ldap-radius" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -47,8 +46,8 @@ make install INST=/usr/local/aolserver
 </pre>
 </li><li class="listitem">
 <a name="configure-ns_pam"></a><p>
-<strong>Configure ns_pam. </strong>Configure
-AOLserver for ns_pam</p><p>To enable ns_pam in AOLServer you will first have to edit your
+<strong>Configure ns_pam. </strong>Configure AOLserver for
+ns_pam</p><p>To enable ns_pam in AOLServer you will first have to edit your
 config.tcl file and enable the loading of the ns_pam module and
 configure the aolservers pam configuration file.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>Change <span class="emphasis"><em>config.tcl</em></span>. Remove

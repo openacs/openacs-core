@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial-database" leftLabel="Prev"
-			title="
-Chapter 9. Development Tutorial"
+			title="Chapter 9. Development
+Tutorial"
 			rightLink="tutorial-debug" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -140,16 +140,11 @@ ad_page_contract {
     This is the main page for the package.  It displays all of the Notes and provides links to edit them and to create new Notes.
 
     \@author Your Name (you\@example.com)
-    \@cvs-id $&zwnj;Id: index.tcl,v 1.5 2018/05/09 15:33:28 hectorr Exp $
+    \@cvs-id $&zwnj;Id: index.tcl,v 1.6 2026/12/19 13:31:43 gustafn Exp $
 }
 
 set page_title [ad_conn instance_name]
 set context [list]
-# Local variables:
-#    mode: tcl
-#    tcl-indent-level: 4
-#    indent-tabs-mode: nil
-# End:
 </pre><pre class="programlisting">
 &lt;master&gt;
   &lt;property name="doc(title)"&gt;\@page_title;literal\@&lt;/property&gt;
@@ -210,11 +205,7 @@ db_multirow \
             set delete_url [export_vars -base "note-delete" {item_id}]
         }
     }
-# Local variables:
-#    mode: tcl
-#    tcl-indent-level: 4
-#    indent-tabs-mode: nil
-# End:
+
 </pre><pre class="programlisting">
 &lt;listtemplate name="notes"&gt;&lt;/listtemplate&gt;
 </pre><p>The query lists only notes from the current instance on which
@@ -316,7 +307,7 @@ ad_form -name delete_note -csrf_protection_p 1 -cancel_url . -export {item_id} -
 &lt;master&gt;
   &lt;property name="doc(title)"&gt;\@page_title;literal\@&lt;/property&gt;
   &lt;property name="context"&gt;\@context;literal\@&lt;/property&gt;
-&lt;p&gt;Delete the note &ldquo;\@title\@&rdquo; and all its revisions?&lt;/p&gt;
+&lt;p&gt;Delete the note “\@title\@” and all its revisions?&lt;/p&gt;
 &lt;formtemplate id="delete_note"&gt;&lt;/formtemplate&gt;
 &lt;p&gt;&lt;a href="."&gt;Cancel&lt;/a&gt;&lt;/p&gt;
 </pre><p>Following the delete link displays a confirmation form. Only its

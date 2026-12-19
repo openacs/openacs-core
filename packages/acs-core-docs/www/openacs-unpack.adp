@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Unpack the OpenACS tarball}</property>
+<property name="context">{Unpack the OpenACS tarball}</property>
 <property name="doc(title)">Unpack the OpenACS tarball</property>
 <master>
 <style>
@@ -8,9 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-more-software" leftLabel="Prev"
-			title="
-Appendix B. Install additional supporting
-software"
+			title="Appendix B. Install
+additional supporting software"
 			rightLink="install-cvs" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -36,9 +35,8 @@ mv openacs-4 openacs-5.0.0a4</span></span>
 </pre>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
-			leftLink="install-more-software" leftLabel="Prev" leftTitle="
-Appendix B. Install additional supporting
-software"
+			leftLink="install-more-software" leftLabel="Prev" leftTitle="Appendix B. Install
+additional supporting software"
 			rightLink="install-cvs" rightLabel="Next" rightTitle="Initialize CVS (OPTIONAL)"
 			homeLink="index" homeLabel="Home" 
 			upLink="install-more-software" upLabel="Up"> 

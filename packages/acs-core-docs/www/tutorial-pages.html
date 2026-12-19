@@ -107,11 +107,6 @@ ad_proc -public mfp::note::delete {
 
 set page_title [ad_conn instance_name]
 set context [list]
-# Local variables:
-#    mode: tcl
-#    tcl-indent-level: 4
-#    indent-tabs-mode: nil
-# End:
 </pre><pre class="programlisting">&lt;master&gt;
   &lt;property name="doc(title)"&gt;@page_title;literal@&lt;/property&gt;
   &lt;property name="context"&gt;@context;literal@&lt;/property&gt;
@@ -168,11 +163,7 @@ db_multirow \
             set delete_url [export_vars -base "note-delete" {item_id}]
         }
     }
-# Local variables:
-#    mode: tcl
-#    tcl-indent-level: 4
-#    indent-tabs-mode: nil
-# End:
+
 </pre><pre class="programlisting">&lt;listtemplate name="notes"&gt;&lt;/listtemplate&gt;</pre><p>The query lists only notes from the current instance on which the current user has read permission. Add, edit, and delete links reflect the user's privileges; the target pages check permissions again. Hiding a link is not an authorization check.</p></div><div class="sect2"><div class="titlepage"><div><div><h3 class="title"><a name="id1371"></a>Add and edit notes</h3></div></div></div><p>Save these as <code class="filename">www/note-edit.tcl</code> and <code class="filename">www/note-edit.adp</code>. The optional <code class="literal">item_id</code> selects an existing note. Otherwise the form creates a new note.</p><pre class="programlisting">ad_page_contract {
     Add or edit a note in the current application instance.
 } {

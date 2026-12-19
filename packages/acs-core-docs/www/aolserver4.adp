@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Install AOLserver 4}</property>
+<property name="context">{Install AOLserver 4}</property>
 <property name="doc(title)">Install AOLserver 4</property>
 <master>
 <style>
@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="postgres" leftLabel="Prev"
-			title="
-Chapter 3. Complete Installation"
+			title="Chapter 3. Complete
+Installation"
 			rightLink="openacs" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -36,8 +36,7 @@ info patchlevel
 threaded and the version is 8.4 or higher, then installing Tcl from
 source is optional.</p><p>
 <a name="tcl-download"></a><strong>Retrieve Tcl 8.4 (or
-higher). </strong>Download and install Tcl 8.4 from
-source</p><p>Note for Debian users: you can apt-get install tcl8.4-dev if you
+higher). </strong>Download and install Tcl 8.4 from source</p><p>Note for Debian users: you can apt-get install tcl8.4-dev if you
 have the right version (stable users will need to add tcl8.4 to
 their sources.list file as described on the <a class="link" href="postgres" title="Install PostgreSQL">Install Postgres</a>
 page). You&#39;ll have to use /usr/lib/tcl8.4/ instead of
@@ -66,8 +65,8 @@ make install</span></span>
 </pre>
 </li><li class="listitem">
 <a name="aolserver4-download"></a><p>
-<strong>Retrieve AOLserver. </strong>Download the
-AOLserver from CVS.</p><pre class="screen">
+<strong>Retrieve AOLserver. </strong>Download the AOLserver
+from CVS.</p><pre class="screen">
 [root root]# <strong class="userinput"><code>cd /usr/local/src</code></strong>
 [root src]# <strong class="userinput"><code>mkdir aolserver40r10</code></strong>
 [root src]# <strong class="userinput"><code>cd aolserver40r10</code></strong>
@@ -96,9 +95,9 @@ cvs -z3 -d:pserver:anonymous\@cvs.sourceforge.net:/cvsroot/tcllib co -r tcllib-1
 </li><li class="listitem">
 <a name="aolserver4-install"></a><p>
 <strong>Configure, compile and install
-AOLserver. </strong>Many people need to run more than
-one version of AOLserver in parallel. This section accommodates
-future upgrades by installing AOLserver 4 in <code class="computeroutput">/usr/local/aolserver40r9</code>.</p><pre class="screen">
+AOLserver. </strong>Many people need to run more than one
+version of AOLserver in parallel. This section accommodates future
+upgrades by installing AOLserver 4 in <code class="computeroutput">/usr/local/aolserver40r9</code>.</p><pre class="screen">
 [root aolserver]# <strong class="userinput"><code>cd /usr/local/src/aolserver40r10/aolserver</code></strong>
 [root aolserver]# <strong class="userinput"><code>./configure --prefix=/usr/local/aolserver40r10 --with-tcl=/usr/local/lib/</code></strong>
 [root aolserver]# <strong class="userinput"><code>make install</code></strong><span class="action"><span class="action">cd /usr/local/src/aolserver40r10/aolserver
@@ -229,8 +228,8 @@ chmod 755 nsd-postgres</span></span>
 </ul></div><p>You may need to edit these scripts if you are not using
 /usr/local/aolserver as the directory of Aolserver4.</p>
 </li><li class="listitem"><p>
-<strong>Change startup script (optional). </strong>If
-you want to run AOLserver on a port below 1024 (normally, for a
+<strong>Change startup script (optional). </strong>If you
+want to run AOLserver on a port below 1024 (normally, for a
 webserver you will use 80), you will have to change the
 <code class="computeroutput">/var/lib/aolserver/<span class="replaceable"><span class="replaceable">service0</span></span>/etc/daemontools/run</code>
 script according to the documentation found there (namely: Add the

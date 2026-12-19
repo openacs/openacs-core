@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Translator&#39;s Guide}</property>
+<property name="context">{Translator&#39;s Guide}</property>
 <property name="doc(title)">Translator&#39;s Guide</property>
 <master>
 <style>
@@ -49,9 +49,8 @@ existing locale&#39;s catalog files using the script <code class="computeroutput
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="i18n-design" leftLabel="Prev" leftTitle="Design Notes"
-			rightLink="cvs-tips" rightLabel="Next" rightTitle="
-Appendix D. Using CVS with an OpenACS
-Site"
+			rightLink="cvs-tips" rightLabel="Next" rightTitle="Appendix D. Using CVS with
+an OpenACS Site"
 			homeLink="index" homeLabel="Home" 
 			upLink="i18n" upLabel="Up"> 
 		    <a name="comments"></a>

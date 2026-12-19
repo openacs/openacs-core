@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial" leftLabel="Prev"
-			title="
-Chapter 9. Development Tutorial"
+			title="Chapter 9. Development
+Tutorial"
 			rightLink="tutorial-database" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -111,8 +111,8 @@ revisions.</p>
 </div>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
-			leftLink="tutorial" leftLabel="Prev" leftTitle="
-Chapter 9. Development Tutorial"
+			leftLink="tutorial" leftLabel="Prev" leftTitle="Chapter 9. Development
+Tutorial"
 			rightLink="tutorial-database" rightLabel="Next" rightTitle="Setting Up Database Objects"
 			homeLink="index" homeLabel="Home" 
 			upLink="tutorial" upLabel="Up"> 

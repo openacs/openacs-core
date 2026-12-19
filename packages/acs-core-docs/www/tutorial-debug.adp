@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="tutorial-pages" leftLabel="Prev"
-			title="
-Chapter 9. Development Tutorial"
+			title="Chapter 9. Development
+Tutorial"
 			rightLink="tutorial-advanced" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -193,8 +193,8 @@ user.</p>
 </div>
 <include src="/packages/acs-core-docs/lib/navfooter"
 			leftLink="tutorial-pages" leftLabel="Prev" leftTitle="Creating Web Pages"
-			rightLink="tutorial-advanced" rightLabel="Next" rightTitle="
-Chapter 10. Advanced Topics"
+			rightLink="tutorial-advanced" rightLabel="Next" rightTitle="Chapter 10. Advanced
+Topics"
 			homeLink="index" homeLabel="Home" 
 			upLink="tutorial" upLabel="Up"> 
 		    <a name="comments"></a>

@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Manual backup and recovery}</property>
+<property name="context">{Manual backup and recovery}</property>
 <property name="doc(title)">Manual backup and recovery</property>
 <master>
 <style>
@@ -8,8 +8,8 @@ div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
 </style>              
 <include src="/packages/acs-core-docs/lib/navheader"
 			leftLink="install-next-backups" leftLabel="Prev"
-			title="
-Chapter 8. Backup and Recovery"
+			title="Chapter 8. Backup and
+Recovery"
 			rightLink="automated-backup" rightLabel="Next">
 		    <div class="sect1">
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
@@ -110,8 +110,8 @@ exit</span></span>
 </ul></div>
 </li><li class="listitem">
 <a name="backup-file-system"></a><p>
-<strong>Back up the filesystem. </strong>Back up all
-of the files in the service, including the database backup file but
+<strong>Back up the filesystem. </strong>Back up all of the
+files in the service, including the database backup file but
 excluding the auto-generated <code class="filename">supervise</code> directory, which is unnecessary and has
 complicated permissions.</p><p>In the tar command,</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc;">
 <li class="listitem"><p>

@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Appendix C. Credits}</property>
+<property name="context">Appendix C. Credits</property>
 <property name="doc(title)">Appendix C. Credits</property>
 <master>
 <style>

@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Internationalization and Localization Overview}</property>
+<property name="context">{Internationalization and Localization Overview}</property>
 <property name="doc(title)">Internationalization and Localization Overview</property>
 <master>
 <style>
@@ -15,8 +15,8 @@ Chapter 14. Internationalization"
 <div class="titlepage"><div><div><h2 class="title" style="clear: both">
 <a name="i18n-overview"></a>Internationalization and Localization
 Overview</h2></div></div></div><div class="table">
-<a name="i18n-l10n-process"></a><p class="title"><strong>Table 14.1. Internationalization and
-Localization Overview</strong></p><div class="table-contents"><table class="table" summary="Internationalization and Localization Overview" cellspacing="0" border="1">
+<a name="i18n-l10n-process"></a><p class="title"><strong>Table 14.1. Internationalization
+and Localization Overview</strong></p><div class="table-contents"><table class="table" summary="Internationalization and Localization Overview" cellspacing="0" border="1">
 <colgroup>
 <col class="step"><col class="description"><col class="who">
 </colgroup><thead><tr>
