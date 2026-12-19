@@ -245,6 +245,92 @@ aa_register_case \
 }
 
 aa_register_case \
+    -cats {api smoke production_safe} \
+    -procs {xml_parse xml_doc_free xml_doc_get_first_node xml_node_get_content} \
+    xml_parse_numeric_entities {
+        Numeric XML references must preserve supplementary Unicode characters.
+    } {
+        foreach {decimal hexadecimal utf8} {
+            65536 10000 f0908080
+            128512 1F600 f09f9880
+            1114111 10FFFF f48fbfbf
+        } {
+            foreach reference [list "&#${decimal};" "&#x${hexadecimal};"] {
+                set doc [xml_parse -persist "<root value=\"$reference\">$reference</root>"]
+                try {
+                    set root [xml_doc_get_first_node $doc]
+                    aa_equals "$reference text UTF-8 bytes" \
+                        [binary encode hex [encoding convertto utf-8 [xml_node_get_content $root]]] $utf8
+                    aa_equals "$reference attribute UTF-8 bytes" \
+                        [binary encode hex [encoding convertto utf-8 [$root getAttribute value]]] $utf8
+                } finally {
+                    xml_doc_free $doc
+                }
+            }
+        }
+        foreach xml {
+            {<root>&#x110000;</root>}
+            {<root>&#xZZ;</root>}
+            {<root><child></root>}
+        } {
+            aa_true "Reject invalid XML: $xml" [catch {xml_parse -persist $xml} doc]
+            if {[info commands $doc] ne ""} {xml_doc_free $doc}
+        }
+        set doc [xml_parse -persist {<!DOCTYPE root SYSTEM "file:///nonexistent-openacs-test.dtd"><root>&amp;&lt;&gt;&quot;&apos;&#233;</root>}]
+        try {
+            aa_equals "Predefined entities and BMP reference; no external DTD needed" \
+                [xml_node_get_content [xml_doc_get_first_node $doc]] "&<>\"'\u00e9"
+        } finally {
+            xml_doc_free $doc
+        }
+        # tDOM versions differ on whether an unresolved entity is rejected
+        # or retained literally. Neither must load the external resource.
+        if {![catch {
+            xml_parse -persist {<!DOCTYPE root [<!ENTITY external SYSTEM "file:///nonexistent-openacs-test.txt">]><root>&external;</root>}
+        } doc]} {
+            try {
+                aa_equals "External general entity stays literal" \
+                    [xml_node_get_content [xml_doc_get_first_node $doc]] "&external;"
+            } finally {
+                xml_doc_free $doc
+            }
+        } else {
+            aa_log "External general entity rejected: $doc"
+        }
+        foreach declaration {
+            {<?xml version="1.0" encoding="ISO-8859-1"?>}
+            {<?xml version='1.0' encoding='ISO-8859-1'?>}
+            {<?xml version="1.0" encoding="UTF-8"?>}
+        } {
+            set doc [xml_parse -persist "${declaration}<root>\u00e9&#128512;</root>"]
+            try {
+                aa_equals "Already decoded input: $declaration" \
+                    [binary encode hex [encoding convertto utf-8 [xml_node_get_content [xml_doc_get_first_node $doc]]]] c3a9f09f9880
+            } finally {
+                xml_doc_free $doc
+            }
+        }
+        set expected [encoding convertfrom utf-8 [binary decode hex f09f9880]]
+        set doc [xml_parse -persist {<root value="&#000128512;&#x0001F600;">&#128512;&#x1F600;</root>}]
+        try {
+            set root [xml_doc_get_first_node $doc]
+            aa_equals "References compare equal to canonical Tcl Unicode" [$root text] "$expected$expected"
+            aa_equals "Attribute references compare equal to canonical Tcl Unicode" [$root getAttribute value] "$expected$expected"
+        } finally {
+            xml_doc_free $doc
+        }
+        set doc [xml_parse -persist {<root><!-- &#128512; --><?test &#x1F600;?><![CDATA[&#128512;&#x1F600;]]>&amp;#128512;</root>}]
+        try {
+            aa_equals "CDATA and escaped references stay literal" \
+                [xml_node_get_content [xml_doc_get_first_node $doc]] {&#128512;&#x1F600;&#128512;}
+            aa_true "Comment stays literal" [expr {[string first {<!-- &#128512; -->} [$doc asXML]] >= 0}]
+            aa_true "Processing instruction stays literal" [expr {[string first {<?test &#x1F600;?>} [$doc asXML]] >= 0}]
+        } finally {
+            xml_doc_free $doc
+        }
+}
+
+aa_register_case \
     -cats {api smoke} \
     -procs {
         xml_doc_get_first_node

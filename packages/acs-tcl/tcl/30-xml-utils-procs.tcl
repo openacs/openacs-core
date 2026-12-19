@@ -45,6 +45,41 @@ ad_proc -public xml_parse {
 
     @return parsed document object handle
 } {
+    # tDOM's simple parser rejects numeric references above U+FFFF. Decode
+    # those references into Tcl Unicode before parsing. Leave comments,
+    # CDATA sections and processing instructions untouched, since references
+    # have no special meaning there. Keep the simple parser's existing DTD
+    # and already-decoded input handling.
+    if {[string first "&#" $xml] >= 0} {
+        set decoded ""
+        set offset 0
+        foreach match [regexp -all -inline -indices \
+                           {<!--.*?-->|<!\[CDATA\[.*?\]\]>|<\?.*?\?>|&#(?:[0-9]+|x[0-9a-fA-F]+);} $xml] {
+            lassign $match start end
+            set reference [string range $xml $start $end]
+            append decoded [string range $xml $offset $start-1]
+            if {[string match {&#*} $reference]} {
+                if {[string index $reference 2] eq "x"} {
+                    scan [string range $reference 3 end-1] %llx codepoint
+                } else {
+                    scan [string range $reference 2 end-1] %lld codepoint
+                }
+                if {$codepoint >= 0x10000 && $codepoint <= 0x10ffff} {
+                    # Decode actual UTF-8 bytes instead of using format %c,
+                    # which cannot produce supplementary characters on Tcl 8.6.
+                    set reference [encoding convertfrom utf-8 [binary format c* [list \
+                        [expr {0xf0 | ($codepoint >> 18)}] \
+                        [expr {0x80 | (($codepoint >> 12) & 0x3f)}] \
+                        [expr {0x80 | (($codepoint >> 6) & 0x3f)}] \
+                        [expr {0x80 | ($codepoint & 0x3f)}]]]]
+                }
+            }
+            append decoded $reference
+            set offset [expr {$end + 1}]
+        }
+        append decoded [string range $xml $offset end]
+        set xml $decoded
+    }
     if {$persist_p} {
         return [dom parse -simple -- $xml]
     } else {
