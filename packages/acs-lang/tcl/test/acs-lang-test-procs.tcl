@@ -860,6 +860,72 @@ aa_register_case \
 
 
 aa_register_case \
+    -cats {api smoke} \
+    -procs {
+        lang::conn::browser_locale
+        lang::conn::get_accept_language_header
+        lang::conn::accept_language_preferences
+        lang::user::site_wide_locale
+    } locale__test_browser_quality_weights {
+        Browser preferences respect quality, exclusions, and enabled locales.
+    } {
+        set headers [ns_conn headers]
+        set old_header [ns_set iget $headers Accept-Language]
+        set old_locales [db_list_of_lists locales {select locale, enabled_p from ad_locales}]
+        set lang_package [apm_package_id_from_key acs-lang]
+        set old_system [parameter::get -package_id $lang_package -parameter SiteWideLocale]
+        try {
+            parameter::set_value -package_id $lang_package -parameter SiteWideLocale -value en_US
+            # Use a fixed set of enabled locales, independent of site setup.
+            foreach row $old_locales {
+                lassign $row locale enabled_p
+                lang::system::locale_set_enabled -locale $locale \
+                    -enabled_p [expr {$locale in {en_US de_DE fr_FR da_DK} ? "t" : "f"}]
+            }
+            foreach {header expected} {
+                {de-DE;q=0.2,fr-FR;q=0.9} fr_FR
+                {de-DE;q=0,fr-FR;q=0.5} fr_FR
+                {de-DE;q=0} {}
+                {de-DE;q=0,*;q=0} {}
+                {de;q=0,*;q=1} en_US
+                {*;q=0,de-DE;q=0.5} de_DE
+                {de;q=1,de-DE;q=0,fr;q=0.5} fr_FR
+                {de-DE;q=0.5,de;q=0,fr;q=0.2} de_DE
+                {fr-FR,de-DE} fr_FR
+                {DE-de;Q=0.8,fr-FR;q=0.2} de_DE
+                {da-BLA;q=0.9,en-US;q=0.2} da_DK
+                {da_BLA,foobar,en} en_US
+                {da_BLA,foobar} da_DK
+                {it-IT;q=1,fr-FR;q=0.5} fr_FR
+                {it-IT} {}
+                {bogus!;q=1,fr-FR;q=0.5} fr_FR
+                {de-DE;q=1.1,fr-FR;q=0.5} fr_FR
+                {de-DE;q=-1,fr-FR;q=0.5} fr_FR
+                {de-DE;q=0.1234,fr-FR;q=0.5} fr_FR
+                {de-DE;q=NaN,fr-FR;q=0.5} fr_FR
+                {de-DE;q=0.9;q=0.1,fr-FR;q=0.5} fr_FR
+                {} {}
+            } {
+                lang::test::assert_browser_locale $header $expected
+            }
+            ns_set update $headers Accept-Language {de-DE;q=0.2,fr-FR;q=0.9,en;q=0,*}
+            aa_equals "Positive language list is sorted by quality" \
+                [lang::conn::get_accept_language_header] {fr_FR de_DE}
+            ns_set update $headers Accept-Language {fr;q=0.5,de;q=0.5}
+            aa_equals "Equal quality retains header order" \
+                [lang::conn::get_accept_language_header] {fr de}
+        } finally {
+            parameter::set_value -package_id $lang_package -parameter SiteWideLocale -value $old_system
+            ns_set update $headers Accept-Language $old_header
+            foreach row $old_locales {
+                lassign $row locale enabled_p
+                lang::system::locale_set_enabled -locale $locale -enabled_p $enabled_p
+            }
+        }
+    }
+
+
+aa_register_case \
     -cats db \
     -procs {
         lang::util::default_locale_from_lang

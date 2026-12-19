@@ -277,30 +277,37 @@ ad_proc -public lang::user::package_level_locale {
 
 ad_proc -public lang::user::site_wide_locale {
     {-user_id ""}
+    {-fallback:boolean true}
 } {
     Get the user's preferred site-wide locale.
+
+    @param fallback Fall back to the system locale when no preference is set.
+        Set to false to retrieve only the explicit preference. Browser
+        negotiation belongs to lang::conn::locale, not this cached lookup.
 } {
     # default to current user
     if { $user_id eq "" } {
         set user_id [ad_conn untrusted_user_id]
     }
 
+    # Canonicalize boolean spellings so cache keys and invalidation agree.
+    set fallback_p [expr {$fallback_p ? 1 : 0}]
+
     # For all the users with a user_id of 0 don't cache.
     if { $user_id == 0} {
-        return [lang::user::site_wide_locale_not_cached $user_id]
+        return [lang::user::site_wide_locale_not_cached -fallback=$fallback_p $user_id]
     }
 
     # Cache for the lifetime of sessions (7 days)
-    return [util_memoize [list lang::user::site_wide_locale_not_cached $user_id] [sec_session_timeout]]
+    return [util_memoize [list lang::user::site_wide_locale_not_cached -fallback=$fallback_p $user_id] [sec_session_timeout]]
 }
 
 ad_proc -private lang::user::site_wide_locale_not_cached {
+    {-fallback:boolean true}
     user_id
 } {
     Get the user's preferred site-wide locale.
 } {
-    set system_locale [lang::system::site_wide_locale]
-
     if { $user_id == 0 } {
         set cookie_name [security::cookie_name locale]
         set locale [ad_get_cookie $cookie_name]
@@ -325,8 +332,8 @@ ad_proc -private lang::user::site_wide_locale_not_cached {
     # When no locale cookie is set, or the locale is invalid or empty,
     # fall back to system locale.
     #
-    if { $locale eq "" } {
-        set locale $system_locale
+    if { $locale eq "" && $fallback_p } {
+        set locale [lang::system::site_wide_locale]
     }
 
     return $locale
@@ -394,6 +401,9 @@ ad_proc -public lang::user::set_locale {
 
         # Flush the site-wide user preference cache
         util_memoize_flush [list lang::user::site_wide_locale_not_cached $user_id]
+        foreach fallback_p {0 1} {
+            util_memoize_flush [list lang::user::site_wide_locale_not_cached -fallback=$fallback_p $user_id]
+        }
         return
     }
 
@@ -403,6 +413,9 @@ ad_proc -public lang::user::set_locale {
 
         # Flush the site-wide user preference cache
         util_memoize_flush [list lang::user::site_wide_locale_not_cached $user_id]
+        foreach fallback_p {0 1} {
+            util_memoize_flush [list lang::user::site_wide_locale_not_cached -fallback=$fallback_p $user_id]
+        }
         return
     }
 
@@ -511,66 +524,57 @@ ad_proc -private lang::conn::locale_not_cached {
     @param package_id The package for which you want to get the locale.
     @param site_wide Set this if you want to get the site-wide locale.
 } {
-    if { $site_wide_p } {
-        set locale [lang::user::site_wide_locale]
+    set enabled_locales [lang::system::get_locales]
+    if { $enabled_locales eq "" } {
+        error "Cannot select a connection locale: no locales are enabled"
+    }
 
-        if { $locale eq "" } {
-            set locale [lang::system::site_wide_locale]
+    if { $user_id eq "" } {
+        set user_id [ad_conn untrusted_user_id]
+    }
+
+    if { !$site_wide_p } {
+        if { $package_id eq "" } {
+            set package_id [ad_conn package_id]
         }
 
-        #
-        # Fallback to en_US when no locale is found or is not one of
-        # those we support.
-        #
-        if { $locale eq "" || $locale ni [lang::system::get_locales]} {
-            set locale en_US
+        # Keep package preferences ahead of site-wide preferences, but never
+        # select a disabled locale (including stale cached preferences).
+        set locale [lang::user::package_level_locale -user_id $user_id $package_id]
+        if { $locale in $enabled_locales } {
+            return $locale
         }
+        set locale [lang::system::package_level_locale $package_id]
+        if { $locale in $enabled_locales } {
+            return $locale
+        }
+    }
 
+    set locale [lang::user::site_wide_locale -user_id $user_id -fallback=false]
+    if { $locale in $enabled_locales } {
         return $locale
     }
 
-    # default value for package_id
-
-    if { $package_id eq "" } {
-        set package_id [ad_conn package_id]
-    }
-
-    # use user's package level locale
-
-    set locale [lang::user::package_level_locale -user_id $user_id $package_id]
-
-    # if that does not exist use system's package level locale
-
-    if { $locale eq "" } {
-        set locale [lang::system::package_level_locale $package_id]
-    }
-
-    # if that does not exist use user's site-wide locale
-
-    if { $locale eq "" } {
-        set locale [lang::user::site_wide_locale -user_id $user_id]
-    }
-
-    # Use the accept-language browser heading
-
-    if { $locale eq "" && [ns_conn isconnected]} {
+    # Negotiate for this visitor only. A caller selecting a different user's
+    # locale must not inherit the current visitor's browser preferences.
+    if { [ns_conn isconnected] && $user_id == [ad_conn untrusted_user_id] } {
         set locale [lang::conn::browser_locale]
+        if { $locale in $enabled_locales } {
+            return $locale
+        }
     }
 
-    # if that does not exist use system's site-wide locale
-
-    if { $locale eq "" } {
-        set locale [lang::system::site_wide_locale]
+    set locale [lang::system::site_wide_locale]
+    if { $locale in $enabled_locales } {
+        return $locale
     }
 
-    # if that does not exist, or is not supported, then we are back to
-    # just another language let's pick uhmm... en_US
-
-    if { $locale eq "" || $locale ni [lang::system::get_locales]} {
-        set locale en_US
+    # The configured system locale can be invalid. Even the final fallback
+    # must be enabled; en_US is preferred only when it is available.
+    if { "en_US" in $enabled_locales } {
+        return en_US
     }
-
-    return $locale
+    return [lindex [lsort $enabled_locales] 0]
 }
 
 ad_proc -public lang::conn::locale {
@@ -579,6 +583,12 @@ ad_proc -public lang::conn::locale {
     {-user_id ""}
 } {
     Get the locale for this request, perhaps for a given package instance.
+
+    Enabled package locales take precedence over the explicit user preference,
+    followed by the browser preference and the system locale. Browser
+    negotiation is limited to the current connection's user. With -site_wide,
+    package preferences are skipped. A disabled locale is never selected;
+    an error is raised if no locales are enabled.
 
     @param package_id The package for which you want to get the locale.
     @param site_wide Set this if you want to get the site-wide locale.
@@ -605,52 +615,72 @@ ad_proc -private lang::conn::browser_locale {} {
     @author Lars Pind
     @author Peter Marklund
 } {
-    set conn_locales [lang::conn::get_accept_language_header]
+    set preferences [lang::conn::accept_language_preferences]
+    set enabled_locales [lang::system::get_locales]
+    set best_locale ""
+    set best_quality 0
+    set best_kind 3
+    set best_order [llength $preferences]
+    set best_preferred 0
 
-    set system_locales [lang::system::get_locales]
-
-    foreach locale $conn_locales {
-        regexp {^([^_]+)(?:_([^_]+))?$} $locale locale language region
-
-        if { [info exists region] && $region ne "" } {
-            # We have both language and region, e.g. en_US
-            if {$locale in $system_locales} {
-                # The locale was found in the system, a perfect match
-                set perfect_match $locale
-                break
-            } else {
-                # We don't have the full locale in the system but check if
-                # we have a different locale with matching language,
-                # i.e. a tentative match
-                if { ![info exists tentative_match] } {
-                    set default_locale [lang::util::default_locale_from_lang $language]
-                    if { $default_locale ne "" } {
-                        set tentative_match $default_locale
-                    }
-                } else {
-                    # We already have a tentative match with higher priority so
-                    # continue searching for a perfect match
-                    continue
-                }
+    # Evaluate only enabled locales. The most specific matching range governs
+    # a locale's quality, so e.g. "de;q=0,*;q=1" cannot select German.
+    foreach locale [lsort $enabled_locales] {
+        set tag [string tolower [string map {_ -} $locale]]
+        set language [lindex [split $tag -] 0]
+        set specificity -2
+        set quality 0
+        set kind 3
+        set order 0
+        set match_order [llength $preferences]
+        foreach preference $preferences {
+            lassign $preference range weight
+            set match_specificity -2
+            set match_kind 0
+            if { $range eq "*" } {
+                set match_specificity -1
+                set match_kind 2
+            } elseif { $tag eq $range || [string first "$range-" $tag] == 0 } {
+                set match_specificity [llength [split $range -]]
+            } elseif { $weight > 0 && [string first - $range] >= 0
+                       && [lindex [split $range -] 0] eq $language
+                       && $locale eq [lang::util::default_locale_from_lang $language] } {
+                # Preserve regional fallback, but explicit language ranges
+                # (including q=0) take precedence over this tentative match.
+                set match_specificity 0
+                set match_kind 1
             }
+            if { $match_specificity > -2
+                 && ($match_specificity > $specificity
+                     || ($match_specificity == $specificity && $weight > $quality)) } {
+                set specificity $match_specificity
+                set quality $weight
+                set kind $match_kind
+                set match_order $order
+            }
+            incr order
+        }
+        if { $quality <= 0 } {
+            continue
+        }
+        if { $kind == 2 } {
+            set preferred [expr {$locale eq [lang::system::site_wide_locale]}]
         } else {
-            # We have just a language, e.g. en
-            set default_locale [lang::util::default_locale_from_lang $locale]
-            if { $default_locale ne "" } {
-                set perfect_match $default_locale
-                break
-            }
+            set preferred [expr {$locale eq [lang::util::default_locale_from_lang $language]}]
+        }
+        if { $quality > $best_quality
+             || ($quality == $best_quality && $kind < $best_kind)
+             || ($quality == $best_quality && $kind == $best_kind && $match_order < $best_order)
+             || ($quality == $best_quality && $kind == $best_kind && $match_order == $best_order
+                 && $preferred > $best_preferred) } {
+            set best_locale $locale
+            set best_quality $quality
+            set best_kind $kind
+            set best_order $match_order
+            set best_preferred $preferred
         }
     }
-
-    if { [info exists perfect_match] && $perfect_match ne "" } {
-        return $perfect_match
-    } elseif { [info exists tentative_match] && $tentative_match ne "" } {
-        return $tentative_match
-    } else {
-        # We didn't find a match
-        return ""
-    }
+    return $best_locale
 }
 
 ad_proc -private lang::conn::valid_locale_p {locale} {
@@ -659,42 +689,55 @@ ad_proc -private lang::conn::valid_locale_p {locale} {
     return [regexp {^[a-zA-Z]+(_[a-zA-Z0-9]+)?$} $locale]
 }
 
-ad_proc -private lang::conn::get_accept_language_header {} {
-    Obtain a list of locals from the request headers.
-    @return a list of locales in the syntax used by OpenACS (ISO codes)
+ad_proc -private lang::conn::accept_language_preferences {} {
+    Parse Accept-Language into ordered pairs of normalized language ranges and
+    quality weights. Retain q=0 and wildcard ranges for exclusion matching.
+    Ignore malformed entries, rather than discarding other valid preferences.
 } {
-    set acclang [ns_set iget [ns_conn headers] "Accept-Language"]
-
-    # Split by comma, and get rid of any ;q=0.5 parts
-    # acclang is something like 'da,en-us;q=0.8,es-ni;q=0.5,de;q=0.3'
-    set acclangv [list]
-    foreach elm [split $acclang ","] {
-        # Get rid of trailing ;q=0.5 part and trim spaces
-        set elm [string trimleft [lindex [split $elm ";"] 0] " "]
-        # Ignore the default catchall setting "*"
-        if {$elm eq "*"} {
+    set preferences {}
+    foreach entry [split [ns_set iget [ns_conn headers] "Accept-Language"] ,] {
+        set parts [split $entry {;}]
+        set range [string tolower [string map {_ -} [string trim [lindex $parts 0]]]]
+        if { $range ne "*" && ![regexp {^[a-z]{1,8}(-[a-z0-9]{1,8})*$} $range] } {
             continue
         }
-        # elm is now either like 'da' or 'en-us'
-        # make it into something like 'da' or 'en_US'
-        set elmv [split $elm "-"]
-        set elm [lindex $elmv 0]
-        if { [llength $elmv] > 1 } {
-            append elm "_[string toupper [lindex $elmv 1]]"
+        set quality 1.0
+        if { [llength $parts] > 1 } {
+            # Accept a single RFC quality value (at most three decimals).
+            if { [llength $parts] != 2
+                 || ![regexp -nocase {^q[ \t]*=[ \t]*(0(?:\.[0-9]{0,3})?|1(?:\.0{0,3})?)$} \
+                          [string trim [lindex $parts 1]] unused quality] } {
+                continue
+            }
+            set quality [expr {double($quality)}]
         }
-        if {[lang::conn::valid_locale_p $elm]} {
-            lappend acclangv $elm
-        } else {
-            # It is usually bots or other kinds of not-canonical web
-            # browsers which set this wrong. We tolerate it by
-            # assuming our default language.
-            ns_log warning "Invalid locale '$elm' in provided Accept-Language header field. Defaulting to system locale."
-            return [lang::system::locale]
+        lappend preferences [list $range $quality]
+    }
+    return $preferences
+}
+
+ad_proc -private lang::conn::get_accept_language_header {} {
+    Obtain positive browser language preferences in descending quality order.
+    Equal weights retain header order. Wildcards are omitted from this locale
+    list; browser_locale also considers wildcards and exclusions directly.
+
+    @return A list of locales in OpenACS syntax (ISO codes).
+} {
+    set locales {}
+    foreach preference [lsort -real -decreasing -index 1 [lang::conn::accept_language_preferences]] {
+        lassign $preference range quality
+        if { $quality > 0 && $range ne "*" } {
+            set parts [split $range -]
+            set locale [lindex $parts 0]
+            foreach part [lrange $parts 1 end] {
+                append locale _ [string toupper $part]
+            }
+            lappend locales $locale
         }
     }
-
-    return $acclangv
+    return $locales
 }
+
 
 ad_proc -public lang::conn::language {
     {-package_id ""}
