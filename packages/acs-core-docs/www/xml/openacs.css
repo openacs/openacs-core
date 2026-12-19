@@ -188,6 +188,12 @@ div.cvstag {
     margin-inline-start: 1em;
 }
 
+/* Let desktop arrowheads extend into the article's side padding. */
+@media (min-width: 769px) {
+    .docs-nav-prev { padding-left: 0; }
+    .docs-nav-next { padding-right: 0; }
+}
+
 @media (max-width: 48rem) {
     .navheader ~ :is(.book, .part, .chapter, .sect1, .section,
     .appendix, .preface, .reference, .refentry, .article,
