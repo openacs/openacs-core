@@ -3,6 +3,126 @@ ad_library {
 }
 
 aa_register_case -cats {api smoke production_safe} -procs {
+    rp_resources_filter rp_serve_resource_file rp_handler rp_handle_request ad_conn
+} rp_resource_error_initialization {
+    A resource-to-404 redirect must initialize the partial connection before
+    serving and caching the error page. Exercise production procedure bodies
+    in a child interpreter; simulate the file disappearing before ns_returnfile.
+} {
+    set channel [open [file join [acs_package_root_dir acs-tcl] tcl request-processor-procs.tcl]]
+    try {set source [read $channel]} finally {close $channel}
+    set child [interp create]
+    try {
+        interp alias $child ns_set {} ns_set
+        foreach {prefix name arguments} {
+            {ad_proc -public ad_conn} ad_conn args
+            {ad_proc -private rp_resources_filter} rp_resources_filter why
+            {ad_proc -private rp_serve_resource_file} rp_serve_resource_file path
+            {ad_proc -private rp_handler} rp_handler {}
+            {ad_proc -private rp_handle_request} rp_handle_request {}
+        } {
+            set start [string first "$prefix " $source]
+            if {$start < 0} {error "Missing production declaration: $prefix"}
+            set declaration {}
+            foreach line [split [string range $source $start end] \n] {
+                append declaration $line \n
+                if {[info complete $declaration]} break
+            }
+            if {![info complete $declaration]} {error "Incomplete declaration: $prefix"}
+            interp eval $child [list proc $name $arguments [lindex $declaration end]]
+        }
+        interp eval $child {
+            namespace eval acs {variable kernel_id 1; variable pageroot /fixture/www}
+            namespace eval parameter {proc get {args} {return 0}}
+            namespace eval security::csp {proc add_static_resource_header {args} {}}
+            proc acs_package_root_dir {key} {return /fixture/packages/$key}
+            proc ad_file {args} {return 1}
+            proc rp_file_can_be_public_p {path} {return 1}
+            proc ns_guesstype {path} {return application/javascript}
+            proc rp_debug {args} {}
+            proc ns_log {args} {}
+            proc ds_add {args} {}
+            proc apm_package_url_resolution {key} {return {}}
+            proc rp_performance_mode {} {return $::performance}
+            proc ns_conn {key} {
+                if {$key eq "path_info"} {incr ::invalid_fallbacks}
+                return [dict get $::connection $key]
+            }
+            proc ad_try {args} {
+                if {[lindex $args 0] eq "-auto_abort=false"} {set args [lrange $args 1 end]}
+                tailcall try {*}$args
+            }
+            proc rp_report_error {} {lappend ::errors $::errorInfo}
+            proc rp_serve_abstract_file {path} {
+                set ::served [file normalize $path]
+                ad_conn -set file $path
+                set ::connected 0
+            }
+            proc rp_serve_concrete_file {path} {
+                set ::served [file normalize $path]
+                set ::connected 0
+            }
+            proc ns_returnfile {status mime path} {
+                # NaviServer dispatches its configured 404 URL when stat fails.
+                set ::partial [array get ::ad_conn]
+                dict set ::connection url /shared/404
+                dict set ::connection status 404
+                rp_handler
+            }
+        }
+        foreach performance {0 1} {
+            interp eval $child [list set performance $performance]
+            interp eval $child {
+                unset -nocomplain ::ad_conn ::tcl_url2file ::tcl_url2path_info
+                set connection [dict create url /resources/xowiki/missing.js \
+                                    urlv {resources xowiki missing.js} status 200 \
+                                    method GET query {unexpected=1} id 42 \
+                                    request {GET /resources/xowiki/missing.js HTTP/1.1}]
+                set errors {}
+                set invalid_fallbacks 0
+                set connected 1
+                set result [rp_resources_filter preauth]
+            }
+            aa_equals "$performance: resource filter starts with a partial connection" \
+                [interp eval $child {set partial}] {untrusted_user_id 0}
+            aa_equals "$performance: resource filter stops processing" \
+                [interp eval $child {set result}] filter_return
+            aa_equals "$performance: error page is served" \
+                [interp eval $child {set served}] /fixture/www/shared/404
+            aa_equals "$performance: no exception after closing the response" \
+                [interp eval $child {llength $errors}] 0
+            aa_equals "$performance: path_info never falls back to ns_conn" \
+                [interp eval $child {set invalid_fallbacks}] 0
+            aa_equals "$performance: connection defaults are initialized" \
+                [interp eval $child {
+                    list [info exists ::ad_conn(request)] [info exists ::ad_conn(path_info)]
+                }] {1 1}
+            aa_equals "$performance: error page path info is cached as empty" \
+                [interp eval $child {
+                    expr {[info exists ::tcl_url2path_info(/shared/404)]
+                          && $::tcl_url2path_info(/shared/404) eq ""}
+                }] 1
+            if {$performance} {
+                interp eval $child {set errors {}; rp_handler}
+                aa_equals "Cached error page remains usable" \
+                    [interp eval $child {llength $errors}] 0
+            }
+            interp eval $child {
+                if {[info exists ::_ns_form] && $::_ns_form ne ""} {
+                    ns_set free $::_ns_form
+                    unset ::_ns_form
+                }
+            }
+        }
+    } finally {
+        interp eval $child {
+            if {[info exists ::_ns_form] && $::_ns_form ne ""} {ns_set free $::_ns_form}
+        }
+        interp delete $child
+    }
+}
+
+aa_register_case -cats {api smoke production_safe} -procs {
     ad_conn rp_handler
 } rp_unresolved_file_error {
     An exception before file resolution must reach the error reporter without

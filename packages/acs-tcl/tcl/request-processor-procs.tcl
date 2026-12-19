@@ -1173,6 +1173,15 @@ ad_proc -private rp_handler {} {
         ? $current_url ne $::ad_conn(rp_conn_url)
         : ($status >= 400 && $status < 600)
     } {
+        # Resource filters run before rp_filter and can leave only a partial
+        # ad_conn array. An internal error redirect needs the normal defaults
+        # as well as the routing fields below (notably an empty path_info).
+        # Preserve a connection already initialized by rp_filter.
+        if {![info exists ::ad_conn(request)]} {
+            ad_conn -reset
+            ad_conn -set request [ns_conn id]
+            ad_conn -set start_clicks [clock clicks -microseconds]
+        }
         ad_conn -set rp_conn_url $current_url
         #
         # On internal redirects, the current ::ad_conn(extra_url)
