@@ -1,5 +1,5 @@
 
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {Setting Up Database Objects}</property>
+<property name="context">{Setting Up Database Objects}</property>
 <property name="doc(title)">Setting Up Database Objects</property>
 <master>
 <style>
