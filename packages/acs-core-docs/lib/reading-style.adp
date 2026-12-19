@@ -125,10 +125,26 @@
     margin-inline-start: 1em;
 }
 
-/* Let desktop arrowheads extend into the article's side padding. */
+/* Move desktop Prev/Next controls beyond the article's inner edges. */
 @media (min-width: 769px) {
     .docs-nav-prev { padding-left: 0; }
     .docs-nav-next { padding-right: 0; }
+
+    .docs-nav-prev > .arrow_box-left { left: -16px; }
+    .docs-nav-next > .arrow_box { right: -16px; }
+
+    /* Omit the invisible outer halves of the arrowhead borders so
+     * their boxes do not extend beyond the page on smaller desktops.
+     */
+    :is(.navheader, .navfooter) .arrow_box::before,
+    :is(.navheader, .navfooter) .arrow_box::after {
+        border-right-width: 0;
+    }
+
+    :is(.navheader, .navfooter) .arrow_box-left::before,
+    :is(.navheader, .navfooter) .arrow_box-left::after {
+        border-left-width: 0;
+    }
 }
 
 @media (max-width: 48rem) {
