@@ -49,7 +49,8 @@ foreach file [lsort [ad_find_all_files [acs_package_root_dir $package_key]]] {
                     set status_string "$number_of_text_snippets texts, $number_of_message_tags tags, $number_of_message_keys keys"
                 }
                 tcl {
-                    set status_string "$number_of_message_tags tags"
+                    set number_of_message_keys [llength [lang::util::get_tcl_message_keys $file_contents]]
+                    set status_string "$number_of_message_tags tags, $number_of_message_keys keys"
                 }
                 sql {
                     set number_of_message_keys [llength [lang::util::get_hash_indices $file_contents]]

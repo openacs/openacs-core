@@ -6,6 +6,51 @@ ad_library {
 
 aa_register_case \
     -cats {smoke api production_safe} \
+    -procs {lang::util::get_tcl_message_keys} \
+    test_tcl_message_keys {
+        Count literal Tcl message-key references without evaluating source.
+    } {
+        foreach {source expected} {
+            {set x [_ my-package.First]} {my-package.First}
+            {set x [::_ my-package.First]} {my-package.First}
+            {set x [ _ "my-package.First"]} {my-package.First}
+            {set x [_ {my-package.First}]} {my-package.First}
+            {_ my-package.First} {my-package.First}
+            {set x 1; _ my-package.First} {my-package.First}
+            {set x [_ my-package.First [list value $value]]} {my-package.First}
+            {set x [_ my-package.First]; set y [_ my-package.First]} {my-package.First my-package.First}
+            {set x "#my-package.First# [_ my-package.Second] #my-package.Third#"} {my-package.First my-package.Second my-package.Third}
+            {set x [_ pkg:part.Key_name-2]} {pkg:part.Key_name-2}
+            {set x [_ $key]} {}
+            {set x [_ "my-package.$key"]} {}
+            {set x [_ my-package.First$key]} {}
+            {set x [_ "my-package.First"$suffix]} {}
+            {set x [_ not_qualified]} {}
+            {set x [_ my-package.First.extra]} {}
+            {set x [other_command my-package.First]} {}
+            {set _ my-package.First} {}
+            {set x <#New_key New text#>} {}
+            {} {}
+        } {
+            aa_equals "Literal references in '$source'" \
+                [lang::util::get_tcl_message_keys $source] $expected
+        }
+        set source [string map [list @CONT@ "\\\n"] {set x [_ @CONT@    my-package.First]}]
+        aa_equals "Backslash-newline before key" \
+            [lang::util::get_tcl_message_keys $source] {my-package.First}
+        set ::acs_lang_tcl_scan_executed 0
+        try {
+            set source {set ::acs_lang_tcl_scan_executed 1; set x [_ my-package.First]}
+            aa_equals "Source is scanned" [lang::util::get_tcl_message_keys $source] {my-package.First}
+            aa_equals "Source is never executed" $::acs_lang_tcl_scan_executed 0
+        } finally {
+            unset ::acs_lang_tcl_scan_executed
+        }
+    }
+
+
+aa_register_case \
+    -cats {smoke api production_safe} \
     -procs {
         lang::util::edit_lang_key_url
     } \
