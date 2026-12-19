@@ -29,7 +29,7 @@
   <msg key="localization-mon">{Enero} {Febrero} {Marzo} {Abril} {Mayo} {Junio} {Julio} {Agosto} {Septiembre} {Octubre} {Noviembre} {Diciembre}</msg>
   <msg key="localization-mon_decimal_point">.</msg>
   <msg key="localization-mon_grouping">3 3 </msg>
-  <msg key="localization-mon_thousands_sep">.</msg>
+  <msg key="localization-mon_thousands_sep">,</msg>
   <msg key="localization-n_cs_precedes">1</msg>
   <msg key="localization-n_sep_by_space">1</msg>
   <msg key="localization-n_sign_posn">1</msg>
