@@ -121,12 +121,11 @@ ad_form -extend -name message_form -form {
                cu.first_names || ' ' || cu.last_name as creation_user_name,
                cu.user_id as creation_user_id,
                to_char(lm.creation_date, 'YYYY-MM-DD') as creation_date
-        from   lang_messages lm,
-               cc_users cu
+        from   lang_messages lm
+               left join cc_users cu on (cu.user_id = lm.creation_user)
         where  lm.package_key = :package_key
         and    lm.message_key = :message_key
         and    lm.locale = :current_locale
-        and    cu.user_id = lm.creation_user
     }]
 
     if { [info exists message] } {
@@ -138,38 +137,10 @@ ad_form -extend -name message_form -form {
 
     set description "[ad_text_to_html -- $description]"
 
-    # Augment the audit trail with info on who created the first message
-    if { $current_locale ne $default_locale && $translated_p } {
-        set edited_p [db_string edit_count {
-            select count(*)
-            from lang_messages_audit
-            where package_key = :package_key
-              and message_key = :message_key
-              and locale = :current_locale
-        }]
-
-        if { $edited_p } {
-            # The translation has been edited
-            # Get the creation user of the first revision
-            db_1row select_first_revision {
-               select cu.first_names || ' ' || cu.last_name as creation_user_name,
-                      cu.user_id as creation_user_id,
-                      to_char(lma.overwrite_date, 'YYYY-MM-DD') as creation_date
-               from lang_messages_audit lma,
-                    cc_users cu
-               where  lma.package_key = :package_key
-               and    lma.message_key = :message_key
-               and    lma.locale = :current_locale
-               and    cu.user_id = lma.overwrite_user
-               and    lma.audit_id = (select min(lm2.audit_id)
-                                     from lang_messages_audit lm2
-                                     where  lm2.package_key = :package_key
-                                     and    lm2.message_key = :message_key
-                                     and    lm2.locale = :current_locale
-                                     )
-            }
-        }
-
+    # Creation metadata identifies the original translator. Audit rows identify
+    # later editors, and must not replace it. Imports may have no known creator.
+    if { $current_locale ne $default_locale && $translated_p
+         && $creation_user_id ne "" } {
         set first_translated_message [subst {
             <ul> <li>First translated by
             [acs_community_member_link -user_id $creation_user_id -label $creation_user_name] on $creation_date
