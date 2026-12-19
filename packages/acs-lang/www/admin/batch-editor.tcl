@@ -21,59 +21,36 @@ set context [list [list [export_vars -base package-list {locale}] $locale_label]
                  [list [export_vars -base message-list {locale package_key show}] $package_key] \
                  $page_title]
 
-# TODO: PG
+# Use the same eligible messages for counts, pagination, form fields and
+# submission checks. A deleted source or translation must not be batch edited.
+set from_clause {
+    from   lang_messages lm1 left outer join
+           lang_messages lm2 on (lm2.locale = :current_locale
+                                 and lm2.message_key = lm1.message_key
+                                 and lm2.package_key = lm1.package_key),
+           lang_message_keys lmk
+    where  lm1.locale = :default_locale
+    and    lm1.package_key = :package_key
+    and    lm1.message_key = lmk.message_key
+    and    lm1.package_key = lmk.package_key
+    and    coalesce(lm1.deleted_p, 'f') = 'f'
+    and    coalesce(lm2.deleted_p, 'f') = 'f'
+}
 
-#####
-#
-# Handle filtering
-#
-#####
-
-# LARS: The reason I implemented this overly complex way of doing it is that I was just about to
-# merge this page with messages-search ...
-
-set where_clauses [list]
-set keys_where_clauses [list]
-
+set where_clause ""
 switch -exact $show {
     translated {
-        lappend where_clauses {lm2.message is not null}
-        lappend keys_where_clauses {exists (select 1
-                                            from   lang_messages lm
-                                            where  lm.package_key = lmk.package_key
-                                            and    lm.message_key = lmk.message_key
-                                            and    lm.locale = :current_locale)}
+        set where_clause {and lm2.message is not null}
     }
     untranslated {
-        lappend where_clauses {lm2.message is null}
-        lappend keys_where_clauses {not exists (select 1
-                                            from   lang_messages lm
-                                            where  lm.package_key = lmk.package_key
-                                            and    lm.message_key = lmk.message_key
-                                            and    lm.locale = :current_locale)}
+        set where_clause {and lm2.message is null}
     }
 }
-set where_clause {}
-set keys_where_clause {}
 
-if { [llength $where_clauses] > 0 } {
-    set where_clause "and [join $where_clauses "\n and "]"
-}
-if { [llength $keys_where_clauses] > 0 } {
-    set keys_where_clause "and [join $keys_where_clauses "\n and "]"
-}
-
-#####
-#
-# Counting messages
-#
-#####
-
-db_1row counts {
-    select (select count(*) from lang_messages where package_key = :package_key and locale = :locale) as num_translated,
-           (select count(*) from lang_message_keys where package_key = :package_key) as num_messages
-    from   dual
-}
+db_1row counts "
+    select count(*) as num_messages, count(lm2.message) as num_translated
+    $from_clause
+"
 set num_untranslated [expr {$num_messages - $num_translated}]
 
 set num_messages_pretty [lc_numeric $num_messages]
@@ -87,11 +64,10 @@ set num_untranslated_pretty [lc_numeric $num_untranslated]
 #####
 
 set keys [db_list get_keys "
-    select lmk.message_key
-    from   lang_message_keys lmk
-    where  lmk.package_key = :package_key
-    $keys_where_clause
-    order by upper(lmk.message_key), lmk.message_key
+    select lm1.message_key
+    $from_clause
+    $where_clause
+    order by upper(lm1.message_key), lm1.message_key
 "]
 
 set total [llength $keys]
@@ -142,15 +118,7 @@ db_foreach get_messages [subst -nocommands {
            lm1.message as default_message,
            lm2.message as translated_message,
            lmk.description
-    from   lang_messages lm1 left outer join
-           lang_messages lm2 on (lm2.locale = :locale
-                                 and lm2.message_key = lm1.message_key
-                                 and lm2.package_key = lm1.package_key),
-           lang_message_keys lmk
-    where  lm1.locale = :default_locale
-    and    lm1.package_key = :package_key
-    and    lm1.message_key = lmk.message_key
-    and    lm1.package_key = lmk.package_key
+    $from_clause
     $where_clause
     order  by upper(lm1.message_key), lm1.message_key
     offset :page_start
@@ -218,9 +186,19 @@ ad_form -extend -name batch_editor -on_request {
     for { set i $page_start } { $i < $page_end && $i < $total } { incr i } {
 
         if { [set org_message_$i] ne [set message_$i] } {
-            lang::message::register $current_locale $package_key \
-                [set message_key_$i] \
-                [set message_$i]
+            set message_key [set message_key_$i]
+            # A message can have been deleted since the form was displayed.
+            # Check the submitted key as well, rather than reviving a deleted
+            # translation through stale or modified hidden form fields.
+            if { [db_string eligible_message "
+                select count(*)
+                $from_clause
+                and lm1.message_key = :message_key
+            "] } {
+                lang::message::register $current_locale $package_key \
+                    $message_key \
+                    [set message_$i]
+            }
         }
     }
 
