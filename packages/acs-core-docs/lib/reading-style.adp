@@ -53,6 +53,46 @@
     font-size: 16px;
 }
 
+/* Keep navigation labels and titles inside their available columns. */
+.navheader > span,
+.navfooter > span {
+    display: table-cell;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+.navheader > .docs-nav-prev,
+.navheader > .docs-nav-next {
+    width: 20%;
+}
+
+.navheader > .docs-nav-center {
+    width: 60%;
+}
+
+.navfooter > .docs-nav-prev,
+.navfooter > .docs-nav-next {
+    width: 40%;
+}
+
+.navfooter > .docs-nav-center {
+    width: 20%;
+}
+
+.docs-nav-prev {
+    text-align: left;
+    padding-left: 20px;
+}
+
+.docs-nav-center {
+    text-align: center;
+}
+
+.docs-nav-next {
+    text-align: right;
+    padding-right: 20px;
+}
+
 .acs-docs-index-columns {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -96,6 +136,26 @@
     .navheader,
     .navfooter {
         width: calc(100% - 32px);
+    }
+
+    /* Put the chapter title above Prev/Next on narrow screens. */
+    .navheader,
+    .navfooter {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .navheader > :is(.docs-nav-prev, .docs-nav-center, .docs-nav-next),
+    .navfooter > :is(.docs-nav-prev, .docs-nav-center, .docs-nav-next) {
+        width: auto;
+        min-width: 0;
+    }
+
+    .navheader > .docs-nav-center,
+    .navfooter > .docs-nav-center {
+        grid-column: 1 / -1;
+        grid-row: 1;
     }
 
     .acs-docs-index-columns {

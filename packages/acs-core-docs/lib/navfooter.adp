@@ -1,16 +1,16 @@
 <!-- Begin of navfooter.adp -->
 <div class="navfooter">
-    <span style="display:table-cell;text-align:left;width:40%;padding-left:20px;">
+    <span class="docs-nav-prev">
    <if @leftLink@ not nil>
         <a accesskey="p" href="@leftLink@" class="arrow_box-left">@leftLabel@</a>
    </if>
         <br><span style="color:#696969;display:block;margin-top:3px;">@leftTitle@</span>
     </span>
-    <span style="display:table-cell;text-align:center;width:20%;">
+    <span class="docs-nav-center">
         <a accesskey="h" href="@homeLink@">@homeLabel@</a>
         <br><a accesskey="u" href="@upLink@">@upLabel@</a>
     </span>
-    <span style="display:table-cell;text-align:right;width:40%;padding-right:20px;">
+    <span class="docs-nav-next">
         <if @rightLink@ not nil>
         <a accesskey="n" href="@rightLink@"  class="arrow_box">@rightLabel@</a>
 	</if>

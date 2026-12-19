@@ -62,13 +62,13 @@
 </style>
 
 <div class="navheader">
-    <span style="display:table-cell;text-align:left;width:20%;padding-left:20px;">
+    <span class="docs-nav-prev">
     <if @leftLink@ not nil>
         <a accesskey="p" href="@leftLink@" class="arrow_box-left">@leftLabel@</a>
     </if>
     </span>
-    <span style="display:table-cell;text-align:center;width:60%;"><strong>@title@</strong></span>
-    <span style="display:table-cell;text-align:right;width:20%;padding-right:20px;">
+    <span class="docs-nav-center"><strong>@title@</strong></span>
+    <span class="docs-nav-next">
     <if @rightLink@ not nil>
         <a accesskey="n" href="@rightLink@" class="arrow_box">@rightLabel@</a>
     </if>
