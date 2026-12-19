@@ -1,31 +1,5 @@
+<include src="/packages/acs-core-docs/lib/reading-style">
 <style>
-/* Keep these documentation reading rules in sync with lib/navheader.adp
- * and the www/openacs.css and www/xml/openacs.css stylesheet copies.
- * Target only DocBook content following its navigation, not the site shell.
- */
-.navheader ~ :is(.book, .part, .chapter, .sect1, .section,
-    .appendix, .preface, .reference, .refentry, .article,
-    .glossary, .bibliography, .index, .toc) {
-    box-sizing: border-box;
-    max-width: 75ch;
-    min-width: 0;
-    margin-inline: auto;
-    padding-inline: 1rem;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-
-.navheader ~ :is(.book, .part, .chapter, .sect1, .section,
-    .appendix, .preface, .reference, .refentry, .article,
-    .glossary, .bibliography, .index, .toc) pre {
-    box-sizing: border-box;
-    max-width: 100%;
-    overflow-x: auto;
-    white-space: pre;
-    overflow-wrap: normal;
-    line-height: 1.4;
-}
-
 .arrow_box {
 	position: relative;
 	background: #f3f1e9;
@@ -87,7 +61,7 @@
 
 </style>
 
-<div class="navheader" style="display:table;width:100%;border-top:1px dashed #ddd;border-bottom:1px dashed #ddd;padding:5px 0;">
+<div class="navheader">
     <span style="display:table-cell;text-align:left;width:20%;padding-left:20px;">
     <if @leftLink@ not nil>
         <a accesskey="p" href="@leftLink@" class="arrow_box-left">@leftLabel@</a>

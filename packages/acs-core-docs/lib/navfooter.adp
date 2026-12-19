@@ -1,5 +1,5 @@
 <!-- Begin of navfooter.adp -->
-<div class="navfooter" style="display:table;width:100%;border-top:1px dashed #ddd;border-bottom:1px dashed #ddd;padding:5px 0;">
+<div class="navfooter">
     <span style="display:table-cell;text-align:left;width:40%;padding-left:20px;">
    <if @leftLink@ not nil>
         <a accesskey="p" href="@leftLink@" class="arrow_box-left">@leftLabel@</a>

@@ -1,31 +1,53 @@
-
-<property name="context">{/doc/acs-core-docs/ {ACS Core Documentation}} {OpenACS Core Documentation}</property>
-<property name="doc(title)">OpenACS Core Documentation</property>
 <master>
-<style>
-div.sect2 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 16px;}
-div.sect3 > div.itemizedlist > ul.itemizedlist > li.listitem {margin-top: 6px;}
-</style>              
-<include src="/packages/acs-core-docs/lib/navheader"
-			leftLink="" leftLabel=""
-			title=""
-			rightLink="for-everyone" rightLabel="Next">
-		    <div class="book">
-<div class="titlepage">
-<div><div><h1 class="title">
-<a name="id1337"></a>OpenACS Core
-Documentation</h1></div></div><hr>
-</div><div class="toc">
-<p><strong>Table of Contents</strong></p><dl class="toc">
-<dt><span class="part"><a href="for-everyone">I. OpenACS For
-Everyone</a></span></dt><dd><dl>
+<property name="doc(title)">OpenACS Documentation</property>
+<include src="/packages/acs-core-docs/lib/reading-style">
+
+<div class="acs-docs-index">
+<h1>OpenACS Documentation</h1>
+<div class="acs-docs-index-columns">
+<section class="acs-docs-index-core" aria-label="Core documentation and references">
+        <h2>Primers and References</h2>
+        <ul>
+        
+        <li><a href="/api-doc/">API Browser</a></li>
+        <li><a href="http://cvs.openacs.org/">OpenACS CVS Browser</a></li>
+        <li><a href="tutorial-newpackage">OpenACS Tutorial</a></li>
+        <li><a href="/faq/">OpenACS FAQs</a></li>
+        <li><a href="/education/">Learning OpenACS</a></li>
+        <li><a href="http://naviserver.sourceforge.net/n/toc.html">NaviServer Documentation</a></li>
+        <li><a href="http://philip.greenspun.com/tcl/">Tcl for Web Nerds</a></li>
+        <li><a href="http://philip.greenspun.com/sql/">SQL for Web Nerds</a></li>
+        <li><a href="/rubick">OpenACS Articles by Jade Rubick</a></li>
+        </ul>
+        
+        <h2>Documentation Improvement Project</h2>
+        <ul>
+        <li><a href="/projects/openacs/doc-project/">Help improve OpenACS documentation</a></li>
+        </ul>
+
+<h2>OpenACS Core Documentation</h2>
+        <ul>
+        <li><a href="for-everyone">Part I: For Everyone</a></li>
+        <li><a href="acs-admin">Part II: Administrator's Guide</a></li>
+        <li><a href="acs-package-dev">Part III: Package Developer's Guide</a></li>
+        <li><a href="acs-plat-dev">Part IV: Platform Developer's Guide</a></li>
+        </ul>
+<h3>Contents</h3>
+<details class="acs-docs-index-part">
+<summary>I. OpenACS For Everyone</summary>
+<p><a href="for-everyone">Part overview</a></p>
+<dl>
 <dt><span class="chapter"><a href="general-documents">1. High
 level information: What is OpenACS?</a></span></dt><dd><dl>
 <dt><span class="sect1"><a href="openacs-overview">Overview</a></span></dt><dt><span class="sect1"><a href="release-notes">OpenACS
 Release Notes</a></span></dt>
 </dl></dd>
-</dl></dd><dt><span class="part"><a href="acs-admin">II.
-Administrator&#39;s Guide</a></span></dt><dd><dl>
+</dl>
+</details>
+<details class="acs-docs-index-part">
+<summary>II. Administrator&#x27;s Guide</summary>
+<p><a href="acs-admin">Part overview</a></p>
+<dl>
 <dt><span class="chapter"><a href="install-overview">2.
 Installation Overview</a></span></dt><dd><dl>
 <dt><span class="sect1"><a href="install-steps">Basic
@@ -108,8 +130,12 @@ this document come from?</a></span></dt><dt><span class="section"><a href="os-in
 Guides</a></span></dt><dt><span class="section"><a href="os-security">Security
 Information</a></span></dt><dt><span class="section"><a href="install-resources">Resources</a></span></dt>
 </dl></dd>
-</dl></dd><dt><span class="part"><a href="acs-package-dev">III. For
-OpenACS Package Developers</a></span></dt><dd><dl>
+</dl>
+</details>
+<details class="acs-docs-index-part">
+<summary>III. For OpenACS Package Developers</summary>
+<p><a href="acs-package-dev">Part overview</a></p>
+<dl>
 <dt><span class="chapter"><a href="tutorial">9. Development
 Tutorial</a></span></dt><dd><dl>
 <dt><span class="sect1"><a href="tutorial-newpackage">Creating
@@ -175,11 +201,15 @@ Internationalization</a></span></dt><dd><dl>
 Overview</a></span></dt><dt><span class="sect1"><a href="i18n-introduction">How
 Internationalization/Localization works in OpenACS</a></span></dt><dt><span class="sect1"><a href="i18n-convert">How to
 Internationalize a Package</a></span></dt><dt><span class="sect1"><a href="i18n-design">Design
-Notes</a></span></dt><dt><span class="sect1"><a href="i18n-translators">Translator&#39;s Guide</a></span></dt>
+Notes</a></span></dt><dt><span class="sect1"><a href="i18n-translators">Translator's Guide</a></span></dt>
 </dl></dd><dt><span class="appendix"><a href="cvs-tips">D. Using CVS
 with an OpenACS Site</a></span></dt>
-</dl></dd><dt><span class="part"><a href="acs-plat-dev">IV. For OpenACS
-Platform Developers</a></span></dt><dd><dl>
+</dl>
+</details>
+<details class="acs-docs-index-part">
+<summary>IV. For OpenACS Platform Developers</summary>
+<p><a href="acs-plat-dev">Part overview</a></p>
+<dl>
 <dt><span class="chapter"><a href="kernel-doc">15. Kernel
 Documentation</a></span></dt><dd><dl>
 <dt><span class="sect1"><a href="kernel-overview">Overview</a></span></dt><dt><span class="sect1"><a href="object-system-requirements">Object Model
@@ -207,9 +237,13 @@ Update the OpenACS.org repository</a></span></dt><dt><span class="section"><a hr
 package and release an OpenACS Package</a></span></dt><dt><span class="section"><a href="update-translations">How to
 Update the translations</a></span></dt>
 </dl></dd>
-</dl></dd><dt><span class="index"><a href="ix01">Index</a></span></dt>
 </dl>
-</div><div class="list-of-figures">
+</details>
+<dl><dt><span class="index"><a href="ix01">Index</a></span></dt>
+</dl>
+<details>
+<summary>Figures, tables, and examples</summary>
+<div class="list-of-figures">
 <p><strong>List of Figures</strong></p><dl>
 <dt>4.1. <a href="how-do-I">Site Templates</a>
 </dt><dt>4.2. <a href="how-do-I">Granting
@@ -272,11 +306,62 @@ Localization Overview</a>
 database ANSI-style</a>
 </dt></dl>
 </div>
+
+</details>
+</section>
+<aside class="acs-docs-index-packages" aria-label="Package documentation">
+<% 
+        # This block of ADP code ensures that the Installer can still serve this
+        # page even without a working templating system.
+        
+        set found_p 0
+        
+        if {[db_table_exists apm_package_types]} {
+            db_foreach get_installed_pkgs "select package_key, pretty_name from apm_package_types order by upper(pretty_name) " {
+                if { ! $found_p } { 
+                   set found_p 1
+                   adp_puts "\n<h3>Installed Packages</h3>\n<ul>\n"
+                }
+            set index_page [lindex [glob -nocomplain \
+                          "[acs_package_root_dir $package_key]/www/doc/index.*"] 0]
+            
+                if { [file exists $index_page] } {
+                if {$pretty_name ne ""} {
+                   adp_puts "<li><a href=\"/doc/$package_key/\">$pretty_name</a>\n"
+                } else {
+                   adp_puts "<li><a href=\"/doc/$package_key/\">$package_key</a>\n"
+                }
+                } else { 
+                    if {$pretty_name ne ""} {
+                   adp_puts "<li>$pretty_name\n"
+                } else {
+                   adp_puts "<li>$package_key\n"
+                    }
+                }
+            }
+        }
+        
+        
+        if {!$found_p} {
+            adp_puts "<li> No installed packages.\n"
+        }
+            adp_puts "</ul>"
+        
+        set packages [ad_core_docs_uninstalled_packages]
+        if { $packages ne "" } { 
+          adp_puts "\n<h3>Uninstalled packages</h3>\n<ul>"
+          foreach {key name} $packages { 
+            set index_page [lindex [glob -nocomplain \
+                          "[acs_package_root_dir $key]/www/doc/index.*"] 0]
+            if { [file exists $index_page] } {
+               adp_puts "<li> <a href=\"$key\">$name</a>\n"
+            } else { 
+               adp_puts "<li> $name\n"
+            }
+          }
+          adp_puts "\n</ul>"
+        }
+        %>
+</aside>
 </div>
-<include src="/packages/acs-core-docs/lib/navfooter"
-			leftLink="" leftLabel="" leftTitle=""
-			rightLink="for-everyone" rightLabel="Next" rightTitle="Part I. OpenACS
-For Everyone"
-			homeLink="" homeLabel="" 
-			upLink="" upLabel=""> 
-		    <a name="comments"></a>
+</div>
