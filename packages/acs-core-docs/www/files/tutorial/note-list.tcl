@@ -51,8 +51,4 @@ db_multirow \
             set delete_url [export_vars -base "note-delete" {item_id}]
         }
     }
-# Local variables:
-#    mode: tcl
-#    tcl-indent-level: 4
-#    indent-tabs-mode: nil
-# End:
+
