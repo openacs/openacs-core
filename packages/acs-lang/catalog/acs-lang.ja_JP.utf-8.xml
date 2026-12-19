@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <message_catalog package_key="acs-lang" locale="ja_JP" charset="utf-8">
 
+  <msg key="Catalog_export_not_supported">acs-translations のカタログのエクスポートはサポートされていません。動的な翻訳は、このインストール環境に固有のオブジェクト ID を参照する場合があります。</msg>
+  <msg key="Catalog_export_skipped">動的な翻訳がこのインストール環境に固有のオブジェクト ID を参照する場合があるため、acs-translations をスキップしました。</msg>
   <msg key="English">英語</msg>
   <msg key="French">フランス語</msg>
   <msg key="German">ドイツ語</msg>

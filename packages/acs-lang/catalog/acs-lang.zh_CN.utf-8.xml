@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <message_catalog package_key="acs-lang" locale="zh_CN" charset="utf-8">
 
+  <msg key="Catalog_export_not_supported">不支持导出 acs-translations 的消息目录：动态翻译可能引用此安装环境特有的对象 ID。</msg>
+  <msg key="Catalog_export_skipped">已跳过 acs-translations，因为其中的动态翻译可能引用此安装环境特有的对象 ID。</msg>
   <msg key="available-in-this-language">中文版</msg>
   <msg key="change-locale">改变语言</msg>
   <msg key="English">英语</msg>

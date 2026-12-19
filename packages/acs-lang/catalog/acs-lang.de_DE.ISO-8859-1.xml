@@ -3,6 +3,8 @@
 
   <msg key="Actions">Aktionen</msg>
   <msg key="Administration_of_Localization">Administration der Lokalisierung</msg>
+  <msg key="Catalog_export_not_supported">Katalogexport für acs-translations wird nicht unterstützt: Dynamische Übersetzungen können auf installationsspezifische Objekt-IDs verweisen.</msg>
+  <msg key="Catalog_export_skipped">acs-translations wurde übersprungen, da dynamische Übersetzungen auf installationsspezifische Objekt-IDs verweisen können.</msg>
   <msg key="all_packages">Alle Pakete</msg>
   <msg key="Are_you_sure_you_want_to_export_all_I18N_messages_to_catalog_files">Sind Sie sicher, dass Sie alle I18N-Nachrichten in die Katalog-Dateien exportieren möchten?</msg>
   <msg key="Are_you_sure_you_want_to_import_all_I18N_messages_from_catalog_files">Sind Sie sicher, dass Sie alle I18N-Nachrichten aus den Katalog-Dateien importieren möchten?</msg>

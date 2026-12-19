@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <message_catalog package_key="acs-lang" locale="ko_KR" charset="utf-8">
 
+  <msg key="Catalog_export_not_supported">acs-translations의 카탈로그 내보내기는 지원되지 않습니다. 동적 번역이 이 설치 환경에 고유한 객체 ID를 참조할 수 있기 때문입니다.</msg>
+  <msg key="Catalog_export_skipped">동적 번역이 이 설치 환경에 고유한 객체 ID를 참조할 수 있으므로 acs-translations를 건너뛰었습니다.</msg>
   <msg key="available-in-this-language">영어로 가능</msg>
   <msg key="English">영어</msg>
   <msg key="French">프랑스어</msg>

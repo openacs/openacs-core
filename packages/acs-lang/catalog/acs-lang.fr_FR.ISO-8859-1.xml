@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <message_catalog package_key="acs-lang" locale="fr_FR" charset="ISO-8859-1">
 
+  <msg key="Catalog_export_not_supported">L'exportation du catalogue n'est pas prise en charge pour acs-translations : les traductions dynamiques peuvent faire référence à des identifiants d'objets propres à cette installation.</msg>
+  <msg key="Catalog_export_skipped">acs-translations a été ignoré, car ses traductions dynamiques peuvent faire référence à des identifiants d'objets propres à cette installation.</msg>
   <msg key="available-in-this-language">Disponible en français</msg>
   <msg key="change-locale">Changer Langue</msg>
   <msg key="English">Anglais</msg>

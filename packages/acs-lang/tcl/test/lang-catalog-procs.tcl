@@ -151,3 +151,66 @@ aa_register_case \
             aa_equals "Message key '$message_key' was retrieved" $exist_var $message
         }
     }
+
+
+aa_register_case \
+    -cats {smoke api} \
+    -procs {
+        lang::catalog::export
+        lang::catalog::exportable_p
+    } catalog_export_exclusion {
+        Dynamic translations cannot be explicitly exported; bulk exports
+        report their exclusion and still export ordinary packages.
+} {
+    aa_run_with_teardown -rollback -test_code {
+        aa_false "Dynamic translations do not support catalog export" \
+            [lang::catalog::exportable_p acs-translations]
+        aa_true "Ordinary packages support catalog export" \
+            [lang::catalog::exportable_p acs-lang]
+
+        set failed_p [catch {
+            lang::catalog::export -package_key acs-translations
+        } message options]
+        aa_true "Explicit export of dynamic translations fails" $failed_p
+        aa_equals "Explicit export has a recognizable error code" \
+            [dict get $options -errorcode] \
+            {ACS LANG CATALOG EXPORT_UNSUPPORTED_PACKAGE}
+        aa_true "Error explains the site-specific object IDs" \
+            [string match {*site-specific object IDs*} $message]
+
+        set ::acs_lang_export_test_files {}
+        aa_stub apm_enabled_packages {return {acs-translations acs-lang}}
+        aa_stub lang::catalog::get_catalog_file_path {
+            return [file join [lang::test::get_dir] export-exclusion-test.xml]
+        }
+        aa_stub lang::catalog::export_to_file {
+            lappend ::acs_lang_export_test_files $file_path
+        }
+
+        set result [lang::catalog::export -locales en_US]
+        aa_equals "Bulk export reports the excluded package" \
+            [dict get $result skipped_packages] acs-translations
+        aa_equals "The ordinary package still produces one catalog" \
+            [llength [dict get $result exported_files]] 1
+        aa_equals "Only the reported catalog was sent to the writer" \
+            $::acs_lang_export_test_files [dict get $result exported_files]
+
+        set ::acs_lang_export_test_files {}
+        set result [lang::catalog::export -package_key acs-lang -locales en_US]
+        aa_equals "Explicit ordinary export skips no package" \
+            [dict get $result skipped_packages] {}
+        aa_equals "Explicit ordinary export still works" \
+            [llength $::acs_lang_export_test_files] 1
+    } -teardown_code {
+        foreach proc_name {
+            apm_enabled_packages
+            lang::catalog::get_catalog_file_path
+            lang::catalog::export_to_file
+        } {
+            if {[info commands ${proc_name}_unstubbed] ne ""} {
+                aa_unstub $proc_name
+            }
+        }
+        unset -nocomplain ::acs_lang_export_test_files
+    }
+}

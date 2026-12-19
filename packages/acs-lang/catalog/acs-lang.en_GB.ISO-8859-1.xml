@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <message_catalog package_key="acs-lang" locale="en_GB" charset="ISO-8859-1">
 
+  <msg key="Catalog_export_not_supported">Catalog export is not supported for acs-translations: dynamic translations may refer to site-specific object IDs.</msg>
+  <msg key="Catalog_export_skipped">acs-translations was skipped because its dynamic translations may refer to site-specific object IDs.</msg>
   <msg key="localization-abday">{Sun} {Mon} {Tue} {Wed} {Thu} {Fri} {Sat}</msg>
   <msg key="localization-abmon">{Jan} {Feb} {Mar} {Apr} {May} {Jun} {Jul} {Aug} {Sep} {Oct} {Nov} {Dec}</msg>
   <msg key="localization-am_str"></msg>

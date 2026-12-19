@@ -11,6 +11,8 @@
   <description key="available-in-this-language">The language referred to in the message body should be the language of the locale, not a localized version of &#34;English&#34;.</description>
 
   <msg key="Can_be_two_character">Can be two-character for language only or five-character full locale</msg>
+  <msg key="Catalog_export_not_supported">Catalog export is not supported for acs-translations: dynamic translations may refer to site-specific object IDs.</msg>
+  <msg key="Catalog_export_skipped">acs-translations was skipped because its dynamic translations may refer to site-specific object IDs.</msg>
   <msg key="Catalog_files_are_stored_in_the_directory">Catalog files are stored in the directory</msg>
   <msg key="change-locale">Change locale</msg>
   <msg key="Change_system_locale">Change system locale</msg>

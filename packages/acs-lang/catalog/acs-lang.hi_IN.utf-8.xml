@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <message_catalog package_key="acs-lang" locale="hi_IN" charset="utf-8">
 
+  <msg key="Catalog_export_not_supported">acs-translations के लिए संदेश कैटलॉग का निर्यात समर्थित नहीं है: गतिशील अनुवाद इस इंस्टॉलेशन के विशिष्ट ऑब्जेक्ट ID का संदर्भ दे सकते हैं।</msg>
+  <msg key="Catalog_export_skipped">acs-translations को छोड़ दिया गया क्योंकि इसके गतिशील अनुवाद इस इंस्टॉलेशन के विशिष्ट ऑब्जेक्ट ID का संदर्भ दे सकते हैं।</msg>
   <msg key="available-in-this-language">अन्ग्रेज़ी मे उप्लब्ध 
 </msg>
   <msg key="change-locale">घतनास्थल बदलना </msg>

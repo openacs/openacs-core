@@ -20,6 +20,7 @@ ad_page_contract {
 
 # SWA?
 set site_wide_admin_p [acs_user::site_wide_admin_p]
+set exportable_p [lang::catalog::exportable_p $package_key]
 
 # We rename to avoid conflict in queries
 set current_locale $locale
@@ -119,11 +120,13 @@ if { [template::multirow size messages] > 0 } {
         lappend actions \
             "Import messages for this package and locale from catalog files" \
             $import_messages_url \
-            "Import messages for this package and locale from catalog files" \
-            \
-            "Export messages for this package and locale to catalog files" \
-            $export_messages_url \
-            "Export messages for this package and locale to catalog files"
+            "Import messages for this package and locale from catalog files"
+        if {$exportable_p} {
+            lappend actions \
+                "Export messages for this package and locale to catalog files" \
+                $export_messages_url \
+                "Export messages for this package and locale to catalog files"
+        }
     }
 }
 

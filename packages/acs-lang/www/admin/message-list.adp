@@ -24,4 +24,8 @@
 
 <include src="/packages/acs-lang/lib/conflict-link" locale="@current_locale;literal@" package_key="@package_key;literal@">
 
+<if @exportable_p;literal@ false>
+  <p role="note">#acs-lang.Catalog_export_not_supported#</p>
+</if>
+
 <listtemplate name="messages"></listtemplate>

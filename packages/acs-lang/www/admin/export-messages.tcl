@@ -15,9 +15,15 @@ if { ![acs_user::site_wide_admin_p] } {
     ad_script_abort
 }
 
-lang::catalog::export \
+if {![lang::catalog::exportable_p $package_key]} {
+    ad_return_complaint 1 [ns_quotehtml [_ acs-lang.Catalog_export_not_supported]]
+    ad_script_abort
+}
+
+set export_result [lang::catalog::export \
     -package_key $package_key \
-    -locales $locale
+    -locales $locale]
+set skipped_packages [dict get $export_result skipped_packages]
 
 set catalog_dir [lang::catalog::package_catalog_dir $package_key]
 

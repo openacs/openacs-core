@@ -22,6 +22,10 @@
   #acs-lang.Export_complete#
 </p>
 
+<if @skipped_packages@ not nil>
+  <p role="note">#acs-lang.Catalog_export_skipped#</p>
+</if>
+
 <if @package_key@ not nil>
   <p>
     #acs-lang.Catalog_files_are_stored_in_the_directory# <strong>@catalog_dir@</strong>

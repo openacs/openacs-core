@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <message_catalog package_key="acs-lang" locale="ar_EG" charset="utf-8">
 
+  <msg key="Catalog_export_not_supported">تصدير كتالوج الرسائل غير مدعوم لحزمة acs-translations: قد تشير الترجمات الديناميكية إلى معرّفات كائنات خاصة بهذا التثبيت.</msg>
+  <msg key="Catalog_export_skipped">تم تخطي حزمة acs-translations لأن ترجماتها الديناميكية قد تشير إلى معرّفات كائنات خاصة بهذا التثبيت.</msg>
   <msg key="English">إنجليزيّ</msg>
   <msg key="French">فَرَنْسِيّ</msg>
   <msg key="German">أَلْمانِيّ</msg>

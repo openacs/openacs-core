@@ -369,56 +369,77 @@ ad_proc -private lang::catalog::export_to_file {
    ns_log Notice "Wrote $message_count messages to file $file_path with encoding $file_encoding"
 }
 
+ad_proc -public lang::catalog::exportable_p { package_key } {
+    Returns whether a package supports message catalog export. Dynamic
+    translations may refer to object IDs specific to this installation.
+} {
+    return [expr {$package_key ne "acs-translations"}]
+}
+
 ad_proc -public lang::catalog::export {
     {-package_key {}}
     {-locales {}}
 } {
-    Exports I18N messages from the database to XML catalog files. By default exports messages
-    for all enabled packages and all enabled locales on the system. Can be restricted to export
-    only for a certain package and/or a list of locales.
+    Exports I18N messages from the database to XML catalog files. By default
+    exports messages for all enabled packages and enabled locales. Can be
+    restricted to a package and/or a list of locales.
+
+    Dynamic translations in acs-translations are excluded because they may
+    refer to site-specific object IDs. Explicitly requesting this package
+    raises an error; bulk exports report it in skipped_packages.
 
     @param package_key A key of a package to restrict the export to
     @param locales     A list of locales to restrict the export to
+    @return A dictionary with exported_files (catalog paths) and
+            skipped_packages (excluded package keys).
+    @error {ACS LANG CATALOG EXPORT_UNSUPPORTED_PACKAGE} when explicitly
+            requesting export of acs-translations.
 
     @author Peter Marklund
 } {
-    if { $package_key ne "" } {
+    if {$package_key ne ""} {
+        if {![exportable_p $package_key]} {
+            return -code error -errorcode {ACS LANG CATALOG EXPORT_UNSUPPORTED_PACKAGE} \
+                "Catalog export is not supported for acs-translations: dynamic translations may refer to site-specific object IDs."
+        }
         set package_key_list $package_key
     } else {
         set package_key_list [apm_enabled_packages]
     }
 
+    set exported_files {}
+    set skipped_packages {}
     foreach package_key $package_key_list {
-        # We do not want to export acs-translations. This usually is a very bad idea as the object_ids are different from site to site.
-        if {$package_key ne "acs-translations" } {
-            # Loop over all locales that the package has messages in
-            # and write a catalog file for each such locale
-            db_foreach get_locales_for_package {} {
-                # If we are only exporting certain locales and this is not one of them - continue
-                if { [llength $locales] > 0 && $locale ni $locales } {
-                    continue
-                }
+        if {![exportable_p $package_key]} {
+            lappend skipped_packages $package_key
+            continue
+        }
 
-                # Get messages and descriptions for the locale
-                set messages_list [list]
-                set descriptions_list [list]
-                foreach message_tuple [all_messages_for_package_and_locale $package_key $locale] {
-                    lassign $message_tuple message_key message description
-                    lappend messages_list $message_key $message
-                    lappend descriptions_list $message_key $description
-                }
-
-                set catalog_file_path [get_catalog_file_path \
-                                           -package_key $package_key \
-                                           -locale $locale]
-
-                export_to_file -descriptions_list $descriptions_list $catalog_file_path $messages_list
-
-                # Messages exported to file are in sync with file
-                db_dml update_sync_time {}
+        db_foreach get_locales_for_package {} {
+            if {[llength $locales] > 0 && $locale ni $locales} {
+                continue
             }
+
+            set messages_list [list]
+            set descriptions_list [list]
+            foreach message_tuple [all_messages_for_package_and_locale $package_key $locale] {
+                lassign $message_tuple message_key message description
+                lappend messages_list $message_key $message
+                lappend descriptions_list $message_key $description
+            }
+
+            set catalog_file_path [get_catalog_file_path \
+                                       -package_key $package_key \
+                                       -locale $locale]
+
+            export_to_file -descriptions_list $descriptions_list $catalog_file_path $messages_list
+            lappend exported_files $catalog_file_path
+
+            # Messages exported to file are in sync with file.
+            db_dml update_sync_time {}
         }
     }
+    return [dict create exported_files $exported_files skipped_packages $skipped_packages]
 }
 
 ##################

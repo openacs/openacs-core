@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <message_catalog package_key="acs-lang" locale="en_AU" charset="ISO-8859-1">
 
+  <msg key="Catalog_export_not_supported">Catalog export is not supported for acs-translations: dynamic translations may refer to site-specific object IDs.</msg>
+  <msg key="Catalog_export_skipped">acs-translations was skipped because its dynamic translations may refer to site-specific object IDs.</msg>
   <msg key="available-in-this-language">Available in English</msg>
   <msg key="change-locale">Change locale</msg>
   <msg key="English">English</msg>

@@ -12,7 +12,8 @@ set page_title "Export all messages for locale $locale"
 set return_url [export_vars -base package-list { locale }]
 set context [list [list $return_url $locale_label] $page_title]
 
-lang::catalog::export -locales [list $locale]
+set export_result [lang::catalog::export -locales [list $locale]]
+set skipped_packages [dict get $export_result skipped_packages]
 
 
 # Local variables:
