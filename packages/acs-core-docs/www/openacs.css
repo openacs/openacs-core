@@ -193,17 +193,15 @@ div.cvstag {
     .docs-nav-prev { padding-left: 0; }
     .docs-nav-next { padding-right: 0; }
 
-    .docs-nav-prev > .arrow_box-left { left: -16px; }
-    .docs-nav-next > .arrow_box { right: -16px; }
-
-    /* Extend the footer row and chapter labels to the arrow controls. */
+    /* Extend both rows and their dotted borders to the arrow controls. */
+    .navheader,
     .navfooter {
         width: calc(100% - 16px);
         max-width: 1264px;
     }
 
-    .navfooter .docs-nav-prev > .arrow_box-left { left: 0; }
-    .navfooter .docs-nav-next > .arrow_box { right: 0; }
+    .docs-nav-prev > .arrow_box-left { left: 0; }
+    .docs-nav-next > .arrow_box { right: 0; }
 
     /* Omit the invisible outer halves of the arrowhead borders so
      * their boxes do not extend beyond the page on smaller desktops.
