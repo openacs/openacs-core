@@ -23,7 +23,11 @@ set context [list \
 
 set catalog_dir [lang::catalog::package_catalog_dir $package_key]
 
-lang::catalog::import -package_key $package_key
+array set message_count [lang::catalog::import -package_key $package_key]
+template::multirow create import_errors message
+foreach import_error $message_count(errors) {
+    template::multirow append import_errors $import_error
+}
 
 # Local variables:
 #    mode: tcl

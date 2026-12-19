@@ -675,7 +675,8 @@ ad_proc -private apm_load_catalog_files {
     loading the files. During installation of OpenACS when the acs-lang package
     hasn't been installed yet this procedure won't do anything.
     That's not a problem since catalog files will be loaded upon next server
-    restart. Also caches the messages it loads.
+    restart. Also caches the messages it loads. Raises an error when a catalog
+    import fails, so installation or upgrade reports the failure.
 
     @author Peter Marklund
 } {
@@ -685,7 +686,12 @@ ad_proc -private apm_load_catalog_files {
     }
 
     # Load and cache I18N messages for all enabled locales
-    lang::catalog::import -cache -package_key $package_key
+    set result [lang::catalog::import -cache -package_key $package_key]
+    if {[llength [dict get $result errors]] > 0} {
+        return -code error -errorcode {ACS APM CATALOG_IMPORT_FAILED} \
+            "Catalog import failed for package '$package_key':\n[join [dict get $result errors] \n]"
+    }
+    return $result
 }
 
 namespace eval apm {}
@@ -909,7 +915,9 @@ ad_proc -public apm_package_install {
             apm_package_upgrade_parameters -callback $callback $version(parameters) $package_key
 
         } else {
-            # We are installing a new package
+            # We are installing a new package. Import catalogs before recording
+            # the version as installed, so a failed import can be retried.
+            apm_load_catalog_files $package_key
 
             set version_id [apm_package_install_version \
                                 -callback $callback \
@@ -923,7 +931,6 @@ ad_proc -public apm_package_install {
                 apm_callback_and_log $callback "The package version could not be created."
             }
 
-            apm_load_catalog_files $package_key
             apm_package_install_dependencies -callback $callback \
                 $version(embeds) $version(extends) $version(provides) $version(requires) $version_id
             apm_build_one_package_relationships $package_key

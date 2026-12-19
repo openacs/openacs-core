@@ -575,9 +575,8 @@ ad_proc -private lang::catalog::import_from_file {
     @param file_path The absolute path of the XML file to import messages from.
                      The path must be on valid format, see apm_is_catalog_file
 
-    @return An array list containing the number of messages processed, number of messages added,
-            number of messages updated, and the number of messages deleted by the import. The keys of the
-            array list are processed, added, updated, and deleted.
+    @return An array list containing processed, added, updated and deleted message
+            counts, plus errors from message and description registration.
 
     @see             lang::catalog::parse
     @see             lang::message::register
@@ -628,6 +627,7 @@ ad_proc -private lang::catalog::import_from_file {
                     -message_key $message_key \
                     -description $descriptions_array($message_key)
             } on error {errorMsg} {
+                lappend message_count(errors) "Description for ${package_key}.${message_key} ($locale): $errorMsg"
                 ad_log Error "Registering description for key ${package_key}.${message_key} in locale $locale failed with: $errorMsg"
             }
         }
@@ -938,7 +938,7 @@ ad_proc -private lang::catalog::import_messages {
                     $message_key \
                     $file_messages($message_key)
             } on error {errorMsg} {
-                lappend message_count(errors) $errorMsg
+                lappend message_count(errors) "Message ${package_key}.${message_key} ($locale): $errorMsg"
                 set error_p 1
             }
         } elseif { $update_sync_p || $upgrade_status eq "deleted" } {
@@ -963,7 +963,7 @@ ad_proc -private lang::catalog::import_messages {
                     $locale \
                     $edit_array
             } on error {errorMsg} {
-                lappend message_count(errors) $errorMsg
+                lappend message_count(errors) "Message ${package_key}.${message_key} ($locale): $errorMsg"
                 set error_p 1
             }
         } else {
@@ -1001,6 +1001,8 @@ ad_proc -public lang::catalog::import {
     @return An array list containing the number of messages processed, number of messages added,
             number of messages updated, number of messages deleted by the import, and a list of errors produced. The keys of the
             array list are processed, added, updated, and deleted, and errors.
+            Errors include the catalog path. Other catalogs continue to be imported;
+            successful changes are not rolled back when an error is reported.
 
     @see lang::catalog::import_messages
 
@@ -1049,6 +1051,7 @@ ad_proc -public lang::catalog::import {
             ad_try {
                 set loop_message_count [lang::catalog::import_from_file $file_path]
             } on error {errorMsg} {
+                lappend message_count(errors) "Could not import catalog $file_path: $errorMsg"
                 ad_log Error "The import of file $file_path failed, error message is: $errorMsg"
             } on ok {r} {
                 foreach {action count} $loop_message_count {
@@ -1056,7 +1059,9 @@ ad_proc -public lang::catalog::import {
                         set message_count($action) [expr {$message_count($action) + $count}]
                     }
                 }
-                lappend message_count(errors) {*}[dict get $loop_message_count errors]
+                foreach import_error [dict get $loop_message_count errors] {
+                    lappend message_count(errors) "Catalog $file_path: $import_error"
+                }
             }
         }
     }

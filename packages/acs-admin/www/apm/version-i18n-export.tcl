@@ -21,6 +21,11 @@ set context [list \
                  [list [export_vars -base version-view { version_id }] "$pretty_name $version_name"] \
                  [list [export_vars -base "version-i18n-index" { version_id }] "Internationalization"] $page_title]
 
+if {![lang::catalog::exportable_p $package_key]} {
+    ad_return_complaint 1 [ns_quotehtml [_ acs-lang.Catalog_export_not_supported]]
+    ad_script_abort
+}
+
 set catalog_dir [lang::catalog::package_catalog_dir $package_key]
 
 lang::catalog::export -package_key [apm_package_key_from_version_id $version_id]

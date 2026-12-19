@@ -4,10 +4,15 @@
 
 <h3>Import/Export Messages</h3>
 
-<p>
-  <strong>&raquo;</strong> <a href="@export_url@"><strong>Export</strong>
-      messages from the database to catalog files</a>
-</p>
+<if @exportable_p;literal@ true>
+  <p>
+    <strong>&raquo;</strong> <a href="@export_url@"><strong>Export</strong>
+        messages from the database to catalog files</a>
+  </p>
+</if>
+<else>
+  <p role="note">#acs-lang.Catalog_export_not_supported#</p>
+</else>
 
 <p>
   <strong>&raquo;</strong> <a

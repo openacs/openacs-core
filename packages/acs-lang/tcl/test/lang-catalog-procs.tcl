@@ -214,3 +214,85 @@ aa_register_case \
         unset -nocomplain ::acs_lang_export_test_files
     }
 }
+
+aa_register_case \
+    -cats {api db} \
+    -procs {lang::catalog::import lang::catalog::import_from_file} \
+    catalog_import_errors {
+        Catalog errors reach the caller without preventing later imports.
+} {
+    set ::acs_lang_import_test_root [ad_mktmpdir]
+    set package_key "acs-lang-import-test-[clock clicks]"
+    set good_dir [file join $::acs_lang_import_test_root good $package_key catalog]
+    set bad_dir [file join $::acs_lang_import_test_root bad $package_key catalog]
+    file mkdir $good_dir $bad_dir
+    set good_file [file join $good_dir $package_key.en_US.utf-8.xml]
+    set bad_file [file join $bad_dir $package_key.en_US.utf-8.xml]
+    set ::acs_lang_import_test_dir $good_dir
+    set ::acs_lang_import_test_files [list $bad_file $good_file]
+
+    aa_run_with_teardown -rollback -test_code {
+        apm_package_register $package_key "Catalog import test" "Catalog imports" \
+            "https://example.test/$package_key" apm_service f f f f
+        aa_stub lang::catalog::package_catalog_dir {return $::acs_lang_import_test_dir}
+        aa_stub lang::catalog::get_catalog_paths_for_import {return $::acs_lang_import_test_files}
+
+        set fp [open $bad_file w]
+        puts $fp {<broken>}
+        close $fp
+        set fp [open $good_file w]
+        puts $fp "<message_catalog package_key=\"$package_key\" locale=\"en_US\" charset=\"utf-8\"><msg key=\"valid\">Good message</msg></message_catalog>"
+        close $fp
+        aa_silence_log_entries -severities error {
+            set result [lang::catalog::import -package_key $package_key]
+        }
+        aa_equals "File exception is returned" [llength [dict get $result errors]] 1
+        aa_true "Error identifies the failed catalog" \
+            {[string first $bad_file [lindex [dict get $result errors] 0]] >= 0}
+        aa_equals "Later valid catalog is processed" [dict get $result processed] 1
+        aa_equals "Later valid message is added" [dict get $result added] 1
+        aa_equals "Later valid message reaches the database" \
+            [db_string imported {select message from lang_messages where package_key=:package_key and message_key='valid' and locale='en_US'}] \
+            {Good message}
+
+        set ::acs_lang_import_test_files [list $good_file]
+        set result [lang::catalog::import -package_key $package_key]
+        aa_equals "Successful import has no errors" [dict get $result errors] {}
+
+        set fp [open $good_file w]
+        puts $fp "<message_catalog package_key=\"$package_key\" locale=\"en_US\" charset=\"utf-8\"><msg key=\"invalid\">Invalid message</msg></message_catalog>"
+        close $fp
+        aa_stub lang::message::register {error {Invalid test message <unsafe>}}
+        set result [lang::catalog::import -package_key $package_key]
+        aa_unstub lang::message::register
+        aa_equals "Message errors are returned" [llength [dict get $result errors]] 1
+        set import_error [lindex [dict get $result errors] 0]
+        aa_true "Message error identifies its catalog" {[string first $good_file $import_error] >= 0}
+        aa_true "Message error identifies its key" {[string first "$package_key.invalid" $import_error] >= 0}
+        aa_true "Message error retains its text" {[string first {Invalid test message <unsafe>} $import_error] >= 0}
+
+        set fp [open $good_file w]
+        puts $fp "<message_catalog package_key=\"$package_key\" locale=\"en_US\" charset=\"utf-8\"><msg key=\"described\">Message with description</msg><description key=\"described\">Description</description></message_catalog>"
+        close $fp
+        aa_stub lang::message::update_description {error {Description test failure}}
+        aa_silence_log_entries -severities error {
+            set result [lang::catalog::import -package_key $package_key]
+        }
+        aa_unstub lang::message::update_description
+        aa_equals "Description errors are returned" [llength [dict get $result errors]] 1
+        aa_true "Description error identifies its key" \
+            {[string first "$package_key.described" [lindex [dict get $result errors] 0]] >= 0}
+    } -teardown_code {
+        foreach proc_name {
+            lang::catalog::package_catalog_dir
+            lang::catalog::get_catalog_paths_for_import
+            lang::message::register
+            lang::message::update_description
+        } {
+            if {[info commands ${proc_name}_unstubbed] ne ""} {aa_unstub $proc_name}
+        }
+        file delete -force -- $::acs_lang_import_test_root
+        unset -nocomplain ::acs_lang_import_test_root ::acs_lang_import_test_dir ::acs_lang_import_test_files
+        lang::message::cache -force
+    }
+}

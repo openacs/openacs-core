@@ -18,6 +18,8 @@ db_1row package_version_info {
     where  version_id = :version_id 
 }
 
+set exportable_p [lang::catalog::exportable_p $package_key]
+
 set page_title "Internationalization"
 set context [list [list "/acs-admin/apm/" "Package Manager"] [list [export_vars -base version-view { version_id }] "$pretty_name $version_name"] $page_title]
 
