@@ -11,6 +11,81 @@ ad_library {
 
 
 aa_register_case \
+    -cats {api smoke production_safe} \
+    -procs {
+        template::util::date::init
+        template::widget::date
+    } date_widget_help_locale {
+        Date/time fragment help is localized at render time.
+    } {
+        set old_locale [ad_conn locale]
+        foreach name {month_data fragment_widgets fragment_formats} {
+            set saved($name) [array get ::template::util::date::$name]
+        }
+        set old_token_exp $::template::util::date::token_exp
+        set ::date_widget_help_lookups 0
+        aa_stub _ {
+            incr ::date_widget_help_lookups
+            return "[ad_conn locale]:$key"
+        }
+        try {
+            template::util::date::init
+            aa_equals "Initialization does not translate labels" $::date_widget_help_lookups 0
+            foreach locale {en_US de_DE fr_FR en_US} {
+                ad_conn -set locale $locale
+                foreach {token fragment key} {
+                    YYYY year Year
+                    YY short_year Year
+                    MM month Month
+                    MON month Month
+                    MONTH month Month
+                    DD day Day
+                    HH12 short_hours 12-Hour
+                    HH24 hours 24-Hour
+                    MI minutes Minutes
+                    SS seconds Seconds
+                    AM ampm Meridian
+                } {
+                    array unset element
+                    array set element [list name test_date id test_date mode edit help 1 format $token]
+                    set element(value) [template::util::date::create 2026 12 19 13 24 45]
+                    set output [template::widget::date element {}]
+                    aa_true "$locale $token help follows current locale" \
+                        [expr {[string first "for=\"test_date.$fragment\">$locale:acs-templating.$key " $output] >= 0}]
+                }
+            }
+            unset element(help)
+            set lookups $::date_widget_help_lookups
+            template::widget::date element {}
+            aa_equals "No help lookup without help enabled" $::date_widget_help_lookups $lookups
+            set element(help) 1
+            set element(format) YYYYt
+            set element(mode) display
+            set output [template::widget::date element {}]
+            aa_true "Display mode uses current help locale" \
+                [expr {[string first "en_US:acs-templating.Year " $output] >= 0}]
+            set element(format) expiration
+            set element(mode) edit
+            unset element(help)
+            set output [template::widget::date element {}]
+            foreach key {Month Year} {
+                aa_true "Expiration format localizes $key help" \
+                    [expr {[string first "en_US:acs-templating.$key " $output] >= 0}]
+            }
+        } finally {
+            aa_unstub _
+            unset ::date_widget_help_lookups
+            ad_conn -set locale $old_locale
+            foreach name {month_data fragment_widgets fragment_formats} {
+                array unset ::template::util::date::$name
+                array set ::template::util::date::$name $saved($name)
+            }
+            set ::template::util::date::token_exp $old_token_exp
+        }
+    }
+
+
+aa_register_case \
     -cats {
         api
         production_safe

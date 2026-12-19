@@ -61,23 +61,21 @@ ad_proc -public template::util::date::init {} {
         12 {December Dec 31}
     }
 
-    # Forward lookup
-
-    # Bug# 1176
-    array set fragment_widgets \
-        [list \
-             YYYY [list dateFragment year 4 [_ acs-templating.Year]] \
-             YY [list dateFragment short_year 2 [_ acs-templating.Year]] \
-             MM [list dateFragment month 2 [_ acs-templating.Month]] \
-             MON [list monthFragment month short [_ acs-templating.Month]] \
-             MONTH [list monthFragment month long [_ acs-templating.Month]] \
-             DD [list dateFragment day 2 [_ acs-templating.Day]] \
-             HH12 [list dateFragment short_hours 2 [_ acs-templating.12-Hour]] \
-             HH24 [list dateFragment hours 2 [_ acs-templating.24-Hour]] \
-             MI [list dateFragment minutes 2 [_ acs-templating.Minutes]] \
-             SS [list dateFragment seconds 2 [_ acs-templating.Seconds]] \
-             AM [list ampmFragment ampm 2 [_ acs-templating.Meridian]] \
-            ]
+    # Keep message keys in the shared definitions. Help labels must be
+    # translated when rendering, not in the server's initialization locale.
+    array set fragment_widgets {
+        YYYY  {dateFragment year 4 acs-templating.Year}
+        YY    {dateFragment short_year 2 acs-templating.Year}
+        MM    {dateFragment month 2 acs-templating.Month}
+        MON   {monthFragment month short acs-templating.Month}
+        MONTH {monthFragment month long acs-templating.Month}
+        DD    {dateFragment day 2 acs-templating.Day}
+        HH12  {dateFragment short_hours 2 acs-templating.12-Hour}
+        HH24  {dateFragment hours 2 acs-templating.24-Hour}
+        MI    {dateFragment minutes 2 acs-templating.Minutes}
+        SS    {dateFragment seconds 2 acs-templating.Seconds}
+        AM    {ampmFragment ampm 2 acs-templating.Meridian}
+    }
 
     # Reverse lookup
     foreach key [array names fragment_widgets] {
@@ -1186,7 +1184,7 @@ ad_proc -public template::widget::date {
                         [array get attributes]]
 
         if { [info exists element(help)] } {
-            append output "<label for=\"$element(id).${fragment}\">[lindex $fragment_def 3] $widget</label>"
+            append output "<label for=\"$element(id).${fragment}\">[_ [lindex $fragment_def 3]] $widget</label>"
         } else {
             append output $widget
         }
