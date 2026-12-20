@@ -3005,7 +3005,7 @@ ad_proc -public db_source_sql_file {
             set cmd "[file join [db_get_pgbin] psql] \
                          $pghost $pgport $pguser \
                          -f $file \
-                         [db_get_database] $pgpass"
+                         [db_get_database] $pgpass 2>@1"
 
             try {
                 if {[info commands proxy::exec] ne ""} {
@@ -3014,13 +3014,17 @@ ad_proc -public db_source_sql_file {
                 } {
                     cd $dir
                     set fp [open "|$cmd" r]
-                    set result ""
-                    catch {set result [read $fp]}
-                    close $fp
+                    try {
+                        set result [read $fp]
+                    } finally {
+                        close $fp
+                    }
                     set result
                 }
-            } on error {result} {
-            } on ok {result} {
+            } on error {result options} {
+                # Failure to start psql or a nonzero exit status must
+                # abort installation even without ERROR/FATAL in output.
+                return -options $options $result
             }
             set error_found 0
             foreach line [split $result \n] {
