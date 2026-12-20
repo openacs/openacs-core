@@ -660,6 +660,7 @@ namespace eval ::acs {
         -id:required
         {-cache_dir ""}
         {-file_var ""}
+        {-refresh:boolean}
     } {
         Evaluate an expression. When the acs-tcl.DiskCache parameter is
         set, cache the result on the disk. If a cache already exists,
@@ -676,6 +677,9 @@ namespace eval ::acs {
         @param file_var Optional caller variable receiving the cache filename, or
                an empty string when disk caching is disabled. When requested,
                record usage in a .used sidecar without changing the cache file.
+        @param refresh Re-evaluate the call and replace an existing value after
+               successful evaluation and write. The call runs with the cache
+               mutex held, so prepare expensive values before calling.
         @return Evaluated or cached value
     } {
         if {$file_var ne ""} {
@@ -697,7 +701,7 @@ namespace eval ::acs {
                 file mkdir $dir
             }
             ns_mutex eval [nsv_get ad_disk_cache mutex] {
-                if {[ad_file readable $file_name]} {
+                if {!$refresh_p && [ad_file readable $file_name]} {
                     set result [template::util::read_file $file_name]
                 } else {
                     set result [uplevel $call]
