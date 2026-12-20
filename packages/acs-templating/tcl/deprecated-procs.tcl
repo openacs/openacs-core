@@ -157,6 +157,11 @@ ad_proc -deprecated -public template::util::get_param {
     Retrieve a stored parameter, or "" if no such parameter
     If section/key are present, read the parameter from the specified
     section.key in the INI file, and cache them under the given name
+
+    For server configuration, use ns_config with the explicit section and key. For APM package parameters, use parameter::get with the package ID. Neither reproduces this helper's private template cache automatically.
+
+    @see ns_config
+    @see parameter::get
 } {
 
     if { ![nsv_exists __template_config $name] } {
@@ -189,6 +194,11 @@ ad_proc -deprecated -public template::util::get_param {
 
 ad_proc -public -deprecated  template::util::set_param { name value } {
     Set a stored parameter
+
+    For persistent APM package parameters, use parameter::set_value with the package ID. For application-owned transient shared state, use a namespaced nsv_set entry. Neither is a drop-in replacement for the legacy template configuration cache.
+
+    @see parameter::set_value
+    @see nsv_set
 } {
     nsv_set __template_config $name $value
 }

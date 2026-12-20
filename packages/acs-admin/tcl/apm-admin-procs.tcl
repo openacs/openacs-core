@@ -39,6 +39,11 @@ ad_proc -deprecated apm_header { { -form "" } args } {
     so it doesn't have to be added on each page
 
     @author Peter Marklund
+
+    Migrate the page to an ADP template using a master template, with title and context properties. There is no drop-in replacement for this combined header and context-bar generator.
+
+    @see ad_context_bar
+    @see template::adp_parse
 } {
     set apm_title "Package Manager"
     set apm_url "/acs-admin/apm/"

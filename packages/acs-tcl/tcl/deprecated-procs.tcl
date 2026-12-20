@@ -552,6 +552,10 @@ ad_proc -deprecated export_url_vars {
 
 ad_proc -public -deprecated exists_or_null { varname } {
     Returns the contents of the variable if it exists, otherwise returns empty string
+
+    Use an explicit info exists check and choose the fallback value in the caller; this helper has no direct replacement.
+
+    @see info
 } {
     upvar 1 $varname var
     if {[info exists var]} {
@@ -636,6 +640,12 @@ ad_proc -deprecated -private set_encoding {
     </ul>
 
     @author stefan.sobernig@wu.ac.at
+
+    For socket channels, resolve the MIME charset with ns_encodingfortype and configure the channel encoding and translation explicitly with fconfigure. For HTTP client requests, prefer util::http::request, which manages response decoding.
+
+    @see ns_encodingfortype
+    @see fconfigure
+    @see util::http::request
 } {
     set trl [expr {[string match "text/*" $content_type] ? $text_translation : "binary"}]
     set enc [ns_encodingfortype $content_type]
@@ -1116,7 +1126,13 @@ ad_proc -deprecated ad_parameter {
 }
 
 
-ad_proc -deprecated doc_serve_template { __template_path } { Serves the document in the environment using a particular template. } {
+ad_proc -deprecated doc_serve_template { __template_path } { Serves the document in the environment using a particular template.
+
+    Migrate legacy document handling to Tcl/ADP page pairs with explicit master templates and template properties. Pass page data as template variables rather than using the global doc_properties array. These legacy document operations have no drop-in replacement; remove document initialization and flushing calls when converting the page. For a response generated entirely in Tcl, return its content and MIME type explicitly.
+
+    @see template::adp_parse
+    @see ns_return
+} {
     upvar #0 doc_properties __doc_properties
     foreach __name [array names __doc_properties] {
         set $__name $__doc_properties($__name)
@@ -1130,7 +1146,13 @@ ad_proc -deprecated doc_serve_template { __template_path } { Serves the document
     doc_return 200 $content_type $adp
 }
 
-ad_proc -deprecated doc_serve_document {} { Serves the document currently in the environment. } {
+ad_proc -deprecated doc_serve_document {} { Serves the document currently in the environment.
+
+    Migrate legacy document handling to Tcl/ADP page pairs with explicit master templates and template properties. Pass page data as template variables rather than using the global doc_properties array. These legacy document operations have no drop-in replacement; remove document initialization and flushing calls when converting the page. For a response generated entirely in Tcl, return its content and MIME type explicitly.
+
+    @see template::adp_parse
+    @see ns_return
+} {
     if { ![doc_exists_p] } {
         error "No document has been built."
     }
@@ -1163,7 +1185,13 @@ ad_proc -deprecated doc_serve_document {} { Serves the document currently in the
     }
 }
 
-ad_proc -deprecated doc_tag_ad_document { contents params } {} {
+ad_proc -deprecated doc_tag_ad_document { contents params } {
+
+    Migrate legacy document handling to Tcl/ADP page pairs with explicit master templates and template properties. Pass page data as template variables rather than using the global doc_properties array. These legacy document operations have no drop-in replacement; remove document initialization and flushing calls when converting the page. For a response generated entirely in Tcl, return its content and MIME type explicitly.
+
+    @see template::adp_parse
+    @see ns_return
+} {
     for { set i 0 } { $i < [ns_set size $params] } { incr i } {
         doc_set_property [ns_set key $params $i] [ns_set value $params $i]
     }
@@ -1171,7 +1199,13 @@ ad_proc -deprecated doc_tag_ad_document { contents params } {} {
     return [template::adp_parse_string $contents]
 }
 
-ad_proc -deprecated doc_tag_ad_property { contents params } {} {
+ad_proc -deprecated doc_tag_ad_property { contents params } {
+
+    Migrate legacy document handling to Tcl/ADP page pairs with explicit master templates and template properties. Pass page data as template variables rather than using the global doc_properties array. These legacy document operations have no drop-in replacement; remove document initialization and flushing calls when converting the page. For a response generated entirely in Tcl, return its content and MIME type explicitly.
+
+    @see template::adp_parse
+    @see ns_return
+} {
     set name [ns_set iget $params name]
     if { $name eq "" } {
         return "<em>No <tt>name</tt> property in <tt>AD-PROPERTY</tt> tag</em>"
@@ -1181,7 +1215,13 @@ ad_proc -deprecated doc_tag_ad_property { contents params } {} {
 
 
 
-ad_proc -deprecated doc_init {} { Initializes the global environment for document handling. } {
+ad_proc -deprecated doc_init {} { Initializes the global environment for document handling.
+
+    Migrate legacy document handling to Tcl/ADP page pairs with explicit master templates and template properties. Pass page data as template variables rather than using the global doc_properties array. These legacy document operations have no drop-in replacement; remove document initialization and flushing calls when converting the page. For a response generated entirely in Tcl, return its content and MIME type explicitly.
+
+    @see template::adp_parse
+    @see ns_return
+} {
     global doc_properties
     if { [info exists doc_properties] } {
         unset doc_properties
@@ -1189,17 +1229,35 @@ ad_proc -deprecated doc_init {} { Initializes the global environment for documen
     array set doc_properties {}
 }
 
-ad_proc -deprecated doc_set_property { name value } { Sets a document property. } {
+ad_proc -deprecated doc_set_property { name value } { Sets a document property.
+
+    Migrate legacy document handling to Tcl/ADP page pairs with explicit master templates and template properties. Pass page data as template variables rather than using the global doc_properties array. These legacy document operations have no drop-in replacement; remove document initialization and flushing calls when converting the page. For a response generated entirely in Tcl, return its content and MIME type explicitly.
+
+    @see template::adp_parse
+    @see ns_return
+} {
     global doc_properties
     set doc_properties($name) $value
 }
 
-ad_proc -deprecated doc_property_exists_p { name } { Return 1 if a property exists, or 0 if not. } {
+ad_proc -deprecated doc_property_exists_p { name } { Return 1 if a property exists, or 0 if not.
+
+    Migrate legacy document handling to Tcl/ADP page pairs with explicit master templates and template properties. Pass page data as template variables rather than using the global doc_properties array. These legacy document operations have no drop-in replacement; remove document initialization and flushing calls when converting the page. For a response generated entirely in Tcl, return its content and MIME type explicitly.
+
+    @see template::adp_parse
+    @see ns_return
+} {
     global doc_properties
     return [info exists doc_properties($name)]
 }
 
-ad_proc -deprecated doc_get_property { name } { Returns a property (or an empty string if no such property exists). } {
+ad_proc -deprecated doc_get_property { name } { Returns a property (or an empty string if no such property exists).
+
+    Migrate legacy document handling to Tcl/ADP page pairs with explicit master templates and template properties. Pass page data as template variables rather than using the global doc_properties array. These legacy document operations have no drop-in replacement; remove document initialization and flushing calls when converting the page. For a response generated entirely in Tcl, return its content and MIME type explicitly.
+
+    @see template::adp_parse
+    @see ns_return
+} {
     global doc_properties
     if { [info exists doc_properties($name)] } {
         return $doc_properties($name)
@@ -1207,16 +1265,34 @@ ad_proc -deprecated doc_get_property { name } { Returns a property (or an empty 
     return ""
 }
 
-ad_proc -deprecated doc_body_append { str } { Appends $str to the body property. } {
+ad_proc -deprecated doc_body_append { str } { Appends $str to the body property.
+
+    Migrate legacy document handling to Tcl/ADP page pairs with explicit master templates and template properties. Pass page data as template variables rather than using the global doc_properties array. These legacy document operations have no drop-in replacement; remove document initialization and flushing calls when converting the page. For a response generated entirely in Tcl, return its content and MIME type explicitly.
+
+    @see template::adp_parse
+    @see ns_return
+} {
     global doc_properties
     append doc_properties(body) $str
 }
 
-ad_proc -deprecated doc_set_mime_type { mime_type } { Sets the mime-type property. } {
+ad_proc -deprecated doc_set_mime_type { mime_type } { Sets the mime-type property.
+
+    Migrate legacy document handling to Tcl/ADP page pairs with explicit master templates and template properties. Pass page data as template variables rather than using the global doc_properties array. These legacy document operations have no drop-in replacement; remove document initialization and flushing calls when converting the page. For a response generated entirely in Tcl, return its content and MIME type explicitly.
+
+    @see template::adp_parse
+    @see ns_return
+} {
     doc_set_property mime_type $mime_type
 }
 
-ad_proc -deprecated doc_exists_p {} { Returns 1 if there is a document in the global environment. } {
+ad_proc -deprecated doc_exists_p {} { Returns 1 if there is a document in the global environment.
+
+    Migrate legacy document handling to Tcl/ADP page pairs with explicit master templates and template properties. Pass page data as template variables rather than using the global doc_properties array. These legacy document operations have no drop-in replacement; remove document initialization and flushing calls when converting the page. For a response generated entirely in Tcl, return its content and MIME type explicitly.
+
+    @see template::adp_parse
+    @see ns_return
+} {
     global doc_properties
     if { [array size doc_properties] > 0 } {
         return 1
@@ -1224,11 +1300,23 @@ ad_proc -deprecated doc_exists_p {} { Returns 1 if there is a document in the gl
     return 0
 }
 
-ad_proc -deprecated doc_body_flush {} { Flushes the body (if possible). } {
+ad_proc -deprecated doc_body_flush {} { Flushes the body (if possible).
+
+    Migrate legacy document handling to Tcl/ADP page pairs with explicit master templates and template properties. Pass page data as template variables rather than using the global doc_properties array. These legacy document operations have no drop-in replacement; remove document initialization and flushing calls when converting the page. For a response generated entirely in Tcl, return its content and MIME type explicitly.
+
+    @see template::adp_parse
+    @see ns_return
+} {
     # Currently a no-op.
 }
 
-ad_proc -deprecated doc_find_template { filename } { Finds a master.adp file which can be used as a master template, looking in the directory containing $filename and working our way down the directory tree. } {
+ad_proc -deprecated doc_find_template { filename } { Finds a master.adp file which can be used as a master template, looking in the directory containing $filename and working our way down the directory tree.
+
+    Migrate legacy document handling to Tcl/ADP page pairs with explicit master templates and template properties. Pass page data as template variables rather than using the global doc_properties array. These legacy document operations have no drop-in replacement; remove document initialization and flushing calls when converting the page. For a response generated entirely in Tcl, return its content and MIME type explicitly.
+
+    @see template::adp_parse
+    @see ns_return
+} {
     set path_root $::acs::rootdir
 
     set start [clock clicks -milliseconds]
@@ -2296,6 +2384,11 @@ ad_proc -deprecated ad_table_orderby_sql {datadef orderby order} {
 
 ad_proc -deprecated set_member? { s v } {
     <p>Tests whether or not $v is a member of set $s.</p>
+
+    Use lsearch -exact and test whether the returned index is nonnegative.
+
+    There is no single built-in Tcl command with this procedure's complete interface.
+    @see lsearch
 } {
     if {$v ni $s} {
         return 0
@@ -2309,6 +2402,12 @@ ad_proc -deprecated set_member? { s v } {
 ad_proc -deprecated set_append! { s-name v } {
     <p>Adds the element v to the set named s-name in the calling
     environment, if it isn't already there.</p>
+
+    Use lsearch -exact to check membership, then lappend only when absent. Perform the update in the caller.
+
+    There is no single built-in Tcl command with this procedure's complete interface.
+    @see lsearch
+    @see lappend
 } {
     upvar $s-name s
 
@@ -2321,6 +2420,14 @@ ad_proc -deprecated set_append! { s-name v } {
 
 ad_proc -deprecated set_union { u v } {
     <p>Returns the union of sets $u and $v.</p>
+
+    Combine lists with concat and remove duplicates with lsort -unique when ordering is unimportant. To preserve first-occurrence order, build the result with lsearch -exact and lappend.
+
+    There is no single built-in Tcl command with this procedure's complete interface.
+    @see concat
+    @see lsort
+    @see lsearch
+    @see lappend
 } {
     set result $u
 
@@ -2338,6 +2445,14 @@ ad_proc -deprecated set_union! { u-name v } {
     named $u-name in the calling environment and the set v,
     sets the variable named $u-name in the calling environment
     to that union, and also returns that union.</p>
+
+    Compute the union using concat and lsort -unique when ordering is unimportant, then assign it in the caller. Use lsearch -exact and lappend when first-occurrence order must be retained.
+
+    There is no single built-in Tcl command with this procedure's complete interface.
+    @see concat
+    @see lsort
+    @see lsearch
+    @see lappend
 } {
     upvar $u-name u
 
@@ -2355,6 +2470,12 @@ ad_proc -deprecated set_union! { u-name v } {
 
 ad_proc -deprecated set_intersection { u v } {
     <p>Returns the intersection of sets $u and $v.</p>
+
+    Filter the first list by testing membership in the second with lsearch -exact. Preserve the existing ordering and duplicate semantics required by the caller.
+
+    There is no single built-in Tcl command with this procedure's complete interface.
+    @see lsearch
+    @see foreach
 } {
     set result [list]
 
@@ -2372,6 +2493,13 @@ ad_proc -deprecated set_intersection! { u-name v } {
     named $u-name in the calling environment and the set v,
     sets the variable named $u-name in the calling environment
     to that intersection, and also returns that intersection.</p>
+
+    Compute the intersection with foreach and lsearch -exact, then assign the result in the caller. Preserve the ordering and duplicate semantics required by the caller.
+
+    There is no single built-in Tcl command with this procedure's complete interface.
+    @see lsearch
+    @see foreach
+    @see set
 } {
     upvar $u-name u
     set result [list]
@@ -2389,6 +2517,12 @@ ad_proc -deprecated set_intersection! { u-name v } {
 ad_proc -deprecated set_difference { u v } {
     <p>Returns the difference of sets $u and $v.  (i.e. The set of all
     members of u that aren't also members of $v.)</p>
+
+    Filter the first list by retaining elements absent from the second according to lsearch -exact.
+
+    There is no single built-in Tcl command with this procedure's complete interface.
+    @see lsearch
+    @see foreach
 } {
     set result [list]
 
@@ -2406,6 +2540,13 @@ ad_proc -deprecated set_difference! { u-name v } {
     named $u-name in the calling environment and the set v,
     sets the variable named $u-name in the calling environment
     to that difference, and also returns that difference.</p>
+
+    Compute the difference with foreach and lsearch -exact, then assign the result in the caller.
+
+    There is no single built-in Tcl command with this procedure's complete interface.
+    @see lsearch
+    @see foreach
+    @see set
 } {
     upvar $u-name u
     set result [list]
@@ -3125,6 +3266,10 @@ ad_proc -deprecated db_package_supports_rdbms_p { db_type_list } {
 
 ad_proc -public -deprecated apm_doc_body_callback { string } {
     This callback uses the document API to append more text to the stream.
+
+    Use apm_callback_and_log with an appropriate callback to report package-manager progress; migrate pages to ADP templates rather than accumulating a legacy document body.
+
+    @see apm_callback_and_log
 } {
     doc_body_append $string
 }
