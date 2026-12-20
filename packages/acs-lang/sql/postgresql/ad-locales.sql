@@ -40,7 +40,9 @@ create table ad_locales (
   -- is this the default locale for its language
   default_p             boolean default 'f',
   -- Determines which locales a user can choose from for the UI
-  enabled_p             boolean default 't'
+  enabled_p             boolean default 't',
+  direction             varchar(3) default 'ltr' not null
+                        constraint ad_locale_direction_ck check (direction in ('ltr','rtl'))
 );
 
 comment on table ad_locales is '
@@ -399,5 +401,10 @@ insert into ad_locales
        (locale, label, language, country, nls_language, nls_territory,
         nls_charset, mime_charset, default_p, enabled_p)
  values ('es_VE', 'Spanish (VE)', 'es', 'VE', 'Spanish (Venezuela)', 'Venezuela', 'WE8DEC', 'ISO-8859-1', 'f', 'f');
+
+-- Initialize the standard right-to-left languages, including legacy Hebrew codes.
+-- Direction remains a per-locale setting, editable for script variants.
+update ad_locales set direction = 'rtl'
+ where language in ('ar', 'ara', 'he', 'heb', 'iw', 'fa', 'fas', 'per', 'ur', 'urd', 'ps', 'pus', 'dv', 'div', 'yi', 'yid', 'ug', 'uig', 'ckb', 'syr');
 
 end;

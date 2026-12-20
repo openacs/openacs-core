@@ -44,4 +44,7 @@
   <msg key="localization-thousands_sep">,</msg>
   <msg key="Spanish">西班牙语</msg>
   <msg key="this-language">英语</msg>
+  <msg key="Text_direction">文字方向</msg>
+  <msg key="Left_to_right">从左到右</msg>
+  <msg key="Right_to_left">从右到左</msg>
 </message_catalog>

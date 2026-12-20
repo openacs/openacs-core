@@ -82,6 +82,11 @@ if { [info exists list_nls_language] } {
             -datatype text -widget text
 }
     
+element create locale_creation direction \
+    -label [_ acs-lang.Text_direction] -datatype text -widget select \
+    -options [list [list [_ acs-lang.Left_to_right] ltr] [list [_ acs-lang.Right_to_left] rtl]] \
+    -value ltr
+
 element create locale_creation mime_charset \
     -label "MIME Charset" -datatype text -value "UTF8"
 
@@ -124,6 +129,7 @@ if { [form is_valid locale_creation] } {
 
         db_dml insert_locale {}
     }
+    db_flush_cache -cache_key_pattern ad_lang_direction_$locale
     forward "index?tab=locales"
 
 }

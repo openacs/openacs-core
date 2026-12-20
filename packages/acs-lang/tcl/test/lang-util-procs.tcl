@@ -286,3 +286,33 @@ aa_register_case \
         lang::util::translator_mode_set 0
         aa_false "Translator mode is off" [lang::util::translator_mode_p]
     }
+
+
+aa_register_case -cats {api smoke} -procs {
+    lang::util::direction_for_locale
+} locale_text_direction {
+    Locale direction is metadata, including script overrides, and changes can be reloaded.
+} {
+    set fixture_locale "zz_[string range [ns_uuid] 0 7]"
+    set unknown_locale "unknown_$fixture_locale"
+    aa_run_with_teardown -rollback -test_code {
+        set label "Direction fixture $fixture_locale"
+        db_dml insert_direction_locale {
+            insert into ad_locales (locale, language, country, label, nls_language, enabled_p, direction)
+            values (:fixture_locale, 'ar', 'ZZ', :label, 'Test', 'f', 'ltr')
+        }
+        aa_equals "Explicit LTR script override wins over Arabic language" \
+            [lang::util::direction_for_locale $fixture_locale] ltr
+        db_dml update_direction_locale {
+            update ad_locales set direction='rtl' where locale=:fixture_locale
+        }
+        db_flush_cache -cache_key_pattern ad_lang_direction_$fixture_locale
+        aa_equals "Changed direction is visible after cache invalidation" \
+            [lang::util::direction_for_locale $fixture_locale] rtl
+        aa_equals "Unknown locale has a safe default" \
+            [lang::util::direction_for_locale $unknown_locale] ltr
+    } -teardown_code {
+        db_flush_cache -cache_key_pattern ad_lang_direction_$fixture_locale
+        db_flush_cache -cache_key_pattern ad_lang_direction_$unknown_locale
+    }
+}

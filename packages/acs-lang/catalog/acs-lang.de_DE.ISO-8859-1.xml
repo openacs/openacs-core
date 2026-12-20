@@ -104,4 +104,7 @@
   <msg key="Your_locale_site_wide">Ihre Spracheinstellung für die gesamte Website</msg>
   <msg key="Your_Preferred_Locale">Ihre bevorzugte Spracheinstellung</msg>
   <msg key="Your_timezone">Ihre Zeitzone</msg>
+  <msg key="Text_direction">Textrichtung</msg>
+  <msg key="Left_to_right">Von links nach rechts</msg>
+  <msg key="Right_to_left">Von rechts nach links</msg>
 </message_catalog>

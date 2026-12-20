@@ -44,4 +44,7 @@
   <msg key="localization-thousands_sep">,</msg>
   <msg key="Spanish">إِسْبانِيّ</msg>
   <msg key="this-language">اللبنانية</msg>
+  <msg key="Text_direction">اتجاه النص</msg>
+  <msg key="Left_to_right">من اليسار إلى اليمين</msg>
+  <msg key="Right_to_left">من اليمين إلى اليسار</msg>
 </message_catalog>

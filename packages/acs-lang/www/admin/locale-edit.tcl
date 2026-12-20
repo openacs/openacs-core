@@ -24,6 +24,17 @@ set locale_user [ad_conn locale]
 set doc(title) "Edit Locale"
 set context [list $doc(title)]
 
+# Inform widgets do not post their values; reload server-owned metadata on POST.
+db_1row select_details_locale "select locale as locale_locale,
+        language as locale_language, country as locale_country,
+        label as locale_label, nls_language as locale_nls_language,
+        nls_territory as locale_nls_territory, nls_charset as locale_nls_charset,
+        mime_charset as locale_mime_charset, default_p as locale_default_p,
+        direction as locale_direction
+    from ad_locales
+    where locale = :locale"
+
+
 form create locale_editing
 
 # It's a request, not a submission of the form
@@ -64,10 +75,12 @@ if {[db_driverkey ""] eq "oracle"} {
 # Greenpeace had a table of countries and languages and their two-digit ISO-code
 # but not so in ACS-LANG - here you must provide the two-digit ISO-code
 
-element create locale_editing locale -label "Locale" \
-    -datatype text -widget inform
+# Keep the locale identifier in the POST while displaying a read-only label.
+element create locale_editing locale -datatype text -widget hidden -value $locale
+element create locale_editing locale_display -label "Locale" \
+    -datatype text -widget inform -value $locale_locale
 
-element create locale_editing label -label "Label" -datatype text -widget inform
+element create locale_editing label -label "Label" -datatype text -widget inform -value $locale_label
 
 element create locale_editing country -label "Country" \
         -datatype text -widget inform
@@ -95,48 +108,46 @@ if { [info exists list_nls_language] } {
             -datatype text -widget text
 }
 
+element create locale_editing direction \
+    -label [_ acs-lang.Text_direction] -datatype text -widget select \
+    -options [list [list [_ acs-lang.Left_to_right] ltr] [list [_ acs-lang.Right_to_left] rtl]] \
+    -value ltr
+
 element create locale_editing mime_charset \
     -label "MIME Charset" -datatype text
 
 element create locale_editing default_p -label "Default" \
     -datatype text -widget hidden
 
+set locale_language [string trim $locale_language]
+set lang_query "select label from language_639_2_codes"
+
+if { [string length $locale_language] == 3 } {
+    append lang_query " where iso_639_2 = :locale_language"
+} else {
+    append lang_query " where iso_639_1 = :locale_language"
+}
+
+element set_properties locale_editing language \
+    -value [db_string get_lang_label $lang_query -default $locale_language]
+
+element set_properties locale_editing country \
+    -value [db_string get_country_name {
+        select default_name from countries where iso = :locale_country
+    } -default $locale_country]
+
+
 if { [form is_request locale_editing] } {
 
     # Finish building the form to present to the user
-    db_1row select_details_locale "select locale as locale_locale,
-            language as locale_language, country as locale_country,
-            label as locale_label, nls_language as locale_nls_language,
-            nls_territory as locale_nls_territory, nls_charset as locale_nls_charset,
-            mime_charset as locale_mime_charset, default_p as locale_default_p
-        from ad_locales
-        where locale = :locale"
-
-    set locale_language [string trim $locale_language]
-
-    element set_properties locale_editing locale -value $locale_locale
+    element set_properties locale_editing locale_display -value $locale_locale
     element set_properties locale_editing label -value $locale_label
     element set_properties locale_editing nls_language -value $locale_nls_language
     element set_properties locale_editing nls_territory -value $locale_nls_territory
     element set_properties locale_editing nls_charset -value $locale_nls_charset
     element set_properties locale_editing mime_charset -value $locale_mime_charset
+    element set_value locale_editing direction $locale_direction
     element set_properties locale_editing default_p -value $locale_default_p
-
-    set lang_query "select label from language_639_2_codes"
-
-    if { [string length $locale_language] == 3 } {
-        append lang_query " where iso_639_2 = :locale_language"
-    } else {
-        append lang_query " where iso_639_1 = :locale_language"
-    }
-
-    element set_properties locale_editing language \
-        -value [db_string get_lang_label $lang_query -default $locale_language]
-
-    element set_properties locale_editing country \
-        -value [db_string get_country_name {
-            select default_name from countries where iso = :locale_country
-        } -default $locale_country]
 
 } else {
 
@@ -166,10 +177,11 @@ if { [form is_valid locale_editing] } {
         db_dml update_locale "update ad_locales set
             nls_language = :nls_language, nls_territory = :nls_territory,
             nls_charset = :nls_charset, mime_charset = :mime_charset,
-            default_p = :default_p
+            direction = :direction, default_p = :default_p
             where locale = :locale"
 
     }
+    db_flush_cache -cache_key_pattern ad_lang_direction_$locale
     db_flush_cache -cache_key_pattern ad_lang_mime_charset_$locale
     forward "index?tab=locales"
 

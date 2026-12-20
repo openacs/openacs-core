@@ -1,5 +1,5 @@
 @doc.type;literal@
-<html<if @doc.lang@ not nil> lang="@doc.lang;literal@"</if>>
+<html<if @doc.lang@ not nil> lang="@doc.lang;literal@"</if> dir="@doc.dir;literal@">
 <head>
     <title<if @doc.title_lang@ not nil and @doc.title_lang;literal@ ne @doc.lang;literal@> lang="@doc.title_lang;literal@"</if>>@doc.title@</title>
   <if @doc.base_href@ not nil or @doc.base_target@ not nil>

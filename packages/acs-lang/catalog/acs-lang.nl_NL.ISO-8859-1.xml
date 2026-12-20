@@ -53,4 +53,7 @@
   <msg key="Your_locale_site_wide">Uw taalregioinstelling voor de hele site</msg>
   <msg key="Your_Preferred_Locale">Uw gewenste taalregio</msg>
   <msg key="Your_timezone">Uw tijdzone</msg>
+  <msg key="Text_direction">Tekstrichting</msg>
+  <msg key="Left_to_right">Van links naar rechts</msg>
+  <msg key="Right_to_left">Van rechts naar links</msg>
 </message_catalog>

@@ -122,4 +122,7 @@
   <msg key="Your_locale_site_wide">Your locale setting for the whole site</msg>
   <msg key="Your_Preferred_Locale">Your Preferred Locale</msg>
   <msg key="Your_timezone">Your Timezone</msg>
+  <msg key="Text_direction">Text direction</msg>
+  <msg key="Left_to_right">Left to right</msg>
+  <msg key="Right_to_left">Right to left</msg>
 </message_catalog>

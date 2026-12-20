@@ -52,4 +52,7 @@
   <msg key="Your_locale_site_wide">Sua definição de localização padrão da instalação</msg>
   <msg key="Your_Preferred_Locale">Sua localização preferida</msg>
   <msg key="Your_timezone">Seu fuso-horário</msg>
+  <msg key="Text_direction">Direção do texto</msg>
+  <msg key="Left_to_right">Da esquerda para a direita</msg>
+  <msg key="Right_to_left">Da direita para a esquerda</msg>
 </message_catalog>

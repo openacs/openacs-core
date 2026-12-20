@@ -44,4 +44,7 @@
   <msg key="localization-thousands_sep">.</msg>
   <msg key="Spanish">Espagnol</msg>
   <msg key="this-language">Français (FR)</msg>
+  <msg key="Text_direction">Sens du texte</msg>
+  <msg key="Left_to_right">De gauche à droite</msg>
+  <msg key="Right_to_left">De droite à gauche</msg>
 </message_catalog>

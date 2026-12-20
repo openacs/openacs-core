@@ -436,6 +436,30 @@ ad_proc -public lang::util::localize {
     return $subst_string
 }
 
+ad_proc -public lang::util::direction_for_locale {
+    locale
+} {
+    Return the HTML text direction (ltr or rtl) configured for a locale.
+    Unknown locales use ltr. Locale activation and selection remain the
+    responsibility of the connection locale API.
+
+    @param locale Locale identifier, e.g. ar_EG.
+    @return ltr or rtl.
+} {
+    # Updated Tcl files can be loaded before APM runs the schema upgrade.
+    # Cache only successful detection so the column is used as soon as the
+    # upgrade completes, without requiring another server restart.
+    if {![nsv_exists acs-lang locale_direction_available_p]} {
+        if {![db_column_exists ad_locales direction]} {
+            return ltr
+        }
+        nsv_set acs-lang locale_direction_available_p 1
+    }
+    return [db_string -cache_key ad_lang_direction_$locale direction_for_locale {
+        select direction from ad_locales where locale = :locale
+    } -default ltr]
+}
+
 ad_proc -public lang::util::charset_for_locale {
     locale
 } {

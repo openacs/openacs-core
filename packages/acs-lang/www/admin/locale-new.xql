@@ -30,10 +30,10 @@
     <querytext>
       insert into ad_locales (
         locale, language, country, variant, label, nls_language,
-        nls_territory, nls_charset, mime_charset, default_p, enabled_p
+        nls_territory, nls_charset, mime_charset, default_p, enabled_p, direction
       ) values (
         :locale, :language, :country, NULL, :label, :nls_language,
-        :nls_territory, :nls_charset, :mime_charset, :default_p, 'f'
+        :nls_territory, :nls_charset, :mime_charset, :default_p, 'f', :direction
       )
     </querytext>
   </fullquery>

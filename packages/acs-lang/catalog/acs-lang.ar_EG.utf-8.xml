@@ -7,4 +7,7 @@
   <msg key="French">فَرَنْسِيّ</msg>
   <msg key="German">أَلْمانِيّ</msg>
   <msg key="Spanish">إِسْبانِيّ</msg>
+  <msg key="Text_direction">اتجاه النص</msg>
+  <msg key="Left_to_right">من اليسار إلى اليمين</msg>
+  <msg key="Right_to_left">من اليمين إلى اليسار</msg>
 </message_catalog>

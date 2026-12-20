@@ -20,6 +20,8 @@ ad_page_contract {
 
   @property doc(type)         The declared xml DOCTYPE.
   @property doc(charset)      The document character set.
+  @property doc(dir)          Optional page direction: ltr, rtl, or auto.
+                              Defaults to the current locale's direction.
   @property body(id)          The id attribute of the body tag.
   @property body(class)       The class of the body tag.
 
@@ -189,6 +191,17 @@ if {![info exists doc(charset)]} {
 # of the page.  Otherwise we are lying to the browser.
 #
 set doc(lang) [ad_conn language]
+
+# Installation can render this master before acs-lang is available.
+if {![info exists doc(dir)] || $doc(dir) eq ""} {
+    set doc(dir) ltr
+    if {[namespace which ::lang::util::direction_for_locale] ne ""} {
+        set doc(dir) [lang::util::direction_for_locale [ad_conn locale]]
+    }
+}
+if {$doc(dir) ni {ltr rtl auto}} {
+    error "Invalid doc(dir): expected ltr, rtl, or auto"
+}
 
 
 template::head::add_meta \

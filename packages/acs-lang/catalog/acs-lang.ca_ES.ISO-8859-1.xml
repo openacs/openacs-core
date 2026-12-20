@@ -50,4 +50,7 @@
   <msg key="Your_locale_site_wide">El vostre idioma s'aplica a tot el lloc </msg>
   <msg key="Your_Preferred_Locale">El vostre idioma preferit</msg>
   <msg key="Your_timezone">La vostra zona horària</msg>
+  <msg key="Text_direction">Direcció del text</msg>
+  <msg key="Left_to_right">D&#8217;esquerra a dreta</msg>
+  <msg key="Right_to_left">De dreta a esquerra</msg>
 </message_catalog>

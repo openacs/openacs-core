@@ -15,4 +15,7 @@
   <msg key="localization-int_curr_symbol">JPY</msg>
   <msg key="localization-mon">{1 月} {2 月} {3 月} {4 月} {5 月} {6 月} {7 月} {8 月} {9 月} {10 月} {11 月} {12 月}</msg>
   <msg key="Spanish">スペイン語</msg>
+  <msg key="Text_direction">文字の方向</msg>
+  <msg key="Left_to_right">左から右</msg>
+  <msg key="Right_to_left">右から左</msg>
 </message_catalog>

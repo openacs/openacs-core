@@ -37,7 +37,9 @@ create table ad_locales (
   default_p             char(1) default 'f'
                         constraint ad_locale_defp_ck check (default_p in ('t','f')),
   enabled_p             char(1) default 't'
-                        constraint ad_locale_enp_ck check (enabled_p in ('t','f'))
+                        constraint ad_locale_enp_ck check (enabled_p in ('t','f')),
+  direction             varchar2(3) default 'ltr' not null
+                        constraint ad_locale_direction_ck check (direction in ('ltr','rtl'))
 );
 
 comment on table ad_locales is '
@@ -392,3 +394,8 @@ insert into ad_locales
         nls_charset, mime_charset, default_p, enabled_p)
  values ('es_VE', 'Spanish (VE)', 'es', 'VE', 'Spanish (Venezuela)', 'Venezuela', 'WE8DEC', 'ISO-8859-1', 'f', 'f');
 
+
+-- Initialize the standard right-to-left languages, including legacy Hebrew codes.
+-- Direction remains a per-locale setting, editable for script variants.
+update ad_locales set direction = 'rtl'
+ where language in ('ar', 'ara', 'he', 'heb', 'iw', 'fa', 'fas', 'per', 'ur', 'urd', 'ps', 'pus', 'dv', 'div', 'yi', 'yid', 'ug', 'uig', 'ckb', 'syr');

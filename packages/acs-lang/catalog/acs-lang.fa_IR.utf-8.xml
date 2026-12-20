@@ -2,4 +2,7 @@
 <message_catalog package_key="acs-lang" locale="fa_IR" charset="utf-8">
 
   <msg key="English">انگلیسی</msg>
+  <msg key="Text_direction">جهت متن</msg>
+  <msg key="Left_to_right">از چپ به راست</msg>
+  <msg key="Right_to_left">از راست به چپ</msg>
 </message_catalog>
