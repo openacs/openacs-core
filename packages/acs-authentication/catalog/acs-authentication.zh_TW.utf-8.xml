@@ -2,4 +2,5 @@
 <message_catalog package_key="acs-authentication" locale="zh_TW" charset="utf-8">
 
   <msg key="Invalid_username_or_password">無效的使用者名稱或密碼</msg>
+  <msg key="Invalid_email_or_password">電子郵件地址或密碼不正確</msg>
 </message_catalog>

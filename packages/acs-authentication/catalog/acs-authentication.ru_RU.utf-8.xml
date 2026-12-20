@@ -7,4 +7,5 @@
   <msg key="Has_account_on_system_name">Имеет учётную запись для %system_name%</msg>
   <msg key="Invalid_username_or_password">Неправильное имя пользователя или пароль</msg>
   <msg key="lt_Not_getting_the_results_you_expected">Неожиданный результат? Попробуйте поиск:</msg>
+  <msg key="Invalid_email_or_password">Неверный адрес электронной почты или пароль</msg>
 </message_catalog>

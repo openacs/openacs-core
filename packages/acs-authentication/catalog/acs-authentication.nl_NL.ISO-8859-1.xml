@@ -2,4 +2,5 @@
 <message_catalog package_key="acs-authentication" locale="nl_NL" charset="ISO-8859-1">
 
   <msg key="Invalid_username_or_password">Ongeldige gebruikersnaam of wachtwoord</msg>
+  <msg key="Invalid_email_or_password">Ongeldig e-mailadres of wachtwoord</msg>
 </message_catalog>

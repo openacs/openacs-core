@@ -11,4 +11,5 @@
   <msg key="Login_expired_url_too_long">Your login expired and the computed URL for automated continuation is too long. </msg>
   <msg key="lt_Not_getting_the_results_you_expected">Not getting the results you expected? Try searching:</msg>
   <msg key="Too_many_failed_login_attempts">Access rejected because of too many invalid login attempts. Try again later!</msg>
+  <msg key="Invalid_email_or_password">Invalid email or password</msg>
 </message_catalog>

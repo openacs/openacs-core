@@ -283,8 +283,16 @@ ad_form -extend -name login -on_request {
         ok {
             # Continue below
         }
+        no_account -
         bad_password {
-            form set_error login password $auth_info(auth_message)
+            # Keep credential failures indistinguishable in the public form.
+            # Preserve the authentication status and driver message for callers.
+            if {[auth::UseEmailForLoginP]} {
+                set login_error [_ acs-authentication.Invalid_email_or_password]
+            } else {
+                set login_error [_ acs-authentication.Invalid_username_or_password]
+            }
+            form set_error login $user_id_widget_name $login_error
             break
         }
         default {

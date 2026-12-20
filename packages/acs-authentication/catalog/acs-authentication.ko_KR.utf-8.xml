@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<message_catalog package_key="acs-authentication" locale="ko_KR" charset="utf-8">
+  <msg key="Invalid_email_or_password">이메일 주소 또는 비밀번호가 올바르지 않습니다</msg>
+</message_catalog>

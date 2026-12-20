@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<message_catalog package_key="acs-authentication" locale="ja_JP" charset="utf-8">
+  <msg key="Invalid_email_or_password">メールアドレスまたはパスワードが正しくありません</msg>
+</message_catalog>

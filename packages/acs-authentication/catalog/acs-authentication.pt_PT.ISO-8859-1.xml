@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<message_catalog package_key="acs-authentication" locale="pt_PT" charset="ISO-8859-1">
+  <msg key="Invalid_email_or_password">Endereço de correio eletrónico ou palavra-passe inválidos</msg>
+</message_catalog>
