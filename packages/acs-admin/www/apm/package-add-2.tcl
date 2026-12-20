@@ -99,8 +99,24 @@ ad_page_contract {
     version_id {You must provide an integer key for your package version.}
 }
 
-# XXXJCD: this should be in the UI, along with license etc.
-set attributes(maturity) 0
+# Collect and validate dynamic version attributes before registering anything.
+# Missing fields use specification defaults for compatibility with older forms.
+dict for {attribute_name attribute} [apm::package_version::attributes::get_spec] {
+    if {[ns_queryexists $attribute_name]} {
+        set attribute_value [ns_queryget $attribute_name]
+    } else {
+        set attribute_value [apm::package_version::attributes::default_value $attribute_name]
+    }
+    if {[dict exists $attribute validation_proc]} {
+        set validation_proc [dict get $attribute validation_proc]
+        set attribute_error [$validation_proc $attribute_value]
+        if {$attribute_error ne ""} {
+            ad_return_complaint 1 $attribute_error
+            ad_script_abort
+        }
+    }
+    set attributes($attribute_name) $attribute_value
+}
 
 db_transaction {
     # Register the package.

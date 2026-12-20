@@ -19,6 +19,19 @@ set context [list \
 		 [list "/acs-admin/apm/" "Package Manager"] \
 		 $title]
 
+# Render the same dynamic version attributes offered by version-edit.
+set version_attribute_fields ""
+dict for {attribute_name attribute} [apm::package_version::attributes::get_spec] {
+    set attribute_value [apm::package_version::attributes::default_value $attribute_name]
+    set attribute_size [expr {[dict exists $attribute size] ? [dict get $attribute size] : 30}]
+    append version_attribute_fields [subst {
+<tr>
+  <th align="right" nowrap>[ns_quotehtml [dict get $attribute pretty_name]]:</th>
+  <td><input name="[ns_quotehtml $attribute_name]" size="[ns_quotehtml $attribute_size]" value="[ns_quotehtml $attribute_value]"></td>
+</tr>
+    }]
+}
+
 set form_name "packageAdd"
 set body [subst {
 <form name='$form_name' action='package-add-2' method='post'>
@@ -191,6 +204,8 @@ This description is <select name="description_format">
 </select>
 </td>
 </tr>
+
+$version_attribute_fields
 
 <tr>
   <td></td>
