@@ -114,8 +114,8 @@ if { $show_p } {
         if { $db_num_ms eq "" } {
             set request_info_label "Request: $page_ms ms"
         } else {
-            set command_label [expr {$db_num_cmds == 1 ? "command" : "commands"}]
-            set request_info_label "Request: $page_ms ms; DB: $db_num_ms ms ($db_num_cmds $command_label)"
+            set query_label [expr {$db_num_cmds == 1 ? "query" : "queries"}]
+            set request_info_label "Request: $page_ms ms; DB: $db_num_ms ms ($db_num_cmds $query_label)"
         }
     }
 }
