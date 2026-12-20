@@ -509,4 +509,8 @@
   <msg key="Your_Portrait">Ваше фото</msg>
   <msg key="Your_system_alerts">Ваши %gc_system_name% предупреждения</msg>
   <msg key="Youre_marked_as_back">Вы отметили выход из отпуска на %site_link%.</msg>
+  <msg key="Main_site_join_policy_help">Правила вступления в группу основного сайта определяют обработку явных запросов на вступление в группу. Они не управляют регистрацией учётных записей. Самостоятельная регистрация пользователей регулируется параметром AllowSelfRegister в ACS Authentication, а одобрение новых учётных записей — отдельно параметром RegistrationRequiresApprovalP на подсайте регистрации.</msg>
+  <msg key="Main_site_closed_registration_warning">Правила вступления в эту группу закрытые, но самостоятельная регистрация пользователей включена. Новые учётные записи по-прежнему могут становиться зарегистрированными пользователями с учётом настроек одобрения регистрации. Чтобы отключить самостоятельную регистрацию, установите AllowSelfRegister в 0 в ACS Authentication.</msg>
+  <msg key="Self_registration_settings">Настройки самостоятельной регистрации (AllowSelfRegister)</msg>
+  <msg key="Registration_approval_settings">Настройки одобрения регистрации на основном сайте (RegistrationRequiresApprovalP)</msg>
 </message_catalog>

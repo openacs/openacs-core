@@ -556,4 +556,8 @@
   <msg key="Account_Unavailable">Account non disponibile</msg>
   <msg key="Show_permissions_as_table">Mostra i permessi in una tabella</msg>
   <msg key="Show_permissions_as_list">Mostra i permessi in un elenco</msg>
+  <msg key="Main_site_join_policy_help">La politica di adesione del gruppo del sito principale regola le richieste esplicite di adesione al gruppo. Non regola la registrazione degli account. La registrazione autonoma pubblica è controllata da AllowSelfRegister in ACS Authentication; l'approvazione dei nuovi account è controllata separatamente da RegistrationRequiresApprovalP nel sottosito di registrazione.</msg>
+  <msg key="Main_site_closed_registration_warning">La politica di adesione di questo gruppo è chiusa, ma la registrazione autonoma pubblica è abilitata. I nuovi account possono ancora diventare utenti registrati, in base alle impostazioni di approvazione delle registrazioni. Per disabilitare la registrazione autonoma pubblica, impostare AllowSelfRegister a 0 in ACS Authentication.</msg>
+  <msg key="Self_registration_settings">Impostazioni della registrazione autonoma (AllowSelfRegister)</msg>
+  <msg key="Registration_approval_settings">Impostazioni di approvazione delle registrazioni del sito principale (RegistrationRequiresApprovalP)</msg>
 </message_catalog>

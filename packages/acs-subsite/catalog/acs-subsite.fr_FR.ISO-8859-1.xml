@@ -280,4 +280,8 @@
   <msg key="Account_Unavailable">Compte indisponible</msg>
   <msg key="Show_permissions_as_table">Afficher les permissions dans un tableau</msg>
   <msg key="Show_permissions_as_list">Afficher les permissions dans une liste</msg>
+  <msg key="Main_site_join_policy_help">La politique d'adhésion du groupe du site principal régit les demandes explicites d'adhésion au groupe. Elle ne régit pas la création de comptes. L'auto-inscription publique est contrôlée par AllowSelfRegister dans ACS Authentication ; l'approbation des nouveaux comptes est contrôlée séparément par RegistrationRequiresApprovalP dans le sous-site d'inscription.</msg>
+  <msg key="Main_site_closed_registration_warning">La politique d'adhésion de ce groupe est fermée, mais l'auto-inscription publique est activée. Les nouveaux comptes peuvent toujours devenir des utilisateurs inscrits, sous réserve des paramètres d'approbation des inscriptions. Pour désactiver l'auto-inscription publique, définissez AllowSelfRegister sur 0 dans ACS Authentication.</msg>
+  <msg key="Self_registration_settings">Paramètres d'auto-inscription (AllowSelfRegister)</msg>
+  <msg key="Registration_approval_settings">Paramètres d'approbation des inscriptions du site principal (RegistrationRequiresApprovalP)</msg>
 </message_catalog>

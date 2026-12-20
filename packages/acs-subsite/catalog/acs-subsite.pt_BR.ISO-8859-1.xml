@@ -377,4 +377,8 @@
   <msg key="Account_Unavailable">Conta indisponível</msg>
   <msg key="Show_permissions_as_table">Exibir permissões em tabela</msg>
   <msg key="Show_permissions_as_list">Exibir permissões em lista</msg>
+  <msg key="Main_site_join_policy_help">A política de adesão do grupo do site principal controla as solicitações explícitas de adesão ao grupo. Ela não controla o cadastro de contas. O cadastro público feito pelo próprio usuário é controlado por AllowSelfRegister em ACS Authentication; a aprovação de novas contas é controlada separadamente por RegistrationRequiresApprovalP no subsite de cadastro.</msg>
+  <msg key="Main_site_closed_registration_warning">A política de adesão deste grupo é fechada, mas o cadastro público feito pelo próprio usuário está habilitado. Novas contas ainda podem se tornar usuários cadastrados, de acordo com as configurações de aprovação de cadastros. Para desabilitar o cadastro público feito pelo próprio usuário, defina AllowSelfRegister como 0 em ACS Authentication.</msg>
+  <msg key="Self_registration_settings">Configurações de cadastro pelo próprio usuário (AllowSelfRegister)</msg>
+  <msg key="Registration_approval_settings">Configurações de aprovação de cadastros do site principal (RegistrationRequiresApprovalP)</msg>
 </message_catalog>

@@ -658,4 +658,8 @@ copy it as above to the new location, then select &lt;em&gt;unmount&lt;/em&gt; a
   <msg key="Account_Unavailable">Account unavailable</msg>
   <msg key="Show_permissions_as_table">Show permissions as table</msg>
   <msg key="Show_permissions_as_list">Show permissions as list</msg>
+  <msg key="Main_site_join_policy_help">The main-site group join policy controls explicit requests to join the group. It does not control account registration. Public self-registration is controlled by AllowSelfRegister in ACS Authentication; approval of new accounts is controlled separately by RegistrationRequiresApprovalP in the registration subsite.</msg>
+  <msg key="Main_site_closed_registration_warning">This group's join policy is closed, but public self-registration is enabled. New accounts can still become registered users, subject to the registration approval settings. To disable public self-registration, set AllowSelfRegister to 0 in ACS Authentication.</msg>
+  <msg key="Self_registration_settings">Self-registration settings (AllowSelfRegister)</msg>
+  <msg key="Registration_approval_settings">Main-site registration approval settings (RegistrationRequiresApprovalP)</msg>
 </message_catalog>

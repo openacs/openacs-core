@@ -35,4 +35,8 @@
   <msg key="Account_Unavailable">アカウントを利用できません</msg>
   <msg key="Show_permissions_as_table">権限を表で表示</msg>
   <msg key="Show_permissions_as_list">権限を一覧で表示</msg>
+  <msg key="Main_site_join_policy_help">メインサイトのグループ参加ポリシーは、グループへの明示的な参加申請を制御します。アカウント登録は制御しません。一般ユーザーによる自己登録は ACS Authentication の AllowSelfRegister で制御し、新規アカウントの承認は登録用サブサイトの RegistrationRequiresApprovalP で個別に制御します。</msg>
+  <msg key="Main_site_closed_registration_warning">このグループの参加ポリシーは参加不可ですが、一般ユーザーによる自己登録は有効です。新規アカウントは、登録承認の設定に従って登録ユーザーになることができます。一般ユーザーによる自己登録を無効にするには、ACS Authentication の AllowSelfRegister を 0 に設定してください。</msg>
+  <msg key="Self_registration_settings">自己登録の設定 (AllowSelfRegister)</msg>
+  <msg key="Registration_approval_settings">メインサイトの登録承認設定 (RegistrationRequiresApprovalP)</msg>
 </message_catalog>

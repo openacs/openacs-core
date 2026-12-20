@@ -400,4 +400,8 @@ Het wachtwoord kan altijd worden gewijzigd door het volgende te doen:
   <msg key="Account_Unavailable">Account niet beschikbaar</msg>
   <msg key="Show_permissions_as_table">Rechten als tabel weergeven</msg>
   <msg key="Show_permissions_as_list">Rechten als lijst weergeven</msg>
+  <msg key="Main_site_join_policy_help">Het toetredingsbeleid van de groep van de hoofdsite regelt expliciete verzoeken om lid te worden van de groep. Het regelt niet de registratie van accounts. Openbare zelfregistratie wordt geregeld met AllowSelfRegister in ACS Authentication; goedkeuring van nieuwe accounts wordt afzonderlijk geregeld met RegistrationRequiresApprovalP op de subsite voor registratie.</msg>
+  <msg key="Main_site_closed_registration_warning">Het toetredingsbeleid van deze groep is gesloten, maar openbare zelfregistratie is ingeschakeld. Nieuwe accounts kunnen nog steeds geregistreerde gebruikers worden, afhankelijk van de instellingen voor goedkeuring van registraties. Stel AllowSelfRegister in ACS Authentication in op 0 om openbare zelfregistratie uit te schakelen.</msg>
+  <msg key="Self_registration_settings">Instellingen voor zelfregistratie (AllowSelfRegister)</msg>
+  <msg key="Registration_approval_settings">Instellingen voor goedkeuring van registraties op de hoofdsite (RegistrationRequiresApprovalP)</msg>
 </message_catalog>

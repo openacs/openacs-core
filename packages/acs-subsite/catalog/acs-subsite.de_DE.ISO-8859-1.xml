@@ -574,4 +574,8 @@ copy it as above to the new location, then select &lt;em&gt;unmount&lt;/em&gt; a
   <msg key="Account_Unavailable">Benutzerkonto nicht verfügbar</msg>
   <msg key="Show_permissions_as_table">Berechtigungen als Tabelle anzeigen</msg>
   <msg key="Show_permissions_as_list">Berechtigungen als Liste anzeigen</msg>
+  <msg key="Main_site_join_policy_help">Die Beitrittsrichtlinie der Hauptwebsite-Gruppe steuert ausdrückliche Anfragen zum Gruppenbeitritt. Sie steuert nicht die Registrierung von Benutzerkonten. Die öffentliche Selbstregistrierung wird über AllowSelfRegister in ACS Authentication gesteuert; die Freigabe neuer Benutzerkonten wird separat über RegistrationRequiresApprovalP auf der Registrierungs-Subsite gesteuert.</msg>
+  <msg key="Main_site_closed_registration_warning">Die Beitrittsrichtlinie dieser Gruppe ist geschlossen, die öffentliche Selbstregistrierung ist jedoch aktiviert. Neue Benutzerkonten können weiterhin registrierte Benutzer werden, abhängig von den Einstellungen zur Freigabe von Registrierungen. Um die öffentliche Selbstregistrierung zu deaktivieren, setzen Sie AllowSelfRegister in ACS Authentication auf 0.</msg>
+  <msg key="Self_registration_settings">Einstellungen zur Selbstregistrierung (AllowSelfRegister)</msg>
+  <msg key="Registration_approval_settings">Einstellungen zur Freigabe von Registrierungen auf der Hauptwebsite (RegistrationRequiresApprovalP)</msg>
 </message_catalog>

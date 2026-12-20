@@ -30,4 +30,8 @@
   <msg key="lt_Grant_Permission_on_n">授權給 %name%</msg>
   <msg key="lt_Inherited_Permissions">繼承的權限</msg>
   <msg key="Welcome_user">歡迎光臨, %user_name%</msg>
+  <msg key="Main_site_join_policy_help">主網站群組的加入原則控制明確提出的入組申請，不控制帳號註冊。開放自行註冊由 ACS Authentication 中的 AllowSelfRegister 控制；新帳號的核准則由註冊子網站中的 RegistrationRequiresApprovalP 個別控制。</msg>
+  <msg key="Main_site_closed_registration_warning">此群組的加入原則為關閉，但仍開放自行註冊。新帳號仍可依照註冊核准設定成為註冊使用者。若要停用自行註冊，請在 ACS Authentication 中將 AllowSelfRegister 設為 0。</msg>
+  <msg key="Self_registration_settings">自行註冊設定（AllowSelfRegister）</msg>
+  <msg key="Registration_approval_settings">主網站註冊核准設定（RegistrationRequiresApprovalP）</msg>
 </message_catalog>

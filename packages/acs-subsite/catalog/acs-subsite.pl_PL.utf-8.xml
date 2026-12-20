@@ -340,4 +340,8 @@
   <msg key="Your_Portrait">Twój Portret</msg>
   <msg key="Your_system_alerts">Twoje alerty z %gc_system_name%</msg>
   <msg key="Youre_marked_as_back">Zazanaczono Twój powrót z wakacji na %site_link%.</msg>
+  <msg key="Main_site_join_policy_help">Zasady dołączania do grupy witryny głównej dotyczą bezpośrednich próśb o dołączenie do grupy. Nie sterują rejestracją kont. Publiczną samodzielną rejestracją steruje parametr AllowSelfRegister w ACS Authentication; zatwierdzaniem nowych kont steruje osobno parametr RegistrationRequiresApprovalP w podwitrynie rejestracji.</msg>
+  <msg key="Main_site_closed_registration_warning">Ta grupa jest zamknięta, ale publiczna samodzielna rejestracja jest włączona. Nowe konta nadal mogą stać się zarejestrowanymi użytkownikami, zgodnie z ustawieniami zatwierdzania rejestracji. Aby wyłączyć publiczną samodzielną rejestrację, ustaw AllowSelfRegister na 0 w ACS Authentication.</msg>
+  <msg key="Self_registration_settings">Ustawienia samodzielnej rejestracji (AllowSelfRegister)</msg>
+  <msg key="Registration_approval_settings">Ustawienia zatwierdzania rejestracji w witrynie głównej (RegistrationRequiresApprovalP)</msg>
 </message_catalog>

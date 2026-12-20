@@ -294,4 +294,8 @@
   <msg key="Account_Unavailable">账户不可用</msg>
   <msg key="Show_permissions_as_table">以表格显示权限</msg>
   <msg key="Show_permissions_as_list">以列表显示权限</msg>
+  <msg key="Main_site_join_policy_help">主站点群组的加入策略控制显式的入组申请，不控制账户注册。公众自行注册由 ACS Authentication 中的 AllowSelfRegister 控制；新账户的审批由注册子站点中的 RegistrationRequiresApprovalP 单独控制。</msg>
+  <msg key="Main_site_closed_registration_warning">此群组的加入策略为关闭，但公众自行注册仍已启用。新账户仍可根据注册审批设置成为注册用户。要禁用公众自行注册，请在 ACS Authentication 中将 AllowSelfRegister 设为 0。</msg>
+  <msg key="Self_registration_settings">自行注册设置（AllowSelfRegister）</msg>
+  <msg key="Registration_approval_settings">主站点注册审批设置（RegistrationRequiresApprovalP）</msg>
 </message_catalog>

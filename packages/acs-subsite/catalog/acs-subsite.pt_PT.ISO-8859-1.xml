@@ -79,4 +79,8 @@
   <msg key="upload_a_portrait">carregar um retrato</msg>
   <msg key="Username">Nome de utilizador</msg>
   <msg key="Your_Portrait">O seu Retrato</msg>
+  <msg key="Main_site_join_policy_help">A política de adesão do grupo do sítio principal controla os pedidos explícitos de adesão ao grupo. Não controla o registo de contas. O registo público efetuado pelo próprio utilizador é controlado por AllowSelfRegister em ACS Authentication; a aprovação de novas contas é controlada separadamente por RegistrationRequiresApprovalP no subsítio de registo.</msg>
+  <msg key="Main_site_closed_registration_warning">A política de adesão deste grupo é fechada, mas o registo público efetuado pelo próprio utilizador está ativado. As novas contas ainda podem tornar-se utilizadores registados, de acordo com as definições de aprovação de registos. Para desativar o registo público efetuado pelo próprio utilizador, defina AllowSelfRegister como 0 em ACS Authentication.</msg>
+  <msg key="Self_registration_settings">Definições de registo pelo próprio utilizador (AllowSelfRegister)</msg>
+  <msg key="Registration_approval_settings">Definições de aprovação de registos do sítio principal (RegistrationRequiresApprovalP)</msg>
 </message_catalog>

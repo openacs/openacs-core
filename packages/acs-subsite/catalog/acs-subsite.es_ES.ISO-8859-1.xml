@@ -573,4 +573,8 @@ El equipo de %system_name%</msg>
   <msg key="Account_Unavailable">Cuenta no disponible</msg>
   <msg key="Show_permissions_as_table">Mostrar permisos en una tabla</msg>
   <msg key="Show_permissions_as_list">Mostrar permisos en una lista</msg>
+  <msg key="Main_site_join_policy_help">La política de incorporación del grupo del sitio principal controla las solicitudes explícitas para unirse al grupo. No controla el registro de cuentas. El registro público por los propios usuarios se controla mediante AllowSelfRegister en ACS Authentication; la aprobación de las cuentas nuevas se controla por separado mediante RegistrationRequiresApprovalP en el subsitio de registro.</msg>
+  <msg key="Main_site_closed_registration_warning">La política de incorporación de este grupo es cerrada, pero el registro público por los propios usuarios está habilitado. Las cuentas nuevas todavía pueden convertirse en usuarios registrados, según la configuración de aprobación del registro. Para deshabilitar el registro público por los propios usuarios, establezca AllowSelfRegister en 0 en ACS Authentication.</msg>
+  <msg key="Self_registration_settings">Configuración del registro por los propios usuarios (AllowSelfRegister)</msg>
+  <msg key="Registration_approval_settings">Configuración de aprobación del registro del sitio principal (RegistrationRequiresApprovalP)</msg>
 </message_catalog>

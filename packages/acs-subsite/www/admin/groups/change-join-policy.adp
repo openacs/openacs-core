@@ -2,6 +2,8 @@
 <property name="context">@context;literal@</property>
 <property name="doc(title)">@group_name;literal@</property>
 
+<include src="/packages/acs-subsite/lib/main-site-join-policy" group_id="@group_id;literal@">
+
 <blockquote>
 
 <form method="post" action="change-join-policy-2">
