@@ -8,7 +8,8 @@ ad_page_contract {
 }
 
 set version_id [apm_highest_version $package_key]
-apm_version_info $version_id
+set apm_version_info [apm::version_info -version_id $version_id]
+dict with apm_version_info {}
 
 set title "Instances of Package $pretty_name $version_name ($package_key)"
 set context [list \

@@ -9,7 +9,8 @@ ad_page_contract {
     version_id:naturalnum
 }
 
-apm_version_info $version_id
+set apm_version_info [apm::version_info -version_id $version_id]
+dict with apm_version_info {}
 # Find the drop scripts.
 
 set db_type [db_type]

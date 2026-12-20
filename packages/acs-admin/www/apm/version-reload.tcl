@@ -10,7 +10,8 @@ ad_page_contract {
     {return_url:localurl "index"}
 }
 
-apm_version_info $version_id
+set apm_version_info [apm::version_info -version_id $version_id]
+dict with apm_version_info {}
 
 set title "Reload $pretty_name"
 set context [list \

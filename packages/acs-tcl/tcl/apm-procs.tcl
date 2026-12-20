@@ -1495,17 +1495,35 @@ ad_proc -private apm_package_key_from_version_id_not_cached {version_id} {
     } -default 0]
 }
 
-ad_proc -public apm_version_info {version_id} {
-
-    Sets a set of common package information in the caller's environment.
-
+ad_proc -public apm::version_info {
+    -version_id:required
 } {
+    Return common package information for the supplied package version.
 
-    uplevel 1 {
-        db_1row apm_package_by_version_id {
-            select pretty_name, version_name, package_key, installed_p, distribution_uri, tagged_p
-            from apm_package_version_info where version_id = :version_id
-        }
+    @param version_id The package version ID to look up.
+    @return A property list containing pretty_name, version_name, package_key,
+            installed_p, distribution_uri, and tagged_p, suitable for dict
+            operations or array set. Raises an error if the version is not found.
+    @see apm_version_info
+} {
+    db_1row apm_package_by_version_id {
+        select pretty_name, version_name, package_key, installed_p, distribution_uri, tagged_p
+        from apm_package_version_info where version_id = :version_id
+    } -column_array row
+    return [array get row]
+}
+
+ad_proc -deprecated -public apm_version_info {version_id} {
+    Set common package information in the caller's environment.
+    Use apm::version_info instead to obtain a property list without
+    modifying caller variables.
+
+    @param version_id The package version ID to look up.
+    @see apm::version_info
+} {
+    foreach {name value} [apm::version_info -version_id $version_id] {
+        upvar 1 $name caller_value
+        set caller_value $value
     }
 }
 

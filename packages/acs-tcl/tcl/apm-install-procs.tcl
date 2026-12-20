@@ -1503,7 +1503,8 @@ ad_proc -public apm_package_install_spec { version_id } {
 
 } {
     set spec [apm_generate_package_spec $version_id]
-    apm_version_info $version_id
+    set apm_version_info [apm::version_info -version_id $version_id]
+    dict with apm_version_info {}
     db_1row package_version_info_select {
         select package_key, version_id
         from apm_package_version_info

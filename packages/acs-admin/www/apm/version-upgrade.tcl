@@ -9,7 +9,8 @@ ad_page_contract {
 } {
     version_id:naturalnum,notnull
 }
-apm_version_info $version_id
+set apm_version_info [apm::version_info -version_id $version_id]
+dict with apm_version_info {}
 
 set title "Upgrading to $pretty_name $version_name"
 set context [list \

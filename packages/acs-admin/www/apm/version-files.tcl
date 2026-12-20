@@ -8,7 +8,8 @@ ad_page_contract {
     {version_id:naturalnum,notnull}
 }
 
-apm_version_info $version_id
+set apm_version_info [apm::version_info -version_id $version_id]
+dict with apm_version_info {}
 
 set return_url "[ad_conn url]?[ad_conn query]"
 

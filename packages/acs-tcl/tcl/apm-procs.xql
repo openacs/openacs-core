@@ -159,7 +159,7 @@
     </querytext>
   </fullquery>
 
-  <fullquery name="apm_version_info.apm_package_by_version_id">
+  <fullquery name="apm::version_info.apm_package_by_version_id">
     <querytext>
       select pretty_name, version_name, package_key, installed_p, distribution_uri, tagged_p
       from   apm_package_version_info

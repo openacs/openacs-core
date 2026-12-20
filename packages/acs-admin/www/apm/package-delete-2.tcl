@@ -19,7 +19,8 @@ if {![apm_version_installed_p $version_id]} {
 	Return to the <a href="index">index</a>.
     }
 } else {
-    apm_version_info $version_id
+    set apm_version_info [apm::version_info -version_id $version_id]
+    dict with apm_version_info {}
 
     set title "Delete"
     set context [list [list "/acs-admin/apm/" "Package Manager"] $title]
