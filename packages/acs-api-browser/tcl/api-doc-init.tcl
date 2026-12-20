@@ -29,6 +29,10 @@ if {[namespace which ::xo::api] ne ""} {
 # Check unresolved references after NX has registered its method documentation.
 ad_schedule_proc -thread t -once t -all_servers t 1 ::api_finish_proc_doc_startup
 
+# Keep remote documentation lookups off connection workers.
+ad_schedule_proc -thread t -once t -all_servers t 1 ::apidoc::refresh_doc_indexes
+ad_schedule_proc -thread t -all_servers t 3600 ::apidoc::refresh_doc_indexes
+
 # Local variables:
 #    mode: tcl
 #    tcl-indent-level: 4

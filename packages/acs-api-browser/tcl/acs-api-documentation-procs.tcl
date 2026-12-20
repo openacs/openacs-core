@@ -1957,18 +1957,73 @@ namespace eval ::apidoc {
         return $url
     }
 
-    ad_proc -private get_doc_url {-cmd -index -root -host} {
+    ad_proc -private refresh_doc_indexes {} {
+        Restore the last good Tcl and NaviServer documentation indexes and
+        refresh them in a scheduled thread. Keep serving the last good
+        copies when an upstream site is unavailable.
+    } {
+        set indexes [linsert $::apidoc::ns_api_html_index 0 $::apidoc::tcl_api_html_index]
+        set cache_dir [file join [file dirname [ns_info log]] api-doc-index-cache]
+        # Use the same disk-cache identity to read and publish each index.
+        # The disk-cache mutex is held only during local reads and writes.
+        set cache_options [list -key acs-api-browser -cache_dir $cache_dir -call {
+            if {![info exists page]} {
+                throw {APIDOC INDEX_MISS} "documentation index has not been cached"
+            }
+            set page
+        }]
 
-        foreach url $index r $root {
-            try {
-                set page [util_memoize [list apply {{url} {dict get [ns_http run -timeout 30 $url] body}} $url]]
-            } trap {NS_TIMEOUT} {errorMsg} {
-                ns_log notice "Documentation index <$url> timed out: $errorMsg"
-                continue
-            } on error {errorMsg} {
-                ns_log error "Could not fetch documentation index <$url>: $errorMsg"
+        # Load all saved indexes before contacting any of the upstream sites.
+        foreach url $indexes {
+            if {[nsv_exists apidoc_doc_indexes $url]} {
                 continue
             }
+            unset -nocomplain page
+            try {
+                set page [acs::disk_cache_eval {*}$cache_options -id [ns_sha1 $url]]
+                if {$page ne ""} {
+                    nsv_set apidoc_doc_indexes $url $page
+                }
+            } trap {APIDOC INDEX_MISS} {} {
+                # The first successful fetch will populate the cache.
+            } on error {message} {
+                ns_log warning "Could not read cached documentation index <$url>: $message"
+            }
+        }
+
+        foreach url $indexes {
+            try {
+                set response [ns_http run -timeout 30 $url]
+                set status [dict get $response status]
+                set page [dict get $response body]
+                if {$status != 200} {
+                    error "HTTP $status"
+                }
+                if {![regexp -nocase {<a[[:space:]]+[^>]*href[[:space:]]*=} $page]} {
+                    error "response contains no index links"
+                }
+            } on error {message} {
+                ns_log warning "Could not refresh documentation index <$url>: $message"
+                continue
+            }
+
+            nsv_set apidoc_doc_indexes $url $page
+            if {[catch {
+                acs::disk_cache_eval {*}$cache_options -id [ns_sha1 $url] -refresh
+            } message]} {
+                ns_log warning "Could not save documentation index <$url>: $message"
+            }
+        }
+    }
+
+    ad_proc -private get_doc_url {-cmd -index -root -host} {
+        Resolve a command using the cached documentation indexes.
+    } {
+        foreach url $index r $root {
+            if {![nsv_exists apidoc_doc_indexes $url]} {
+                continue
+            }
+            set page [nsv_get apidoc_doc_indexes $url]
 
             #
             # Since man pages contain often a summary of multiple commands, try
