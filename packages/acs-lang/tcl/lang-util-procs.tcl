@@ -585,6 +585,53 @@ ad_proc -private lang::util::convert_percentage_signs_to_adp_variables { text } 
     return $text
 }
 
+ad_proc -private lang::util::submit_value_indices { tag } {
+    Return the value-content indices and quote character for a literal
+    input type=submit attribute, or an empty list. Parse attributes in order,
+    respecting quoted strings and the browser's first-attribute-wins rule.
+} {
+    if { ![regexp -nocase {^<input(?=[\s/>])} $tag] } {
+        return {}
+    }
+    set offset 6
+    set attributes {}
+    set pattern {^\s+([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?}
+    while {1} {
+        set rest [string range $tag $offset end]
+        if { [regexp {^\s*/?>$} $rest] } {
+            break
+        }
+        if { ![regexp -indices $pattern $rest full name double single bare] } {
+            return {}
+        }
+        set name [string tolower [string range $rest {*}$name]]
+        if { ![dict exists $attributes $name] } {
+            foreach indices [list $double $single $bare] quote [list \" ' ""] {
+                lassign $indices start end
+                if {$start >= 0} {
+                    dict set attributes $name [list [expr {$offset+$start}] [expr {$offset+$end}] $quote]
+                    break
+                }
+            }
+            if { ![dict exists $attributes $name] } {
+                # Remember boolean attributes too: a later duplicate must not
+                # supply the effective type or value.
+                dict set attributes $name {}
+            }
+        }
+        incr offset [expr {[lindex $full 1]+1}]
+    }
+    if { ![dict exists $attributes type] || ![dict exists $attributes value]
+         || [dict get $attributes type] eq "" || [dict get $attributes value] eq "" } {
+        return {}
+    }
+    lassign [dict get $attributes type] start end
+    if { [string tolower [string range $tag $start $end]] ne "submit" } {
+        return {}
+    }
+    return [dict get $attributes value]
+}
+
 ad_proc -public lang::util::replace_adp_text_with_message_tags {
     file_name
     mode
@@ -592,7 +639,9 @@ ad_proc -public lang::util::replace_adp_text_with_message_tags {
 
 } {
     Prepares an .adp-file for localization by inserting temporary hash-tags
-    around text strings that looks like unlocalized plain text. Needless to say
+    around text strings and literal submit-button value attributes that look
+    like unlocalized plain text. Attribute quoting is preserved (bare values
+    become quoted), and dynamic values are not rewritten. Needless to say
     this is a little shaky so not all plain text is caught and the script may insert
     hash-tags around stuff that should not be localized. It is conservative though.
 
@@ -722,14 +771,68 @@ ad_proc -public lang::util::replace_adp_text_with_message_tags {
             set state tag
 
         } elseif { $state eq "tag"} {
-            if {![regexp {(^<[^>]*?>)(.*)$} $s match tag s]} {
-                set s {}
+            # Keep quoted > characters, comments and embedded Tcl blocks in
+            # their complete token instead of splitting at the first >.
+            if {![regexp {^(<!--.*?-->|<%.*?%>|<(?:[^"'<>]|"[^"]*"|'[^']*')*>)(.*)$} $s match tag s]} {
+                append out $s
+                set s ""
+                break
+            }
+
+            set indices [submit_value_indices $tag]
+            if { $indices ne "" } {
+                lassign $indices start end quote
+                set value [string range $tag $start $end]
+                # Already-localized, temporary and dynamic values are left
+                # untouched. Entity-only punctuation is not a label.
+                set remainder $value
+                regsub -all {&[a-zA-Z0-9#]+;} $remainder "" remainder
+                if { [regexp {[A-Za-z]} $remainder]
+                     && ![regexp {@[^@]+@|<#|#[a-zA-Z0-9_:-]+\.[a-zA-Z0-9_:-]+#|\[[^]]*\]|\$[a-zA-Z0-9_\{]} $value] } {
+                    regexp {^(\s*)(.*?)(\s*)$} $value unused lead text lag
+                    set key [suggest_key $text]
+                    if { $mode ne "report" && [llength $keys] != 0 } {
+                        set key [lindex $keys $n]
+                    }
+                    set before [string range $tag 0 $start-1]
+                    set after [string range $tag $end+1 end]
+                    set snippet "<code>[ns_quotehtml [string range $out$before$lead end-20 end]]<b><span style=\"background:yellow\">[ns_quotehtml $text]</span></b>[ns_quotehtml [string range $lag$after$s 0 20]]</code>"
+                    if { $key ne "" } {
+                        lappend report [list $key $snippet]
+                        if { $mode ne "report" } {
+                            set replacement "$lead<#$key $text#>$lag"
+                            if { $quote eq "" } {
+                                # Temporary tags contain spaces, so bare HTML
+                                # attribute values must become quoted.
+                                set replacement "\"$replacement\""
+                            }
+                            set tag [string replace $tag $start $end $replacement]
+                        }
+                    } else {
+                        lappend garbage $snippet
+                    }
+                    incr n
+                }
             }
             append out $tag
-            set state text
 
+            # Raw element contents are not HTML input tags. In particular,
+            # never rewrite a submit-looking string in JavaScript or CSS.
+            if { [regexp -nocase {^<(script|style|textarea)(?=[\s>])} $tag unused raw_element] } {
+                if { [regexp -nocase -indices [format {</%s\s*>} $raw_element] $s close] } {
+                    set last [lindex $close 1]
+                    append out [string range $s 0 $last]
+                    set s [string range $s $last+1 end]
+                } else {
+                    append out $s
+                    set s ""
+                }
+            }
+            set state text
         }
     }
+    # Reaching the conservative 1000-snippet limit must not truncate a file.
+    append out $s
 
     if { $mode eq "write" } {
         if { $n > 0 } {

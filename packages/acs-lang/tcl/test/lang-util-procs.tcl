@@ -4,6 +4,92 @@ ad_library {
 
 }
 
+aa_register_case -cats {api smoke production_safe} -procs {
+    lang::util::replace_adp_text_with_message_tags
+    lang::util::submit_value_indices
+} test_submit_value_localization {
+    Report and replace literal submit values without changing other inputs.
+} {
+    set path [ad_tmpnam]
+    try {
+        foreach {source expected} {
+            {<input type="submit" value="Yes, I'm sure" />} 1
+            {<INPUT VALUE='Save draft' TYPE=SUBMIT>} 1
+            {<input type=submit value=Save>} 1
+            {<input disabled type="submit" name="action" value="Save > continue">} 1
+            {<input type="submit" value="Save &amp; continue">} 1
+            {<input type='submit' value='Save &quot;draft&quot;'>} 1
+            {<input data-note="type=hidden value=Ignore" value="Save" type="submit">} 1
+            {<input type="hidden" value="opaque_id">} 0
+            {<input type="text" value="User data">} 0
+            {<input type="button" value="Not a submit">} 0
+            {<input value="No submit type">} 0
+            {<input type="submit">} 0
+            {<input type="submit" value="">} 0
+            {<input type="submit" value="   ">} 0
+            {<input type="submit" value="123">} 0
+            {<input type="submit" value="&raquo;">} 0
+            {<input type="submit" value="@label@">} 0
+            {<input type="submit" value="Save @user.name@">} 0
+            {<input type="submit" value="#acs-kernel.common_Save#">} 0
+            {<input type="submit" value="<#Save Save#>">} 0
+            {<input type="submit" value="[_ my-package.Save]">} 0
+            {<input type="submit" value="$label">} 0
+            {<input type=hidden type=submit value="Opaque value">} 0
+            {<input type=submit type=hidden value="Save">} 1
+            {<input type=submit value="First label" value="Second label">} 1
+            {<input type=" submit " value="Not a submit type">} 0
+            {<!-- <input type="submit" value="Example only"> -->} 0
+            {<script>var html = '<input type="submit" value="Example only">';</script>} 0
+            {<style>/* <input type="submit" value="Example only"> */</style>} 0
+            {<textarea><input type="submit" value="User data"></textarea>} 0
+            {<% set html {<input type="submit" value="Example only">} %>} 0
+        } {
+            set fp [open $path w];puts -nonewline $fp $source;close $fp
+            set report [lang::util::replace_adp_text_with_message_tags $path report]
+            aa_equals "Report count for $source" [llength [lindex $report 0]] $expected
+            set fp [open $path];set actual [read $fp];close $fp
+            aa_equals "Report leaves source untouched" $actual $source
+        }
+        set source {<p>Before</p><input type=submit value=Save><span>After</span><input TYPE=submit value='Cancel'>}
+        set fp [open $path w];puts -nonewline $fp $source;close $fp
+        set report [lang::util::replace_adp_text_with_message_tags $path report]
+        aa_equals "Text and attribute candidates share document order" \
+            [lmap pair [lindex $report 0] {lindex $pair 0}] {Before Save After Cancel}
+        lang::util::replace_adp_text_with_message_tags $path write {Before {} After Cancel}
+        set fp [open $path];set actual [read $fp];close $fp
+        aa_equals "Skipping one attribute preserves later key positions" $actual \
+            "<p><#Before Before#></p><input type=submit value=Save><span><#After After#></span><input TYPE=submit value='<#Cancel Cancel#>'>\n"
+        set fp [open $path.orig];set backup [read $fp];close $fp
+        aa_equals "Original source is backed up" $backup $source
+        file delete $path.orig
+
+        foreach {source expected} {
+            {<input type=submit value=Save>} {<input type=submit value="<#Label Save#>">}
+            {<input type='submit' value='Save draft'>} {<input type='submit' value='<#Label Save draft#>'>}
+            {<input type="submit" value="Save > continue">} {<input type="submit" value="<#Label Save > continue#>">}
+            {<input type="submit" value="  Save  ">} {<input type="submit" value="  <#Label Save#>  ">}
+        } {
+            set fp [open $path w];puts -nonewline $fp $source;close $fp
+            lang::util::replace_adp_text_with_message_tags $path write Label
+            set fp [open $path];set actual [read $fp];close $fp
+            aa_equals "Write preserves attribute quoting and context" $actual "$expected\n"
+            aa_equals "A second report does not relocalize a temporary tag" \
+                [llength [lindex [lang::util::replace_adp_text_with_message_tags $path report] 0]] 0
+            file delete $path.orig
+        }
+        set source [string repeat {<input type=submit value=Save>} 1001]
+        set fp [open $path w];puts -nonewline $fp $source;close $fp
+        set report [lang::util::replace_adp_text_with_message_tags $path write]
+        set fp [open $path];set actual [read $fp];close $fp
+        aa_equals "Conservative snippet limit is retained" [llength [lindex $report 0]] 1000
+        aa_true "Unprocessed tail is not truncated" [string match "*<input type=submit value=Save>\n" $actual]
+    } finally {
+        file delete -force $path $path.orig
+    }
+}
+
+
 aa_register_case \
     -cats {smoke api production_safe} \
     -procs {lang::util::get_tcl_message_keys} \

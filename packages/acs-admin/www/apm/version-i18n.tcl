@@ -141,11 +141,11 @@ if { $show_status_p } {
 switch -- $file_type {
     adp {
         if { $only_text_p } {
-	    set href [export_vars -base version-i18n-override {{only_text_p 0}} {pre_select_files_p version_id file_type show_status_p}]
+	    set href [export_vars -base version-i18n -override {{only_text_p 0}} {pre_select_files_p version_id file_type show_status_p}]
             set text_only_filter [subst {<a href="[ns_quotehtml $href]">all adp files</a> | only adp files with translatable text}]
         } else {
 	    set href [export_vars -base version-i18n -override {{only_text_p 1}} {pre_select_files_p version_id file_type show_status_p}]
-            set text_only_filter [subst {<b>all adp files</b> | <a href="[ns_quotehtml $href]">only apd files with translatable text</a>}]
+            set text_only_filter [subst {<b>all adp files</b> | <a href="[ns_quotehtml $href]">only adp files with translatable text</a>}]
         }
 
 	set href1 [export_vars -base version-i18n -override {{file_type tcl}} {version_id pre_select_files_p show_status_p only_text_p}]
