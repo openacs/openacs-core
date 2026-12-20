@@ -40,7 +40,7 @@ create table acs_sc_msg_type_elements (
 );
 
 ALTER TABLE acs_sc_msg_type_elements ADD CONSTRAINT acs_sc_msg_type_el_un
-      UNIQUE (msg_type_id, element_name, element_msg_type_id);
+      UNIQUE (msg_type_id, element_name);
 
 --
 -- procedure acs_sc_msg_type__new/2
