@@ -233,6 +233,50 @@ ad_proc -public ad_form {
     </dd>
     </dl>
 
+    <p><b>Grouping elements into sections</b></p>
+
+    <p>Inside the <code>-form</code> list, a <code>-section</code>
+    declaration starts a group of subsequent elements. It is a list of
+    the form <code>{-section section_id {option value} ...}</code>,
+    rather than a top-level switch to <code>ad_form</code>. The section
+    remains current until the next section declaration.</p>
+
+    <p>The supported options, written without leading hyphens, are:</p>
+    <ul>
+      <li><code>legendtext</code>: text for the section legend. Supply
+        nonempty legend text for a named section; otherwise its fieldset
+        will not be created.</li>
+      <li><code>fieldset</code>: a list of HTML attribute name/value pairs
+        for the section's <code>fieldset</code> element.</li>
+      <li><code>legend</code>: a list of HTML attribute name/value pairs
+        for the section's <code>legend</code> element.</li>
+    </ul>
+
+    <p>For example, this form groups its fields into two sections:</p>
+    <blockquote><pre>
+    ad_form -name contact -form {
+        {-section personal
+            {legendtext "Personal details"}
+            {fieldset {class "personal-details"}}
+            {legend {class "section-title"}}
+        }
+        {full_name:text {label "Full name"}}
+        {-section contact_details
+            {legendtext "Contact details"}
+        }
+        {email:text {label "Email address"}}
+    } -on_submit {
+        # Process full_name and email here.
+    }
+    </pre></blockquote>
+
+    <p>Render the form in the ADP template with
+    <code>&lt;formtemplate id="contact"&gt;&lt;/formtemplate&gt;</code>.
+    Section rendering depends on the selected form style template.
+    The declarations call <code>template::form::section</code>, which
+    associates the current section properties with elements as they
+    are created.</p>
+
     <p><b>Declaring form elements</b><p>
 
     ad_form uses the form builder's form element create procedure to generate elements declared in the -form
@@ -547,6 +591,7 @@ ad_proc -public ad_form {
     @see ad_set_element_value
     @see ad_set_form_values
     @see template::form::create
+    @see template::form::section
 
 } {
     set level [template::adp_level]
