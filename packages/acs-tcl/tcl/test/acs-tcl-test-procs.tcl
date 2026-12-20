@@ -1695,6 +1695,12 @@ aa_register_case \
     aa_equals "ad_decode no default, found"     [ad_decode b a 1 b 2] 2
     aa_equals "ad_decode no default, not found" [ad_decode x a 1 b 2] ""
     aa_equals "ad_decode no default, no alternatives" [ad_decode x] ""
+
+    # Dictionary lookup retains the last value for duplicate keys (#2933).
+    aa_equals "ad_decode duplicate keys, explicit default, last match wins" \
+        [ad_decode a a first a second fallback] second
+    aa_equals "ad_decode duplicate keys, no default, last match wins" \
+        [ad_decode a a first a second] second
 }
 
 aa_register_case \
