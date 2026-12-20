@@ -77,32 +77,75 @@ aa_register_case \
 aa_register_case \
     -cats {api smoke} \
     -bugs 386 \
-    -error_level warning \
     -procs {ad_html_to_text} \
     ad_html_to_text_clipped_link {
 
     Test if it converts clipped links.
 
 } {
-    # try with missing leading and trailing quote
-
-    foreach html {{
-Some <a href="abc>linktext</a> bla
-<p>
-following text
-} {
-Some <a href=abc">linktext</a> bla
-<p>
-following text
-    }} {
+    # Missing opening/closing quotes, for both quote styles. Text must
+    # survive in the body, not merely appear inside a damaged URL footnote.
+    foreach attributes {
+        {href="abc}
+        {href=abc"}
+        {href='abc}
+        {href=abc'}
+        {href = "abc}
+        {href = abc"}
+    } {
+        set html "Some <a $attributes>linktext</a> bla<p>following text"
         set result [ad_html_to_text -- $html]
+        aa_true "Link text precedes its reference ($attributes)" \
+            [regexp {linktext.*\[1\]} $result]
+        aa_true "Following text precedes URL footnotes ($attributes)" \
+            [regexp {following text.*\[1\]} $result]
+        aa_false "Link markup is not swallowed into a footnote ($attributes)" \
+            [string match {*linktext</a>*} $result]
 
-        # make sure the desired text is in there and _before_ the
-        # footnotes
-
-        aa_false "contains link" [regexp {linktext.*\[1\]} $result]
-        aa_false "contains following text" [regexp {following text.*\[1\]} $result]
+        set plain [ad_html_to_text -no_format -- $html]
+        aa_true "Unformatted conversion retains link text ($attributes)" \
+            [string match {*Some linktext bla*} $plain]
+        aa_true "Unformatted conversion retains following text ($attributes)" \
+            [string match {*following text*} $plain]
     }
+
+    # An opening quote in a later link must not be used as the missing
+    # closing quote of the first link.
+    foreach quote {\" '} {
+        set html "Some <a href=${quote}abc>linktext</a> bla<p><a href=${quote}def${quote}>secondlink</a> following text"
+        set result [ad_html_to_text -- $html]
+        aa_true "First link survives a later quoted attribute ($quote)" \
+            [regexp {linktext.*\[1\]} $result]
+        aa_true "Second link is converted separately ($quote)" \
+            [regexp {secondlink.*\[2\]} $result]
+        aa_true "Following text remains before footnotes ($quote)" \
+            [regexp {following text.*\[1\]} $result]
+    }
+
+    # These are valid quoted attributes: > must not terminate the tag.
+    foreach attributes {
+        {href="abc>def"}
+        {href='abc>def'}
+        {href="abc" title="one > zero"}
+        {title='one > zero' href='abc'}
+        {href="abc" title="one > zero > minus one"}
+        {href="abc" title="one > zero <b>label</b>"}
+    } {
+        set html "Some <a $attributes>linktext</a> bla<p>following text"
+        set result [ad_html_to_text -- $html]
+        aa_true "Valid quoted attribute preserves link text ($attributes)" \
+            [regexp {Some linktext.*\[1\]} $result]
+        aa_true "Valid quoted attribute preserves following text ($attributes)" \
+            [regexp {following text.*\[1\]} $result]
+        if {[string match {*abc>def*} $attributes]} {
+            aa_true "Greater-than sign is retained in URL" \
+                [string match {*\[1\] abc>def*} $result]
+        } else {
+            aa_true "Greater-than sign is retained in title" \
+                [string match {*one > zero*} $result]
+        }
+    }
+
 }
 
 

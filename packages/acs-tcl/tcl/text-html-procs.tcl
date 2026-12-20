@@ -1955,59 +1955,54 @@ ad_proc -public ad_html_to_text {
         incr i
         set tag_start $i
 
-        set count 0
-        while 1 {
-            if {[incr count] > 3000 } {
-                # JCD: the programming bug is that an unmatched <
-                # in the input runs off forever looking for its
-                # closing > and in some long text like program
-                # listings you can have lots of quotes before you
-                # find that >
-                error "There appears to be a programming bug in ad_html_to_text: We've entered an infinite loop."
-            }
-            # Find the positions of the first quote, apostrophe and greater-than sign.
-            set quote_idx [string first \" $html $i]
-            set apostrophe_idx [string first ' $html $i]
-            set gt_idx [string first > $html $i]
-
-            # If there is no greater-than sign, then the tag isn't closed.
-            if { $gt_idx == -1 } {
-                set i $length
+        # Only a quote at the start of an attribute value opens a quoted
+        # string. A stray quote in an unquoted value must not hide the >.
+        set attribute_state name
+        for {} {$i < $length} {incr i} {
+            set ch [string index $html $i]
+            if {$ch eq ">"} {
                 break
             }
-
-            # Find the first of the quote and the apostrophe
-            if { $apostrophe_idx == -1 } {
-                set string_delimiter_idx $quote_idx
-            } else {
-                if { $quote_idx == -1 } {
-                    set string_delimiter_idx $apostrophe_idx
-                } else {
-                    if { $apostrophe_idx < $quote_idx } {
-                        set string_delimiter_idx $apostrophe_idx
+            switch -- $attribute_state {
+                name - between {
+                    if {$ch eq "="} {
+                        set attribute_state value
+                    } elseif {[string is space $ch]} {
+                        set attribute_state between
                     } else {
-                        set string_delimiter_idx $quote_idx
+                        set attribute_state name
+                    }
+                }
+                value {
+                    if {[string is space $ch]} {
+                        continue
+                    }
+                    if {$ch eq "\"" || $ch eq "'"} {
+                        set quote_end [string first $ch $html $i+1]
+                        set after_quote [string index $html $quote_end+1]
+                        if {$quote_end == -1
+                            || (![string is space $after_quote]
+                                && $after_quote ni {"" / >})} {
+                            # A quote opening a later attribute or quoted word
+                            # cannot close this value. Recover at the first >,
+                            # rather than consuming the rest of the document.
+                            set tag_end [string first > $html $i+1]
+                            set i [expr {$tag_end == -1 ? $length : $tag_end}]
+                            break
+                        }
+                        # A valid quoted value can contain > characters.
+                        set i $quote_end
+                        set attribute_state between
+                    } else {
+                        set attribute_state unquoted
+                    }
+                }
+                unquoted {
+                    if {[string is space $ch]} {
+                        set attribute_state between
                     }
                 }
             }
-            set string_delimiter [string index $html $string_delimiter_idx]
-
-            # If the greater than sign appears before any of the
-            # string delimiters, we've found the tag end.
-            if { $gt_idx < $string_delimiter_idx || $string_delimiter_idx == -1 } {
-                # we found the tag end
-                set i $gt_idx
-                break
-            }
-
-            # Otherwise, we'll have to skip past the ending string delimiter
-            set i [string first $string_delimiter $html [incr string_delimiter_idx]]
-            if { $i == -1 } {
-                # Missing string end delimiter
-                set i $length
-                break
-            }
-            incr i
         }
 
         set full_tag [string range $html $tag_start $i-1]
