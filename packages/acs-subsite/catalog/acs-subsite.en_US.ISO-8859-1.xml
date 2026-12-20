@@ -650,4 +650,12 @@ copy it as above to the new location, then select &lt;em&gt;unmount&lt;/em&gt; a
   <msg key="Email_change_request_failed">Could not request this email address change. Check the address and try again.</msg>
   <msg key="Password_reset_failed">Could not reset your password. Please try again.</msg>
   <msg key="Password_reset_link_invalid">This password reset link is invalid, expired, or already used. Request a new link to reset your password.</msg>
+  <msg key="Online_time_minute">%minutes% minute</msg>
+  <msg key="Online_time_minutes">%minutes% minutes</msg>
+  <msg key="Portrait_not_available">No portrait is available for this user.</msg>
+  <msg key="Portrait_comment_too_long">The portrait caption cannot exceed %max_length% characters.</msg>
+  <msg key="Invalid_Portrait">Invalid portrait</msg>
+  <msg key="Account_Unavailable">Account unavailable</msg>
+  <msg key="Show_permissions_as_table">Show permissions as table</msg>
+  <msg key="Show_permissions_as_list">Show permissions as list</msg>
 </message_catalog>

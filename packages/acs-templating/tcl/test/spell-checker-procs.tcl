@@ -259,3 +259,33 @@ aa_register_case \
 #    tcl-indent-level: 4
 #    indent-tabs-mode: nil
 # End:
+
+
+aa_register_case -cats {api smoke production_safe} -procs {
+    template::util::spellcheck::get_language_options
+} spellcheck_option_locale {
+    Cached spell-check options follow the request locale without changing values.
+} {
+    set old_locale [ad_conn locale]
+    set cached {{#acs-kernel.common_No# :nospell:} {#acs-kernel.common_Yes# {}} {English en_US}}
+    aa_stub lang::util::localize {
+        if {[string match #*# $string_with_hashes]} {
+            return "[ad_conn locale]:$string_with_hashes"
+        }
+        return $string_with_hashes
+    }
+    try {
+        foreach locale {en_US de_DE fr_FR en_US} {
+            ad_conn -set locale $locale
+            set options [template::util::spellcheck::get_language_options $cached]
+            aa_equals "$locale No label" [lindex $options 0 0] "$locale:#acs-kernel.common_No#"
+            aa_equals "$locale Yes label" [lindex $options 1 0] "$locale:#acs-kernel.common_Yes#"
+            aa_equals "$locale option values" [lmap option $options {lindex $option 1}] {:nospell: {} en_US}
+            aa_equals "$locale dictionary label" [lindex $options 2 0] English
+            aa_equals "$locale startup cache unchanged" $cached {{#acs-kernel.common_No# :nospell:} {#acs-kernel.common_Yes# {}} {English en_US}}
+        }
+    } finally {
+        aa_unstub lang::util::localize
+        ad_conn -set locale $old_locale
+    }
+}

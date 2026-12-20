@@ -27,4 +27,12 @@
   <msg key="lt_It_would_be_a_very_ba">図書館や学校などで共有のコンピュータを使用している場合は、このオプションにはチェックしないことをお勧めします。このコンピュータのこれ以降のユーザは誰でも、このサイトであなたになりすますことができてしまいます。</msg>
   <msg key="lt_New_registration_at_s">%system_url% への新規登録</msg>
   <msg key="lt_Note_that_you_can_era">保存したメールアドレスとパスワードは、ワークスペースの&quot;ログアウト&quot;オプションを選択することで削除することができます。</msg>
+  <msg key="Online_time_minute">%minutes%分</msg>
+  <msg key="Online_time_minutes">%minutes%分</msg>
+  <msg key="Portrait_not_available">このユーザーのポートレートはありません。</msg>
+  <msg key="Portrait_comment_too_long">ポートレートの説明は%max_length%文字以内にしてください。</msg>
+  <msg key="Invalid_Portrait">無効なポートレート</msg>
+  <msg key="Account_Unavailable">アカウントを利用できません</msg>
+  <msg key="Show_permissions_as_table">権限を表で表示</msg>
+  <msg key="Show_permissions_as_list">権限を一覧で表示</msg>
 </message_catalog>

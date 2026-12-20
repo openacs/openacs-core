@@ -38,7 +38,7 @@
         <else>
           <if @can_join_p;literal@ true>
             <if @group_join_policy;literal@ eq "open">
-              <li><a href="register/user-join" class="button" title="#acs-subsite.Join_this_subsite">#acs-subsite.Join_subsite#</a></li>
+              <li><a href="register/user-join" class="button" title="#acs-subsite.Join_this_subsite#">#acs-subsite.Join_subsite#</a></li>
             </if>
             <else>
               <li><a href="register/user-join" class="button" title="#acs-subsite.Req_membership_subs#">#acs-subsite.Request_membership#</a></li>

@@ -88,14 +88,14 @@ if {![db_0or1row get_picture_info {
     #
     # We found no profile picture.
     #
-    set context [list "Invalid Picture"]
+    set context [list [_ acs-subsite.Invalid_Portrait]]
     set return_code "no_portrait_info"
     ad_return_template
     return
 }
 
 if {$publish_date eq ""} {
-    ad_return_complaint 1 "<li>You shouldn't have gotten here; we don't have a portrait on file for you."
+    ad_return_complaint 1 "<li>[_ acs-subsite.Portrait_not_available]</li>"
     return
 }
 

@@ -27,7 +27,7 @@ set hide_inherited_permissions_href [export_vars -base one {object_id children_p
 set mainsite_p [expr {$object_id eq [subsite::main_site_id]}]
 
 set object_info [acs_object::get -object_id $object_id]
-set name               [dict get $object_info object_name]
+set name               [lang::util::localize [dict get $object_info object_name]]
 set security_inherit_p [dict get $object_info security_inherit_p]
 set context_id         [dict get $object_info context_id]
 if {$context_id == -3} {
@@ -42,22 +42,26 @@ set context [list [list "./" [_ acs-subsite.Permissions]] [_ acs-subsite.Permiss
 set toggle_view_vars {object_id privs children_p inherited_permissions_p}
 if {$detail_p} {
     lappend toggle_view_vars {detail_p 0}
-    set toggle_view_label "Show permissions as table"
+    set toggle_view_label [_ acs-subsite.Show_permissions_as_table]
 } else {
     lappend toggle_view_vars {detail_p 1}
-    set toggle_view_label "Show permissions as list"
+    set toggle_view_label [_ acs-subsite.Show_permissions_as_list]
 }
 set toggle_view_href [export_vars -base one $toggle_view_vars]
 
 set nr_inherited_permissions [db_string nr_inherited_permissions {}]
 
-db_multirow inherited inherited_permissions {} {}
-db_multirow -extend {grantee_name} acl acl {
+db_multirow -extend {privilege_pretty} inherited inherited_permissions {} {
+    set grantee_name [lang::util::localize $grantee_name]
+    set privilege_pretty [lang::message::lookup "" acs-subsite.$privilege $privilege]
+}
+db_multirow -extend {grantee_name privilege_pretty} acl acl {
     select grantee_id, privilege
     from acs_permissions
     where object_id = :object_id
 } {
-    set grantee_name [acs_object_name $grantee_id]
+    set grantee_name [lang::util::localize [acs_object_name $grantee_id]]
+    set privilege_pretty [lang::message::lookup "" acs-subsite.$privilege $privilege]
 }
 
 set controls [list]
@@ -67,11 +71,12 @@ lappend controls "<a href=\"[ns_quotehtml $controlsUrl]\">[ns_quotehtml [_ acs-s
 
 if {$context_id ne ""} {
     set context_name [lang::util::localize [acs_object_name $context_id]]
+    set parent_object_name $context_name
     set toggleUrl [export_vars -base toggle-inherit {application_url object_id}]
     if { $security_inherit_p == "t" && $context_id ne "" } {
-        lappend controls "<a href='[ns_quotehtml $toggleUrl]'>Don't Inherit Permissions from [ns_quotehtml $context_name]</a>"
+        lappend controls "<a href='[ns_quotehtml $toggleUrl]'>[ns_quotehtml [_ acs-subsite.lt_Do_not_inherit_from_p]]</a>"
     } else {
-        lappend controls "<a href='[ns_quotehtml $toggleUrl]'>Inherit Permissions from [ns_quotehtml $context_name]</a>"
+        lappend controls "<a href='[ns_quotehtml $toggleUrl]'>[ns_quotehtml [_ acs-subsite.lt_Inherit_from_parent_o]]</a>"
     }
 }
 

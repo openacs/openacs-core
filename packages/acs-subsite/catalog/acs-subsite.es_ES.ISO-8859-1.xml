@@ -565,4 +565,12 @@ El equipo de %system_name%</msg>
   <msg key="Set_password">Establecer contraseña</msg>
   <msg key="Password_reset_failed">No se pudo restablecer la contraseña. Inténtelo de nuevo.</msg>
   <msg key="Password_reset_link_invalid">Este enlace para restablecer la contraseña no es válido, ha caducado o ya se ha utilizado. Solicite un nuevo enlace.</msg>
+  <msg key="Online_time_minute">%minutes% minuto</msg>
+  <msg key="Online_time_minutes">%minutes% minutos</msg>
+  <msg key="Portrait_not_available">No hay ningún retrato disponible para este usuario.</msg>
+  <msg key="Portrait_comment_too_long">El texto del retrato no puede superar los %max_length% caracteres.</msg>
+  <msg key="Invalid_Portrait">Retrato no válido</msg>
+  <msg key="Account_Unavailable">Cuenta no disponible</msg>
+  <msg key="Show_permissions_as_table">Mostrar permisos en una tabla</msg>
+  <msg key="Show_permissions_as_list">Mostrar permisos en una lista</msg>
 </message_catalog>

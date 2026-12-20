@@ -11,12 +11,12 @@
         @export_form_vars;noquote@
         <multiple name="acl">
           <if @mainsite_p@ true and @acl.grantee_id@ eq "-1">
-            <div>@acl.grantee_name@, @acl.privilege@ <strong>#acs-subsite.perm_cannot_be_removed#</strong></div>
+            <div>@acl.grantee_name@, @acl.privilege_pretty@ <strong>#acs-subsite.perm_cannot_be_removed#</strong></div>
 	  </if>
           <else>
             <input type="checkbox" name="revoke_list" value="@acl.grantee_id@ @acl.privilege@" 
               id="check_@acl.grantee_id@_@acl.privilege@">
-            <label for="check_@acl.grantee_id@_@acl.privilege@">@acl.grantee_name@, @acl.privilege@</label><br>
+            <label for="check_@acl.grantee_id@_@acl.privilege@">@acl.grantee_name@, @acl.privilege_pretty@</label><br>
           </else>
         </multiple>
     </if>
@@ -47,7 +47,7 @@
     <if @inherited:rowcount;literal@ gt 0>
       <ul>
         <multiple name="inherited">
-          <li>@inherited.grantee_name@, @inherited.privilege@</li>
+          <li>@inherited.grantee_name@, @inherited.privilege_pretty@</li>
         </multiple>
       </ul>
     </if>

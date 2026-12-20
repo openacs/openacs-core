@@ -43,10 +43,16 @@ foreach user_id [whos_online::user_ids] {
 
     set first_request_minutes [expr {[whos_online::seconds_since_first_request $user_id] / 60}]
 
+    if {$first_request_minutes == 1} {
+        set online_time_pretty [_ acs-subsite.Online_time_minute [list minutes $first_request_minutes]]
+    } else {
+        set online_time_pretty [_ acs-subsite.Online_time_minutes [list minutes $first_request_minutes]]
+    }
+
     lappend users [list \
                        "[dict get $user first_names] [dict get $user last_name]" \
                        [acs_community_member_url -user_id $user_id] \
-                       "$first_request_minutes minutes"]
+                       $online_time_pretty]
 
 }
 

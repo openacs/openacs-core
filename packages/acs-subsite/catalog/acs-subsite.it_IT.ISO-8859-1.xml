@@ -548,4 +548,12 @@
   <msg key="Set_password">Imposta la password</msg>
   <msg key="Password_reset_failed">Non è stato possibile reimpostare la password. Riprova.</msg>
   <msg key="Password_reset_link_invalid">Questo link per reimpostare la password non è valido, è scaduto o è già stato utilizzato. Richiedi un nuovo link.</msg>
+  <msg key="Online_time_minute">%minutes% minuto</msg>
+  <msg key="Online_time_minutes">%minutes% minuti</msg>
+  <msg key="Portrait_not_available">Nessun ritratto disponibile per questo utente.</msg>
+  <msg key="Portrait_comment_too_long">La didascalia del ritratto non può superare %max_length% caratteri.</msg>
+  <msg key="Invalid_Portrait">Ritratto non valido</msg>
+  <msg key="Account_Unavailable">Account non disponibile</msg>
+  <msg key="Show_permissions_as_table">Mostra i permessi in una tabella</msg>
+  <msg key="Show_permissions_as_list">Mostra i permessi in un elenco</msg>
 </message_catalog>

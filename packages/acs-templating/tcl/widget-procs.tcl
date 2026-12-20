@@ -326,7 +326,7 @@ ad_proc -public template::widget::textarea {
 
     if { $element(mode) eq "edit" && $spellcheck(render_p) } {
         append output "<br>[_ acs-templating.Spellcheck]:
-[menu "$element(id).spellcheck" [nsv_get spellchecker lang_options] $spellcheck(selected_option) {}]"
+[menu "$element(id).spellcheck" [template::util::spellcheck::get_language_options [nsv_get spellchecker lang_options]] $spellcheck(selected_option) {}]"
   }
 
   return $output
@@ -484,7 +484,7 @@ ad_proc -public template::widget::text {
          && $spellcheck(render_p)
      } {
         return "[input text element $tag_attributes] <br>[_ acs-templating.Spellcheck]:
-[menu "$element(id).spellcheck" [nsv_get spellchecker lang_options] $spellcheck(selected_option) {}]"
+[menu "$element(id).spellcheck" [template::util::spellcheck::get_language_options [nsv_get spellchecker lang_options]] $spellcheck(selected_option) {}]"
   } else {
       return [input text element $tag_attributes]
   }

@@ -341,4 +341,12 @@
   <msg key="Your_Portrait">La vostra fotografia</msg>
   <msg key="Your_system_alerts">Els vostres %gc_system_name% avisos</msg>
   <msg key="Youre_marked_as_back">Teniu marcada la tornada de les vacances en %site_link%.</msg>
+  <msg key="Online_time_minute">%minutes% minut</msg>
+  <msg key="Online_time_minutes">%minutes% minuts</msg>
+  <msg key="Portrait_not_available">No hi ha cap retrat disponible per a aquest usuari.</msg>
+  <msg key="Portrait_comment_too_long">El peu del retrat no pot superar els %max_length% caràcters.</msg>
+  <msg key="Invalid_Portrait">Retrat no vàlid</msg>
+  <msg key="Account_Unavailable">Compte no disponible</msg>
+  <msg key="Show_permissions_as_table">Mostra els permisos en una taula</msg>
+  <msg key="Show_permissions_as_list">Mostra els permisos en una llista</msg>
 </message_catalog>

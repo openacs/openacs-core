@@ -62,11 +62,11 @@ if {$use_dicts_p == 0} {
 }	    
 		    
 # Build the select options list and filter out unwanted dictionaries.
-set wanted_dicts [list {"No" :nospell:}]
+set wanted_dicts [list {#acs-kernel.common_No# :nospell:}]
 
 if { $dicts eq "" } {
     # Just add the default locale (the empty string will work too).
-    lappend wanted_dicts [list "Yes" $default_lang]
+    lappend wanted_dicts [list #acs-kernel.common_Yes# $default_lang]
 }
 
 db_transaction {
@@ -96,7 +96,7 @@ db_transaction {
 
 } on_error {
     # Just add the default locale.
-    lappend wanted_dicts [list "Yes" $default_lang]
+    lappend wanted_dicts [list #acs-kernel.common_Yes# $default_lang]
 }
 
 

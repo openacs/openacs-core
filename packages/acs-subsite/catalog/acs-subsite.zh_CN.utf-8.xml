@@ -286,4 +286,12 @@
   <msg key="Your_Portrait">我的肖像</msg>
   <msg key="Your_system_alerts">你的%gc_system_name%提示</msg>
   <msg key="Youre_marked_as_back">%site_link%已被标记为休假结束。</msg>
+  <msg key="Online_time_minute">%minutes% 分钟</msg>
+  <msg key="Online_time_minutes">%minutes% 分钟</msg>
+  <msg key="Portrait_not_available">此用户没有可用的头像。</msg>
+  <msg key="Portrait_comment_too_long">头像说明不能超过 %max_length% 个字符。</msg>
+  <msg key="Invalid_Portrait">无效的头像</msg>
+  <msg key="Account_Unavailable">账户不可用</msg>
+  <msg key="Show_permissions_as_table">以表格显示权限</msg>
+  <msg key="Show_permissions_as_list">以列表显示权限</msg>
 </message_catalog>

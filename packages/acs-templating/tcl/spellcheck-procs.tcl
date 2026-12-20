@@ -12,6 +12,18 @@ namespace eval template::data::transform {}
 namespace eval template::util {}
 namespace eval template::util::spellcheck {}
 
+ad_proc -private template::util::spellcheck::get_language_options {options} {
+    Localize spell-check option labels for the current request while keeping
+    dictionary identifiers and the startup cache unchanged.
+} {
+    set localized_options [list]
+    foreach option $options {
+        lassign $option label value
+        lappend localized_options [list [lang::util::localize $label] $value]
+    }
+    return $localized_options
+}
+
 ad_proc -public template::util::spellcheck { command args } {
     Dispatch procedure for the spellcheck object
 } {

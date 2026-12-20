@@ -369,4 +369,12 @@
   <msg key="Your_Portrait">Seu Retrato</msg>
   <msg key="Your_system_alerts">Seus alertas em %gc_system_name%</msg>
   <msg key="Youre_marked_as_back">Sua volta das férias está marcada para  %site_link%</msg>
+  <msg key="Online_time_minute">%minutes% minuto</msg>
+  <msg key="Online_time_minutes">%minutes% minutos</msg>
+  <msg key="Portrait_not_available">Não há retrato disponível para este usuário.</msg>
+  <msg key="Portrait_comment_too_long">A legenda do retrato não pode exceder %max_length% caracteres.</msg>
+  <msg key="Invalid_Portrait">Retrato inválido</msg>
+  <msg key="Account_Unavailable">Conta indisponível</msg>
+  <msg key="Show_permissions_as_table">Exibir permissões em tabela</msg>
+  <msg key="Show_permissions_as_list">Exibir permissões em lista</msg>
 </message_catalog>

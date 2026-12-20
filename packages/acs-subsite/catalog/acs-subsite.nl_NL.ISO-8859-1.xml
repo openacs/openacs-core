@@ -392,4 +392,12 @@ Het wachtwoord kan altijd worden gewijzigd door het volgende te doen:
   <msg key="Your_Portrait">Mijn portretfoto:</msg>
   <msg key="Your_system_alerts">Mijn %gc_system_name%-kennisgevingen</msg>
   <msg key="Youre_marked_as_back">%site_link% toont dat u weer aanwezig bent</msg>
+  <msg key="Online_time_minute">%minutes% minuut</msg>
+  <msg key="Online_time_minutes">%minutes% minuten</msg>
+  <msg key="Portrait_not_available">Er is geen portret beschikbaar voor deze gebruiker.</msg>
+  <msg key="Portrait_comment_too_long">Het bijschrift van het portret mag maximaal %max_length% tekens bevatten.</msg>
+  <msg key="Invalid_Portrait">Ongeldig portret</msg>
+  <msg key="Account_Unavailable">Account niet beschikbaar</msg>
+  <msg key="Show_permissions_as_table">Rechten als tabel weergeven</msg>
+  <msg key="Show_permissions_as_list">Rechten als lijst weergeven</msg>
 </message_catalog>

@@ -272,4 +272,12 @@
   <msg key="Your_discussion_alerts">Votre information des forums de discussions</msg>
   <msg key="Your_Portrait">Votre photo</msg>
   <msg key="Your_system_alerts">Votre information de %gc_system_name%</msg>
+  <msg key="Online_time_minute">%minutes% minute</msg>
+  <msg key="Online_time_minutes">%minutes% minutes</msg>
+  <msg key="Portrait_not_available">Aucun portrait n&#8217;est disponible pour cet utilisateur.</msg>
+  <msg key="Portrait_comment_too_long">La légende du portrait ne peut pas dépasser %max_length% caractères.</msg>
+  <msg key="Invalid_Portrait">Portrait non valide</msg>
+  <msg key="Account_Unavailable">Compte indisponible</msg>
+  <msg key="Show_permissions_as_table">Afficher les permissions dans un tableau</msg>
+  <msg key="Show_permissions_as_list">Afficher les permissions dans une liste</msg>
 </message_catalog>

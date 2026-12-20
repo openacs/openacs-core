@@ -566,4 +566,12 @@ copy it as above to the new location, then select &lt;em&gt;unmount&lt;/em&gt; a
   <msg key="Set_password">Passwort festlegen</msg>
   <msg key="Password_reset_failed">Das Passwort konnte nicht zurückgesetzt werden. Bitte versuchen Sie es erneut.</msg>
   <msg key="Password_reset_link_invalid">Dieser Link zum Zurücksetzen des Passworts ist ungültig, abgelaufen oder wurde bereits verwendet. Fordern Sie einen neuen Link an.</msg>
+  <msg key="Online_time_minute">%minutes% Minute</msg>
+  <msg key="Online_time_minutes">%minutes% Minuten</msg>
+  <msg key="Portrait_not_available">Für diesen Benutzer ist kein Porträt verfügbar.</msg>
+  <msg key="Portrait_comment_too_long">Die Bildunterschrift darf höchstens %max_length% Zeichen enthalten.</msg>
+  <msg key="Invalid_Portrait">Ungültiges Porträt</msg>
+  <msg key="Account_Unavailable">Benutzerkonto nicht verfügbar</msg>
+  <msg key="Show_permissions_as_table">Berechtigungen als Tabelle anzeigen</msg>
+  <msg key="Show_permissions_as_list">Berechtigungen als Liste anzeigen</msg>
 </message_catalog>

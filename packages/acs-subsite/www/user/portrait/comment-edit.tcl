@@ -25,8 +25,8 @@ permission::require_permission -object_id $user_id -privilege "write"
 
 if {![person::person_p -party_id $user_id]} {
     ad_return_error \
-        "Account Unavailable" \
-        "We can't find you (user #$user_id) in the users table.  Probably your account was deleted for some reason."
+        [_ acs-subsite.Account_Unavailable] \
+        [_ acs-subsite.lt_We_cant_find_you [list user_id $user_id]]
     ad_script_abort
 }
 
@@ -37,7 +37,7 @@ set last_name   [dict get $user last_name]
 set portrait_id [acs_user::get_portrait_id -user_id $user_id]
 
 if {$portrait_id == 0} {
-    ad_return_complaint 1 "<li>You shouldn't have gotten here; we don't have a portrait on file for you."
+    ad_return_complaint 1 "<li>[_ acs-subsite.Portrait_not_available]</li>"
     return
 }
 
@@ -65,7 +65,7 @@ ad_form -name comment_edit -export {user_id return_url} -form {
 } -on_submit {
 
     if { [string length $description] > 4000 } {
-        ad_return_complaint 1 "Your portrait comment can only be 4000 characters long."
+        ad_return_complaint 1 [_ acs-subsite.Portrait_comment_too_long [list max_length 4000]]
         return
     }
 
