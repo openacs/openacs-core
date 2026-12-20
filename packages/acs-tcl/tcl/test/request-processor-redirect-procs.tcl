@@ -4,22 +4,45 @@ ad_library {
 
 aa_register_case -cats {api smoke production_safe} -procs {
     rp_resources_filter rp_serve_resource_file rp_handler rp_handle_request ad_conn
+    security::set_user_id permission::permission_p rp_report_error
 } rp_resource_error_initialization {
     A resource-to-404 redirect must initialize the partial connection before
     serving and caching the error page. Exercise production procedure bodies
     in a child interpreter; simulate the file disappearing before ns_returnfile.
+    Check permissions through the real permission API, including error reporting
+    when the error-page master fails. Keep connection state isolated.
 } {
     set channel [open [file join [acs_package_root_dir acs-tcl] tcl request-processor-procs.tcl]]
     try {set source [read $channel]} finally {close $channel}
     set child [interp create]
     try {
         interp alias $child ns_set {} ns_set
+        interp eval $child [list set fixture_package_id $::acs::kernel_id]
+        interp eval $child {namespace eval permission {}; namespace eval security {}}
+        interp alias $child permission::cache_p {} permission::cache_p
+        interp alias $child permission::cache_eval {} permission::cache_eval
+        interp alias $child permission::permission_p_not_cached {} permission::permission_p_not_cached
+        set channel [open [file join [acs_package_root_dir acs-tcl] tcl acs-permissions-procs.tcl]]
+        try {set permission_source [read $channel]} finally {close $channel}
+        set start [string first {ad_proc -public permission::permission_p } $permission_source]
+        if {$start < 0} {error "Missing production permission::permission_p declaration"}
+        set declaration {}
+        foreach line [split [string range $permission_source $start end] \n] {
+            append declaration $line \n
+            if {[info complete $declaration]} break
+        }
+        if {![info complete $declaration]} {error "Incomplete permission::permission_p declaration"}
+        # Only omit the argument parser; exercise the production permission body.
+        interp eval $child [list proc permission::check_body {party_id object_id privilege} \
+            "set no_cache_p 0\nset no_login_p 1\n[lindex $declaration end]"]
+        interp eval $child [list proc security::set_user_id user_id [info body ::security::set_user_id]]
         foreach {prefix name arguments} {
             {ad_proc -public ad_conn} ad_conn args
             {ad_proc -private rp_resources_filter} rp_resources_filter why
             {ad_proc -private rp_serve_resource_file} rp_serve_resource_file path
             {ad_proc -private rp_handler} rp_handler {}
             {ad_proc -private rp_handle_request} rp_handle_request {}
+            {ad_proc -private rp_report_error} rp_report_error {}
         } {
             set start [string first "$prefix " $source]
             if {$start < 0} {error "Missing production declaration: $prefix"}
@@ -33,8 +56,19 @@ aa_register_case -cats {api smoke production_safe} -procs {
         }
         interp eval $child {
             namespace eval acs {variable kernel_id 1; variable pageroot /fixture/www}
-            namespace eval parameter {proc get {args} {return 0}}
+            namespace eval parameter {
+                proc get {args} {
+                    expr {[dict get $args -parameter] eq "RestrictErrorsToAdminsP"}
+                }
+            }
             namespace eval security::csp {proc add_static_resource_header {args} {}}
+            namespace eval permission {
+                proc permission_p {args} {
+                    lappend ::permission_checks [list [ad_conn user_id] [dict get $args -privilege]]
+                    check_body {} [dict get $args -object_id] [dict get $args -privilege]
+                }
+            }
+            namespace eval util {proc get_referrer {args} {return {}}}
             proc acs_package_root_dir {key} {return /fixture/packages/$key}
             proc ad_file {args} {return 1}
             proc rp_file_can_be_public_p {path} {return 1}
@@ -46,20 +80,42 @@ aa_register_case -cats {api smoke production_safe} -procs {
             proc rp_performance_mode {} {return $::performance}
             proc ns_conn {key} {
                 if {$key eq "path_info"} {incr ::invalid_fallbacks}
+                if {$key eq "isconnected"} {return $::connected}
+                if {$key eq "auth"} {return $::auth}
                 return [dict get $::connection $key]
             }
             proc ad_try {args} {
                 if {[lindex $args 0] eq "-auto_abort=false"} {set args [lrange $args 1 end]}
                 tailcall try {*}$args
             }
-            proc rp_report_error {} {lappend ::errors $::errorInfo}
+            proc ad_log {severity message} {lappend ::errors [list $severity $message]}
+            proc ad_url {} {return https://fixture.example}
+            proc export_vars {args} {return {}}
+            # Avoid allocating a real object ID while exercising error reporting.
+            proc db_nextval {args} {return 42}
+            proc ns_getform {} {return $::_ns_form}
+            proc ad_parse_template {args} {
+                set ::error_template_rendered 1
+                return rendered-error
+            }
+            proc ns_return {status mime body} {
+                set ::response [list $status $mime $body]
+                set ::connected 0
+            }
+            proc render_error_master {} {
+                ad_conn -set package_id $::fixture_package_id
+                permission::permission_p -object_id [ad_conn package_id] -privilege write
+                if {$::fail_master} {error "Error-page master fixture failure"}
+            }
             proc rp_serve_abstract_file {path} {
                 set ::served [file normalize $path]
                 ad_conn -set file $path
+                render_error_master
                 set ::connected 0
             }
             proc rp_serve_concrete_file {path} {
                 set ::served [file normalize $path]
+                render_error_master
                 set ::connected 0
             }
             proc ns_returnfile {status mime path} {
@@ -79,18 +135,27 @@ aa_register_case -cats {api smoke production_safe} -procs {
                                     method GET query {unexpected=1} id 42 \
                                     request {GET /resources/xowiki/missing.js HTTP/1.1}]
                 set errors {}
+                set permission_checks {}
+                set fail_master 0
                 set invalid_fallbacks 0
                 set connected 1
-                set result [rp_resources_filter preauth]
+                set auth [ns_set create username prior-http-auth-user]
+                set dispatch_code [catch {rp_resources_filter preauth} result]
             }
             aa_equals "$performance: resource filter starts with a partial connection" \
                 [interp eval $child {set partial}] {untrusted_user_id 0}
+            aa_equals "$performance: resource dispatch has no secondary exception" \
+                [interp eval $child {set dispatch_code}] 0
             aa_equals "$performance: resource filter stops processing" \
                 [interp eval $child {set result}] filter_return
             aa_equals "$performance: error page is served" \
                 [interp eval $child {set served}] /fixture/www/shared/404
             aa_equals "$performance: no exception after closing the response" \
                 [interp eval $child {llength $errors}] 0
+            aa_equals "$performance: master checks permissions as anonymous user" \
+                [interp eval $child {set permission_checks}] {{0 write}}
+            aa_equals "$performance: access-log identity is anonymous" \
+                [interp eval $child {ns_set get $auth username}] 0
             aa_equals "$performance: path_info never falls back to ns_conn" \
                 [interp eval $child {set invalid_fallbacks}] 0
             aa_equals "$performance: connection defaults are initialized" \
@@ -107,7 +172,36 @@ aa_register_case -cats {api smoke production_safe} -procs {
                 aa_equals "Cached error page remains usable" \
                     [interp eval $child {llength $errors}] 0
             }
+            foreach identity {0 12345} {
+                interp eval $child [list set identity $identity]
+                interp eval $child {
+                    # Preserve an initialized identity on subsequent redirects.
+                    if {$::identity != 0} {ad_conn -set user_id $::identity}
+                    dict set ::connection url /shared/500
+                    set connected 1
+                    set fail_master 1
+                    set permission_checks {}
+                    set errors {}
+                    set error_template_rendered 0
+                    set response {}
+                    set code [catch {rp_handler} message]
+                }
+                aa_equals "$performance/$identity: reporter handles master failure without another exception" \
+                    [interp eval $child {set code}] 0
+                aa_equals "$performance/$identity: initialized identity is preserved for both permission checks" \
+                    [interp eval $child {set permission_checks}] [list [list $identity write] [list $identity admin]]
+                aa_equals "$performance/$identity: original master error is logged once" \
+                    [interp eval $child {
+                        expr {[llength $errors] == 1
+                              && [string match {*Error-page master fixture failure*} [lindex $errors 0 1]]}
+                    }] 1
+                aa_equals "$performance/$identity: reporter renders its error template" \
+                    [interp eval $child {set error_template_rendered}] 1
+                aa_equals "$performance/$identity: reporter returns a 500 response" \
+                    [interp eval $child {set response}] {500 text/html rendered-error}
+            }
             interp eval $child {
+                ns_set free $auth
                 if {[info exists ::_ns_form] && $::_ns_form ne ""} {
                     ns_set free $::_ns_form
                     unset ::_ns_form

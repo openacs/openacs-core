@@ -1180,6 +1180,7 @@ ad_proc -private rp_handler {} {
         if {![info exists ::ad_conn(request)]} {
             ad_conn -reset
             ad_conn -set request [ns_conn id]
+            security::set_user_id 0
             ad_conn -set start_clicks [clock clicks -microseconds]
         }
         ad_conn -set rp_conn_url $current_url
