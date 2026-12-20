@@ -253,6 +253,11 @@ ad_proc -public template::widget::search {
         }
     }
 </pre>
+    Set the element option <code>confirm_single_p</code> to true to require
+    explicit selection and a second submission even when the search returns
+    exactly one result. By default, a single result is accepted immediately.
+    For example, add <code>{confirm_single_p 1}</code> to the element definition.
+
     Can be either a select widget initially if options supplied
     or a search box which on submit changes to a select widget.
 
@@ -875,18 +880,24 @@ ad_proc -public template::data::transform::search {
             template::element::set_error $element(form_id) $element_id \
                 [subst {No matches were found for "[ns_quotehtml $value]".<br>Please\ntry again.}]
 
-        } elseif { $option_count == 1 } {
+        } elseif { $option_count == 1
+                   && (![info exists element(confirm_single_p)]
+                       || ![string is true -strict $element(confirm_single_p)]) } {
 
             # only one option so just reset the value
             set value [lindex $options 0 1]
 
         } else {
 
-            # need to return a select list
+            # Require selection for multiple matches, or explicitly confirmed single matches.
             set element(options) [concat $options { { "Search again..." ":search:" } }]
-            template::element::set_error $element(form_id) $element_id \
-                [subst {More than one match was found for "[ns_quotehtml $value]".<br>
+            if {$option_count == 1} {
+                set message "One match was found. Please confirm your selection or search again."
+            } else {
+                set message [subst {More than one match was found for "[ns_quotehtml $value]".<br>
                     Please choose one from the list.}]
+            }
+            template::element::set_error $element(form_id) $element_id $message
 
             set value [lindex $options 0 1]
         }

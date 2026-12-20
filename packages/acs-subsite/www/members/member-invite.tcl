@@ -25,6 +25,7 @@ set subsite_p [expr { [subsite::main_site_id] ne [ad_conn package_id] }]
 ad_form -name user_search -cancel_url . -form {
     {user_id:search
         {result_datatype integer}
+        {confirm_single_p 1}
         {label {Search for user}}
         {help_text {Type part of the name or email of the user you would like to add}}
         {search_query {
