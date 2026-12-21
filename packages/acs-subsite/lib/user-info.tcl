@@ -181,17 +181,43 @@ ad_form -extend -name user_info -form $elms_list -on_request {
     }
 
     set pending_email ""
+    set admin_email_change_p 0
     if {[info exists user_info(email)]} {
         if {![string equal -nocase $user_info(email) $user(email)]} {
-            set pending_email $user_info(email)
+            set admin_email_change_p [expr {
+                [acs_user::site_wide_admin_p]
+                && $user_id != [ad_conn user_id]
+                && "email" ni $read_only_elements
+            }]
+            if {!$admin_email_change_p} {
+                set pending_email $user_info(email)
+            }
         }
-        unset user_info(email)
+        if {!$admin_email_change_p} {
+            unset user_info(email)
+        }
     }
 
-    set account_info [auth::update_local_account \
-                    -authority_id $user(authority_id) \
-                    -username $user(username) \
-                    -array user_info]
+    db_transaction {
+        if {$admin_email_change_p} {
+            # Serialize with pending-change requests and confirmations.
+            db_string admin_email_change_lock_party {
+                select email from parties where party_id = :user_id for update
+            }
+        }
+        set account_info [auth::update_local_account \
+                        -authority_id $user(authority_id) \
+                        -username $user(username) \
+                        -array user_info]
+        if {$admin_email_change_p && [dict get $account_info update_status] eq "ok"} {
+            if {[dict get $account_info user_id] != $user_id} {
+                error "Account changed during administrator email update"
+            }
+            db_dml admin_email_change_clear_pending {
+                delete from subsite_email_changes where user_id = :user_id
+            }
+        }
+    }
 
     # Handle authentication problems
     switch -- [dict get $account_info update_status] {
