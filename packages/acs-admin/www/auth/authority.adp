@@ -25,9 +25,9 @@
   <h2>Batch Jobs</h2>
 
   <if @batch_sync_run_url@ not nil>
-    <p>
-      <strong>&raquo;</strong> <a href="@batch_sync_run_url@" id="batch-sync-run" class="button">Run new batch job now</a>
-    </p>
+    <div>
+      <strong>&raquo;</strong> <include src="/packages/acs-admin/lib/post-action" url="@batch_sync_run_url;literal@" label="Run new batch job now" button_id="batch-sync-run">
+    </div>
   </if>
 
   <p><listtemplate name="batch_jobs"></listtemplate></p>

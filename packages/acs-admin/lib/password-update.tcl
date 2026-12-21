@@ -7,6 +7,9 @@ ad_include_contract {
     {return_url:localurl ""}
 }
 
+acs_admin::security::protect_form update
+
+
 # Redirect to HTTPS if so configured
 if { [security::RestrictLoginToSSLP] } {
     security::require_secure_conn

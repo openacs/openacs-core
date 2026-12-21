@@ -6,6 +6,9 @@ ad_page_contract {
 } {
 }
 
+acs_admin::security::require_post
+
+
 set title "Generate Package Specifications"
 set context [list [list "." "Package Manager"] $title]
 

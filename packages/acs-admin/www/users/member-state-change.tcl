@@ -25,6 +25,9 @@ ad_page_contract {
     return_url:onevalue
 }
 
+acs_admin::security::confirm_get {Change user state}
+
+
 if {![db_0or1row get_states {
     select member_state as member_state_old,
            email_verified_p as email_verified_p_old

@@ -9,6 +9,9 @@ ad_page_contract {
     version_id:naturalnum
 }
 
+acs_admin::security::require_post
+
+
 set apm_version_info [apm::version_info -version_id $version_id]
 dict with apm_version_info {}
 

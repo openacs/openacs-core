@@ -12,6 +12,9 @@ ad_page_contract {
     exception_text:onevalue
 }
 
+acs_admin::security::require_post
+
+
 # parse the notify_ids arguments 
 # ...
 

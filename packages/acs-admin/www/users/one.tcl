@@ -76,7 +76,7 @@ if {[db_0or1row get_item_id {
     set portrait_url [export_vars -base /shared/portrait { user_id }]
 }
 
-set user_finite_state_links [join [ad_registration_finite_state_machine_admin_links $user_info(member_state) $user_info(email_verified_p) $user_id] " | "]
+set user_finite_state_links [join [acs_admin::member_state_actions $user_info(member_state) $user_info(email_verified_p) $user_id] " | "]
 
 set number_contributions [db_string nr_contribs {
     select count(*) from acs_objects

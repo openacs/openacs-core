@@ -12,6 +12,9 @@ ad_page_contract {
     {return_url:localurl ""}
 } 
 
+acs_admin::security::require_post
+
+
 set package_key [apm_package_key_from_version_id $version_id]
 
 foreach path $paths {

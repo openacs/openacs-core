@@ -54,7 +54,7 @@ if { ![info exists installed_version_id] } {
         set status [subst {
             No version of this package is installed: there is no <tt>.info</tt> file in the
             <tt>packages/$package_key</tt> directory. If you're building the package now, you probably
-            want to <a href="[ns_quotehtml $href]">generate one</a>.
+            want to [acs_admin::post_form -url $href -label {generate one}].
         }]
     } else {
         set href [export_vars -base version-install {version_id}]
@@ -187,7 +187,7 @@ if { $tarball_length ne "" && $tarball_length > 0 } {
     if { $installed_p == "t" } {
         set href [export_vars -base version-generate-tarball {version_id}]
         append distributionHTML [subst {
-            (<a href="[ns_quotehtml $href]">generate one now</a> from the filesystem)
+            ([acs_admin::post_form -url $href -label {generate one now}] from the filesystem)
         }]
     }
 }
@@ -205,8 +205,7 @@ if {$nr_instances > 0} {
 if {$nr_instances == 0 || ($nr_instances > 0 && !$singleton_p)} {
     set href [export_vars -base package-instance-create { package_key {return_url [ad_return_url]}}]
     set instance_createHTML [subst {
-        <li><a href="[ns_quotehtml $href]">Create
-        (unmounted) instance of this package</a></li>
+        <li>[acs_admin::post_form -url $href -label {Create (unmounted) instance of this package}]</li>
     }]
 } else {
     set instance_createHTML ""

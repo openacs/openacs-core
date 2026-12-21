@@ -10,6 +10,9 @@ ad_page_contract {
     package_key:token,notnull
 }
 
+acs_admin::security::require_post
+
+
 db_transaction {
     switch -- $dependency_type {
 

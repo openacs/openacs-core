@@ -6,6 +6,8 @@ ad_page_contract {
     {referer:localurl "/acs-admin/users"}
 }
 
+security::csrf::new
+
 set user [acs_user::get -user_id $user_id]
 if {![dict exists $user authority_id]} {
     ns_returnnotfound

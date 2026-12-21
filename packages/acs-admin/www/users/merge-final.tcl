@@ -27,6 +27,9 @@ ad_page_contract {
     }
 }
 
+acs_admin::security::require_post
+
+
 set context [list [list "./" "Merge"] "Merge"]
 
 if { !$merge_p } {

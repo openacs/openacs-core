@@ -28,6 +28,9 @@ ad_page_contract {
     source_absolute_path_or_url {Local paths must be absolute (start with “/”), or provide an http(s) URL.}
 }
 
+acs_admin::security::require_post
+
+
 if {$delete} {
     file delete -force -- [apm_workspace_install_dir]
 }

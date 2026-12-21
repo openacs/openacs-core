@@ -16,6 +16,9 @@ ad_page_contract {
     }
 }
 
+acs_admin::security::require_post
+
+
 # Determine the authority which is next to the passed in authority
 # in the order hierarchy depending on the direction we want to move it.
 switch -- $direction {

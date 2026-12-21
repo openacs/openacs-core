@@ -3,7 +3,7 @@
 <property name="context">@context;literal@</property>
 
 <if @version_upgrade_href@ not nil>
-  <p>You may <a href="@version_upgrade_href@">upgrade to this version now</a>.</p>
+  <div>You may <include src="/packages/acs-admin/lib/post-action" url="@version_upgrade_href;literal@" label="upgrade to this version now">.</div>
 </if>
 <if @prompt_text@ not nil>
   @prompt_text;noquote@
@@ -61,30 +61,26 @@
 <h4>Update Blueprint</h4>
 
 <ul class="action-links">
-  <li><a href="@reload_href;noi18n@">Reload this package <adp:icon name="reload" alt="reload"></a></li>
-  <li><a href="@watch_href;noi18n@">Watch all files in package <adp:icon name="watch" alt="reload"></a></li>
+  <li><include src="/packages/acs-admin/lib/post-action" url="@reload_href;literal@" label="Reload this package"></li>
+  <li><include src="/packages/acs-admin/lib/post-action" url="@watch_href;literal@" label="Watch all files in package"></li>
 </ul>
 
 <h4>XML .info package specification file</h4>
 
 <ul class="action-links">
   <li><a href="@version_generate_href@">Display an XML package specification file for this version</a></li>
-  <if @version_write_href@ not nil><li><a href="@version_write_href@">Write
-        an XML package specification to the <tt>packages/@package_key@/@package_key@.info</tt> file</a></li>
+  <if @version_write_href@ not nil><li><include src="/packages/acs-admin/lib/post-action" url="@version_write_href;literal@" label="Write an XML package specification to the packages/@package_key;literal@/@package_key;literal@.info file"></li>
   </if>
-  <if @generate_tarball_href@ not nil><li><a href="@generate_tarball_href@">Generate
-        a distribution file for this package from the filesystem</a></li>
+  <if @generate_tarball_href@ not nil><li><include src="/packages/acs-admin/lib/post-action" url="@generate_tarball_href;literal@" label="Generate a distribution file for this package from the filesystem"></li>
   </if>
 </ul>
 
 <h4>Disable/Uninstall</h4>
 
 <ul class="action-links">
-  <if @version_disable_href@ not nil><li><a href="@version_disable_href@">Disable
-        this version of the package</a></li>
+  <if @version_disable_href@ not nil><li><include src="/packages/acs-admin/lib/post-action" url="@version_disable_href;literal@" label="Disable this version of the package"></li>
   </if>
-  <if @version_enable_href@ not nil><li><a href="@version_enable_href@">Enable
-        this version of the package</a></li>
+  <if @version_enable_href@ not nil><li><include src="/packages/acs-admin/lib/post-action" url="@version_enable_href;literal@" label="Enable this version of the package"></li>
   </if>
   <if @package_delete_href@ not nil><li><a href="@package_delete_href@">Uninstall
         this package from your system</a> (be very careful!)</li>

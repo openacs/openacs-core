@@ -6,6 +6,9 @@ ad_page_contract {
     @cvs-id $Id$
 }
 
+security::csrf::new
+
+
 set page_title "Login Attempts"
 set context [list [list "." "Authentication"] $page_title]
 
@@ -32,10 +35,7 @@ foreach { attempt_key seconds attempts } [::auth::login_attempts::get_all] {
 list::create \
     -name "login_attempts" \
     -multirow "login_attempts" \
-    -actions [list "Flush all" \
-                  [export_vars -base "login-attempts-reset" {{attempt_key all}}] \
-                  "Clear all login attempts" \
-                  "Configure" \
+    -actions [list "Configure" \
                   [export_vars -base "/shared/parameters" {{package_id $auth_package_id} {return_url [ad_return_url]}}] \
                   "Configure"] \
     -bulk_actions {"Flush selected attempts" "login-attempts-reset" "Flush selected attempts"} \
@@ -61,7 +61,8 @@ list::create \
             label "Actions"
             sub_class narrow
             display_template {
-                <a href="@login_attempts.flush_url;noquote@">Flush</a>
+                <button type="submit" formaction="login-attempts-reset" formmethod="post"
+                        name="single_attempt_key" value="@login_attempts.attempt_key@">Flush</button>
             }
         }
     }

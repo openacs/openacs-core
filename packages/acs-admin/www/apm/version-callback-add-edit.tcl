@@ -10,6 +10,9 @@ ad_page_contract {
     {type ""}
 }
 
+acs_admin::security::protect_form callback
+
+
 db_1row package_version_info {
     select pretty_name, version_name
     from apm_package_version_info
@@ -46,7 +49,7 @@ set context [list \
                  $page_title]
 
 set type_label "Tcl procedure name"
-ad_form -name callback -cancel_url $return_url -form {
+ad_form -csrf_protection_p true -name callback -cancel_url $return_url -form {
     {version_id:integer(hidden)
       {value $version_id}
     }

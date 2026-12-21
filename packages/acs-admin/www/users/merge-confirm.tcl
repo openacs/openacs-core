@@ -20,6 +20,9 @@ ad_page_contract {
     }
 }
 
+security::csrf::new
+
+
 
 if {$merge_action eq "0"} {
     set tempid $from_user_id

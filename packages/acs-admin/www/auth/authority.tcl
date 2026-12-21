@@ -8,6 +8,9 @@ ad_page_contract {
     {ad_form_mode display}
 }
 
+acs_admin::security::protect_form authority
+
+
 set page_title ""
 if { [info exists authority_id] && $authority_id ne "" } {
     # Initial request in display or edit mode or a submit of the form
@@ -146,7 +149,7 @@ if { $local_authority_p } {
     set form_widgets $form_widgets_full
 }
 
-ad_form -name authority \
+ad_form -csrf_protection_p true -name authority \
     -mode $ad_form_mode \
     -form $form_widgets \
     -cancel_url "." \

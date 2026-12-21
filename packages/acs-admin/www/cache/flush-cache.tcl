@@ -5,6 +5,9 @@ ad_page_contract {
     {return_url:localurl "."}
 }
 
+acs_admin::security::require_post
+
+
 if {$suffix eq "util_memoize"} {   
     foreach name [ns_cache names util_memoize] {
 	ns_cache flush util_memoize $name

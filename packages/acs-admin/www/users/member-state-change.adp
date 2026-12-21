@@ -3,4 +3,4 @@
 <property name="context">@context;literal@</property>
 
 <p>Done.</p>
-<p>You can <a href="../send-email?@export_vars@">send the user email</a> or <a href="@return_url@">go back</a>.</p>
+<div>You can <include src="/packages/acs-admin/lib/post-action" url="../send-email?@export_vars;literal@" label="send the user email"> or <a href="@return_url@">go back</a>.</div>

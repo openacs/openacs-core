@@ -10,6 +10,9 @@ ad_page_contract {
     {update_info_file:boolean 1}
 }
 
+acs_admin::security::protect_form del
+
+
 db_1row apm_package_by_version_id {
     select pretty_name, version_name, package_key
     from apm_package_version_info 
@@ -18,7 +21,7 @@ db_1row apm_package_by_version_id {
 
 set return_url [export_vars -base "version-parameters" { version_id section_name }]
 
-ad_form -name del -form {
+ad_form -csrf_protection_p true -name del -form {
     parameter_id:key
     {confirm_p:text(hidden)}
     {version_id:text(hidden)}

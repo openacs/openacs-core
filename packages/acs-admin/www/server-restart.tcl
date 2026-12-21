@@ -7,6 +7,17 @@ ad_page_contract {
     @cvs-id $Id$
 }
 
+if {[ns_conn method] in {GET HEAD}} {
+    set page_title "Restart server"
+    set context [list $page_title]
+    set restarting_p 0
+    security::csrf::new
+    return
+}
+acs_admin::security::require_post
+set restarting_p 1
+
+
 set page_title "Restarting Server"
 set context [list $page_title]
 

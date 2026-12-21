@@ -26,6 +26,9 @@ ad_page_contract {
     datatype_type_ck {The datatype must be either a number or a string or text.}
 }
 
+acs_admin::security::require_post
+
+
 db_transaction {
     ns_log Debug "APM: Updating Parameter: $parameter_id, $parameter_name $description, $package_key, $default_value, $datatype, $section_name, $min_n_values, $max_n_values"
 

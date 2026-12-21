@@ -269,7 +269,7 @@ db_foreach user_search_admin $paginated_query {
     
     if { $member_state ne "approved" } {
         set user_search:[set rowcount](user_finite_state_links) \
-            [join [ad_registration_finite_state_machine_admin_links \
+            [join [acs_admin::member_state_actions \
                        $member_state $email_verified_p $user_id_from_search \
                        $search_return_url] " | "]
     } else {

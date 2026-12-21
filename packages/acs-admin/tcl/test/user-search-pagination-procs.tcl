@@ -15,6 +15,7 @@ aa_register_case -cats {api smoke production_safe} user_search_pagination {
     try {
         interp eval $child {
             namespace eval auth::authority {}
+            namespace eval acs_admin {}
             proc ad_page_contract {documentation specs args} {
                 foreach spec $specs {
                     set name [lindex [split [lindex $spec 0] :] 0]
@@ -58,7 +59,7 @@ aa_register_case -cats {api smoke production_safe} user_search_pagination {
             }
             proc db_string args {return ExampleGroup}
             proc auth::authority::get_element args {return ExampleAuthority}
-            proc ad_registration_finite_state_machine_admin_links args {
+            proc acs_admin::member_state_actions args {
                 lappend ::action_returns [lindex $args end]
                 return {}
             }

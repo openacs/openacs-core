@@ -9,3 +9,5 @@
 
 <listtemplate name="login_attempts"></listtemplate>
 
+
+<include src="/packages/acs-admin/lib/post-action" url="login-attempts-reset?attempt_key=all" label="Flush all">

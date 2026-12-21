@@ -12,6 +12,9 @@ ad_page_contract {
     {update_info_file:boolean,notnull true}
 }
 
+acs_admin::security::require_post
+
+
 set service [split $service ";"]
 lassign $service package_key version_name
 

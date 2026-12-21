@@ -6,6 +6,9 @@ ad_page_contract {
 } {
 }
 
+security::csrf::new
+
+
 set title "Load a New Package"
 set context [list [list "/acs-admin/apm/" "Package Manager"] $title]
 

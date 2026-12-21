@@ -9,6 +9,9 @@ ad_page_contract {
     admin_email:onevalue
 }
 
+security::csrf::new
+
+
 set admin_user_id [ad_conn user_id]
 
 set admin [acs_user::get -user_id $admin_user_id]

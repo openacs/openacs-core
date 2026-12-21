@@ -12,6 +12,7 @@ ad_page_contract {
 }
 
 if { $write_p } {
+    acs_admin::security::require_post
     if { [catch { apm_package_install_spec $version_id } error] } {
 	ad_return_error "Error" "Unable to create the specification file:
 <blockquote><pre>$error</pre></blockquote>

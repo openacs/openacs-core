@@ -1,8 +1,18 @@
 ad_page_contract {
     Install packages - dependency check
 } {
-    package_key:token,multiple
+    {package_key:token,multiple {}}
+    {single_package_key:token ""}
     {repository_url ""}
+}
+
+if {[ns_conn method] ni {GET HEAD}} {
+    acs_admin::security::require_post
+}
+
+
+if {$single_package_key ne ""} {
+    set package_key [list $single_package_key]
 }
 
 if { [llength $package_key] == 0 } {
@@ -56,7 +66,7 @@ while 1 {
 	    lappend install_pkgs $pkg
 	}
 
-        set version $repository($key)
+        set version $repository($pkg)
 
 	foreach p [dict get $version install] {
 	    if {$p ni $install_pkgs} {
@@ -70,7 +80,13 @@ while 1 {
 }
 
 #ns_log notice "install_pkgs $install_pkgs"
-ad_set_client_property acs-admin install $install_pkgs
+# Carry this confirmation's selection in the protected execution form. Retain
+# the pending selection as a duplicate-submission check, so a different open
+# confirmation cannot silently change which packages will be installed.
+if {$result(status) eq "ok"} {
+    ad_set_client_property acs-admin install $install_pkgs
+    set continue_url [export_vars -base install-3 {repository_url {package_key:multiple $install_pkgs}}]
+}
 
 set context [list [list "." "Install Software"] [list "install" $parent_page_title] $page_title]
 

@@ -8,6 +8,9 @@ ad_page_contract {
 } {
     {version_id:naturalnum,notnull}
 }
+
+acs_admin::security::require_post
+
 db_transaction {
     apm_generate_tarball $version_id
 } on_error {

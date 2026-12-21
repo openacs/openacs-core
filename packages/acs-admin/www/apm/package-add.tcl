@@ -267,6 +267,7 @@ this package, please load them manually into your database.
 </tr>
 
 </table>
+</form>
 }]
 
 
@@ -275,6 +276,7 @@ this package, please load them manually into your database.
 template::add_event_listener -CSSclass "update-url" -event change -script {updateURLs();}
 template::add_event_listener -CSSclass "check-mailto" -event change -script {checkMailto(this);}
 
+set body [string map [list </form> "[acs_admin::security::csrf_field]</form>"] $body]
 ad_return_template apm
 
 # Local variables:

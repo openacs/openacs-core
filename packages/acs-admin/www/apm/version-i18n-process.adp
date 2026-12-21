@@ -8,7 +8,8 @@
 
 <blockquote>
 
-<form action="version-i18n-process-2">
+<form action="version-i18n-process-2" method="post">
+  <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
   @hidden_form_vars;noquote@
   <input type="hidden" name="number_of_keys" value="@replacements:rowcount@">
 

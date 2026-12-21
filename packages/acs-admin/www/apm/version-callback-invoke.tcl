@@ -9,6 +9,9 @@ ad_page_contract {
     type:notnull
 }
 
+acs_admin::security::require_post
+
+
 db_1row package_version_info {
     select pretty_name, version_name
     from apm_package_version_info

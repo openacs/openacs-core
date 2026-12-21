@@ -31,8 +31,8 @@
         Deleting or banning this user may mean you will be unable to administrate the site.
       </p>
   </if>
-  <p>Member state: <strong>@user_info.member_state@</strong> - change member state: @user_finite_state_links;noquote@<br>
-  Delete user: <a href="@delete_user_url@">temporarily</a>, <a href="@delete_user_permanent_url@">permanently</a></p>
+  <div>Member state: <strong>@user_info.member_state@</strong> - change member state: @user_finite_state_links;noquote@<br>
+  Delete user: <include src="/packages/acs-admin/lib/post-action" url="@delete_user_url;literal@" label="temporarily">, <include src="/packages/acs-admin/lib/post-action" url="@delete_user_permanent_url;literal@" label="permanently"></div>
 </if>
 <else>
   <p>Member state: <strong>@user_info.member_state@</strong> <em>(cannot change state for yourself)</em></p>
@@ -102,5 +102,5 @@ above.
 </if>
 
 <li><a href="@portrait_manage_url;noi18n@">Manage this user's portrait</a></li>
-<li><a href="become?user_id=@user_id;literal@">Login as this user</a></li>
+<li><include src="/packages/acs-admin/lib/post-action" url="become?user_id=@user_id;literal@" label="Login as this user"></li>
 </ul>

@@ -9,6 +9,9 @@ ad_page_contract {
     {return_url:localurl {[export_vars -base "version-i18n-index" { version_id }]}}
 }
 
+acs_admin::security::require_post
+
+
 db_1row package_version_info { 
     select package_key, pretty_name, version_name 
     from   apm_package_version_info 

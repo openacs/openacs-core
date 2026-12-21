@@ -4,7 +4,21 @@ ad_page_contract {
     @param install Tcl list of packages to install in the order in which they should be installed
 } {
     {repository_url ""}
+    package_key:token,multiple,notnull
 }
+
+acs_admin::security::require_post
+
+
+
+# Validate the submitted confirmation before starting streamed installation.
+# Clearing its pending selection preserves the existing duplicate-submit guard.
+set install [ad_get_client_property acs-admin install]
+if {$install eq "" || $install ne $package_key} {
+    ad_return_complaint 1 "This installation confirmation has expired or was already submitted. Please select the packages again."
+    ad_script_abort
+}
+ad_set_client_property acs-admin install {}
 
 
 #####
@@ -25,14 +39,6 @@ ad_progress_bar_begin \
 #####
 
 apm_get_package_repository -repository_url $repository_url -array repository
-
-set install [ad_get_client_property acs-admin install]
-if { [llength $install] == 0 } {
-    ns_log Notice "install-3.tcl: Nothing to install. Is this a double-click?"
-}
-
-# We unset the client property so we won't install these packages twice
-ad_set_client_property acs-admin install {}
 
 
 #

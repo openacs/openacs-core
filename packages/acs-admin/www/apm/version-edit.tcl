@@ -236,6 +236,7 @@ append body [subst {
 
 template::add_event_listener -CSSclass "check-mailto" -event change -script {checkMailto(this);}
 
+set body [string map [list </form> "[acs_admin::security::csrf_field]</form>"] $body]
 ad_return_template apm
 
 # Local variables:

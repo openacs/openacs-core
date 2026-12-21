@@ -17,6 +17,9 @@ ad_page_contract {
     }
 }
 
+acs_admin::security::require_post
+
+
 # Make sure we are not shutting out all site-wide-admins from the system
 if { $enabled_p == "f" && ![auth::can_admin_system_without_authority_p -authority_id $authority_id] } { 
     ad_return_error "Cannot disable authority" \

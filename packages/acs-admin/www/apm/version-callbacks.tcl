@@ -47,27 +47,33 @@ template::list::create \
         }
         invoke {
             label "\#acs-admin.Invoke\#"
-            display_template {<if @callbacks.type@ in "before-install" "after-install" "before-uninstall" "after-uninstall">\#acs-admin.Invoke\#</if><else><i style="color: gray;">N/A</i></else>}
-            link_url_eval {[expr {$type in { before-install after-install before-uninstall after-uninstall } ? [export_vars -base "version-callback-invoke" { version_id type }] : ""}]}
-            link_html { title "\#acs-admin.Invoke_this_callback_proc_now_Be_careful\#" }
+            display_template {
+                <if @callbacks.type@ in "before-install" "after-install" "before-uninstall" "after-uninstall">
+                    <include src="/packages/acs-admin/lib/post-action" url="@callbacks.invoke_url;literal@" label="\#acs-admin.Invoke\#">
+                </if>
+                <else><i style="color: gray;">N/A</i></else>
+            }
             html { align center }
         }
         delete {
             label {}
             sub_class narrow
-            display_template { <adp:icon name="trash" title="#acs-admin.Delete_callback#"> } 
-            link_url_eval {[export_vars -base "version-callback-delete" { version_id type }]}
-            link_html { title "\#acs-admin.Delete_callback\#" }
+            display_template {
+                <include src="/packages/acs-admin/lib/post-action" url="@callbacks.delete_url;literal@" label="\#acs-admin.Delete_callback\#">
+            }
         }
     }
 
-db_multirow callbacks get_all_callbacks {
+db_multirow -extend {invoke_url delete_url} callbacks get_all_callbacks {
     select version_id,
            type,
            proc
     from apm_package_callbacks
     where version_id = :version_id
     order by type
+} {
+    set invoke_url [export_vars -base version-callback-invoke {version_id type}]
+    set delete_url [export_vars -base version-callback-delete {version_id type}]
 }
 
 ad_return_template

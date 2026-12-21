@@ -38,12 +38,9 @@
 <if @num_cat_files@ gt 0>
   <h3>Convert Message Catalog to New Format</h3>
   
-  <p>
+  <div>
     <strong>&raquo;</strong>
-      <a
-      href="version-i18n-import?version_id=@version_id@&format=tcl"><strong>Import</strong>
-      old Tcl-based catalog files (.cat files) into the
-      database</a>. This will allow you to export them back out in the
+      <include src="/packages/acs-admin/lib/post-action" url="version-i18n-import?version_id=@version_id;literal@&format=tcl" label="Import old Tcl-based catalog files (.cat files) into the database">. This will allow you to export them back out in the
       new format. (NB! Overwrites texts in the database)
-  </p>
+  </div>
 </if>

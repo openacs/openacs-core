@@ -171,6 +171,7 @@ if { [llength $not_compatible_list] > 0 } {
 if { [llength $already_installed_list] > 0 } {
     ns_log Notice "APM packages-install: Already Installed Packages\n- [join $already_installed_list "\n- "]"
 }
+set body [string map [list </form> "[acs_admin::security::csrf_field]</form>"] $body]
 ad_return_template apm
 
 #

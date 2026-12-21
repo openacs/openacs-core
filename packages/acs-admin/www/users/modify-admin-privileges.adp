@@ -8,10 +8,10 @@ Are you sure you wish to @action@ admin privileges for user
 <p></p>
 
 <if @action@ eq "grant">
-  <a href="@confirmed_url@">Grant privileges</a> |
+  <include src="/packages/acs-admin/lib/post-action" url="@confirmed_url;literal@" label="Grant privileges"> |
 </if>
 <else>
-  <a href="@confirmed_url@">Revoke privileges</a> |
+  <include src="/packages/acs-admin/lib/post-action" url="@confirmed_url;literal@" label="Revoke privileges"> |
 </else>
 
 <a href="@return_url@">Cancel</a>

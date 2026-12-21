@@ -10,6 +10,9 @@ ad_page_contract {
     {head_channel:token ""}
 }
 
+security::csrf::new
+
+
 set channels [apm_get_repository_channels]
 if {$current_channel eq ""} {
     set current_channel [apm_get_repository_channel]
@@ -172,14 +175,16 @@ template::list::create \
                        "$operation_label selected applications" \
                        "install-2" \
                        "$operation_label selected applications" ] \
+    -bulk_action_method post \
     -bulk_action_export_vars {
         {repository_url $fetch_url}
     } \
     -elements {
         package_name {
             label "Package"
-            link_url_col install_url
-            link_html { title "Install or upgrade this package" }
+            display_template {
+                <button type="submit" formaction="install-2" formmethod="post" name="single_package_key" value="@packages.package_key@">@packages.package_name@</button>
+            }
         }
         summary {
             label "Summary"

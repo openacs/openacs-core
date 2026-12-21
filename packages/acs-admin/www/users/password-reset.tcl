@@ -18,24 +18,23 @@ if {$user_info eq ""} {
 }
 
 set authority_id [dict get $user_info authority_id]
-if {$authority_id ne [auth::authority::local]} {
-    # External authorities retain their existing reset behavior.
-    auth::password::reset -admin -authority_id $authority_id \
-        -username [dict get $user_info username]
-    ad_returnredirect $return_url
-    ad_script_abort
-}
 
 switch -- [ns_conn method] {
     GET - HEAD {
         set email [party::get -party_id $user_id -element email]
         set csrf_token [security::csrf::new]
         set form_fields [export_vars -form {user_id return_url}]
-        set context [list [list "./" "Users"] "Send password reset link"]
+        set local_p [expr {$authority_id eq [auth::authority::local]}]
+        set context [list [list "./" "Users"] "Reset password"]
     }
     POST {
-        security::csrf::new
-        security::csrf::validate
+        acs_admin::security::require_post
+        if {$authority_id ne [auth::authority::local]} {
+            auth::password::reset -admin -authority_id $authority_id \
+                -username [dict get $user_info username]
+            ad_returnredirect $return_url
+            ad_script_abort
+        }
 
         if {[catch {auth::local::password::send_reset_link $user_id} sent]} {
             ns_log Error "Admin password reset email failed for user $user_id"

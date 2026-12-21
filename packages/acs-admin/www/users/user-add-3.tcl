@@ -8,13 +8,14 @@ ad_page_contract {
     {referer:localurl "/acs-admin/users"}
 } -validate {
     method { require_post }
-    csrf   { csrf::validate }
+    csrf   { acs_admin::security::validate_csrf }
     invite {
         if {!$send_invitation} {
             ad_complain "Choose Send invitation to send a password setup link."
         }
     }
 }
+
 
 set user [acs_user::get -user_id $user_id]
 if {![dict exists $user authority_id]} {

@@ -15,7 +15,7 @@
 
 <ul class="action-links">
 <li><a href="package-add">Create a new package.</a>
-<li><a href="write-all-specs">Write new specification files for all installed, locally generated packages.</a>
+<li><include src="/packages/acs-admin/lib/post-action" url="write-all-specs" label="Write new specification files for all installed, locally generated packages.">
 <li><a href="/acs-admin/install/">Install or Upgrade packages.</a>
 </ul>
 

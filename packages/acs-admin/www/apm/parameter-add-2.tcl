@@ -38,6 +38,9 @@ ad_page_contract {
     datatype_type_ck {The datatype must be either a number or a string or text.}
 }
 
+acs_admin::security::require_post
+
+
 
 db_transaction {
     apm_parameter_register -parameter_id $parameter_id -scope $scope $parameter_name $description $package_key \

@@ -22,6 +22,9 @@ ad_page_contract {
     {update_info_file:boolean,notnull true}
 }
 
+acs_admin::security::require_post
+
+
 # Validate dynamic package version attributes
 # Also put all dynamic attributes in an array
 array set all_attributes [apm::package_version::attributes::get_spec]
@@ -111,7 +114,8 @@ I was unable to update your version for the following reason:
 "
 }
 
-ad_returnredirect "version-generate-info?version_id=$version_id&write_p=1"
+# The specification is already written in the transaction above.
+ad_returnredirect [export_vars -base version-view {version_id}]
 ad_script_abort
 
 # Local variables:

@@ -34,7 +34,7 @@ foreach dependency_type { provide require extend embed } {
 
         if { $dependency_type ne "provide" } {
 	    set href [export_vars -base version-dependency-remove {package_key dependency_id version_id dependency_type}]
-            append body [subst {(<a href="[ns_quotehtml $href]">remove</a>)}]
+            append body [subst {([acs_admin::post_form -url $href -label remove])}]
         }
 
 	# If this package provides a service, show a list of all packages that require it,

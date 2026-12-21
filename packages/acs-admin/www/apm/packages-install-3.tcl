@@ -99,16 +99,13 @@ foreach pkg_info [ad_get_client_property apm pkg_install_list] {
 
 ad_set_client_property -clob t apm sql_file_paths $sql_file_list
 
-if {$sql_file_list eq ""} {
-    ad_returnredirect packages-install-4
-    ad_script_abort
-}
 
 append body {
     <input type=submit value="Install Packages">
     </form>
 }
 
+set body [string map [list </form> "[acs_admin::security::csrf_field]</form>"] $body]
 ad_return_template apm
 #
 # Local variables:

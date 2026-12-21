@@ -8,6 +8,9 @@ ad_page_contract {
     {return_url:localurl "index"}
 } 
 
+acs_admin::security::require_post
+
+
 apm_cancel_all_watches $package_key
 
 ad_returnredirect $return_url

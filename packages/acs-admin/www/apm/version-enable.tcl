@@ -10,6 +10,9 @@ ad_page_contract {
 
 }
 
+acs_admin::security::require_post
+
+
 apm_version_enable -callback apm_dummy_callback $version_id
 
 ad_returnredirect "version-view?version_id=$version_id"

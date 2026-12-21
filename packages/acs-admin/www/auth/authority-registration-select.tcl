@@ -7,6 +7,9 @@ ad_page_contract {
     authority_id:naturalnum,notnull
 }
 
+acs_admin::security::require_post
+
+
 # Check that the authority has a register implementation
 auth::authority::get -authority_id $authority_id -array authority
 if { $authority(register_impl_id) eq "" } {

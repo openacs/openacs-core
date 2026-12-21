@@ -3,6 +3,7 @@
 <property name="context">@context;literal@</property>
 
 <form method="post" action="user-batch-add-2">
+  <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
 <p>Add these users to @system_name@, one user per line.
 <div>
 <textarea name=userlist rows="15" cols="50">

@@ -7,6 +7,9 @@ ad_page_contract {
     authority_id:naturalnum,notnull
 }
 
+acs_admin::security::protect_form parameters
+
+
 auth::authority::get -authority_id $authority_id -array authority
 
 set page_title "Configure"
@@ -54,7 +57,7 @@ if { $has_parameters_p } {
 
     set hidden_vars {authority_id}
 
-    ad_form -name parameters \
+    ad_form -csrf_protection_p true -name parameters \
         -cancel_url $authority_url \
         -form $form_widgets \
         -export $hidden_vars \

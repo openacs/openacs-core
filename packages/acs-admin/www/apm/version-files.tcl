@@ -93,7 +93,7 @@ foreach path [apm_get_package_files -package_key $package_key] {
 			    # Provide a link to watch the procs file.
 			    set href [export_vars -base file-watch {version_id {paths $path} return_url}]
 			    append body [subst {
-				<td>&nbsp;<a href="[ns_quotehtml $href]">watch</a>
+				<td>&nbsp;[acs_admin::post_form -url $href -label watch]
 				&nbsp;</td>
 			    }]
 			} else {
@@ -122,8 +122,8 @@ append body {</table>
 
 if { $installed_p == "t" } {
     append body [subst {<ul>
-	<li><a href="[ns_quotehtml [export_vars -base package-watch {package_key return_url}]]">watch all files</a></li>
-	<li><a href="[ns_quotehtml [export_vars -base package-watch-cancel {package_key return_url}]]">cancel all watches</a></li>
+	<li>[acs_admin::post_form -url [export_vars -base package-watch {package_key return_url}] -label {watch all files}]</li>
+	<li>[acs_admin::post_form -url [export_vars -base package-watch-cancel {package_key return_url}] -label {cancel all watches}]</li>
     }]
 
     if {$tagged_p == "t"} {

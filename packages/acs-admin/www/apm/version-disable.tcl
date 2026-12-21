@@ -7,6 +7,9 @@ ad_page_contract {
     version_id:naturalnum,notnull
 }
 
+acs_admin::security::require_post
+
+
 apm_version_disable -callback apm_dummy_callback $version_id
 
 ad_returnredirect "version-view?version_id=$version_id"

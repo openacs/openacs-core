@@ -7,6 +7,9 @@ ad_page_contract {
     authority_id:naturalnum,notnull
 }
 
+acs_admin::security::require_post
+
+
 auth::authority::get -authority_id $authority_id -array authority
 
 set page_title "Run batch job"

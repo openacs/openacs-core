@@ -112,14 +112,12 @@ db_multirow -extend {package_url maintained status action_html} packages apm_tab
     if { $installed_p == "t" && $enabled_p == "t" } {
         if {!$performance_p} {
             lappend file_link_list [subst {
-                <a href="package-watch?package_key=$package_key">
-                <adp:icon name='watch' title='watch all files'></a>
+                [acs_admin::post_form -url [export_vars -base package-watch {package_key}] -label {Watch all files}]
             }]
         }
         if { !$reload_links_p || [apm_version_load_status $version_id] eq "needs_reload"} {
             lappend file_link_list [subst {
-                <a href="version-reload?version_id=$version_id">
-                <adp:icon name='reload' title='reload changed'</a>
+                [acs_admin::post_form -url [export_vars -base version-reload {version_id}] -label {Reload changed files}]
             }]
         }
     }
@@ -141,10 +139,10 @@ if { $use_watches_p } {
     set watch_files [nsv_array names apm_reload_watch]
     if { [llength $watch_files] > 0 } {
         append watches_html "<h3>Watches</h3><ul>
-<li><a href=\"file-watch-cancel\">Stop watching all files</a></li><br>"
+<li>[acs_admin::post_form -url file-watch-cancel -label {Stop watching all files}]</li><br>"
         foreach file [lsort $watch_files] {
             if {$file ne "."  } {
-                append watches_html "<li>$file (<a href=\"file-watch-cancel?watch_file=[ns_urlencode $file]\">stop watching this file</a>)\n"
+                append watches_html "<li>$file ([acs_admin::post_form -url [export_vars -base file-watch-cancel {{watch_file $file}}] -label {stop watching this file}])\n"
             }
         }
         append watches_html "</ul>\n"

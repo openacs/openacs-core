@@ -10,6 +10,9 @@ ad_page_contract {
     }
 }
 
+acs_admin::security::confirm_get {Login as this user}
+
+
 set return_url [ad_pvt_home]
 
 # Get the password and user ID

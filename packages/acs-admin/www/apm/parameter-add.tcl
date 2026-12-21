@@ -133,6 +133,7 @@ plain text string that identifies the parameter.
 </form>
 }]
 
+set body [string map [list </form> "[acs_admin::security::csrf_field]</form>"] $body]
 ad_return_template apm
 
 

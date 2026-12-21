@@ -10,6 +10,9 @@ ad_page_contract {
     {return_url:localurl "index"}
 }
 
+acs_admin::security::require_post
+
+
 set apm_version_info [apm::version_info -version_id $version_id]
 dict with apm_version_info {}
 
@@ -82,7 +85,7 @@ if { [llength $files] == 0 } {
             set local_path [file join {*}[lrange [file split $file] 2 end]]
             set href [export_vars -base file-watch { version_id { paths $local_path } }]
             append body [subst {
-                (<a href="[ns_quotehtml $href]"><adp:icon name="watch" alt="watch"> Watch this file</a>)
+                ([acs_admin::post_form -url $href -label {Watch this file}])
             }]
             lappend files_to_watch $local_path
         }
@@ -121,7 +124,7 @@ if { [info exists files_to_watch_p] } {
         select the "watch this file" link next to a filename to cause the interpreters to
         reload the file immediately whenever it is changed.<p>
         <ul class="action-links">
-        <li><a href="[ns_quotehtml $href]"><adp:icon name="watch" alt="watch">  Watch all above files</a></li>
+        <li>[acs_admin::post_form -url $href -label {Watch all above files}]</li>
     }]
 } else {
     append body "<ul class='action-links'>"

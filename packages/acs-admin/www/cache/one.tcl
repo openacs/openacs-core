@@ -6,6 +6,9 @@ ad_page_contract {
     raw_date
 }
 
+security::csrf::new
+
+
 set page_title "One Entry"
 set context [list [list "../developer" "Developer's Administration"] [list "." "Cache Control"] $page_title]
 

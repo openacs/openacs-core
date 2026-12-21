@@ -23,9 +23,9 @@
 <listtemplate name="install"></listtemplate>
 
 <if @continue_url@ not nil>
-  <p>
-    <a href="@continue_url@" class="button">Install above <if @install:rowcount;literal@ eq 1>package</if><else>packages</else></a>
-  </p>
+  <div>
+    <include src="/packages/acs-admin/lib/post-action" url="@continue_url;literal@" label="Install above packagepackages">
+  </div>
 </if>
 <if @problems_p;literal@ true>
 

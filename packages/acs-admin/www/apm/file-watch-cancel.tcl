@@ -10,6 +10,9 @@ ad_page_contract {
     {watch_file ""}
     {return_url:localurl ""}
 }
+
+acs_admin::security::require_post
+
 apm_file_watch_cancel $watch_file
 
 ad_returnredirect $return_url

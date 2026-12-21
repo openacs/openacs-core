@@ -9,6 +9,9 @@ ad_page_contract {
     {return_url:localurl "index"}
 } 
 
+acs_admin::security::require_post
+
+
 apm_watch_all_files $package_key
 
 ad_returnredirect $return_url

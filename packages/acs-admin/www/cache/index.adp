@@ -28,7 +28,7 @@
 	      <td align="right">@caches.size@</td>
 	      <td align="right">@caches.max@</td>
 	      <td align="center">&nbsp;
-	      <a href="flush-cache?suffix=@caches.name@">flush</a>&nbsp;
+	      <include src="/packages/acs-admin/lib/post-action" url="flush-cache?suffix=@caches.name;literal@" label="flush">&nbsp;
 	      </td>
 	    </tr>
 	  </multiple>

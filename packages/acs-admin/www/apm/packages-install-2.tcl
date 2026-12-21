@@ -10,6 +10,9 @@ ad_page_contract {
     {force_p:boolean,notnull "f"}
 }
 
+acs_admin::security::require_post
+
+
 set title "Package Installation"
 set context [list [list "/acs-admin/apm/" "Package Manager"] $title]
 
@@ -185,6 +188,7 @@ if {$package_key eq ""} {
     }
 }
 
+set body [string map [list </form> "[acs_admin::security::csrf_field]</form>"] $body]
 ad_return_template apm
 
 #

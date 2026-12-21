@@ -23,7 +23,8 @@
     <p/>
       <strong>WARNING:</strong> Are you are absolutely sure to merge these accounts? 
     <p/>
-    <form action=merge-final method=get>
+    <form action=merge-final method="post">
+  <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
       <table>
 	<tr>
 	  <td>

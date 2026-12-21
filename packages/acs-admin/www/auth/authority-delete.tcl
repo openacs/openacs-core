@@ -7,6 +7,9 @@ ad_page_contract {
     authority_id:naturalnum,notnull
 }
 
+acs_admin::security::require_post
+
+
 # Cannot delete local authority
 if {$authority_id eq [auth::authority::local]} {
     ad_return_error "Cannot delete local authority" "The system requires the local authority to operate."

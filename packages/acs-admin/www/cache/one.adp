@@ -3,6 +3,7 @@
     <property name="context">@context;literal@</property>
 
     <form action="flush" method="post">
+  <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
       <input type="hidden" name="type" value="one">
       <input type="hidden" name="pattern" value="@pattern@">
       <input type="hidden" name="raw_date" value="@raw_date@">

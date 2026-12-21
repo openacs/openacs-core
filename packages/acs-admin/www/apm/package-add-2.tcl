@@ -99,6 +99,9 @@ ad_page_contract {
     version_id {You must provide an integer key for your package version.}
 }
 
+acs_admin::security::require_post
+
+
 # Collect and validate dynamic version attributes before registering anything.
 # Missing fields use specification defaults for compatibility with older forms.
 dict for {attribute_name attribute} [apm::package_version::attributes::get_spec] {

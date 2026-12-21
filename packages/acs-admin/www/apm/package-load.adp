@@ -3,6 +3,7 @@
 <property name="context">@context;literal@</property>
 
 <form action="package-load-2" method="post">
+  <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
 
 <p>
 Enter a package source to prepare for installation.

@@ -11,6 +11,9 @@ ad_page_contract {
     {sql_drop_scripts:multiple ""}
 }
 
+acs_admin::security::require_post
+
+
 
 if {![apm_version_installed_p $version_id]} {
     set title "Package Deleted"

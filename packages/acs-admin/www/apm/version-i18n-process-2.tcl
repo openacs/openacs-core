@@ -14,6 +14,9 @@ ad_page_contract {
     skip_button:optional
 }
 
+acs_admin::security::require_post
+
+
 if { [info exists skip_button] } {
     # The user wants to skip the file so remove it from the file and redirect
     # to processing the next one

@@ -8,6 +8,9 @@ ad_page_contract {
     type:notnull
 }
 
+acs_admin::security::require_post
+
+
 set package_key [apm_package_key_from_version_id $version_id]
 apm_remove_callback_proc -type $type -package_key $package_key
 

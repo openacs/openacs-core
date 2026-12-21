@@ -10,6 +10,8 @@ ad_page_contract {
     export_vars:onevalue
 }
 
+acs_admin::security::protect_form register
+
 set context [list [list "." "Users"] "Add user"]
 
 set next_url user-add-2

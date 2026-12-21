@@ -10,6 +10,9 @@ ad_page_contract {
   {permanent:boolean,notnull f}
 }
 
+acs_admin::security::require_post
+
+
 set site_wide_admin_p [acs_user::site_wide_admin_p -user_id [ad_conn user_id]]
 if {!$site_wide_admin_p} {
   ad_return_warning "Insufficient Permissions" \

@@ -14,6 +14,9 @@ aa_register_case -cats {api smoke production_safe} -procs {
     try {
         interp eval $child {
             namespace eval acs_user {}
+            namespace eval acs_admin::security {}
+            # Transport validation is covered by acs_admin_http_mutations.
+            proc acs_admin::security::confirm_get args {}
             namespace eval auth {}
             namespace eval lang::util {}
             namespace eval group {}

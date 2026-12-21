@@ -23,6 +23,9 @@ ad_page_contract {
     return_url:onevalue
 }
 
+acs_admin::security::require_post
+
+
 ad_try {
 
     acs_mail_lite::send \

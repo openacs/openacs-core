@@ -8,6 +8,9 @@ ad_page_contract {
     {return_url:localurl "show-util-memoize?pattern=$pattern"}
 }
 
+acs_admin::security::require_post
+
+
 if {[catch {set pair [ns_cache get util_memoize $key]} errmsg]} {
     # backup plan, find it again because the key doesn't always 
     # pass through cleanly

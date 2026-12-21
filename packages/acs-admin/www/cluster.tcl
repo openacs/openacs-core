@@ -7,6 +7,10 @@ ad_page_contract {
     {flush_node:nohtml,notnull ""}
 }
 
+if {$disconnect_node ne "" || $flush_node ne ""} {
+    acs_admin::security::require_post
+}
+
 set page_title "Cluster Management"
 set context [list $page_title]
 
@@ -111,11 +115,10 @@ if {$server_cluster_enabled_p} {
                 <if @cluster_nodes.nsstats_available_p@ true>
                 <a href="@cluster_nodes.node_name@/admin/nsstats.tcl?@page=process"><adp:icon name="graph-up" title="Node Statistics"></a>&nbsp;
                 </if>
-                <a href="./cluster?flush_node=@cluster_nodes.node_name@"><adp:icon name="bandaid" title="Flush Cache info about Node"></a>&nbsp;
+                <include src="/packages/acs-admin/lib/post-action" url="./cluster?flush_node=@cluster_nodes.node_name;literal@" label="Flush node caches">&nbsp;
                 <if @cluster_nodes.current_p@ true><adp:icon name="trash" invisible="true"></if>
                 <else><if @cluster_nodes.canonical_p@ true><adp:icon name="trash" invisible="true"></if>
-                <else><a href="./cluster?disconnect_node=@cluster_nodes.node_name@"><adp:icon name="trash"
-                      title="Disconnect Peer Node; trigger rejoin and flush in a few seconds when server is alive"></a></else>
+                <else><include src="/packages/acs-admin/lib/post-action" url="./cluster?disconnect_node=@cluster_nodes.node_name;literal@" label="Disconnect peer node"></else>
                 </else>
             }
         }

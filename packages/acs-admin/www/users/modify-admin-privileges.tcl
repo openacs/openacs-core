@@ -19,6 +19,7 @@ set return_url [acs_community_member_admin_url -user_id $user_id]
 set context [list [list "./" "Users"] "Modify privileges"]
 
 if {$confirmed_p} {
+    acs_admin::security::require_post
     if {"grant" eq $action} {
         permission::grant -object_id [acs_magic_object "security_context_root"] -party_id $user_id -privilege "admin"
     } else {

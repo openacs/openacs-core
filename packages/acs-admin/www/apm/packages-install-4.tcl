@@ -11,6 +11,9 @@ ad_page_contract {
     {mount_path:array ""}
 }
 
+acs_admin::security::require_post
+
+
 set pkg_install_list [ad_get_client_property apm pkg_install_list]
 set pkg_enable_list [ad_get_client_property apm pkg_enable_list]
 set sql_file_paths [ad_get_client_property apm sql_file_paths]
