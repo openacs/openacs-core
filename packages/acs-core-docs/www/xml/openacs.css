@@ -64,7 +64,7 @@ div.cvstag {
 
 /* Keep these rules in sync with lib/reading-style.adp and the
  * www/openacs.css and www/xml/openacs.css stylesheet copies.
- * The site header and global navigation retain their theme styling.
+ * Documentation colors adapt to appearance; theme layouts are retained.
  */
 .navheader ~ :is(.book, .part, .chapter, .sect1, .section,
     .appendix, .preface, .reference, .refentry, .article,
@@ -110,7 +110,7 @@ div.cvstag {
     padding: 0.1em 0.3em;
     border: 0;
     border-radius: 3px;
-    background: #f2f4f7;
+    background: var(--docs-inline-bg, #f2f4f7);
     color: inherit;
     font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
     font-size: 0.9em;
@@ -129,6 +129,13 @@ div.cvstag {
     font-family: inherit;
     font-size: inherit;
     white-space: inherit;
+}
+
+/* Footer titles share the palette without inline color overrides. */
+.docs-nav-title {
+    color: var(--docs-muted, #696969);
+    display: block;
+    margin-top: 3px;
 }
 
 /* Align chapter navigation with the article's inner edges. */
@@ -259,6 +266,15 @@ div.cvstag {
         width: calc(100% - 32px);
     }
 
+    /* Standalone DocBook pages still use navigation tables. */
+    .navheader > table,
+    .navfooter > table {
+        grid-column: 1 / -1;
+        width: 100%;
+        table-layout: fixed;
+        overflow-wrap: anywhere;
+    }
+
     /* Put the chapter title above Prev/Next on narrow screens. */
     .navheader,
     .navfooter {
@@ -282,5 +298,126 @@ div.cvstag {
     .acs-docs-index-columns {
         grid-template-columns: minmax(0, 1fr);
         gap: 16px;
+    }
+}
+/* Follow the user's appearance preference only on documentation pages.
+ * :has() also covers standalone DocBook output without changing its markup.
+ */
+@media (prefers-color-scheme: dark) {
+    :root:has(.navheader, .acs-docs-index) {
+        color-scheme: dark;
+    }
+
+    body:has(.navheader, .acs-docs-index) {
+        --docs-page-bg: #161b22;
+        --docs-surface-bg: #212936;
+        --docs-inline-bg: #2b3544;
+        --docs-text: #e6edf3;
+        --docs-muted: #b1bdcc;
+        --docs-border: #48566a;
+        --docs-link: #8fbdff;
+        background-color: var(--docs-page-bg);
+        color: var(--docs-text);
+    }
+
+    body:has(.navheader, .acs-docs-index) :is(#wrapper, #main,
+        #main-content, #content-wrapper, #inner-wrapper, #navbar-body,
+        .main-content, .main-content-padding, .acs-docs-index) {
+        background-color: transparent;
+        color: inherit;
+    }
+
+    /* Classic and obsolete masters have fixed light header colors. */
+    body:has(.navheader, .acs-docs-index) #header {
+        color: var(--docs-text);
+        background-color: var(--docs-surface-bg);
+    }
+
+    body:has(.navheader, .acs-docs-index) #system-name a {
+        color: var(--docs-text);
+    }
+
+    body:has(.navheader, .acs-docs-index) :is(h1, h2, h3, h4, h5, h6) {
+        color: var(--docs-text);
+    }
+
+    body:has(.navheader, .acs-docs-index) a {
+        color: var(--docs-link);
+    }
+
+    body:has(.navheader, .acs-docs-index) a:visited {
+        color: #c5adff;
+    }
+
+    body:has(.navheader, .acs-docs-index) a:hover {
+        color: #c4dcff;
+        background-color: var(--docs-inline-bg);
+    }
+
+    body:has(.navheader, .acs-docs-index) a:focus-visible {
+        outline: 2px solid var(--docs-link);
+        outline-offset: 3px;
+    }
+
+    body:has(.navheader, .acs-docs-index) :is(pre, .codeblock) {
+        color: var(--docs-text);
+        background-color: var(--docs-surface-bg);
+        border-color: var(--docs-border);
+    }
+
+    body:has(.navheader, .acs-docs-index) :is(table, thead, tbody, tr, td, th) {
+        color: inherit;
+        background-color: transparent;
+        border-color: var(--docs-border);
+    }
+
+    body:has(.navheader, .acs-docs-index) th {
+        background-color: var(--docs-surface-bg);
+    }
+
+    body:has(.navheader, .acs-docs-index) :is(hr, blockquote, .navheader, .navfooter) {
+        border-color: var(--docs-border);
+    }
+
+    body:has(.navheader, .acs-docs-index) :is(.replaceable, .error) {
+        color: #ffb4a9;
+    }
+
+    body:has(.navheader, .acs-docs-index) .navbar {
+        background-color: var(--docs-surface-bg);
+        border-color: var(--docs-border);
+    }
+
+    body:has(.navheader, .acs-docs-index) .navbar-nav > .active > a {
+        color: var(--docs-text);
+        background-color: var(--docs-inline-bg);
+    }
+
+    body:has(.navheader, .acs-docs-index) :is(.footer, #footer) {
+        /* Older masters emit the footer text color as an inline style. */
+        color: var(--docs-muted) !important;
+        background-color: var(--docs-page-bg);
+        border-color: var(--docs-border);
+    }
+
+    :is(.navheader, .navfooter) :is(.arrow_box, .arrow_box-left) {
+        background-color: var(--docs-surface-bg);
+        border-color: var(--docs-page-bg);
+    }
+
+    :is(.navheader, .navfooter) .arrow_box::after {
+        border-left-color: var(--docs-surface-bg);
+    }
+
+    :is(.navheader, .navfooter) .arrow_box::before {
+        border-left-color: var(--docs-page-bg);
+    }
+
+    :is(.navheader, .navfooter) .arrow_box-left::after {
+        border-right-color: var(--docs-surface-bg);
+    }
+
+    :is(.navheader, .navfooter) .arrow_box-left::before {
+        border-right-color: var(--docs-page-bg);
     }
 }

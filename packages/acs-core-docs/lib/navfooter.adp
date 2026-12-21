@@ -4,7 +4,7 @@
    <if @leftLink@ not nil>
         <a accesskey="p" href="@leftLink@" class="arrow_box-left">@leftLabel@</a>
    </if>
-        <br><span style="color:#696969;display:block;margin-top:3px;">@leftTitle@</span>
+        <br><span class="docs-nav-title">@leftTitle@</span>
     </span>
     <span class="docs-nav-center">
         <a accesskey="h" href="@homeLink@">@homeLabel@</a>
@@ -15,7 +15,7 @@
         <a accesskey="n" href="@rightLink@"  class="arrow_box">@rightLabel@</a>
 	</if>
         <br>
-	<span style="color:#696969;display:block;margin-top:3px;">@rightTitle@</span>
+	<span class="docs-nav-title">@rightTitle@</span>
     </span>
 </div>
 <!-- End of navfooter.adp -->
