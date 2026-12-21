@@ -24,6 +24,7 @@
 
 <hr>
 
+<if @page;literal@ gt 1 or @has_next_p;literal@ true>
 <if @user_search:rowcount;literal@ gt 0>
   <p>Showing users @first_result@–@last_result@.</p>
 </if>
@@ -61,6 +62,7 @@
     <a href="@next_page_url@">Next</a>
   </if>
 </nav>
+</if>
 
 
 
@@ -99,6 +101,7 @@
 
 
 
+<if @page;literal@ gt 1 or @has_next_p;literal@ true>
 <nav aria-label="User search pages">
   <if @previous_page_url@ not nil>
     <a href="@previous_page_url@">Previous</a>
@@ -108,3 +111,4 @@
     <a href="@next_page_url@">Next</a>
   </if>
 </nav>
+</if>
