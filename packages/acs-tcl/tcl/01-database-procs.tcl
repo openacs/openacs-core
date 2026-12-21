@@ -3010,7 +3010,7 @@ ad_proc -public db_source_sql_file {
             try {
                 if {[info commands proxy::exec] ne ""} {
                     ns_log notice [list ::proxy::exec -call $cmd -cd $dir]
-                    ::proxy::exec -call $cmd -cd $dir
+                    set result [::proxy::exec -call $cmd -cd $dir]
                 } {
                     cd $dir
                     set fp [open "|$cmd" r]
