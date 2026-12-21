@@ -13,6 +13,7 @@ ad_page_contract {
     { exact_p:boolean,notnull "f" }
     { return_url:localurl "" }
     { allow_out_of_scope_p:boolean,notnull "f" }
+    { party_search:trim "" }
 } -properties {
     context:onevalue
     role_pretty_name:onevalue
@@ -42,7 +43,7 @@ ad_page_contract {
 
 set context [list "Add relation"]
 
-set export_var_list {group_id rel_type exact_p return_url allow_out_of_scope_p}
+set export_var_list {group_id rel_type exact_p return_url allow_out_of_scope_p party_search}
 if {$party_id ne ""} {
     lappend export_var_list party_id
 }
@@ -127,7 +128,37 @@ set package_id [ad_conn package_id]
 attribute::add_form_elements -form_id add_relation -start_with relationship -object_type $rel_type
 element::create add_relation rel_id -widget hidden -value [db_nextval "acs_object_id_seq"]
 
-if { [template::form is_valid add_relation] } {
+# Search only on request, and cap results before building selection options.
+# Revalidate selected IDs with the same eligibility query before adding them.
+set has_party_options_p 0
+set party_search_message ""
+set party_option_list {}
+if {$party_id ne ""} {
+    set party_filter {p.object_id = :party_id}
+    if {[llength [db_list_of_lists eligible_parties {}]] == 0} {
+        ad_return_complaint 1 "The selected party is not eligible for this group and relation."
+        ad_script_abort
+    }
+} elseif {$party_search ne ""} {
+    set party_filter {(
+        lower(coalesce(persons.first_names, '') || ' ' || coalesce(persons.last_name, '')) like :party_pattern
+        or lower(groups.group_name) like :party_pattern
+        or lower(parties.email) like :party_pattern
+    )}
+    set party_pattern "%[string tolower $party_search]%"
+    set party_option_list [db_list_of_lists eligible_parties {}]
+    if {[llength $party_option_list] > 50} {
+        set party_search_message "More than 50 matches were found. Please narrow your search."
+        set party_option_list {}
+    } elseif {[llength $party_option_list] == 0} {
+        set party_search_message "No eligible parties matched your search."
+    } else {
+        set has_party_options_p 1
+    }
+}
+set party_search_fields [export_vars -form -exclude party_search $export_var_list]
+
+if {$party_id ne "" && [template::form is_valid add_relation]} {
 
     if {[catch {
         group::add_member -group_id $group_id -user_id $party_id -rel_type $rel_type
@@ -144,94 +175,13 @@ if { [template::form is_valid add_relation] } {
 
 
 if {$party_id ne ""} {
-    # ISSUES / TO DO: add a check to make sure the party is not
-    # already in the group.  We only want to do this on is_request,
-    # in which case we know its not a double-click issue.
-
     set party_name [acs_object_name $party_id]
-
-    # Note: party_id is not null, which means that it got added already
-    # to $export_var_list, which means that there is already a hidden
-    # form element containing the party_id variable.
-
-    # Inform user which party will be on side two of the new relation.
     template::element create add_relation party_inform \
-            -widget "inform" -value "$party_name" -label "$role_pretty_name"
-
-} else {
-
-    # We special case 'party' because we don't want to include
-    # parties whose direct object_type is:
-    #    'rel_segment' - users will get confused by segments here.
-    #    'party' - this is an abstract type and should have no objects,
-    #              but the system creates party -1 which users
-    #              shouldn't see.
-
-    # The $allow_out_of_scope_p flag controls whether or not we limit
-    # the list of parties to those that belong to the current subsite
-    # (allow_out_of_scope_p = 'f').  Even when allow_out_of_scope_p = 't',
-    # permissions checks and relational constraints may limit
-    # the list of parties that can be added to $group_id with a relation
-    # of type $rel_type.
-
-    # SENSITIVE PERFORMANCE - this comment tag is here to make it
-    # easy for us to find all the queries that we know may be unscalable.
-    # This query has been tuned as well as possible given development
-    # time constraints, but more tuning may be necessary.
-    set party_option_list [db_list_of_lists select_parties {
-        with recursive subtypes as (
-            select object_type
-              from acs_object_types
-             where (object_type = :object_type_two
-                    and :object_type_two <> 'party') or
-                   (object_type in ('person', 'group')
-                    and :object_type_two = 'party')
-
-             union all
-
-            select t.object_type
-              from acs_object_types t,
-                   subtypes s
-             where t.supertype = s.object_type
-        )
-        select DISTINCT
-               case when groups.group_id is null then
-                   case when persons.person_id is null then 'INVALID'
-                   else persons.first_names || ' ' || persons.last_name end
-               else groups.group_name end as party_name,
-               p.object_id as party_id
-          from acs_objects p
-               left join groups on groups.group_id = p.object_id
-               left join persons on persons.person_id = p.object_id,
-               subtypes s,
-               rc_parties_in_required_segs pirs
-            where p.object_type = s.object_type
-                  -- do not list the group as a possible member
-              and p.object_id <> :group_id
-                  -- do not list parties that are already members
-              and not exists (select 1 from group_element_map
-                               where element_id = p.object_id
-                                 and group_id = :group_id
-                                 and rel_type = :rel_type)
-              and pirs.rel_type = :rel_type
-              and pirs.group_id = :group_id
-              and pirs.party_id = p.object_id
-              and (:allow_out_of_scope_p <> 'f' or
-                   exists (select 1 from application_group_element_map
-                            where package_id = :package_id
-                              and element_id = p.object_id))
-    }]
-
-    if { [llength $party_option_list] == 0 } {
-        ad_return_template add-no-valid-parties
-        return
-    }
-
+        -widget inform -value $party_name -label $role_pretty_name
+} elseif {$has_party_options_p} {
     template::element create add_relation party_id \
-            -datatype "text" \
-            -widget select \
-            -options $party_option_list \
-            -label "Select $role_pretty_name"
+        -datatype integer -widget select -options $party_option_list \
+        -label "Select $role_pretty_name"
 }
 
 ad_return_template
