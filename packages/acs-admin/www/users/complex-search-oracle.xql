@@ -6,7 +6,7 @@
 select * from (
     select user_page.*, rownum as search_rownum from (
         $query
-    ) user_page where rownum &lt;= :fetch_end
+    ) user_page where rownum between 1 and :fetch_end
 ) where search_rownum > :page_offset
     </querytext>
   </partialquery>

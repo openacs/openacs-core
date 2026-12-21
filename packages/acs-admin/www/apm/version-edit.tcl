@@ -215,6 +215,11 @@ append body [subst {
     <td><input type="checkbox" name="upgrade_p" value="1" checked></td>
     <td>Upgrade the local package $pretty_name to this version and supersede older versions.</td>
     </tr>
+    <tr valign="baseline">
+    <td><input type="checkbox" id="acknowledge-older-version" name="acknowledge_older_version_p" value="1"></td>
+    <td><label for="acknowledge-older-version">I acknowledge saving metadata for a version older than [ns_quotehtml $version_name].</label>
+    This requires clearing the upgrade option above; upgrading to an older version is not allowed.</td>
+    </tr>
     </table>
   </td>
 </tr>

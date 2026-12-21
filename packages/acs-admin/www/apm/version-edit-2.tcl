@@ -18,6 +18,7 @@ ad_page_contract {
     {auto_mount ""}
     {release_date ""}
     {upgrade_p:boolean,notnull 0}
+    {acknowledge_older_version_p:boolean,notnull false}
     {update_info_file:boolean,notnull true}
 }
 
@@ -52,6 +53,19 @@ set version_changed_p [expr {$version_name ne $old_version_name }]
 if {$old_version_name eq $version_name} {
     # The version name didn't change, so don't attempt to upgrade
     set upgrade_p 0
+}
+
+# An upgrade must move forward. Metadata for an older version may be saved
+# only after the administrator explicitly acknowledges that choice.
+if {[apm_version_names_compare $version_name $old_version_name] < 0} {
+    if {$upgrade_p} {
+        ad_return_complaint 1 "Version $version_name is older than $old_version_name. An older version cannot be used to upgrade the local package."
+        ad_script_abort
+    }
+    if {!$acknowledge_older_version_p} {
+        ad_return_complaint 1 "Version $version_name is older than $old_version_name. To save older-version metadata, clear the upgrade option and explicitly acknowledge saving an older version."
+        ad_script_abort
+    }
 }
 
 # The user has to update the URL if he changes the name.
