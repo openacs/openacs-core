@@ -311,6 +311,10 @@ aa_register_case -cats {api smoke production_safe} -procs {
         set html [acs_admin::post_form -url {action?item_id=1&item_id=2} \
                       -label {Run action} -icon $icon -icon_only]
         aa_true "$icon uses the current theme's standard icon" {[string first $expected $html] >= 0}
+        aa_true "$icon uses the theme's link button styling" {
+            [string first {class="acs-admin-icon-action btn btn-link"} $html] >= 0
+        }
+        aa_equals "$icon does not override the theme's link color" [string first {color:} $html] -1
         aa_true "$icon retains an accessible button name" {[string first {aria-label="Run action"} $html] >= 0}
         aa_true "$icon remains a protected POST" {
             [string first {method="post"} $html] >= 0 && [string first {name="__csrf_token"} $html] >= 0
@@ -322,7 +326,7 @@ aa_register_case -cats {api smoke production_safe} -procs {
     set icon_rendered [ad_parse_template -params {
         {action_url {action?item_id=1&item_id=2}} {action_label {Watch <files>}}
     } /[ad_make_relative_path [acs_package_root_dir acs-admin]]/tcl/test/post-icon-render]
-    aa_true "ADP include forwards icon options" {[string first {class="acs-admin-icon-action"} $icon_rendered] >= 0}
+    aa_true "ADP include forwards icon options" {[string first {class="acs-admin-icon-action btn btn-link"} $icon_rendered] >= 0}
     aa_true "ADP icon button keeps escaped accessible label" {
         [string first {aria-label="Watch &lt;files&gt;"} $icon_rendered] >= 0
     }

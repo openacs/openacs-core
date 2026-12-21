@@ -76,7 +76,7 @@ ad_proc -public acs_admin::post_form {
         if {$command ne ""} {{*}$command}
         set icon_html [dict get $rendering HTML]
         set content [expr {$icon_only_p ? $icon_html : "$icon_html $content"}]
-        set button_attributes " class=\"acs-admin-icon-action\" style=\"background:transparent; border:0; padding:0; font:inherit; color:var(--bs-link-color, inherit); cursor:pointer\" title=\"[ns_quotehtml $label]\" aria-label=\"[ns_quotehtml $label]\""
+        set button_attributes " class=\"acs-admin-icon-action btn btn-link\" style=\"background:transparent; border:0; padding:0; font:inherit; cursor:pointer\" title=\"[ns_quotehtml $label]\" aria-label=\"[ns_quotehtml $label]\""
     }
     return "<form method=\"post\" action=\"[ns_quotehtml $action]\" style=\"display:inline; margin:0\">$fields[acs_admin::security::csrf_field]<button type=\"submit\"$button_id$button_attributes>$content</button></form>"
 }
