@@ -46,6 +46,17 @@ ad_page_contract {
     {number_visits_below:integer -1}
     {number_visits_above:integer -1}
     {combine_method "all"}
+    {page:integer,notnull 1}
+    {page_size:integer,notnull 50}
+} -validate {
+    positive_page -requires {page} {
+        if {$page < 1} {ad_complain "Page must be a positive integer."}
+    }
+    valid_page_size -requires {page_size} {
+        if {$page_size < 1} {
+            ad_complain "Page size must be a positive integer."
+        }
+    }
 } -properties {
     group_name:onevalue
     keyword:onevalue
@@ -210,11 +221,36 @@ if { $limit_to_users_in_group_id ne "" } {
         append query "\nwhere [join $where_clause "\n$where_conjunction "]"
     }
 }
-append query "\norder by first_names, last_name"
+# The unique tie-breaker keeps page boundaries stable for equal names.
+append query "\norder by first_names, last_name, user_id"
 
+# Fetch one extra row to detect the next page without counting all matches
+# or materializing the IDs for the entire result set.
+set page_offset [expr {($page - 1) * $page_size}]
+set fetch_limit [expr {$page_size + 1}]
+set fetch_end [expr {$page_offset + $fetch_limit}]
+set paginated_query [db_map paginated_user_search]
+
+# Build navigation before row variables overwrite search criteria such as email.
+set page_size_form_fields [export_vars -form -entire_form -exclude {page page_size}]
+set search_return_url [export_vars -base complex-search -entire_form]
+set previous_page_url ""
+if {$page > 1} {
+    set previous_page_url [export_vars -base complex-search -entire_form \
+                               -override [list [list page [expr {$page - 1}]]]]
+}
+set next_page_url [export_vars -base complex-search -entire_form \
+                       -override [list [list page [expr {$page + 1}]]]]
+set export_authorize [export_vars -entire_form -exclude {only_authorized_p page}]
+
+set has_next_p 0
 set rowcount 0
 
-db_foreach user_search_admin $query {
+db_foreach user_search_admin $paginated_query {
+    if {$rowcount == $page_size} {
+        set has_next_p 1
+        break
+    }
     incr rowcount
 
     set user_id_from_search $user_id
@@ -235,9 +271,7 @@ db_foreach user_search_admin $query {
         set user_search:[set rowcount](user_finite_state_links) \
             [join [ad_registration_finite_state_machine_admin_links \
                        $member_state $email_verified_p $user_id_from_search \
-                       [export_vars -base /acs-admin/users/complex-search {
-                           email last_name keyword target passthrough limit_to_users_in_group_id only_authorized_p
-                       }]] " | "]
+                       $search_return_url] " | "]
     } else {
         set user_search:[set rowcount](user_finite_state_links) ""
     }
@@ -245,7 +279,8 @@ db_foreach user_search_admin $query {
 
 set user_search:rowcount $rowcount
 
-set export_authorize [export_vars -entire_form -exclude {only_authorized_p}]
+set first_result [expr {$rowcount > 0 ? $page_offset + 1 : 0}]
+set last_result [expr {$page_offset + $rowcount}]
 
 # Local variables:
 #    mode: tcl

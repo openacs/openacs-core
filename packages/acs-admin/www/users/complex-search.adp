@@ -24,6 +24,45 @@
 
 <hr>
 
+<if @user_search:rowcount;literal@ gt 0>
+  <p>Showing users @first_result@–@last_result@.</p>
+</if>
+
+<form method="get" action="complex-search">
+  @page_size_form_fields;noquote@
+  <input type="hidden" name="page" value="1">
+  <label for="user-search-page-size">Users per page</label>
+  <select id="user-search-page-size" name="page_size">
+    <if @page_size;literal@ eq 50>
+      <option value="50" selected>50</option>
+    </if><else>
+      <option value="50">50</option>
+    </else>
+    <if @page_size;literal@ eq 100>
+      <option value="100" selected>100</option>
+    </if><else>
+      <option value="100">100</option>
+    </else>
+    <if @page_size;literal@ eq 1000>
+      <option value="1000" selected>1000</option>
+    </if><else>
+      <option value="1000">1000</option>
+    </else>
+  </select>
+  <button type="submit">Apply</button>
+</form>
+
+<nav aria-label="User search pages">
+  <if @previous_page_url@ not nil>
+    <a href="@previous_page_url@">Previous</a>
+  </if>
+  <span>Page @page@</span>
+  <if @has_next_p;literal@ true>
+    <a href="@next_page_url@">Next</a>
+  </if>
+</nav>
+
+
 
 <if @user_search:rowcount;literal@ eq 0>
   <ul>
@@ -38,10 +77,11 @@
     <if @user_search.member_state@ ne "approved">
        <span style="color:red">@user_search.member_state@</span> @user_search.user_finite_state_links;noquote@
     </if>
+    </li>
   </multiple>
 </ul>
 
-  <if @user_search:rowcount;literal@ gt 30>
+  <if @page;literal@ gt 1 or @has_next_p;literal@ true or @user_search:rowcount;literal@ gt 30>
 
     <if @only_authorized_p;literal@ false>
       <p>
@@ -58,3 +98,13 @@
 </else>
 
 
+
+<nav aria-label="User search pages">
+  <if @previous_page_url@ not nil>
+    <a href="@previous_page_url@">Previous</a>
+  </if>
+  <span>Page @page@</span>
+  <if @has_next_p;literal@ true>
+    <a href="@next_page_url@">Next</a>
+  </if>
+</nav>
