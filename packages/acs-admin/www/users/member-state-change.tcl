@@ -56,11 +56,7 @@ switch -- $email_verified_p {
         set email_message [lang::util::localize #acs-kernel.email_mail_approved#]
     }
     "f" {
-        set user_name     $name
-        set url           [ad_url]/register/email-confirm
-        set site_name     [ad_system_name]
-        set action        [lang::util::localize #acs-kernel.email_action_needs_approval#]
-        set email_message [lang::util::localize #acs-kernel.email_mail_needs_approval#]
+        set action [lang::util::localize #acs-kernel.email_action_needs_approval#]
     }
     default {
         set action        [group::get_member_state_pretty -component action \
@@ -90,14 +86,27 @@ ad_try {
 
 callback acs_admin::member_state_change -member_state $member_state -user_id $user_id
 
+if {$return_url eq ""} {
+    set return_url [acs_community_member_admin_url -user_id $user_id]
+}
+
+if {$email_verified_p eq "f"} {
+    # Use the standard token-bearing verification URL, even if the member
+    # state itself is unchanged or the generic notification is skipped.
+    if {[catch {auth::send_email_verification_email -user_id $user_id} errorMsg]} {
+        ns_log Error "Administrator email verification failed for user $user_id: $errorMsg"
+        ad_return_error "Mail failed" "The system could not send the email verification message."
+        ad_script_abort
+    }
+    ad_returnredirect $return_url
+    ad_script_abort
+}
+
 set admin_user_id [ad_conn user_id]
 set email_from [acs_user::get_element -user_id $admin_user_id -element email]
 set subject $action
 set message $email_message
 
-if {$return_url eq ""} {
-    set return_url [acs_community_member_admin_url -user_id $user_id]
-}
 
 if {$pass_through || $member_state_old eq $member_state} {
     #
