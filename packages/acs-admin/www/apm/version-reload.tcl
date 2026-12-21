@@ -85,7 +85,7 @@ if { [llength $files] == 0 } {
             set local_path [file join {*}[lrange [file split $file] 2 end]]
             set href [export_vars -base file-watch { version_id { paths $local_path } }]
             append body [subst {
-                ([acs_admin::post_form -url $href -label {Watch this file}])
+                ([acs_admin::post_form -url $href -label {Watch this file} -icon watch])
             }]
             lappend files_to_watch $local_path
         }
@@ -124,7 +124,7 @@ if { [info exists files_to_watch_p] } {
         select the "watch this file" link next to a filename to cause the interpreters to
         reload the file immediately whenever it is changed.<p>
         <ul class="action-links">
-        <li>[acs_admin::post_form -url $href -label {Watch all above files}]</li>
+        <li>[acs_admin::post_form -url $href -label {Watch all above files} -icon watch]</li>
     }]
 } else {
     append body "<ul class='action-links'>"

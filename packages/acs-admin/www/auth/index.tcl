@@ -32,10 +32,10 @@ list::create \
             html { align center }
             display_template {
                 <if @authorities.enabled_p;literal@ true>
-                <include src="/packages/acs-admin/lib/post-action" url="@authorities.enabled_p_url;literal@" label="\#acs-admin.Disable_this_authority\#">
+                <include src="/packages/acs-admin/lib/post-action" url="@authorities.enabled_p_url;literal@" label="\#acs-admin.Disable_this_authority\#" icon="checkbox-checked" icon_only_p="1">
                 </if>
                 <else>
-                <include src="/packages/acs-admin/lib/post-action" url="@authorities.enabled_p_url;literal@" label="\#acs-admin.Enable_this_authority\#">
+                <include src="/packages/acs-admin/lib/post-action" url="@authorities.enabled_p_url;literal@" label="\#acs-admin.Enable_this_authority\#" icon="checkbox-unchecked" icon_only_p="1">
                 </else>
             }
         }
@@ -44,11 +44,11 @@ list::create \
             html { align center }
             display_template {
                 <if @authorities.sort_order@ ne @authorities.highest_sort_order@>
-                  <include src="/packages/acs-admin/lib/post-action" url="@authorities.sort_order_url_up;literal@" label="\#acs-admin.Move_this_authority_up\#">
+                  <include src="/packages/acs-admin/lib/post-action" url="@authorities.sort_order_url_up;literal@" label="\#acs-admin.Move_this_authority_up\#" icon="arrow-up" icon_only_p="1">
                 </if>
                 <else><span style="padding-left: 15px;"></span></else>
                 <if @authorities.sort_order@ ne  @authorities.lowest_sort_order@>
-                  <include src="/packages/acs-admin/lib/post-action" url="@authorities.sort_order_url_down;literal@" label="\#acs-admin.Move_this_authority_down\#">
+                  <include src="/packages/acs-admin/lib/post-action" url="@authorities.sort_order_url_down;literal@" label="\#acs-admin.Move_this_authority_down\#" icon="arrow-down" icon_only_p="1">
                 </if>
                 <else><span style="padding-left: 15px;"></span></else>
           }
@@ -62,7 +62,7 @@ list::create \
                     <adp:icon name="radio-checked"> 
                   </case>
                   <case value="can_select">
-                    <include src="/packages/acs-admin/lib/post-action" url="@authorities.registration_url;literal@" label="\#acs-admin.Make_this_the_authority_for_registering_new_users\#" button_id="@authorities.select_id;literal@">
+                    <include src="/packages/acs-admin/lib/post-action" url="@authorities.registration_url;literal@" label="\#acs-admin.Make_this_the_authority_for_registering_new_users\#" button_id="@authorities.select_id;literal@" icon="radio-unchecked" icon_only_p="1">
                   </case>
                   <case value="cannot_select">
                     <span style="color: gray;">N/A</span>
@@ -83,7 +83,7 @@ list::create \
             label ""
             display_template {
                 <if @authorities.short_name@ ne local>
-                  <include src="/packages/acs-admin/lib/post-action" url="@authorities.delete_url;literal@" label="\#acs-admin.Delete\#" button_id="@authorities.delete_id;literal@">
+                  <include src="/packages/acs-admin/lib/post-action" url="@authorities.delete_url;literal@" label="\#acs-admin.Delete\#" button_id="@authorities.delete_id;literal@" icon="trash" icon_only_p="1">
                 </if>
             }
             sub_class narrow

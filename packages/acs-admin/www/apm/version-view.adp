@@ -61,8 +61,8 @@
 <h4>Update Blueprint</h4>
 
 <ul class="action-links">
-  <li><include src="/packages/acs-admin/lib/post-action" url="@reload_href;literal@" label="Reload this package"></li>
-  <li><include src="/packages/acs-admin/lib/post-action" url="@watch_href;literal@" label="Watch all files in package"></li>
+  <li><include src="/packages/acs-admin/lib/post-action" url="@reload_href;literal@" label="Reload this package" icon="reload"></li>
+  <li><include src="/packages/acs-admin/lib/post-action" url="@watch_href;literal@" label="Watch all files in package" icon="watch"></li>
 </ul>
 
 <h4>XML .info package specification file</h4>

@@ -306,4 +306,26 @@ aa_register_case -cats {api smoke production_safe} -procs {
     aa_true "ADP button label escaped exactly once" \
         {[string first {Disable &lt;authority&gt;} $rendered] >= 0}
 
+    foreach icon {watch reload trash checkbox-checked checkbox-unchecked arrow-up arrow-down radio-unchecked bandaid} {
+        set expected [dict get [template::icon -name $icon -title {Run action} -alt {Run action}] HTML]
+        set html [acs_admin::post_form -url {action?item_id=1&item_id=2} \
+                      -label {Run action} -icon $icon -icon_only]
+        aa_true "$icon uses the current theme's standard icon" {[string first $expected $html] >= 0}
+        aa_true "$icon retains an accessible button name" {[string first {aria-label="Run action"} $html] >= 0}
+        aa_true "$icon remains a protected POST" {
+            [string first {method="post"} $html] >= 0 && [string first {name="__csrf_token"} $html] >= 0
+        }
+        aa_equals "$icon preserves repeated parameters" [regexp -all {name="item_id"} $html] 2
+    }
+    set html [acs_admin::post_form -url action -label {Watch files} -icon watch]
+    aa_true "icon plus text keeps its visible label" {[string first { Watch files</button>} $html] >= 0}
+    set icon_rendered [ad_parse_template -params {
+        {action_url {action?item_id=1&item_id=2}} {action_label {Watch <files>}}
+    } /[ad_make_relative_path [acs_package_root_dir acs-admin]]/tcl/test/post-icon-render]
+    aa_true "ADP include forwards icon options" {[string first {class="acs-admin-icon-action"} $icon_rendered] >= 0}
+    aa_true "ADP icon button keeps escaped accessible label" {
+        [string first {aria-label="Watch &lt;files&gt;"} $icon_rendered] >= 0
+    }
+    aa_equals "ADP icon form preserves repeated IDs" [regexp -all {name="item_id"} $icon_rendered] 2
+
 }

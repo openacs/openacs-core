@@ -59,7 +59,7 @@ template::list::create \
             label {}
             sub_class narrow
             display_template {
-                <include src="/packages/acs-admin/lib/post-action" url="@callbacks.delete_url;literal@" label="\#acs-admin.Delete_callback\#">
+                <include src="/packages/acs-admin/lib/post-action" url="@callbacks.delete_url;literal@" label="\#acs-admin.Delete_callback\#" icon="trash" icon_only_p="1">
             }
         }
     }

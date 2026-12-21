@@ -112,12 +112,12 @@ db_multirow -extend {package_url maintained status action_html} packages apm_tab
     if { $installed_p == "t" && $enabled_p == "t" } {
         if {!$performance_p} {
             lappend file_link_list [subst {
-                [acs_admin::post_form -url [export_vars -base package-watch {package_key}] -label {Watch all files}]
+                [acs_admin::post_form -url [export_vars -base package-watch {package_key}] -label {Watch all files} -icon watch -icon_only]
             }]
         }
         if { !$reload_links_p || [apm_version_load_status $version_id] eq "needs_reload"} {
             lappend file_link_list [subst {
-                [acs_admin::post_form -url [export_vars -base version-reload {version_id}] -label {Reload changed files}]
+                [acs_admin::post_form -url [export_vars -base version-reload {version_id}] -label {Reload changed files} -icon reload -icon_only]
             }]
         }
     }

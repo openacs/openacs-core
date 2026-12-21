@@ -115,10 +115,10 @@ if {$server_cluster_enabled_p} {
                 <if @cluster_nodes.nsstats_available_p@ true>
                 <a href="@cluster_nodes.node_name@/admin/nsstats.tcl?@page=process"><adp:icon name="graph-up" title="Node Statistics"></a>&nbsp;
                 </if>
-                <include src="/packages/acs-admin/lib/post-action" url="./cluster?flush_node=@cluster_nodes.node_name;literal@" label="Flush node caches">&nbsp;
+                <include src="/packages/acs-admin/lib/post-action" url="./cluster?flush_node=@cluster_nodes.node_name;literal@" label="Flush node caches" icon="bandaid" icon_only_p="1">&nbsp;
                 <if @cluster_nodes.current_p@ true><adp:icon name="trash" invisible="true"></if>
                 <else><if @cluster_nodes.canonical_p@ true><adp:icon name="trash" invisible="true"></if>
-                <else><include src="/packages/acs-admin/lib/post-action" url="./cluster?disconnect_node=@cluster_nodes.node_name;literal@" label="Disconnect peer node"></else>
+                <else><include src="/packages/acs-admin/lib/post-action" url="./cluster?disconnect_node=@cluster_nodes.node_name;literal@" label="Disconnect peer node" icon="trash" icon_only_p="1"></else>
                 </else>
             }
         }
