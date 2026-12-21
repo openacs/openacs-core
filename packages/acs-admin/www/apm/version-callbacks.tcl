@@ -49,7 +49,7 @@ template::list::create \
             label "\#acs-admin.Invoke\#"
             display_template {
                 <if @callbacks.type@ in "before-install" "after-install" "before-uninstall" "after-uninstall">
-                    <include src="/packages/acs-admin/lib/post-action" url="@callbacks.invoke_url;literal@" label="\#acs-admin.Invoke\#">
+                    <include src="/packages/acs-admin/lib/post-action" url="@callbacks.invoke_url;literal@" label="\#acs-admin.Invoke\#" title="\#acs-admin.Invoke_this_callback_proc_now_Be_careful\#">
                 </if>
                 <else><i style="color: gray;">N/A</i></else>
             }

@@ -4,7 +4,7 @@
 
 <if @restarting_p;literal@ false>
   <p>Restart this OpenACS server?</p>
-  <include src="/packages/acs-admin/lib/post-action" url="server-restart" label="Restart server">
+  <include src="/packages/acs-admin/lib/post-action" url="server-restart" label="Restart server" presentation="button">
 </if>
 <else>
 <p> The server has been shut down.</p>

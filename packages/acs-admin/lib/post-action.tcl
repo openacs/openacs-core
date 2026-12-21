@@ -6,6 +6,11 @@ ad_include_contract {
     {button_id ""}
     {icon:token ""}
     {icon_only_p:boolean 0}
+    {presentation:oneof(link|button) link}
+    {title:allhtml ""}
+    {label_parts:allhtml ""}
+    {icon_position:oneof(before|after) before}
 }
 set form_html [acs_admin::post_form -url $url -label $label -id $button_id \
-                   -icon $icon -icon_only=$icon_only_p]
+                   -icon $icon -icon_only=$icon_only_p -presentation $presentation \
+                   -title $title -label_parts $label_parts -icon_position $icon_position]

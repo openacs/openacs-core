@@ -26,7 +26,7 @@
 
   <if @batch_sync_run_url@ not nil>
     <div>
-      <strong>&raquo;</strong> <include src="/packages/acs-admin/lib/post-action" url="@batch_sync_run_url;literal@" label="Run new batch job now" button_id="batch-sync-run">
+      <strong>&raquo;</strong> <include src="/packages/acs-admin/lib/post-action" url="@batch_sync_run_url;literal@" label="Run new batch job now" button_id="batch-sync-run" presentation="button">
     </div>
   </if>
 

@@ -40,7 +40,7 @@
   
   <div>
     <strong>&raquo;</strong>
-      <include src="/packages/acs-admin/lib/post-action" url="version-i18n-import?version_id=@version_id;literal@&format=tcl" label="Import old Tcl-based catalog files (.cat files) into the database">. This will allow you to export them back out in the
+      <include src="/packages/acs-admin/lib/post-action" url="version-i18n-import?version_id=@version_id;literal@&format=tcl" label="Import old Tcl-based catalog files (.cat files) into the database" label_parts="{strong Import} {text { old Tcl-based catalog files (.cat files) into the database}}">. This will allow you to export them back out in the
       new format. (NB! Overwrites texts in the database)
   </div>
 </if>

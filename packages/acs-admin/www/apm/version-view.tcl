@@ -235,6 +235,10 @@ if { ![info exists installed_version_id] ||
     # As long as there isn't a different installed version, and this package is being
     # generated locally, allow the user to write a specification file for this version
     # of the package.
+    set version_write_label_parts [list \
+        [list text "Write an XML package specification to the "] \
+        [list tt "packages/$package_key/$package_key.info"] [list text " file"]]
+
     set version_write_href [export_vars -base version-generate-info {version_id {write_p 1}}]
 }
 

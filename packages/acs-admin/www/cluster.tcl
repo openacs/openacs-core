@@ -118,7 +118,7 @@ if {$server_cluster_enabled_p} {
                 <include src="/packages/acs-admin/lib/post-action" url="./cluster?flush_node=@cluster_nodes.node_name;literal@" label="Flush node caches" icon="bandaid" icon_only_p="1">&nbsp;
                 <if @cluster_nodes.current_p@ true><adp:icon name="trash" invisible="true"></if>
                 <else><if @cluster_nodes.canonical_p@ true><adp:icon name="trash" invisible="true"></if>
-                <else><include src="/packages/acs-admin/lib/post-action" url="./cluster?disconnect_node=@cluster_nodes.node_name;literal@" label="Disconnect peer node" icon="trash" icon_only_p="1"></else>
+                <else><include src="/packages/acs-admin/lib/post-action" url="./cluster?disconnect_node=@cluster_nodes.node_name;literal@" label="Disconnect peer node" title="Disconnect Peer Node; trigger rejoin and flush in a few seconds when server is alive" icon="trash" icon_only_p="1"></else>
                 </else>
             }
         }

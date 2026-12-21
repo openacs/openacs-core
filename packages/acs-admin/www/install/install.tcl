@@ -183,7 +183,7 @@ template::list::create \
         package_name {
             label "Package"
             display_template {
-                <button type="submit" formaction="install-2" formmethod="post" name="single_package_key" value="@packages.package_key@">@packages.package_name@</button>
+                <button class="acs-admin-link-action btn btn-link" style="border:0; padding:0; font:inherit; white-space:normal; overflow-wrap:anywhere; max-width:100%; vertical-align:baseline" type="submit" formaction="install-2" formmethod="post" name="single_package_key" value="@packages.package_key@">@packages.package_name@</button>
             }
         }
         summary {

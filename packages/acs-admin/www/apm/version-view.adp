@@ -61,15 +61,15 @@
 <h4>Update Blueprint</h4>
 
 <ul class="action-links">
-  <li><include src="/packages/acs-admin/lib/post-action" url="@reload_href;literal@" label="Reload this package" icon="reload"></li>
-  <li><include src="/packages/acs-admin/lib/post-action" url="@watch_href;literal@" label="Watch all files in package" icon="watch"></li>
+  <li><include src="/packages/acs-admin/lib/post-action" url="@reload_href;literal@" label="Reload this package" icon="reload" icon_position="after"></li>
+  <li><include src="/packages/acs-admin/lib/post-action" url="@watch_href;literal@" label="Watch all files in package" icon="watch" icon_position="after"></li>
 </ul>
 
 <h4>XML .info package specification file</h4>
 
 <ul class="action-links">
   <li><a href="@version_generate_href@">Display an XML package specification file for this version</a></li>
-  <if @version_write_href@ not nil><li><include src="/packages/acs-admin/lib/post-action" url="@version_write_href;literal@" label="Write an XML package specification to the packages/@package_key;literal@/@package_key;literal@.info file"></li>
+  <if @version_write_href@ not nil><li><include src="/packages/acs-admin/lib/post-action" url="@version_write_href;literal@" label="Write an XML package specification to the packages/@package_key;literal@/@package_key;literal@.info file" label_parts="@version_write_label_parts;literal@"></li>
   </if>
   <if @generate_tarball_href@ not nil><li><include src="/packages/acs-admin/lib/post-action" url="@generate_tarball_href;literal@" label="Generate a distribution file for this package from the filesystem"></li>
   </if>

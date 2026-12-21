@@ -32,7 +32,7 @@ set replace_tags_p [expr {"replace_tags" in $file_action}]
 set redirect_url [export_vars -base version-i18n-process-2 {version_id files:multiple file_action:multiple}]
 if { ! $replace_text_p } {
 
-    ad_return_warning "Confirm conversion" [acs_admin::post_form -url $redirect_url -label {Process selected files}]
+    ad_return_warning "Confirm conversion" [acs_admin::post_form -url $redirect_url -label {Process selected files} -presentation button]
     ad_script_abort
 }
 
@@ -46,7 +46,7 @@ lassign $adp_report_list adp_replace_list adp_no_replace_list
 
 if { [llength $adp_replace_list] == 0 } {
     # There are no replacements to choose keys for so go straight to the processing result page
-    ad_return_warning "Confirm conversion" [acs_admin::post_form -url $redirect_url -label {Process selected files}]
+    ad_return_warning "Confirm conversion" [acs_admin::post_form -url $redirect_url -label {Process selected files} -presentation button]
     ad_script_abort
 }
 

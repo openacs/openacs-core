@@ -333,3 +333,86 @@ aa_register_case -cats {api smoke production_safe} -procs {
     aa_equals "ADP icon form preserves repeated IDs" [regexp -all {name="item_id"} $icon_rendered] 2
 
 }
+
+aa_register_case -cats {api smoke production_safe} -procs {
+    acs_admin::post_form
+} acs_admin_action_presentation {
+    Preserve link/button presentation, safe formatting, tooltips and installation
+    labels independently of POST fields and CSRF validation.
+} {
+    set html [acs_admin::post_form -url {action?item_id=1&item_id=2} -label {Remove dependency}]
+    aa_true "ordinary actions retain link styling" {
+        [string first {class="acs-admin-link-action btn btn-link"} $html] >= 0
+    }
+    foreach declaration {white-space:normal overflow-wrap:anywhere max-width:100% border:0 padding:0 vertical-align:top} {
+        aa_true "link action has $declaration" {[string first $declaration $html] >= 0}
+    }
+    aa_equals "link action remains POST" [regexp -all {method="post"} $html] 1
+    aa_equals "link action preserves repeated hidden values" [regexp -all {name="item_id"} $html] 2
+    aa_equals "link action has one CSRF token" [regexp -all {name="__csrf_token"} $html] 1
+    set html [acs_admin::post_form -url action -label Install -presentation button]
+    aa_true "prominent action keeps button styling" {[string first {class="button"} $html] >= 0}
+    aa_equals "prominent action is not styled as a link" [string first {btn-link} $html] -1
+    aa_true "prominent action also allows wrapping" {[string first {white-space:normal} $html] >= 0}
+    set html [acs_admin::post_form -url action -label {Write specification} \
+                  -title {Write "file" <safely>} \
+                  -label_parts {{text {Write }} {tt {packages/a<&/a.info}} {strong { now}}}]
+    aa_true "file name retains escaped monospace formatting" {
+        [string first {<tt>packages/a&lt;&amp;/a.info</tt>} $html] >= 0
+    }
+    aa_true "emphasis retained" {[string first {<strong> now</strong>} $html] >= 0}
+    aa_true "tooltip is escaped" {
+        [string first "title=\"[ns_quotehtml {Write "file" <safely>}]\"" $html] >= 0
+    }
+    aa_true "formatted button retains plain accessible name" {
+        [string first {aria-label="Write specification"} $html] >= 0
+    }
+    foreach parts {{{script unsafe}} {{text too many values}}} {
+        aa_equals "unsupported label formatting is rejected" \
+            [catch {acs_admin::post_form -url action -label Test -label_parts $parts}] 1
+    }
+    aa_equals "unknown presentation rejected" \
+        [catch {acs_admin::post_form -url action -label Test -presentation invalid}] 1
+    set html [acs_admin::post_form -url action -label Watch -icon watch -icon_position after]
+    aa_true "trailing icon retains original order" {
+        [string first {>Watch } $html] >= 0
+    }
+    set action_parts [list [list text "Write "] [list tt "packages/a/a.info"]]
+    set html [ad_parse_template -params [list \
+                  [list action_url {action?item_id=1&item_id=2}] \
+                  [list action_label {Write specification}] \
+                  [list action_title {Do this carefully}] [list action_parts $action_parts]] \
+                  /[ad_make_relative_path [acs_package_root_dir acs-admin]]/tcl/test/post-action-visual]
+    foreach expected {{title="Do this carefully"} {<tt>packages/a/a.info</tt>} {class="button"} {class="acs-admin-icon-action btn btn-link"}} {
+        aa_true "ADP forwards $expected" {[string first $expected $html] >= 0}
+    }
+    aa_equals "both ADP actions retain their tokens" [regexp -all {name="__csrf_token"} $html] 2
+    # Compile the actual confirmation markup without executing its Tcl controller.
+    set f [open [file join [acs_package_root_dir acs-admin] www install install-2.adp]]
+    try {set adp [read $f]} finally {close $f}
+    if {![regexp {(<if @continue_url@ not nil>.*?)<if @problems_p;literal@ true>} $adp unused chunk]} {
+        error "Missing installation confirmation markup"
+    }
+    set code [template::adp_compile -string $chunk]
+    set continue_url {install-3?package_key=alpha&package_key=beta}
+    foreach {count expected} {1 {Install above package} 2 {Install above packages}} {
+        set install:rowcount $count
+        set html [template::adp_eval code]
+        aa_true "$count packages has the correct installation label" {
+            [string first ">$expected</button>" $html] >= 0
+        }
+        aa_equals "malformed combined label is absent" [string first {packagepackages} $html] -1
+        aa_equals "confirmation retains both package IDs" [regexp -all {name="package_key"} $html] 2
+        aa_equals "confirmation remains protected POST" [regexp -all {name="__csrf_token"} $html] 1
+    }
+    set f [open [file join [acs_package_root_dir acs-admin] www apm version-callbacks.tcl]]
+    try {set source [read $f]} finally {close $f}
+    aa_true "callback warning tooltip restored" {
+        [string first {title="\#acs-admin.Invoke_this_callback_proc_now_Be_careful\#"} $source] >= 0
+    }
+    set f [open [file join [acs_package_root_dir acs-admin] www cluster.tcl]]
+    try {set source [read $f]} finally {close $f}
+    aa_true "cluster disconnection explanation restored" {
+        [string first {trigger rejoin and flush in a few seconds when server is alive} $source] >= 0
+    }
+}

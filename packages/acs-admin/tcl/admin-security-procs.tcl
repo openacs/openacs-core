@@ -47,12 +47,20 @@ ad_proc -public acs_admin::post_form {
     {-id ""}
     {-icon ""}
     -icon_only:boolean
+    {-presentation link}
+    {-title ""}
+    {-label_parts {}}
+    {-icon_position before}
 } {
     Render a POST action with a CSRF token. Move URL query parameters to hidden
     fields, preserving repeated names, signed values, and return URLs. The label
     is plain text. An optional button ID supports existing confirmation handlers.
     An icon uses the current theme's standard template::icon rendering. Set
     icon_only to hide the visible label while keeping its accessible name.
+    Presentation is link (the default) or button for a prominent action. Title
+    supplies a separate tooltip. Label_parts is a list of {text value},
+    {strong value}, {tt value} or {code value} pairs; values are always escaped.
+    Icon_position is before or after the label.
 } {
     set parts [split $url ?]
     set action [lindex $parts 0]
@@ -67,17 +75,43 @@ ad_proc -public acs_admin::post_form {
         }
         ns_set free $query
     }
+    if {$presentation ni {link button} || $icon_position ni {before after}} {
+        error "Invalid administration action presentation"
+    }
+    set tooltip [expr {$title eq "" ? $label : $title}]
     set button_id [expr {$id eq "" ? "" : " id=\"[ns_quotehtml $id]\""}]
     set content [ns_quotehtml $label]
-    set button_attributes ""
+    if {[llength $label_parts] > 0} {
+        set content ""
+        foreach part $label_parts {
+            if {[llength $part] != 2 || [lindex $part 0] ni {text strong tt code}} {
+                error "Invalid administration action label part"
+            }
+            lassign $part tag value
+            set value [ns_quotehtml $value]
+            append content [expr {$tag eq "text" ? $value : "<$tag>$value</$tag>"}]
+        }
+    }
+    set class "button"
+    set style "white-space:normal; overflow-wrap:anywhere; max-width:100%"
+    if {$presentation eq "link"} {
+        set class [expr {$icon eq "" ? "acs-admin-link-action btn btn-link" : "acs-admin-icon-action btn btn-link"}]
+        append style "; border:0; padding:0; font:inherit; cursor:pointer; vertical-align:top; text-align:inherit"
+    }
     if {$icon ne ""} {
-        set rendering [template::icon -name $icon -title $label -alt [ns_quotehtml $label]]
+        set rendering [template::icon -name $icon -title $tooltip -alt [ns_quotehtml $label]]
         set command [dict get $rendering cmd]
         if {$command ne ""} {{*}$command}
         set icon_html [dict get $rendering HTML]
-        set content [expr {$icon_only_p ? $icon_html : "$icon_html $content"}]
-        set button_attributes " class=\"acs-admin-icon-action btn btn-link\" style=\"background:transparent; border:0; padding:0; font:inherit; cursor:pointer\" title=\"[ns_quotehtml $label]\" aria-label=\"[ns_quotehtml $label]\""
+        if {$icon_only_p} {
+            set content $icon_html
+        } elseif {$icon_position eq "after"} {
+            append content " $icon_html"
+        } else {
+            set content "$icon_html $content"
+        }
     }
+    set button_attributes " class=\"$class\" style=\"$style\" title=\"[ns_quotehtml $tooltip]\" aria-label=\"[ns_quotehtml $label]\""
     return "<form method=\"post\" action=\"[ns_quotehtml $action]\" style=\"display:inline; margin:0\">$fields[acs_admin::security::csrf_field]<button type=\"submit\"$button_id$button_attributes>$content</button></form>"
 }
 

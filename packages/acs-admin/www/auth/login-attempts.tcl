@@ -61,7 +61,7 @@ list::create \
             label "Actions"
             sub_class narrow
             display_template {
-                <button type="submit" formaction="login-attempts-reset" formmethod="post"
+                <button class="acs-admin-link-action btn btn-link" style="border:0; padding:0; font:inherit; white-space:normal; overflow-wrap:anywhere; max-width:100%; vertical-align:baseline" type="submit" formaction="login-attempts-reset" formmethod="post"
                         name="single_attempt_key" value="@login_attempts.attempt_key@">Flush</button>
             }
         }

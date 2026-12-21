@@ -24,7 +24,12 @@
 
 <if @continue_url@ not nil>
   <div>
-    <include src="/packages/acs-admin/lib/post-action" url="@continue_url;literal@" label="Install above packagepackages">
+    <if @install:rowcount;literal@ eq 1>
+      <include src="/packages/acs-admin/lib/post-action" url="@continue_url;literal@" label="Install above package" presentation="button">
+    </if>
+    <else>
+      <include src="/packages/acs-admin/lib/post-action" url="@continue_url;literal@" label="Install above packages" presentation="button">
+    </else>
   </div>
 </if>
 <if @problems_p;literal@ true>
