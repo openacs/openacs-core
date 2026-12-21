@@ -19,9 +19,18 @@
     <orderedlist>
       <listitem><para>Log in as a site-wide administrator and visit <literal>/acs-admin/apm/</literal>. Select <literal>Create a New Package</literal>.</para></listitem>
       <listitem><para>Set Package Key to <literal>myfirstpackage</literal>, Package Name and Package Plural to <literal>My First Package</literal>, Package Type to <literal>Application</literal>, Initial Version to <literal>0.1d</literal>, and Summary to <literal>A revisioned notes application.</literal>. Leave Singleton unchecked so that you can test two instances.</para></listitem>
-      <listitem><para>Keep the option to write the package specification enabled and select <literal>Create Package</literal>.</para></listitem>
+      <listitem><para>Leave the remaining fields at their defaults. In particular, keep <literal>Maturity</literal> at <literal>0</literal> and leave <literal>License</literal>, <literal>License URL</literal>, <literal>Package instance name</literal>, and <literal>Install additional packages</literal> empty.</para></listitem>
+      <listitem><para>Keep <literal>Write a package specification file for this package</literal> checked and select <literal>Create Package</literal>.</para></listitem>
     </orderedlist>
-    <para>On the package's APM page, open <literal>Dependencies and Provides</literal>, add <literal>acs-content-repository</literal> as a required service using the installed version, and write the updated XML specification file. This ensures APM checks for the Content Repository when installing your completed package elsewhere.</para>
+    <para>Declare the package's dependency on the Content Repository:</para>
+    <orderedlist>
+      <listitem><para>On the package's APM page, open <literal>Dependencies and Provides</literal>.</para></listitem>
+      <listitem><para>Under <literal>Services Required</literal>, select <literal>Add a service required by this package</literal>.</para></listitem>
+      <listitem><para>In the service list, select <literal>acs-content-repository</literal> with the version installed on your site, for example <literal>acs-content-repository, version 5.10.1</literal>. The version shown on your site may differ.</para></listitem>
+      <listitem><para>Click <literal>Add Dependency</literal>. Check that the Content Repository now appears under <literal>Services Required</literal>.</para></listitem>
+      <listitem><para>Return to your package's APM page using the package name in the breadcrumb navigation. Under <literal>XML .info package specification file</literal>, select the link to <literal>Write an XML package specification</literal> to <filename>packages/myfirstpackage/myfirstpackage.info</filename>.</para></listitem>
+    </orderedlist>
+    <para>This records a dependency on the already installed Content Repository; it does not install another copy. Writing the updated <filename>myfirstpackage.info</filename> ensures APM checks for this dependency when installing your completed package elsewhere.</para>
     <para>APM registers the package and creates <filename>packages/myfirstpackage/myfirstpackage.info</filename> and its initial directories. It does not execute data-model files that you add afterward. We will run the new creation script explicitly in the next section.</para>
   </sect2>
   <sect2>
