@@ -355,20 +355,24 @@ ad_proc -public apm_guess_db_type { package_key path } {
 ad_proc apm_package_supports_rdbms_p {
     {-package_key:required}
 } {
-    Returns 1 if the given package supports the rdbms of the system and 0 otherwise.
-    The package is considered to support the given rdbms if there is at least one
-    file in the package of matching db_type, or if there are no files in the package
-    of a certain db type.
+    Returns 1 if the given package supports the RDBMS of the system and 0 otherwise.
+    Packages without SQL subdirectories for any known database type are considered
+    database-independent. If database-specific SQL directories exist, a directory
+    for the current database type is required. Empty SQL directories and common
+    SQL files do not restrict database support.
 
     @author Peter Marklund
 } {
-    set system_db_type [db_type]
-
-    # LARS: This is a crude check, but there's really not any way of knowing for certain without the package telling us
-    # We need to add that information back into the .info files.
-
-    set package_path [acs_package_root_dir $package_key]
-    return [expr {![ad_file exists "${package_path}/sql"] || [ad_file exists "${package_path}/sql/[db_type]"]}]
+    set sql_path [file join [acs_package_root_dir $package_key] sql]
+    if {[ad_file isdirectory [file join $sql_path [db_type]]]} {
+        return 1
+    }
+    foreach database_type $::acs::known_database_types {
+        if {[ad_file isdirectory [file join $sql_path [lindex $database_type 0]]]} {
+            return 0
+        }
+    }
+    return 1
 }
 
 ad_proc -public apm_source { __file {errorVarName ""}} {
