@@ -13,6 +13,8 @@ ad_page_contract {
     acs_lang_admin_url:onevalue
 }
 
+template::head::add_css -href /resources/acs-admin/package-actions.css
+
 set title "[_ acs-subsite.Administration]: [ad_conn instance_name]"
 #set context [_ acs-subsite.Administration]
 #set context [list [list "." "[_ acs-subsite.Administration]"] "Admin"]

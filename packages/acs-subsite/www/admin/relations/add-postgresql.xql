@@ -7,7 +7,7 @@
             select object_type
               from acs_object_types
              where (object_type = :object_type_two
-                    and :object_type_two &lt;> 'party') or
+                    and :object_type_two != 'party') or
                    (object_type in ('person', 'group')
                     and :object_type_two = 'party')
 
@@ -32,7 +32,7 @@
                rc_parties_in_required_segs pirs
             where p.object_type = s.object_type
                   -- do not list the group as a possible member
-              and p.object_id &lt;> :group_id
+              and p.object_id != :group_id
                   -- do not list parties that are already members
               and not exists (select 1 from group_element_map
                                where element_id = p.object_id
@@ -41,7 +41,7 @@
               and pirs.rel_type = :rel_type
               and pirs.group_id = :group_id
               and pirs.party_id = p.object_id
-              and (:allow_out_of_scope_p &lt;> 'f' or
+              and (:allow_out_of_scope_p != 'f' or
                    exists (select 1 from application_group_element_map
                             where package_id = :package_id
                               and element_id = p.object_id))

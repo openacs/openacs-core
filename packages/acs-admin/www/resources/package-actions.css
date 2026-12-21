@@ -1,0 +1,110 @@
+/* Package administration panels; independent of the Bootstrap grid version. */
+.apm-package-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin-block: 20px;
+}
+.apm-package-panel {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--bs-border-color, #d7dce1);
+    border-radius: 6px;
+    background-color: var(--bs-body-bg, #fff);
+    line-height: 1.5;
+}
+.apm-package-panel h4 {
+    margin: 0 0 12px;
+    font-size: 1.15em;
+    font-weight: 600;
+    color: inherit;
+}
+.apm-package-heading-icon {
+    display: inline-block;
+    width: 1.5em;
+}
+.apm-package-actions .apm-package-action-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.apm-package-actions .apm-package-action-list > li {
+    margin: 0;
+    padding: 4px 0;
+}
+.apm-package-actions .apm-package-action-list > li::before {
+    content: none;
+    display: none;
+}
+.apm-package-actions .apm-package-action-list > li > form {
+    display: block !important;
+    min-width: 0;
+}
+.apm-package-actions .apm-package-action-list > li > a,
+.apm-package-actions .apm-package-action-list > li > form > button {
+    display: grid;
+    grid-template-columns: 1.3em minmax(0, 1fr);
+    column-gap: .5em;
+    align-items: baseline;
+    width: 100%;
+    min-width: 0;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.apm-package-actions .apm-package-action-list > li > a > span:first-child,
+.apm-package-actions .apm-package-action-list > li > form > button > :first-child {
+    text-align: center;
+}
+.apm-package-count {
+    display: inline-block;
+    min-width: 1.5em;
+    margin-inline-start: .3em;
+    padding: 0 .4em;
+    border: 1px solid currentColor;
+    border-radius: 1em;
+    text-align: center;
+    font-size: .85em;
+}
+.apm-package-note,
+.apm-package-spec-path {
+    margin: 0 0 8px;
+    font-size: .9em;
+}
+.apm-package-spec-path {
+    margin: 12px 0 0;
+    overflow-wrap: anywhere;
+}
+.apm-package-panel--caution {
+    border-inline-start: 3px solid var(--bs-warning-border-subtle, #caa34d);
+}
+.apm-package-actions .apm-package-action--danger > a {
+    color: var(--bs-danger, #a52323);
+}
+.apm-package-panel--caution > .apm-package-note {
+    margin: 12px 0 0;
+}
+@media (max-width: 767px) {
+    .apm-package-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.apm-package-actions .apm-package-action-help {
+    margin: 2px 0 0;
+    margin-inline-start: 1.8em;
+}
+.apm-package-action-help small {
+    font-size: .85em;
+}
+
+/* Stack the shorter service panels beside the site administration panel. */
+.acs-admin-service-panels {
+    align-items: start;
+}
+.acs-admin-service-stack {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}

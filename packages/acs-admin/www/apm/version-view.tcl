@@ -22,6 +22,8 @@ ad_page_contract {
     }
 }
 
+template::head::add_css -href /resources/acs-admin/package-actions.css
+
 db_1row apm_all_version_info {}
 
 set downloaded_p [expr {$version_uri ne ""}]
@@ -187,28 +189,19 @@ if { $tarball_length ne "" && $tarball_length > 0 } {
     if { $installed_p == "t" } {
         set href [export_vars -base version-generate-tarball {version_id}]
         append distributionHTML [subst {
-            ([acs_admin::post_form -url $href -label {generate one now}] from the filesystem)
+            ([acs_admin::post_form -url $href -label {generate one now} -icon download] from the filesystem)
         }]
     }
 }
 
 
 set nr_instances [apm_num_instances $package_key]
-if {$nr_instances > 0} {
-    set instancesHTML [subst {
-        Installed instances of this package:
-        <a href="[ns_quotehtml [export_vars -base package-instances { package_key }]]">$nr_instances</a>
-    }]
-} else {
-    set instancesHTML "No installed instance of this package\n"
-}
+set instances_href [export_vars -base package-instances {package_key}]
+set instance_create_href ""
 if {$nr_instances == 0 || ($nr_instances > 0 && !$singleton_p)} {
-    set href [export_vars -base package-instance-create { package_key {return_url [ad_return_url]}}]
-    set instance_createHTML [subst {
-        <li>[acs_admin::post_form -url $href -label {Create (unmounted) instance of this package}]</li>
+    set instance_create_href [export_vars -base package-instance-create {
+        package_key {return_url [ad_return_url]}
     }]
-} else {
-    set instance_createHTML ""
 }
 
 set edit_package_info_href  [export_vars -base version-edit         {version_id}]
@@ -235,10 +228,6 @@ if { ![info exists installed_version_id] ||
     # As long as there isn't a different installed version, and this package is being
     # generated locally, allow the user to write a specification file for this version
     # of the package.
-    set version_write_label_parts [list \
-        [list text "Write an XML package specification to the "] \
-        [list tt "packages/$package_key/$package_key.info"] [list text " file"]]
-
     set version_write_href [export_vars -base version-generate-info {version_id {write_p 1}}]
 }
 

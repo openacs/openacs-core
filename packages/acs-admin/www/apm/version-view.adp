@@ -41,50 +41,75 @@
 </table>
 </blockquote>
   
-<ul class="action-links">
-<li><a href="@edit_package_info_href@">Edit above information</a> (Also use this to create a new version)</li>
-</ul>
+<div class="apm-package-actions">
+  <section class="apm-package-panel" aria-labelledby="apm-manage-heading">
+    <h4 id="apm-manage-heading"><span class="apm-package-heading-icon" aria-hidden="true"><adp:icon name="cog"></span>Manage</h4>
+    <ul class="apm-package-action-list">
+      <li>
+        <a href="@edit_package_info_href@" aria-describedby="apm-package-edit-help"><span aria-hidden="true"><adp:icon name="edit"></span><span>Edit package information</span></a>
+        <p id="apm-package-edit-help" class="apm-package-action-help"><small>Also use this form to create a new version.</small></p>
+      </li>
+      <li><a href="@version_files_href@"><span aria-hidden="true"><adp:icon name="list"></span><span>Files</span></a></li>
+      <li><a href="@version_dependency_href@"><span aria-hidden="true"><adp:icon name="link"></span><span>Dependencies and provides</span></a></li>
+      <li><a href="@version_parameters_href@"><span aria-hidden="true"><adp:icon name="cog"></span><span>Parameters</span></a></li>
+      <if @sitewide_admin_href@ not nil>
+        <li><a href="@sitewide_admin_href@"><span aria-hidden="true"><adp:icon name="admin"></span><span>Sitewide administration</span></a></li>
+      </if>
+      <li><a href="@version_callbacks_href@" title="Install, instantiate and mount callbacks"><span aria-hidden="true"><adp:icon name="list-alt"></span><span>Tcl callbacks</span></a></li>
+      <li><a href="@i18_href@"><span aria-hidden="true"><adp:icon name="text"></span><span>Internationalization</span></a></li>
+      <if @nr_instances;literal@ gt 0>
+        <li><a href="@instances_href@"><span aria-hidden="true"><adp:icon name="folder"></span><span>Installed instances <span class="apm-package-count">@nr_instances@</span></span></a></li>
+      </if>
+      <else>
+        <li class="apm-package-note">No installed instances.</li>
+      </else>
+      <if @instance_create_href@ not nil>
+        <li><include src="/packages/acs-admin/lib/post-action" url="@instance_create_href;literal@" label="Create instance" title="Create an unmounted instance of this package" icon="folder-add"></li>
+      </if>
+    </ul>
+  </section>
 
-<h4>Manage</h4>
+  <section class="apm-package-panel" aria-labelledby="apm-development-heading">
+    <h4 id="apm-development-heading"><span class="apm-package-heading-icon" aria-hidden="true"><adp:icon name="reload"></span>Development</h4>
+    <p class="apm-package-note">Reload Tcl changes or watch package files during development.</p>
+    <ul class="apm-package-action-list">
+      <li><include src="/packages/acs-admin/lib/post-action" url="@reload_href;literal@" label="Reload package" title="Reload changed package files" icon="reload"></li>
+      <li><include src="/packages/acs-admin/lib/post-action" url="@watch_href;literal@" label="Watch package files" title="Watch all files in this package" icon="watch"></li>
+    </ul>
+  </section>
 
-<ul class="action-links">
-  <li><a href="@version_files_href@">Files</a></li>
-  <li><a href="@version_dependency_href@">Dependencies and Provides</a></li>
-  <li><a href="@version_parameters_href@">Parameters <adp:icon name="cog"></a></li>
-  <if @sitewide_admin_href@ not nil><li><a href="@sitewide_admin_href@">Sitewide Admin <adp:icon name="admin"></a></li></if>
-  <li><a href="@version_callbacks_href@">Tcl Callbacks (install, instantiate, mount)</a></li>
-  <li><a href="@i18_href@">Internationalization</a></li>
-  <li>@instancesHTML;noquote@</li>
-  @instance_createHTML;noquote@
-</ul>
+  <section class="apm-package-panel" aria-labelledby="apm-files-heading">
+    <h4 id="apm-files-heading"><span class="apm-package-heading-icon" aria-hidden="true"><adp:icon name="file"></span>Package files</h4>
+    <ul class="apm-package-action-list">
+      <li><a href="@version_generate_href@"><span aria-hidden="true"><adp:icon name="file"></span><span>View specification</span></a></li>
+      <if @version_write_href@ not nil>
+        <li><include src="/packages/acs-admin/lib/post-action" url="@version_write_href;literal@" label="Write specification" title="Write the XML package specification to the .info file" icon="edit"></li>
+      </if>
+      <if @generate_tarball_href@ not nil>
+        <li><include src="/packages/acs-admin/lib/post-action" url="@generate_tarball_href;literal@" label="Generate distribution archive" title="Generate a distribution file from the package filesystem" icon="download"></li>
+      </if>
+    </ul>
+    <p class="apm-package-spec-path"><tt>packages/@package_key@/@package_key@.info</tt></p>
+  </section>
 
-<h4>Update Blueprint</h4>
-
-<ul class="action-links">
-  <li><include src="/packages/acs-admin/lib/post-action" url="@reload_href;literal@" label="Reload this package" icon="reload" icon_position="after"></li>
-  <li><include src="/packages/acs-admin/lib/post-action" url="@watch_href;literal@" label="Watch all files in package" icon="watch" icon_position="after"></li>
-</ul>
-
-<h4>XML .info package specification file</h4>
-
-<ul class="action-links">
-  <li><a href="@version_generate_href@">Display an XML package specification file for this version</a></li>
-  <if @version_write_href@ not nil><li><include src="/packages/acs-admin/lib/post-action" url="@version_write_href;literal@" label="Write an XML package specification to the packages/@package_key;literal@/@package_key;literal@.info file" label_parts="@version_write_label_parts;literal@"></li>
-  </if>
-  <if @generate_tarball_href@ not nil><li><include src="/packages/acs-admin/lib/post-action" url="@generate_tarball_href;literal@" label="Generate a distribution file for this package from the filesystem"></li>
-  </if>
-</ul>
-
-<h4>Disable/Uninstall</h4>
-
-<ul class="action-links">
-  <if @version_disable_href@ not nil><li><include src="/packages/acs-admin/lib/post-action" url="@version_disable_href;literal@" label="Disable this version of the package"></li>
-  </if>
-  <if @version_enable_href@ not nil><li><include src="/packages/acs-admin/lib/post-action" url="@version_enable_href;literal@" label="Enable this version of the package"></li>
-  </if>
-  <if @package_delete_href@ not nil><li><a href="@package_delete_href@">Uninstall
-        this package from your system</a> (be very careful!)</li>
-  </if>
-</ul>
-           
-
+  <section class="apm-package-panel apm-package-panel--caution" aria-labelledby="apm-status-heading">
+    <h4 id="apm-status-heading"><span class="apm-package-heading-icon" aria-hidden="true"><adp:icon name="warn"></span>Disable / uninstall</h4>
+    <ul class="apm-package-action-list">
+      <if @version_disable_href@ not nil>
+        <li><include src="/packages/acs-admin/lib/post-action" url="@version_disable_href;literal@" label="Disable package" title="Disable this version of the package" icon="unmount"></li>
+      </if>
+      <if @version_enable_href@ not nil>
+        <li><include src="/packages/acs-admin/lib/post-action" url="@version_enable_href;literal@" label="Enable package" title="Enable this version of the package" icon="mount"></li>
+      </if>
+      <if @package_delete_href@ not nil>
+        <li class="apm-package-action--danger"><a href="@package_delete_href@" title="Review the package uninstallation confirmation"><span aria-hidden="true"><adp:icon name="trash"></span><span>Uninstall package…</span></a></li>
+      </if>
+    </ul>
+    <if @package_delete_href@ not nil>
+      <p class="apm-package-note">Uninstall removes the package from this system.</p>
+    </if>
+    <elseif @version_disable_href@ nil and @version_enable_href@ nil>
+      <p class="apm-package-note">No status changes are available for this version.</p>
+    </elseif>
+  </section>
+</div>
