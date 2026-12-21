@@ -39,6 +39,35 @@
     line-height: 1.4;
 }
 
+/* Match the neutral inline-code styling used by the XoWiki cookbook. */
+.navheader ~ :is(.book, .part, .chapter, .sect1, .section,
+    .appendix, .preface, .reference, .refentry, .article,
+    .glossary, .bibliography, .index, .toc) code,
+.acs-docs-index code {
+    padding: 0.1em 0.3em;
+    border: 0;
+    border-radius: 3px;
+    background: #f2f4f7;
+    color: inherit;
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 0.9em;
+}
+
+/* Code examples retain their block styling and horizontal scrolling. */
+.navheader ~ :is(.book, .part, .chapter, .sect1, .section,
+    .appendix, .preface, .reference, .refentry, .article,
+    .glossary, .bibliography, .index, .toc) pre code,
+.acs-docs-index pre code {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    white-space: inherit;
+}
+
 /* Align chapter navigation with the article's inner edges. */
 .navheader,
 .navfooter {
