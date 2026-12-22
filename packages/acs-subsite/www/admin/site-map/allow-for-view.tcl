@@ -8,6 +8,8 @@ ad_page_contract {
     return_url:localurl
 }
 
+subsite::admin::require_post
+
 set user_id [auth::require_login]
 
 if { ![info exists checkbox] } {

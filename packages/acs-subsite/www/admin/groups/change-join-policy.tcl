@@ -31,6 +31,8 @@ ad_page_contract {
     }
 }
 
+security::csrf::new
+
 
 set context [list \
         [list "[ad_conn package_url]admin/groups/" "Groups"] \

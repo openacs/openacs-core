@@ -24,7 +24,10 @@ set context [list "Edit attribute"]
 db_1row attribute_properties {}
 db_1row select_value {}
 
+subsite::admin::protect_form edit_attribute
+
 template::form create edit_attribute
+template::element create edit_attribute __csrf_token -datatype text -widget hidden -value $::__csrf_token
 
 template::element create edit_attribute attribute_id -value $attribute_id \
         -label "Attribute ID" -datatype text -widget hidden

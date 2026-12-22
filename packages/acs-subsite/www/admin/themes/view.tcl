@@ -91,7 +91,9 @@ if {$nr_differs > 0} {
 
 #set return_url [export_vars -base view {theme}]
 set return_url "."
-ad_form -name theme \
+subsite::admin::protect_form theme
+
+ad_form -name theme -csrf_protection_p 1 \
     -cancel_url $return_url \
     -edit_buttons $editButtons \
     -form $formSpec \

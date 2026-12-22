@@ -18,6 +18,8 @@ ad_page_contract {
     root_id:naturalnum,optional
 }
 
+subsite::admin::require_post
+
 if {$package_key eq "/new"} {
     ad_returnredirect "/acs-admin/apm/packages-install"
     ad_script_abort

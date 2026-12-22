@@ -20,6 +20,8 @@ ad_page_contract {
     }
 }
 
+subsite::admin::require_post
+
 if { $operation ne "Yes, I really want to delete this group type" } {
     if { $return_url eq "" } {
         ad_returnredirect [export_vars -base one {group_type}]

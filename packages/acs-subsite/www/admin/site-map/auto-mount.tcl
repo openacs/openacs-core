@@ -14,6 +14,8 @@ ad_page_contract {
     {return_url:localurl ""}
 }
 
+subsite::admin::confirm_get {Mount application}
+
 subsite::auto_mount_application -node_id $node_id $package_key
 
 if {$return_url eq ""} {

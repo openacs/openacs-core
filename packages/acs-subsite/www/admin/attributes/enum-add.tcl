@@ -19,6 +19,8 @@ ad_page_contract {
     max_values:onevalue
 }
 
+security::csrf::new
+
 set number_values [db_string number_values {
     select count(*) 
       from acs_enum_values v

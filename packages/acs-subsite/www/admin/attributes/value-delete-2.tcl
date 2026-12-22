@@ -13,6 +13,8 @@ ad_page_contract {
     { return_url:localurl "[export_vars -base one attribute_id]" }
 }
 
+subsite::admin::require_post
+
 if {$operation eq "Yes, I really want to delete this attribute value"} {
     db_transaction {
         attribute::value_delete $attribute_id $enum_value

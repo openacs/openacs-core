@@ -22,6 +22,8 @@ ad_page_contract {
     }
 }
 
+security::csrf::new
+
 set context [list "Add attribute"]
 set export_vars [export_vars -form {object_type return_url}]
 

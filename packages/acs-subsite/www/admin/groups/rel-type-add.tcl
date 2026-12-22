@@ -18,6 +18,8 @@ ad_page_contract {
     primary_rels:multirow
 }
 
+security::csrf::new
+
 set context [list [list "[ad_conn package_url]admin/groups/" "Groups"] [list [export_vars -base one group_id] "One Group"] "Add relation type"]
 set return_url_enc [ad_urlencode "[ad_conn url]?[ad_conn query]"]
 

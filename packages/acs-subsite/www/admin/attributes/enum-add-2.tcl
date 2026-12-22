@@ -13,6 +13,8 @@ ad_page_contract {
     { return_url:localurl "" }
 }
 
+subsite::admin::require_post
+
 set max_sort_order [db_string select_max_sort_order {}]
 
 db_transaction {

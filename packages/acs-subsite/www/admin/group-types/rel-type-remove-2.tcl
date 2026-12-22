@@ -12,6 +12,8 @@ ad_page_contract {
     { operation:trim "No, I want to cancel my request" }
 }
 
+subsite::admin::require_post
+
 if { $return_url eq "" } {
     # Pull out the group_type now as we may delete the row later
     db_1row select_group_type {

@@ -4,7 +4,10 @@
 
 <h1>@doc.title@</h1>
 
-<listtemplate name="nodes"></listtemplate>
+<p>Open a branch to load its immediate children. Select a node name to make it the root of the view.</p>
+<div class="site-map-tree">
+  <listtemplate name="nodes"></listtemplate>
+</div>
 
 <ul>
 <li><a href="application-new">#acs-subsite.Create_new_application#</a></li>

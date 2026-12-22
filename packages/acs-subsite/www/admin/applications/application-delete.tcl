@@ -61,6 +61,8 @@ if { !$confirm_p } {
     return
 }
 
+subsite::admin::require_post
+
 # First unmount and delete the site-nodes, then delete the package, in separate transactions, 
 # so even if the package deletion fails, it'll be gone from this subsite.
 set package_ids $package_id

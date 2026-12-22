@@ -18,6 +18,8 @@ ad_page_contract {
     primary_rels:multirow
 }
 
+security::csrf::new
+
 set return_url_enc [ad_urlencode "[ad_conn url]?[ad_conn query]"]
 
 set doc(title) [_ acs-subsite.Add_a_permissible_relationship_type]

@@ -19,7 +19,10 @@ ad_page_contract {
 set doc(title) [_ acs-subsite.Add_group_type]
 set context [list [list "[ad_conn package_url]admin/group-types/" [_ acs-subsite.Group_Types]] [_ acs-subsite.Add_type]]
 
+subsite::admin::protect_form group_type
+
 template::form create group_type
+template::element create group_type __csrf_token -datatype text -widget hidden -value $::__csrf_token
 
 template::element create group_type object_type \
     -datatype "text" \

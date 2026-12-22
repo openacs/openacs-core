@@ -12,6 +12,8 @@ ad_page_contract {
     { operation:trim "No, I want to cancel my request" }
 }
 
+subsite::admin::require_post
+
 # Pull out info we need
 if { ![db_0or1row select_group_id {
     select g.group_id, g.rel_type

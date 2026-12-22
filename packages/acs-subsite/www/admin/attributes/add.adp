@@ -4,6 +4,7 @@
 <property name="focus">main_form.pretty_name</property>
 
 <form method="post" name="main_form" action="add-2">
+  <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
 @export_vars;noquote@
 
 <table>

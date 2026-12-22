@@ -25,6 +25,8 @@ ad_page_contract {
     }
 }
 
+subsite::admin::require_post
+
 db_dml update_member_state {
     update membership_rels
     set member_state = :member_state

@@ -46,6 +46,7 @@
   <if @admin_p;literal@ true and @member_state@ ne "">
         <li> Member State:
       <form method="post" action="change-member-state">
+  <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
     	<div>
       <input type="hidden" name="return_url" value="@QQreturn_url@">
       <input type="hidden" name="rel_id" value="@rel_id@">

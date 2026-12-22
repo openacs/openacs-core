@@ -17,7 +17,10 @@ ad_page_contract {
 
 set context [list [list "../" "Relationship types"] [list [export_vars -base one role] "One role"] "Edit"]
 
+subsite::admin::protect_form role_form
+
 template::form create role_form
+template::element create role_form __csrf_token -datatype text -widget hidden -value $::__csrf_token
 
 if { ![template::form is_submission role_form] } {
     db_1row select_role_props {

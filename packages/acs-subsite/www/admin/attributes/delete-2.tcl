@@ -12,6 +12,8 @@ ad_page_contract {
     { operation "" }
 }
 
+subsite::admin::require_post
+
 if {$operation eq "Yes, I really want to delete this attribute"} {
     db_transaction {
         set object_type [db_string select_object_type {

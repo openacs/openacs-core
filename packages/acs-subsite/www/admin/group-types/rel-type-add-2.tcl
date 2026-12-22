@@ -22,6 +22,8 @@ ad_page_contract {
     }
 }
 
+subsite::admin::require_post
+
 
 if { [catch {
     set group_rel_type_id [db_nextval acs_object_id_seq]

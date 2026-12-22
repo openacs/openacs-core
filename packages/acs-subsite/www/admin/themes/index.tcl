@@ -7,6 +7,8 @@ ad_page_contract {
     {rename_theme ""}
 }
 
+security::csrf::new
+
 set doc(title) [_ acs-subsite.Themes]
 set context [list $doc(title)]
 
@@ -48,9 +50,7 @@ list::create \
                 <adp:icon name="radio-checked" title="#acs-subsite.Modified_theme#">
                 </if>
                 <else>
-                <a href="set?theme=@themes.key@" title="#acs-subsite.Select_theme#">
-                <adp:icon name="radio-unchecked" title="#acs-subsite.Select_theme#">                
-                </a>
+                <include src="/packages/acs-subsite/lib/admin-post-action" url="@themes.select_url;literal@" label="#acs-subsite.Select_theme#" icon="radio-unchecked" icon_only_p="1">
                 </else>
             }
             html { align center }
@@ -60,7 +60,8 @@ list::create \
             display_template {
                 <if @themes.modified_p;literal@ true>
                 <if @rename_theme@ eq @themes.key;literal@>
-                <form name="rename_theme" action="save-new">
+                <form method="post" name="rename_theme" action="save-new">
+                <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
                 <div>
                 <label for="new-theme">New key: </label>
                 <input id="new-theme" name="new_theme" type="text" value="@themes.key@" size="40"><br>
@@ -81,11 +82,9 @@ list::create \
             sub_class narrow
             display_template {
                 <if @themes.usage_count;literal@ eq 0>
-                <adp:icon name="trash" title="#acs-subsite.Delete_this_theme#">
+                <include src="/packages/acs-subsite/lib/admin-post-action" url="@themes.delete_url;literal@" label="#acs-subsite.Delete_this_theme#" icon="trash" icon_only_p="1">
                 </if>
             }
-            link_url_eval {[export_vars -base delete { {theme $key} }]}
-            link_html { title "#acs-subsite.Delete_this_theme#" }
         }
     }
 
@@ -93,7 +92,9 @@ set subsite_id [ad_conn subsite_id]
 set currentThemeKey [parameter::get -parameter ThemeKey -package_id $subsite_id]
 
 set package_keys [subsite::package_keys]
-db_multirow -extend {active_p modified_p delete_p usage_count} themes select_themes {} {
+db_multirow -extend {active_p modified_p delete_p usage_count select_url delete_url} themes select_themes {} {
+    set select_url [export_vars -base set {{theme $key}}]
+    set delete_url [export_vars -base delete {{theme $key}}]
     set active_p [expr {$currentThemeKey eq $key}]
     set modified_p [expr {$active_p && [subsite::get_theme_subsites \
                                             -theme $key \

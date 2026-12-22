@@ -11,7 +11,9 @@ set context [list [_ acs-subsite.Configuration]]
 
 set group_id [application_group::group_id_from_package_id]
 
-ad_form -name name -cancel_url [ad_conn url] -mode display -form {
+subsite::admin::protect_form name
+
+ad_form -name name -csrf_protection_p 1 -cancel_url [ad_conn url] -mode display -form {
     {instance_name:text
         {label "[_ acs-subsite.Subsite_name]"}
         {html {size 50}}

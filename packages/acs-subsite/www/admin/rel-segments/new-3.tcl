@@ -29,6 +29,8 @@ ad_page_contract {
     }
 }
 
+subsite::admin::require_post
+
 
 # Make sure we are creating a segment on a group we can actually see
 permission::require_permission -object_id $group_id -privilege "read"

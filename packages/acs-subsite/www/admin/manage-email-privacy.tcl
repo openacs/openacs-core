@@ -10,7 +10,9 @@ ad_page_contract {
 
 set context [list [list "." "Users"] "\"#acs-subsite.manage_users_email\#\""]
 
-ad_form -name private-email -form {
+subsite::admin::protect_form private-email
+
+ad_form -name private-email -csrf_protection_p 1 -form {
     {level:oneof(select)
         {label "\#acs-subsite.Change_my_email_P\#:"}
         {options {{"[_ acs-subsite.email_as_text_admin]" 4} {"[_ acs-subsite.email_as_image_admin]" 3} \

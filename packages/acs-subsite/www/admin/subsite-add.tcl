@@ -14,7 +14,9 @@ set subsite_pretty_name "[_ acs-subsite.Subsite_name]"
 
 set context [list $page_title]
 
-ad_form -name subsite -cancel_url . -form {
+subsite::admin::protect_form subsite
+
+ad_form -name subsite -csrf_protection_p 1 -cancel_url . -form {
     {node_id:key}}
 
 set subsite_package_options [subsite::util::get_package_options]

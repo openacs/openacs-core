@@ -10,6 +10,8 @@ ad_page_contract {
   root_id:naturalnum,optional
 }
 
+subsite::admin::confirm_get {Mount package}
+
 permission::require_permission -object_id $package_id -privilege read
 
 site_node::mount -node_id $node_id -object_id $package_id

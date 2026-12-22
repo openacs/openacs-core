@@ -19,7 +19,8 @@ You are creating a segment for
 
 <p>
 
-<form name="segment_new" method="get" action="new-3">
+<form name="segment_new" method="post" action="new-3">
+  <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
 @export_vars;noquote@
 
 Segment Name:

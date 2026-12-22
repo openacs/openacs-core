@@ -31,6 +31,8 @@ ad_page_contract {
   root_id:naturalnum,optional
 }
 
+subsite::admin::require_post
+
 # (bran 2000-06-20) Here I am assuming that only packages can be hung
 # on site_nodes.  Until we have a general framework for mutators
 # I can hardly do anything better.

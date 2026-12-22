@@ -14,6 +14,9 @@ ad_page_contract {
     {rename_application:integer {}}
 }
 
+set __csrf_token [security::csrf::new]
+template::head::add_css -href /resources/acs-subsite/site-map-tree.css
+
 if {$root_id eq ""} {
     set root_id [ad_conn node_id]
 }
@@ -64,12 +67,9 @@ set subsite_number [db_string count_subsites {
     select count(*) from apm_packages where package_key = 'acs-subsite'
 }]
 
-if {[llength $expand] == 0} {
-    lappend expand $root_id
-    if { $parent_id ne "" } {
-        #lappend expand $parent_id
-    }
-}
+# The selected root always shows its immediate children. Other branches
+# are traversed only when explicitly expanded.
+set expand [lsort -integer -unique [linsert $expand 0 $root_id]]
 
 template::list::create \
     -name nodes \
@@ -81,21 +81,28 @@ template::list::create \
             html "align left"
             display_template {
                 <if @nodes.node_id@ ne -99999>
-                  <a name="@nodes.node_id@">@nodes.tree_indent;noquote@</a>
-                <if @nodes.expand_mode@ eq 1>
-                  (<a href="?@nodes.expand_url@#@nodes.node_id@">+</a>)
-                </if>
-                <if @nodes.expand_mode@ eq 2>
-                  (<a href="?@nodes.expand_url@#@nodes.node_id@">-</a>)
-                </if>
-                <if @nodes.instance_url@ ne none>
-                  <a href="@nodes.name_url@">@nodes.name;noquote@</a>
-                </if><else>
-                  @nodes.name;noquote@
-                </else>
+                  <div class="site-map-node" id="@nodes.node_id@">
+                    @nodes.tree_indent;noquote@
+                    <if @nodes.expand_mode@ eq 1>
+                      <a class="site-map-disclosure" href=".?@nodes.expand_url@#@nodes.node_id@" aria-expanded="false" aria-label="Expand @nodes.name@" title="Expand @nodes.name@"><span aria-hidden="true">&#9656;</span></a>
+                    </if>
+                    <elseif @nodes.expand_mode@ eq 2>
+                      <a class="site-map-disclosure" href=".?@nodes.expand_url@#@nodes.node_id@" aria-expanded="true" aria-label="Collapse @nodes.name@" title="Collapse @nodes.name@"><span aria-hidden="true">&#9662;</span></a>
+                    </elseif>
+                    <else>
+                      <span class="site-map-disclosure site-map-disclosure-placeholder" aria-hidden="true"></span>
+                    </else>
+                    <span class="site-map-node-name">
+                    <if @nodes.instance_url@ ne none>
+                      <a href="@nodes.name_url@">@nodes.name@</a>
+                    </if>
+                    <else>@nodes.name@</else>
+                    </span>
+                  </div>
                 <if @nodes.action_type@ eq "new_folder">
-                <form name="new_parent" action="new">
-                <div>@nodes.tree_indent;noquote@
+                <form name="new_parent" method="post" action="new">
+                <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
+                <div>
                 @nodes.action_form_part;noquote@
                 <input name="name" type="text" size="8" value="Untitled">
                 <input type="submit" value="New"></div>
@@ -111,14 +118,16 @@ template::list::create \
             html "align left"
             display_template {
                 <if @nodes.action_type@ eq "new_app">
-                <form name="new_application" action="package-new">
+                <form name="new_application" method="post" action="package-new">
+                <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
                 <div><input name="instance_name" type="text" size="8" value="">
                 @nodes.action_form_part;noquote@
                 <input type="submit" value="New"></div>
                 </form>
                 </if>
                 <if @nodes.action_type@ eq "rename_app">
-                <form name="rename_application" action="rename">
+                <form name="rename_application" method="post" action="rename">
+                <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
                 <div><input name="instance_name" type="text" value="@nodes.instance@">
                 @nodes.action_form_part;noquote@
                 <input type="submit" value="Rename"></div>
@@ -143,7 +152,7 @@ template::list::create \
                 </if>
                 <else><adp:icon name='folder-add' invisible='true'></else>
                 <if @nodes.unmount_url@ ne "">
-                  <a href="@nodes.unmount_url@"><adp:icon name='unmount' title='[_ acs-subsite.unmount]'></a>
+                  <include src="/packages/acs-subsite/lib/admin-post-action" url="@nodes.unmount_url;literal@" label="#acs-subsite.unmount#" icon="unmount" icon_only_p="1">
                 </if>
                 <else><adp:icon name='unmount' invisible='true'></else>
                 <if @nodes.rename_url@ ne "">
@@ -151,7 +160,7 @@ template::list::create \
                 </if>
                 <else><adp:icon name='edit' invisible='true'></else>
                 <if @nodes.delete_url@ ne "">
-                <a href="@nodes.delete_url@" id="@nodes.delete_id;literal@"><adp:icon name='trash' title='[_ acs-subsite.delete]'></a>
+                <include src="/packages/acs-subsite/lib/admin-post-action" url="@nodes.delete_url;literal@" label="#acs-subsite.delete#" icon="trash" icon_only_p="1" button_id="@nodes.delete_id;literal@">
                 </if>
                 <else><adp:icon name='trash' invisible='true'></else>
                 <if @nodes.parameters_url@ ne "">
@@ -182,9 +191,6 @@ multirow create nodes \
     action_type action_form_part add_folder_url new_app_url unmount_url mount_url \
     rename_url delete_url parameters_url permissions_url extra_form_part delete_id
 
-set open_nodes [list]
-set open_nodes [list $root_id]
-
 db_foreach nodes_select {} {
     set add_folder_url ""
     set new_app_url ""
@@ -195,9 +201,6 @@ db_foreach nodes_select {} {
     set parameters_url ""
     set permissions_url ""
 
-    if { $parent_id ni $open_nodes && $parent_id ne "" && $mylevel > 2 } {
-        continue
-    }
     if {$name eq ""} {
         set name "/"
     }
@@ -232,11 +235,7 @@ db_foreach nodes_select {} {
         set delete_url [export_vars -base delete {expand:multiple root_id node_id}]
     }
 
-    # use the indent variable to hold current indent level we'll use it later to indent stuff at the end by the amount of the last node
-    set indent ""
-    for {set i 0} {$i < 3*$mylevel} {incr i} {
-        append indent "&nbsp;"
-    }
+    set indent [string repeat {<span class="site-map-guide" aria-hidden="true"></span>} $mylevel]
 
     #
     # Values for expand_mode:
@@ -245,13 +244,12 @@ db_foreach nodes_select {} {
     #  2: has children, node is open
     #
     set expand_mode 0
-    if {!$root_p && $n_children > 0} {
+    if {$in_branch_p && $node_id != $root_id && $n_children > 0} {
         set expand_mode 1
         set urlvars [list]
         foreach n $expand {
             if {$n == $node_id} {
                 set expand_mode 2
-                lappend open_nodes "$node_id"
             } else {
                 lappend urlvars "expand=$n"
             }
@@ -297,7 +295,6 @@ db_foreach nodes_select {} {
     }
     set delete_id delete-$node_id
 
-    #ns_log notice "append name <$name> name_url <$name_url> expand_mode $expand_mode"
     multirow append nodes \
         $node_id $expand_mode $expand_url $indent $name $name_url $object_name $url $package_pretty_name \
         $action_type $action_form_part $add_folder_url $new_app_url $unmount_url $mount_url \
@@ -309,7 +306,8 @@ db_foreach nodes_select {} {
 }
 
 set new_app_form_part_1 [subst {
-    <form name="new_application" action="package-new">
+    <form name="new_application" method="post" action="package-new">
+                [subsite::admin::csrf_field]
     <div>
     <input type="hidden" name="node_id" value="$node(node_id)">
     <input type="hidden" name="root_id" value="$node(node_id)">

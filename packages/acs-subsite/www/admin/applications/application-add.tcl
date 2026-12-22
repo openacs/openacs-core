@@ -26,7 +26,9 @@ set main_subsite_p [expr {[info exists node_id] && $node_id == $main_subsite_id}
 
 set multiple_add_url [export_vars -base multiple-add { return_url }]
 
-ad_form -name application -cancel_url . -form {
+subsite::admin::protect_form application
+
+ad_form -name application -csrf_protection_p 1 -cancel_url . -form {
     {return_url:text(hidden),optional}
     {node_id:key}
     {package_key:text(select)

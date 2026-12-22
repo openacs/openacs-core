@@ -25,6 +25,8 @@ ad_page_contract {
     }
 }
 
+security::csrf::new
+
 set subsite_group_id [application_group::group_id_from_package_id]
 
 # If the user has specified a rel_type, redirect to new-2

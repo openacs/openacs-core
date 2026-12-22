@@ -16,6 +16,8 @@ ad_page_contract {
     }
 }
 
+subsite::admin::require_post
+
 #
 # Save the current setting under a new name
 #

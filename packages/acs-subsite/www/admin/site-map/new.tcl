@@ -42,6 +42,8 @@ ad_page_contract {
     node_type_ck {The node type you specified is invalid}
 }
 
+subsite::admin::require_post
+
 set user_id [ad_conn user_id]
 set ip_address [ad_conn peeraddr]
 

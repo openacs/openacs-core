@@ -1,0 +1,44 @@
+.site-map-tree {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--bs-border-color, #d7dce1);
+    border-radius: 6px;
+}
+
+.site-map-tree .site-map-node {
+    display: flex;
+    align-items: baseline;
+    min-width: 0;
+}
+
+.site-map-guide,
+.site-map-disclosure {
+    flex: 0 0 1.65rem;
+}
+
+.site-map-guide {
+    align-self: stretch;
+    background: linear-gradient(var(--bs-border-color, #d7dce1), var(--bs-border-color, #d7dce1))
+        center / 1px 100% no-repeat;
+}
+
+.site-map-disclosure {
+    display: inline-block;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.site-map-disclosure:hover,
+.site-map-disclosure:focus-visible {
+    background-color: var(--bs-tertiary-bg, rgba(127, 127, 127, .12));
+}
+
+.site-map-disclosure-placeholder::before {
+    content: "\00b7";
+    opacity: .6;
+}
+
+.site-map-node-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}

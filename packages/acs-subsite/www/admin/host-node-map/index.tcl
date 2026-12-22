@@ -25,7 +25,7 @@ template::list::create \
             label "[_ acs-subsite.Root_URL]"
         }
         delete_url {
-            display_template "<if @host_node_pairs.delete_url@ not nil><a href=\"@host_node_pairs.delete_url@\" title=\"Delete this mapping\">delete</a></if>"
+            display_template {<if @host_node_pairs.delete_url@ not nil><include src="/packages/acs-subsite/lib/admin-post-action" url="@host_node_pairs.delete_url;literal@" label="delete" title="Delete this mapping"></if>}
         }
     }
 
@@ -65,7 +65,9 @@ foreach node_id [site_node::get_children -element node_id -node_id $parent_node_
 }
 set sorted_node_list [lsort -dictionary $node_list]
 
-ad_form -name add_host_node_mapping -export {parent_node_id} -form {
+subsite::admin::protect_form add_host_node_mapping
+
+ad_form -name add_host_node_mapping -csrf_protection_p 1 -export {parent_node_id} -form {
     {host:text(text)
         {label "[_ acs-subsite.Hostname]"}
         {html {size 40}}

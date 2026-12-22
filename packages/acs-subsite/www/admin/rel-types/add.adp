@@ -5,6 +5,7 @@
 <if primary_rels:rowcount eq 0> 
 
 <form method="post" action="add-2">
+  <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
 @export_form_vars@
 
 Select relation type:

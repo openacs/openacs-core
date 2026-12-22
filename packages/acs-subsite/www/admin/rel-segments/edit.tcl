@@ -25,7 +25,9 @@ set view_url [export_vars -base one { segment_id }]
 
 set context [list [list "./" "Relational segments"] [list $view_url "One segment"] "Edit"]
 
-ad_form -name segment -cancel_url $view_url -form {
+subsite::admin::protect_form segment
+
+ad_form -name segment -csrf_protection_p 1 -cancel_url $view_url -form {
     {segment_id:integer(hidden),key}
     {segment_name:text
         {label "Name"}

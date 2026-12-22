@@ -20,6 +20,7 @@ Note: Every value must have a unique name. Duplicate names will be ignored.
 
 
 <form method="post" action="enum-add-2">
+  <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
 @export_vars;noquote@
 
 <table>

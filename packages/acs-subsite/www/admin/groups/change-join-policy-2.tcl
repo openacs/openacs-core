@@ -24,6 +24,8 @@ ad_page_contract {
     }
 }
 
+subsite::admin::require_post
+
 
 
 db_dml update_join_policy {

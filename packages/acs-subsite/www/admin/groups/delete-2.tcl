@@ -20,6 +20,8 @@ ad_page_contract {
     }
 }
 
+subsite::admin::require_post
+
 if {$operation eq "Yes, I really want to delete this group"} {
     db_transaction {
         set group_type [group::delete $group_id]

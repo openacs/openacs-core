@@ -13,7 +13,7 @@
 
   <ul>
     <multiple name="unmounted">
-      <li><a href="@unmounted.url@">@unmounted.name@</a> (@unmounted.package_pretty_name@)
+      <li><include src="/packages/acs-subsite/lib/admin-post-action" url="@unmounted.url;literal@" label="@unmounted.name;literal@"> (@unmounted.package_pretty_name@)
     </multiple>
   </ul>
 </if>
@@ -26,7 +26,7 @@
 
   <ul>
     <multiple name="mounted">
-      <li><a href="@mounted.url@">@mounted.name@</a> (@mounted.package_pretty_name@)
+      <li><include src="/packages/acs-subsite/lib/admin-post-action" url="@mounted.url;literal@" label="@mounted.name;literal@"> (@mounted.package_pretty_name@)
     </multiple>
   </ul>
 </if>
@@ -39,7 +39,7 @@
 
   <ul>
     <multiple name="singleton">
-      <li><a href="@singleton.url@">@singleton.name@</a> (@singleton.package_pretty_name@)
+      <li><include src="/packages/acs-subsite/lib/admin-post-action" url="@singleton.url;literal@" label="@singleton.name;literal@"> (@singleton.package_pretty_name@)
     </multiple>
   </ul>
 </if>

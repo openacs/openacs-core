@@ -12,6 +12,8 @@ ad_page_contract {
     { return_url:localurl "" }
 }
 
+subsite::admin::require_post
+
 if { $operation ne "Yes, I really want to delete this relationship type" } {
     # set the return_url to something useful if we are not deleting
     if { $return_url eq "" } {

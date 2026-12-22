@@ -27,7 +27,10 @@ ad_page_contract {
 
 set context [list [list "[ad_conn package_url]admin/rel-types/" "Relationship types"] "Add relation type"]
 
+subsite::admin::protect_form rel_type
+
 template::form create rel_type
+template::element create rel_type __csrf_token -datatype text -widget hidden -value $::__csrf_token
 
 template::element create rel_type return_url \
         -optional \

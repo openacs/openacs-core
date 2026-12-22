@@ -27,6 +27,8 @@ ad_page_contract {
     }
 }
 
+subsite::admin::require_post
+
 # Let's see if the attribute already exists
 
 if { [attribute::exists_p $object_type $pretty_name] } {

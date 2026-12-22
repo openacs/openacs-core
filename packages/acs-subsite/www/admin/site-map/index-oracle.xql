@@ -13,7 +13,7 @@
                    url,
                    parent_url,
                    name,
-                   root_p,
+                   1 as in_branch_p,
                    mylevel - 1 as mylevel,
                    object_id,
                    object_name,
@@ -27,21 +27,29 @@
                          site_node.url(parent_id) as parent_url,
                          name,
                          (select count(*)
-                          from site_nodes
-                          where parent_id = n.node_id) as n_children,
-                         decode(node_id, site_node.node_id('/'), 1, 0) as root_p,
+                          from site_nodes child
+                          where parent_id = n.node_id
+                            and (object_id is null
+                                 or exists (
+                                     select 1 from acs_object_party_privilege_map ppm
+                                     where ppm.object_id = child.object_id
+                                       and ppm.party_id = :user_id
+                                       and ppm.privilege = 'read'))) as n_children,
                          level as mylevel,
                          object_id,
                          acs_object.name(object_id) as object_name,
                          directory_p,
                          parent_id
-                  from site_nodes n
-                  where (object_id is null
+                  from (
+                      select sn.*
+                      from site_nodes sn
+                      where sn.object_id is null
                          or exists (
-                            select 1 from acs_object_party_privilege_map ppm 
-                             where ppm.object_id = n.object_id 
-                               and ppm.party_id = :user_id 
-                               and ppm.privilege = 'read'))
+                             select 1 from acs_object_party_privilege_map ppm
+                             where ppm.object_id = sn.object_id
+                               and ppm.party_id = :user_id
+                               and ppm.privilege = 'read')
+                  ) n
             start with node_id = nvl(:root_id, site_node.node_id('/'))
             connect by prior node_id = parent_id and parent_id in ([join $expand ", "])) site_map
             where site_map.object_id = p.package_id (+)

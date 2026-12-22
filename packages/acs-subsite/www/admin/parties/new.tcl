@@ -150,7 +150,10 @@ if { $party_type_exact_p == "f"
     return
 }
 
+subsite::admin::protect_form add_party
+
 template::form create add_party
+template::element create add_party __csrf_token -datatype text -widget hidden -value $::__csrf_token
 
 if { [template::form is_request add_party] } {
 

@@ -11,6 +11,8 @@ ad_page_contract {
 } {
     package_id:naturalnum
 }
+
+subsite::admin::confirm_get {Delete package instance}
 db_transaction {
 
     # DRB: There used to be a "catch" around the "set" but I removed it because

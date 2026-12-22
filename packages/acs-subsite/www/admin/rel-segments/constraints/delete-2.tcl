@@ -14,6 +14,8 @@ ad_page_contract {
     { return_url:localurl "" }
 }
 
+subsite::admin::require_post
+
 permission::require_permission -object_id $constraint_id -privilege delete
 
 set package_id [ad_conn package_id]

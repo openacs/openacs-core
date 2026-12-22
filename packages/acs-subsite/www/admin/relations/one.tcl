@@ -37,6 +37,8 @@ ad_page_contract {
     }
 }
 
+security::csrf::new
+
 set admin_p [permission::permission_p -object_id $rel_id -privilege "admin"]
 set delete_p [permission::permission_p -object_id $rel_id -privilege "delete"]
 set write_p [permission::permission_p -object_id $rel_id -privilege "write"]

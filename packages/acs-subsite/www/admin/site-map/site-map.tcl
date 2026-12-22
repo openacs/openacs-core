@@ -14,6 +14,8 @@ ad_page_contract {
     {rename_application:integer {}}
 }
 
+set __csrf_token [security::csrf::new]
+
 if {$root_id eq ""} {
     set root_id [ad_conn node_id]
 }
@@ -92,10 +94,10 @@ template::list::create \
     -key node_id \
     -has_checkboxes \
     -bulk_actions {
-        "Allow for view (Publish)" "allow-for-view"
+        "Allow for view (Publish)" "allow-for-view" "Publish selected nodes"
     } \
     -bulk_action_method post \
-    -bulk_action_export_vars { return_url } \
+    -bulk_action_export_vars { return_url __csrf_token } \
     -elements {
         checkbox {
             display_template {
@@ -133,7 +135,8 @@ template::list::create \
                 </if>
                 <if @nodes.action_type@ eq "new_folder">
                 <a name="add" />
-                <form name="new_parent" action="new">
+                <form name="new_parent" method="post" action="new">
+                <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
                 @nodes.tree_indent;noquote@
                 @nodes.action_form_part;noquote@
                 <input name="name" type="text" size="8" value="Untitled">
@@ -147,7 +150,8 @@ template::list::create \
             display_template {
                 <if @nodes.action_type@ eq "new_app">
                 <a name="new" />
-                <form name="new_application" action="package-new">
+                <form name="new_application" method="post" action="package-new">
+                <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
                 <input name="instance_name" type="text" size="8" value="">
                 @nodes.action_form_part;noquote@
                 <input type="submit" value="New">
@@ -155,7 +159,8 @@ template::list::create \
                 </if>
                 <if @nodes.action_type@ eq "rename_app">
                 <a name="rename" />
-                <form name="rename_application" action="rename">
+                <form name="rename_application" method="post" action="rename">
+                <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
                 <input name="instance_name" type="text" value="@nodes.instance@">
                 @nodes.action_form_part;noquote@
                 <input type="submit" value=Rename>

@@ -53,7 +53,10 @@ db_1row select_rel_properties {
 set role_one_name [lang::util::localize $role_one_name]
 set role_two_name [lang::util::localize $role_two_name]
 
+subsite::admin::protect_form constraint_new
+
 template::form create constraint_new
+template::element create constraint_new __csrf_token -datatype text -widget hidden -value $::__csrf_token
 
 template::element create constraint_new rel_segment \
 	-value $rel_segment \

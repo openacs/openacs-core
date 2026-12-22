@@ -15,6 +15,8 @@ ad_page_contract {
     }
 }
 
+subsite::admin::confirm_get {Select theme}
+
 subsite::set_theme -theme $theme
 
 ns_returnredirect "."

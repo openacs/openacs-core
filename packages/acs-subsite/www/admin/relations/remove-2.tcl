@@ -18,6 +18,8 @@ ad_page_contract {
     }
 }
 
+subsite::admin::require_post
+
 if {$operation eq "Yes, I really want to remove this relation"} {
     db_transaction {
         relation_remove $rel_id

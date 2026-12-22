@@ -18,6 +18,8 @@ ad_page_contract {
     primary_rels:multirow
 }
 
+security::csrf::new
+
 set context [list "Add relation type"]
 set constraint_id [db_nextval "acs_object_id_seq"]
 set export_form_vars [export_vars -form {constraint_id object_type return_url}]

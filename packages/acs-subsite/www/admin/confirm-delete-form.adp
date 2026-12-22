@@ -1,4 +1,5 @@
-<form method="get" action="@action@">
+<form method="post" action="@action@">
+<input type="hidden" name="__csrf_token" value="@::__csrf_token@">
 @export_vars;noquote@
 
 <div>

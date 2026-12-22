@@ -10,6 +10,8 @@ ad_page_contract {
     {root_id:naturalnum ""}
 }
 
+subsite::admin::confirm_get {Delete site node}
+
 if {$root_id == $node_id} {
     set root_id [site_node::get_parent_id -node_id $node_id]
 }

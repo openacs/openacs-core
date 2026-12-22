@@ -86,7 +86,10 @@ if { $exact_p == "f"
     return
 }
 
+subsite::admin::protect_form add_relation
+
 template::form create add_relation
+template::element create add_relation __csrf_token -datatype text -widget hidden -value $::__csrf_token
 
 foreach var $export_var_list {
     template::element create add_relation $var \

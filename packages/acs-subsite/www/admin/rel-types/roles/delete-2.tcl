@@ -14,6 +14,8 @@ ad_page_contract {
     { return_url:localurl "" }
 }
 
+subsite::admin::require_post
+
 
 if {$operation eq "Yes, I really want to delete this role"} {
     db_transaction {

@@ -92,7 +92,10 @@ if { $user_type_exact_p == "f"
     return
 }
 
+subsite::admin::protect_form add_user
+
 template::form create add_user
+template::element create add_user __csrf_token -datatype text -widget hidden -value $::__csrf_token
 
 if { [template::form is_request add_user] } {
 

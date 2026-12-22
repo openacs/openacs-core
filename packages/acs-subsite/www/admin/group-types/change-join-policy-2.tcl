@@ -11,6 +11,8 @@ ad_page_contract {
     {return_url:localurl ""}
 }
 
+subsite::admin::require_post
+
 if { ![db_0or1row select_pretty_name {
     select t.dynamic_p,
            decode(gt.group_type, null, 0, 1) as group_type_exists_p

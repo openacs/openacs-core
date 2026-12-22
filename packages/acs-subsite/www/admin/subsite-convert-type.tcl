@@ -18,7 +18,9 @@ if { [llength $subsite_package_options] == 0 } {
     ad_script_abort
 }
 
-ad_form -name subsite -cancel_url . -form {
+subsite::admin::protect_form subsite
+
+ad_form -name subsite -csrf_protection_p 1 -cancel_url . -form {
     {package_key:text(select)
         {label "Subsite Package"}
         {help_text "Choose the new subsite package type"}

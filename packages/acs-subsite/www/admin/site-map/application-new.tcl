@@ -18,7 +18,9 @@ set packages [db_list_of_lists package_types {
     order  by upper(pretty_name)
 }]
 
-ad_form -name application -cancel_url . -form {
+subsite::admin::protect_form application
+
+ad_form -name application -csrf_protection_p 1 -cancel_url . -form {
     {package_key:text(select)
         {label "Application"}
         {options $packages}

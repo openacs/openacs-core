@@ -13,7 +13,8 @@ You are creating a segment to represent all @role_pretty_plural@ of
 
 <p>
 
-<form name="segment_new" method="get" action="new-3">
+<form name="segment_new" method="post" action="new-3">
+  <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
 @export_vars;noquote@
 <div>
 Segment Name:

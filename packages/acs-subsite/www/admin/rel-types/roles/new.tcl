@@ -20,7 +20,10 @@ ad_page_contract {
 
 set context [list [list "../" "Relationship types"] [list "[ad_conn package_url]admin/rel-types/roles/" "Roles"] "Create role"]
 
+subsite::admin::protect_form role_form
+
 template::form create role_form
+template::element create role_form __csrf_token -datatype text -widget hidden -value $::__csrf_token
 
 template::element create role_form return_url \
 	-optional \

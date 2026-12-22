@@ -15,6 +15,8 @@ ad_page_contract {
     context:onevalue
 }
 
+subsite::admin::confirm_get {Remove relationship mapping}
+
 if { $group_rel_id eq "" || $group_type_rel_id eq "" } {
     error "Either group_rel_id or group_rel_type_id must be specified"
 }

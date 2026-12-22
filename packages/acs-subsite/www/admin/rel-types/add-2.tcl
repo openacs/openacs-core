@@ -15,6 +15,8 @@ ad_page_contract {
     { return_url:localurl "" }
 }
 
+subsite::admin::require_post
+
 db_dml update_rel_type_mapping {
     insert into group_type_allowed_rels
     (constraint_id, group_type, rel_type)

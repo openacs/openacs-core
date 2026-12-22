@@ -1,0 +1,65 @@
+.object-type-tree {
+    max-width: 70rem;
+}
+
+.object-type-tree-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .75rem 1rem;
+    margin-block-end: .75rem;
+}
+
+.object-type-tree-header h1 {
+    margin: 0;
+}
+
+.object-type-tree > ul {
+    border: 1px solid var(--bs-border-color, #d7dce1);
+    border-radius: 6px;
+    padding: .75rem;
+}
+
+.object-type-tree ul {
+    list-style: none;
+    margin-block: 0;
+}
+
+.object-type-tree li::before {
+    content: none;
+    display: none;
+}
+
+.object-type-tree li {
+    margin-block: .2rem;
+    overflow-wrap: anywhere;
+}
+
+.object-type-tree li ul {
+    border-inline-start: 1px solid var(--bs-border-color, #d7dce1);
+    margin-inline-start: .45rem;
+    padding-inline-start: clamp(.55rem, 2vw, 1.15rem);
+}
+
+.object-type-tree summary,
+.object-type-tree-leaf {
+    padding: .3rem .45rem;
+    line-height: 1.45;
+}
+
+.object-type-tree summary {
+    display: list-item;
+    list-style: revert;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.object-type-tree summary:hover,
+.object-type-tree summary:focus-visible {
+    background-color: var(--bs-tertiary-bg, rgba(127, 127, 127, .12));
+}
+
+.object-type-tree .object-type-tree-leaf {
+    padding-inline-start: 1.35rem;
+}

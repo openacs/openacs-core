@@ -10,7 +10,7 @@
 </p>
 
 <p>
-  <a href="@yes_url@" class="button">Delete</a> 
+  <include src="/packages/acs-subsite/lib/admin-post-action" url="@yes_url;literal@" label="Delete" presentation="button">
   &nbsp;&nbsp;&nbsp;&nbsp;
   <a href="@no_url@" class="button">Cancel, do not delete</a>
 </p>

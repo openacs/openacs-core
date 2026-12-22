@@ -101,7 +101,10 @@ if { $group_type_exact_p == "f"
     return
 }
 
+subsite::admin::protect_form add_group
+
 template::form create add_group
+template::element create add_group __csrf_token -datatype text -widget hidden -value $::__csrf_token
 
 attribute::add_form_elements -form_id add_group -variable_prefix group -start_with group -object_type $group_type
 attribute::add_form_elements -form_id add_group -variable_prefix rel -start_with relationship -object_type $add_with_rel_type

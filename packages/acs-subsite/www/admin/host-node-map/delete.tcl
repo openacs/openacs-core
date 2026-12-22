@@ -7,6 +7,8 @@ ad_page_contract {
     node_id:naturalnum,notnull
 }
 
+subsite::admin::confirm_get {Delete host mapping}
+
 # Flush the cache
 util_memoize_flush_regexp "rp_lookup_node_from_host"
 

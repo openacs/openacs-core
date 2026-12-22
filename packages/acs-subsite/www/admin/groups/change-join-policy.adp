@@ -7,6 +7,7 @@
 <blockquote>
 
 <form method="post" action="change-join-policy-2">
+  <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
 <input type="hidden" name="group_id" value="@group_id@">
 <input type="hidden" name="return_url" value="@QQreturn_url@">
 <select name="join_policy">

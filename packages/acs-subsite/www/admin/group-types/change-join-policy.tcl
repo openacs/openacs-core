@@ -19,6 +19,8 @@ ad_page_contract {
     possible_join_policies:onevalue
 }
 
+security::csrf::new
+
 set context [list \
         [list "[ad_conn package_url]admin/group-types/" "Group types"] \
         [list [export_vars -base one group_type] "One type"] \

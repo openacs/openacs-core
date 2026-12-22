@@ -45,6 +45,8 @@ ad_page_contract {
     }
 }
 
+subsite::admin::require_post
+
 if { [catch {
     set group_rel_id [db_nextval acs_object_id_seq]
     db_dml insert_rel_type {

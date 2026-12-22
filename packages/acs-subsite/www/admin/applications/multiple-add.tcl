@@ -13,7 +13,9 @@ set context [list [list "." [_ acs-subsite.Applications]] $doc(title)]
 
 set packages [subsite::get_application_options]
 
-ad_form -name application -cancel_url . -export { return_url } -form {
+subsite::admin::protect_form application
+
+ad_form -name application -csrf_protection_p 1 -cancel_url . -export { return_url } -form {
     {package_key:text(checkbox),multiple
         {label "[_ acs-subsite.Select_Applications]"}
         {options $packages}

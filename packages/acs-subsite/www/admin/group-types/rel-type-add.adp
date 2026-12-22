@@ -9,7 +9,8 @@
   <p>There are no other relationship types that you can add. You can <a href="../rel-types/new?return_url=@return_url_enc@">create a new relationship type</a> if you like.</p>
 </if>
 <else>
-<form method="get" action="rel-type-add-2">
+<form method="post" action="rel-type-add-2">
+  <input type="hidden" name="__csrf_token" value="@::__csrf_token@">
 <div>@export_vars;noquote@</div>
 
 <div>

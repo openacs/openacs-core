@@ -20,6 +20,8 @@ ad_page_contract {
     }
 }
 
+subsite::admin::require_post
+
 if {$operation eq "Yes, I really want to delete this segment"} {
     if { $return_url eq "" } {
         # Go back to the group for this segment
