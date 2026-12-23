@@ -4,12 +4,41 @@ ad_page_contract {
     path:notnull
 }
 
+# Report links contain absolute paths, but may outlive the report files.
+# Only accept ordinary installation reports directly in XMLReportDir, as
+# listed by index.tcl. Normalize the parent path to reject traversal and
+# directory symlinks, and reject final-component symlinks as well.
+set report_dir [aa_test::xml_report_dir]
+set valid_report_p 0
+if {$report_dir ne "" && [file pathtype $path] eq "absolute"} {
+    if {![catch {
+        set report_dir [file dirname [file normalize [file join $report_dir .report-root]]]
+        set report_path [file normalize $path]
+        set valid_report_p [expr {
+            [file dirname $report_path] eq $report_dir
+            && [string match "*-installreport.xml" [file tail $report_path]]
+            && [file isfile $report_path]
+            && [file type $path] eq "file"
+            && [file readable $report_path]
+        }]
+    }]} {
+        if {$valid_report_p} {set path $report_path}
+    } else {
+        set valid_report_p 0
+    }
+}
+if {!$valid_report_p} {
+    ns_returnnotfound
+    ad_script_abort
+}
+
 aa_test::parse_install_file -path $path -array service
 
 set admin_p [permission::permission_p -object_id [ad_conn package_id] -privilege admin]
 
 set test_path [aa_test::test_file_path -install_file_path $path]
-set has_test_report_p [file exists $test_path]
+# A related test report must not redirect reads through a symlink either.
+set has_test_report_p [expr {[file isfile $test_path] && [file type $test_path] eq "file"}]
 
 multirow create testcase_failures testcase_id count
 
