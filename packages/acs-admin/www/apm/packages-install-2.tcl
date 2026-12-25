@@ -142,7 +142,7 @@ if {$package_key eq ""} {
 
         append body [apm_package_selection_widget $pkg_info_list $result(install)]
         append body [subst {
-            <div><input type="submit" value="Select Data Model Scripts"></div>
+            <div><button type="submit" class="btn btn-default btn-outline-secondary">Select Data Model Scripts</button></div>
             </form>
         }]
 
@@ -152,7 +152,8 @@ if {$package_key eq ""} {
         # it is fairly large.
         ad_set_client_property -clob t apm pkg_install_list $pkg_info_list
 
-        ad_returnredirect packages-install-3
+        # Keep the validated POST for the installer when there are no scripts to review.
+        rp_internal_redirect packages-install-3
         ad_script_abort
 
     } else {
@@ -182,7 +183,7 @@ if {$package_key eq ""} {
             [apm_package_selection_widget $pkg_info_list $result(install)] \
             [subst {
                 <input type="checkbox" name="force_p" value="t"> <strong>Force the install<p></strong>
-                <input type="submit" value="Select Data Model Scripts">
+                <button type="submit" class="btn btn-default btn-outline-secondary">Select Data Model Scripts</button>
                 </form>
             }]
     }

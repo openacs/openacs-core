@@ -99,9 +99,21 @@ foreach pkg_info [ad_get_client_property apm pkg_install_list] {
 
 ad_set_client_property -clob t apm sql_file_paths $sql_file_list
 
+if {$sql_file_list eq ""} {
+    if {[ns_conn method] eq "POST"} {
+        # The installer validates the POST and its CSRF token before installing.
+        rp_internal_redirect packages-install-4
+        ad_script_abort
+    }
+
+    set body {
+        <p>No data model scripts are required.</p>
+        <form action="packages-install-4" method="post">
+    }
+}
 
 append body {
-    <input type=submit value="Install Packages">
+    <button type="submit" class="btn btn-default btn-outline-secondary">Install Packages</button>
     </form>
 }
 

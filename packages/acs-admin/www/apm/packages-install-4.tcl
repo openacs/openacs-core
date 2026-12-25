@@ -21,6 +21,13 @@ set sql_file_paths [ad_get_client_property apm sql_file_paths]
 set title "Package Installation"
 set context [list [list "/acs-admin/apm/" "Package Manager"] $title]
 
+# Register any icon stylesheet before the streaming template writes the head.
+set restart_icon [template::icon -name reload]
+set restart_icon_setup [dict get $restart_icon cmd]
+if {$restart_icon_setup ne ""} {
+    {*}$restart_icon_setup
+}
+
 ad_return_top_of_page [ad_parse_template \
                            -params [list context title] \
                            [template::streaming_template]]
@@ -130,11 +137,15 @@ if {$installed_count < 1} {
         Please return to the <a href="index">index</a>.<p>
     }
 } else {
-    ns_write {</ul><p>
-        Done installing packages.
+    ns_write [subst {
+        </ul>
+        <p>Done installing packages.</p>
         <p>You should restart the server now to make installed and upgraded packages available.</p>
-        <p><a href="../server-restart" class="button">Click here</a> to restart the server now.</p>
-    }
+        <form action="../server-restart" method="post">
+            [acs_admin::security::csrf_field]
+            <button type="submit" class="btn btn-default btn-outline-secondary"><span aria-hidden="true">[dict get $restart_icon HTML]</span> Restart server now</button>
+        </form>
+    }]
 }
 ns_write [subst {
     <script nonce='[security::csp::nonce]'>window.scrollTo(0,document.body.scrollHeight);clearInterval(myInterval);</script>

@@ -152,7 +152,7 @@ if { $spec_files eq "" } {
         append body \
             $widget \
             [subst {
-                <div><input type="submit" value="Next -->"></div>
+                <div><button type="submit" class="btn btn-default btn-outline-secondary">Next</button></div>
                 </form>
             }]
     }
