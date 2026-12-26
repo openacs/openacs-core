@@ -4,6 +4,7 @@
   <msg key="Invalid_choice">부적합한 선택</msg>
   <msg key="Invalid_currency">부적합한 통화</msg>
   <msg key="Invalid_decimal_number">부적합한 십진수</msg>
+  <msg key="Invalid_duration">시간을 초 단위로 입력하거나 30m 또는 3d처럼 시간 단위를 붙여 입력하세요.</msg>
   <msg key="Invalid_email_format">잘못된 전자우편형식</msg>
   <msg key="Invalid_filename">부적합한 파일이름</msg>
   <msg key="Invalid_integer">잘못된 정수</msg>

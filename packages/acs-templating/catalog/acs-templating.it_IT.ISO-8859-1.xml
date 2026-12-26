@@ -71,6 +71,7 @@
   <msg key="Invalid_currency">Valuta non valida</msg>
   <msg key="Invalid_date">Data non valida</msg>
   <msg key="Invalid_decimal_number">Errore nella parte decimale</msg>
+  <msg key="Invalid_duration">Inserisci una durata in secondi o con un'unità di tempo, per esempio 30m o 3d.</msg>
   <msg key="Invalid_email_format">Formato email non valido</msg>
   <msg key="Invalid_enumeration">Enumerazione non valida</msg>
   <msg key="Invalid_enumeration_duplicate_elements">Enumerazione non valida. &#34;%value%&#34; non contiene valori unici.</msg>

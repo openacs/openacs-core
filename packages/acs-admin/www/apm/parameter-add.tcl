@@ -109,7 +109,7 @@ plain text string that identifies the parameter.
 <tr>
   <th align="right" nowrap>Type:</th>
   <td><select name="datatype">
-[ad_generic_optionlist {number string textarea} {number string text} string]
+[ad_generic_optionlist {number string textarea duration} {number string text duration} string]
       </select>
   </td>
 </tr>

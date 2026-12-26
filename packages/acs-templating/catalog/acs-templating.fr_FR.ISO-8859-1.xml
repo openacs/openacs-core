@@ -11,6 +11,7 @@
   <msg key="Invalid_choice">Choix incorrect</msg>
   <msg key="Invalid_currency">Monnaie incorrecte</msg>
   <msg key="Invalid_decimal_number">Nombre décimal incorrect</msg>
+  <msg key="Invalid_duration">Saisissez une durée en secondes ou avec une unité de temps, par exemple 30m ou 3d.</msg>
   <msg key="Invalid_email_format">Format email incorrect</msg>
   <msg key="Invalid_filename">nom de fichier incorrect</msg>
   <msg key="Invalid_integer">Entier non-valide</msg>

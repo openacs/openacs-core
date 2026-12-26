@@ -19,8 +19,14 @@ ad_page_contract {
     {return_url:localurl ""}
     {update_info_file:boolean true}
 } -validate {
+    duration_default_ck {
+        if {$datatype eq "duration" && $default_value ne ""
+            && ![util::duration_valid_p $default_value]} {
+            ad_complain
+        }
+    }
     datatype_type_ck {
-        if {$datatype ni {number string text}} {
+        if {$datatype ni {number string text duration}} {
             ad_complain
         }
     }
@@ -35,7 +41,8 @@ ad_page_contract {
         }
     }
 } -errors {
-    datatype_type_ck {The datatype must be either a number or a string or text.}
+    datatype_type_ck {The datatype must be number, string, text, or duration.}
+    duration_default_ck {Enter a default duration in seconds or with a time unit, for example 30m or 3d.}
 }
 
 acs_admin::security::require_post

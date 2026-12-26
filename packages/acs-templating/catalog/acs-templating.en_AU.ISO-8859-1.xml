@@ -11,6 +11,7 @@
   <msg key="Invalid_choice">Invalid choice</msg>
   <msg key="Invalid_currency">Invalid currency</msg>
   <msg key="Invalid_decimal_number">Invalid decimal number</msg>
+  <msg key="Invalid_duration">Enter a duration in seconds or with a time unit, for example 30m or 3d.</msg>
   <msg key="Invalid_email_format">Invalid email format</msg>
   <msg key="Invalid_filename">Invalid filename</msg>
   <msg key="Invalid_integer">Invalid integer</msg>

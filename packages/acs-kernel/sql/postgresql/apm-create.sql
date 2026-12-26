@@ -707,7 +707,7 @@ create table apm_parameters (
         section_name		varchar(200),
         datatype                varchar(100) not null
                                 constraint apm_parameters_datatype_ck
-                                check(datatype in ('number', 'string','text')),
+                                check (datatype in ('number', 'string', 'text', 'duration')),
         scope                   varchar(10) default 'instance'
                                 constraint apm_parameters_scope_ck
                                 check (scope in ('global','instance'))
@@ -748,7 +748,7 @@ comment on column apm_parameters.description is '
 ';
 
 comment on column apm_parameters.datatype is '
- Acceptable datatypes for parameters.  Currently only numbers and strings.
+ Parameter datatype: number, string, text, or duration.
  XXX (bquinn): Integrate with acs objects metadata system.  It is not
  currently so integrated because of fluctuations with the general
  storage mechanism during development.

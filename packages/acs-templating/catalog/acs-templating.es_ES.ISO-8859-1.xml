@@ -74,6 +74,7 @@
   <msg key="Invalid_currency">Moneda incorrecta</msg>
   <msg key="Invalid_date">Fecha incorrecta</msg>
   <msg key="Invalid_decimal_number">Número decimal incorrecto</msg>
+  <msg key="Invalid_duration">Introduzca una duración en segundos o con una unidad de tiempo, por ejemplo, 30m o 3d.</msg>
   <msg key="Invalid_email_format">Formato de correo incorrecto</msg>
   <msg key="Invalid_enumeration">Enumeración inválida</msg>
   <msg key="Invalid_enumeration_duplicate_elements">Enumeración inválida. &#34;%value%&#34; no contiene valores únicos.</msg>

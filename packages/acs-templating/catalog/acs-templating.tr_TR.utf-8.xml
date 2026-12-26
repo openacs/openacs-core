@@ -11,6 +11,7 @@
   <msg key="Invalid_choice">Gecersiz secim</msg>
   <msg key="Invalid_currency">Gecersiz para birimi</msg>
   <msg key="Invalid_decimal_number">Gecersiz ondalik sayi</msg>
+  <msg key="Invalid_duration">Süreyi saniye cinsinden girin veya bir zaman birimi belirtin, örneğin 30m veya 3d.</msg>
   <msg key="Invalid_email_format">Gecersiz e-posta bicimi</msg>
   <msg key="Invalid_filename">Gecersiz dosya adi.</msg>
   <msg key="Invalid_integer">Gecersiz tam sayi</msg>

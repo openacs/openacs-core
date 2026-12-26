@@ -23,6 +23,7 @@ ad_proc -public template::data::validate { type value_ref message_ref } {
 
     @see template::data::validate::boolean
     @see template::data::validate::date
+    @see template::data::validate::duration
     @see template::data::validate::email
     @see template::data::validate::enumeration
     @see template::data::validate::filename
@@ -87,6 +88,19 @@ ad_proc -private template::data::validate::widget { value_ref message_ref } {
         }
     }
 
+    return 1
+}
+
+ad_proc -public template::data::validate::duration {value_ref message_ref} {
+    Validate a duration while preserving the original value and unit.
+
+    @see util::duration_valid_p
+} {
+    upvar 2 $value_ref value $message_ref message
+    if {![util::duration_valid_p $value]} {
+        set message [_ acs-templating.Invalid_duration]
+        return 0
+    }
     return 1
 }
 

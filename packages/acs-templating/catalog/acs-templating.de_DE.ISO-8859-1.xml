@@ -68,6 +68,7 @@
   <msg key="Invalid_choice">Ungültige Auswahl</msg>
   <msg key="Invalid_currency">Ungültige Währung</msg>
   <msg key="Invalid_decimal_number">Ungültige Dezimalzahl</msg>
+  <msg key="Invalid_duration">Geben Sie eine Dauer in Sekunden oder mit einer Zeiteinheit ein, zum Beispiel 30m oder 3d.</msg>
   <msg key="Invalid_email_format">Ungültiges E-Mail-Format</msg>
   <msg key="Invalid_enumeration">Ungültige Aufzählung</msg>
   <msg key="Invalid_enumeration_duplicate_elements">Ungültige Aufzählung. &#34;%value%&#34; enthält mehrfach vorkommende Elemente.</msg>

@@ -122,7 +122,8 @@ db_foreach select_params {} {
     set help_text_suffix [expr {$attr_value eq $default_value \
                                     ? "<span style='color: green; font-size: small;'>(value is default)</span>"
                                     : "<span style='color: orange; font-size: small;'>(default: $default_value)</span>"}]
-    set elm [list ${parameter_name}:text($widget),optional,nospell \
+    set form_datatype [expr {$datatype eq "duration" ? "duration" : "text"}]
+    set elm [list ${parameter_name}:${form_datatype}($widget),optional,nospell \
                  {label {$parameter_name $help_text_suffix}} \
                  {help_text {$description}} \
                  [list html "$html $extra_html"]]

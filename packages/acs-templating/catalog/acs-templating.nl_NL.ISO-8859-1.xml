@@ -50,6 +50,7 @@
   <msg key="Invalid_choice">Ongeldige keuze</msg>
   <msg key="Invalid_currency">Ongeldige valuta</msg>
   <msg key="Invalid_decimal_number">Ongeldig decimaal getal</msg>
+  <msg key="Invalid_duration">Voer een tijdsduur in seconden in of geef een tijdseenheid op, bijvoorbeeld 30m of 3d.</msg>
   <msg key="Invalid_email_format">Ongeldig e-mailformaat</msg>
   <msg key="Invalid_filename">Ongeldige bestandsnaam</msg>
   <msg key="Invalid_integer">Ongeldig geheel getal</msg>

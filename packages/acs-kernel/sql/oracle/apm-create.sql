@@ -557,7 +557,7 @@ create table apm_parameters (
 	datatype	        varchar2(100) 
 				constraint apm_parameters_datatype_nn not null
 			        constraint apm_parameters_datatype_ck 
-				check(datatype in ('number', 'string','text')),
+				check (datatype in ('number', 'string', 'text', 'duration')),
 	default_value		varchar2(4000),
 	min_n_values		integer default 1 
 				constraint apm_parameters_min_n_values_nn not null
@@ -595,7 +595,7 @@ comment on column apm_parameters.description is '
 ';
 
 comment on column apm_parameters.datatype is '
- Acceptable datatypes for parameters.  Currently only numbers and strings.
+ Parameter datatype: number, string, text, or duration.
  XXX (bquinn): Integrate with acs objects metadata system.  It is not 
  currently so integrated because of fluctuations with the general 
  storage mechanism during development.

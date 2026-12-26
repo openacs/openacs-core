@@ -11,6 +11,7 @@
   <msg key="Invalid_choice">無效的選擇</msg>
   <msg key="Invalid_currency">無效的貨幣</msg>
   <msg key="Invalid_decimal_number">無效的十進位數</msg>
+  <msg key="Invalid_duration">請輸入以秒為單位的時間長度，或指定時間單位，例如 30m 或 3d。</msg>
   <msg key="Invalid_email_format">無效的email格式</msg>
   <msg key="Invalid_filename">無效的檔名</msg>
   <msg key="Invalid_integer">無效的整數</msg>

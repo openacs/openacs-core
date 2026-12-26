@@ -2,4 +2,5 @@
 <message_catalog package_key="acs-templating" locale="pt_PT" charset="ISO-8859-1">
 
   <msg key="No_row_pretty_plural">Não %row_pretty_plural%.</msg>
+  <msg key="Invalid_duration">Introduza uma duração em segundos ou com uma unidade de tempo, por exemplo, 30m ou 3d.</msg>
 </message_catalog>

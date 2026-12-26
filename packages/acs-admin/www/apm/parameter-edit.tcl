@@ -79,7 +79,7 @@ to indicate which parameters pertain to security.
 <tr>
   <th align="right" nowrap>Type:</th>
   <td><select name="datatype">
-      [ad_generic_optionlist {number string "textarea"} {number string text} $datatype]
+      [ad_generic_optionlist {number string textarea duration} {number string text duration} $datatype]
       </select>
   </td>
 </tr>

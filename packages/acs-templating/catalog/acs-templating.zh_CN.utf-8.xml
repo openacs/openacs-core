@@ -11,6 +11,7 @@
   <msg key="Invalid_choice">无效选择</msg>
   <msg key="Invalid_currency">无效货币</msg>
   <msg key="Invalid_decimal_number">无效十进制数</msg>
+  <msg key="Invalid_duration">请输入以秒为单位的时长，或指定时间单位，例如 30m 或 3d。</msg>
   <msg key="Invalid_email_format">无效email格式</msg>
   <msg key="Invalid_filename">无效文件名</msg>
   <msg key="Invalid_integer">无效整型</msg>

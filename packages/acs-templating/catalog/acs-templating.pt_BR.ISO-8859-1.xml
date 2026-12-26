@@ -50,6 +50,7 @@
   <msg key="Invalid_choice">Escolha inválida</msg>
   <msg key="Invalid_currency">Moeda corrente inválida</msg>
   <msg key="Invalid_decimal_number">Número decimal inválido</msg>
+  <msg key="Invalid_duration">Digite uma duração em segundos ou com uma unidade de tempo, por exemplo, 30m ou 3d.</msg>
   <msg key="Invalid_email_format">Formato de endereço eletrônico inválido</msg>
   <msg key="Invalid_filename">Nome de arquivo inválido</msg>
   <msg key="Invalid_integer">Inteiro inválido</msg>

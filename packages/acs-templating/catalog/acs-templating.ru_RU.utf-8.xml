@@ -66,6 +66,7 @@
   <msg key="Invalid_choice">Неверный выбор</msg>
   <msg key="Invalid_currency">Неправильная валюта</msg>
   <msg key="Invalid_decimal_number">Неправильное десятичное число</msg>
+  <msg key="Invalid_duration">Введите длительность в секундах или укажите единицу времени, например 30m или 3d.</msg>
   <msg key="Invalid_email_format">Неправильный формат электронной почты</msg>
   <msg key="Invalid_filename">Неверное имя файла</msg>
   <msg key="Invalid_integer">Неверное целое число</msg>

@@ -13,6 +13,7 @@
   <msg key="Invalid_choice">अमान्य पसन्द </msg>
   <msg key="Invalid_currency">अमान्य प्रचलन </msg>
   <msg key="Invalid_decimal_number">अमान्य दशमलव अन्क </msg>
+  <msg key="Invalid_duration">अवधि सेकंड में दर्ज करें या समय की इकाई लिखें, जैसे 30m या 3d।</msg>
   <msg key="Invalid_email_format">अमान्य ग्रन्थाकार </msg>
   <msg key="Invalid_filename">अमान्य फ़ाइल नाम  </msg>
   <msg key="Invalid_integer">अमान्य पूर्ण </msg>

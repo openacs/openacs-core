@@ -11,6 +11,7 @@
   <msg key="Invalid_choice">إختيار غير مقبول</msg>
   <msg key="Invalid_currency">عملة غير مقبولة</msg>
   <msg key="Invalid_decimal_number">الرقم العشري غير مقبول</msg>
+  <msg key="Invalid_duration">أدخل مدة بالثواني أو حدّد وحدة زمنية، مثل 30m أو 3d.</msg>
   <msg key="Invalid_email_format"> صيغة الرسالة الكترونية غير مقبولة</msg>
   <msg key="Invalid_filename">اسم الملف غير مقبول</msg>
   <msg key="Invalid_integer"> العدد الصحيح غير مقبول</msg>
