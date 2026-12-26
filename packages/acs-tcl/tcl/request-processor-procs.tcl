@@ -857,24 +857,27 @@ ad_proc -private rp_report_error {
     }
     ad_log error $message
 
+    set visible_message $message
+    set bug_package_id [ad_conn package_id]
+    if {[parameter::get -package_id $::acs::kernel_id -parameter RestrictErrorsToAdminsP -default 0]
+        && ![permission::permission_p -object_id $bug_package_id -privilege admin]
+    } {
+        set visible_message ""
+    }
+
     set error_url [ad_url][ad_conn url]?[export_vars -entire_form]
     set error_file [ad_conn file]
     set prev_url [util::get_referrer -trusted]
     set feedback_id [db_nextval acs_object_id_seq]
     set user_id [ad_conn user_id]
-    set bug_package_id [ad_conn package_id]
-    set error_info $message
+    set error_info $visible_message
     set vars_to_export [export_vars -form {
         error_url error_info user_id prev_url error_file feedback_id bug_package_id
     }]
 
-
     ds_add conn error $message
 
-    set params [list]
-
-    #Serve the stacktrace
-    set params [list [list stacktrace $message] \
+    set params [list [list stacktrace $visible_message] \
                     [list user_id $user_id] \
                     [list error_file $error_file] \
                     [list prev_url $prev_url] \
@@ -882,16 +885,6 @@ ad_proc -private rp_report_error {
                     [list error_url $error_url] \
                     [list bug_package_id $bug_package_id] \
                     [list vars_to_export $vars_to_export]]
-
-    set error_message $message
-
-    if {[parameter::get -package_id $::acs::kernel_id -parameter RestrictErrorsToAdminsP -default 0]
-        && ![permission::permission_p -object_id [ad_conn package_id] -privilege admin]
-    } {
-        set message {}
-        #set params [lreplace $params 0 0 [list stacktrace $message]]
-        lset params 0 [list stacktrace $message]
-    }
 
     # Capture the original request diagnostics above before removing its
     # parameters from the form consumed by the error page and its masters.
@@ -907,7 +900,7 @@ ad_proc -private rp_report_error {
         #
         # ad_parse_template was script-aborted
         #
-        ns_log warning "rp_report_error: error template with message '$error_message' aborted"
+        ns_log warning "rp_report_error: error template with message '$message' aborted"
         return
 
     } on error {errorMsg} {
@@ -915,9 +908,12 @@ ad_proc -private rp_report_error {
         # An error occurred during rendering of the error page.
         #
         ns_log error "rp_report_error: error $errorMsg rendering error page (!)\n$::errorInfo"
-        set rendered_page [subst {</table></table></table></h1></b></i>
-            <blockquote><pre>[ns_quotehtml $error_message]</pre></blockquote>
-        }]
+        set rendered_page {</table></table></table></h1></b></i>}
+        if {$visible_message eq ""} {
+            append rendered_page {<p>Internal Server Error</p>}
+        } else {
+            append rendered_page "<blockquote><pre>[ns_quotehtml $visible_message]</pre></blockquote>"
+        }
     }
     ns_return 500 text/html $rendered_page
 }

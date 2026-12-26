@@ -292,8 +292,8 @@ aa_register_case -cats {api smoke production_safe} -procs {
     rp_report_error
 } rp_report_error_parameters {
     Error templates receive no original form parameters, while diagnostics
-    retain the original request and exception. Use a child interpreter so
-    the live server's request commands and state are not changed.
+    retain the original request and exception. Check access to details in
+    both rendered and fallback errors in a child interpreter.
 } {
     set channel [open [file join [acs_package_root_dir acs-tcl] tcl request-processor-procs.tcl]]
     try {set source [read $channel]} finally {close $channel}
@@ -301,6 +301,7 @@ aa_register_case -cats {api smoke production_safe} -procs {
     set form [ns_set create]
     try {
         interp alias $child ns_set {} ns_set
+        interp alias $child ns_quotehtml {} ns_quotehtml
         interp eval $child [list set source $source]
         interp eval $child [list set test_form $form]
         interp eval $child {
@@ -315,7 +316,18 @@ aa_register_case -cats {api smoke production_safe} -procs {
             # Only the ad_proc option parser is omitted; use the production body.
             proc rp_report_error {} [lindex $declaration end]
             namespace eval acs {variable kernel_id 1}
-            namespace eval parameter {proc get {args} {return 0}}
+            set restrict_errors 0
+            set package_admin 0
+            set render_fails 0
+            namespace eval parameter {proc get {args} {return $::restrict_errors}}
+            namespace eval permission {
+                proc permission_p {args} {
+                    if {$args ne {-object_id 1 -privilege admin}} {
+                        error "Unexpected package permission check"
+                    }
+                    return $::package_admin
+                }
+            }
             namespace eval util {proc get_referrer {args} {return https://local.example/}}
             proc ns_conn {key} {
                 switch -- $key {
@@ -330,6 +342,7 @@ aa_register_case -cats {api smoke production_safe} -procs {
             }
             proc ad_url {} {return https://local.example}
             proc ad_log {severity message} {lappend ::logs [list $severity $message]}
+            proc ns_log {severity message} {lappend ::logs [list $severity $message]}
             proc db_nextval {args} {return 42}
             proc ds_add {args} {}
             proc export_vars {args} {
@@ -338,12 +351,15 @@ aa_register_case -cats {api smoke production_safe} -procs {
                     set ::diagnostic_form_size [expr {$form eq "" ? 0 : [ns_set size $form]}]
                     return [ns_conn query]
                 }
-                return feedback-form
+                return [list error_info [uplevel 1 {set error_info}]]
             }
             proc ad_try {args} {uplevel 1 [list try {*}[lrange $args 1 end]]}
             proc ad_parse_template {args} {
                 set ::render_form_size [expr {$::test_form eq "" ? 0 : [ns_set size $::test_form]}]
                 set ::render_params [dict create {*}[concat {*}[lindex $args 1]]]
+                if {$::render_fails} {
+                    error "Synthetic error rendering failure"
+                }
                 return rendered-error
             }
             proc ns_return {args} {set ::response $args}
@@ -389,6 +405,45 @@ aa_register_case -cats {api smoke production_safe} -procs {
         }
         aa_equals "Missing parsed form still permits rendering" \
             [interp eval $child {set response}] {500 text/html rendered-error}
+
+        foreach {restrict admin expected_details} {1 0 0 1 1 1 0 0 1} {
+            interp eval $child [list set restrict_errors $restrict]
+            interp eval $child [list set package_admin $admin]
+            foreach render_fails {0 1} {
+                interp eval $child [list set render_fails $render_fails]
+                lassign [interp eval $child {
+                    set logs {}
+                    set original "Original exception <fixture>"
+                    set ::errorInfo $original
+                    rp_report_error
+                    list $original $render_params $response $logs
+                }] original params response logs
+                set context "restriction=$restrict admin=$admin fallback=$render_fails"
+                aa_equals "$context returns HTTP 500" [lindex $response 0] 500
+                aa_equals "$context original exception is logged" [lindex $logs 0] [list error $original]
+                aa_equals "$context template details follow the restriction" \
+                    [dict get $params stacktrace] [expr {$expected_details ? $original : ""}]
+                aa_equals "$context exported details follow the restriction" \
+                    [dict get [dict get $params vars_to_export] error_info] \
+                    [expr {$expected_details ? $original : ""}]
+                if {$render_fails} {
+                    set body [lindex $response 2]
+                    aa_equals "$context fallback response details follow the restriction" \
+                        [string match "*[ns_quotehtml $original]*" $body] $expected_details
+                    aa_equals "$context fallback does not show the render exception" \
+                        [string match "*Synthetic error rendering failure*" $body] 0
+                    aa_equals "$context render failure includes the stack in the log" \
+                        [expr {[string match "*Synthetic error rendering failure*" [lindex $logs 1 1]]
+                               && [string match "*while executing*" [lindex $logs 1 1]]}] 1
+                    if {!$expected_details} {
+                        aa_equals "$context fallback does not show the raw exception" \
+                            [string match "*$original*" $body] 0
+                        aa_equals "$context fallback shows a generic error" \
+                            [string match "*Internal Server Error*" $body] 1
+                    }
+                }
+            }
+        }
     } finally {
         interp delete $child
         ns_set free $form
