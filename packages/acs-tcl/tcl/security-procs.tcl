@@ -107,9 +107,9 @@ ad_proc -private sec_sweep_sessions {} {
 
     db_dml sessions_sweep {}
     if {[security::session_policy::enabled_p]} {
-        set now [ns_time]
+        set now_ms [security::session_policy::now_ms]
         db_dml login_sessions_sweep {
-            delete from sec_login_sessions where expires_at <= :now
+            delete from sec_login_sessions where expires_at_ms <= :now_ms
         }
     }
     db_release_unused_handles
@@ -145,18 +145,24 @@ ad_proc -public ::security::session_policy::remember_allowed_p {subsite_id} {
                           -parameter AllowPersistentLoginP -default 1]}]
 }
 
-ad_proc -private ::security::session_policy::duration {name fallback} {
-    Read positive whole seconds or a NaviServer duration, or use the supplied fallback.
+ad_proc -private ::security::session_policy::now_ms {} {
+    Return the current Unix time in milliseconds.
+} {
+    return [clock milliseconds]
+}
+
+ad_proc -private ::security::session_policy::duration_ms {name fallback_seconds} {
+    Read a duration in milliseconds. Use the supplied fallback in seconds
+    for missing, invalid, or out-of-range settings.
 } {
     set value [parameter::get -package_id $::acs::kernel_id -parameter $name -default -1]
-    if {![util::duration_valid_p $value] || [catch {ns_baseunit -time $value} seconds]} {
-        return $fallback
+    if {[util::duration_valid_p $value] && ![catch {ns_baseunit -time $value} seconds]
+        && $seconds >= 0.001 && $seconds <= 2147483647} {
+        # The converter has microsecond precision. Normalize floating-point
+        # artifacts before discarding any fraction of a millisecond.
+        return [expr {round($seconds * 1000000) / 1000}]
     }
-    # The login session clock and database use whole seconds.
-    if {$seconds > 0 && $seconds <= 2147483647 && $seconds == entier($seconds)} {
-        return [expr {entier($seconds)}]
-    }
-    return $fallback
+    return [expr {$fallback_seconds * 1000}]
 }
 
 ad_proc -private ::security::session_policy::revoke {session_id} {
@@ -177,37 +183,45 @@ ad_proc -private ::security::session_policy::issue {
         sec_setup_session -cookie_domain $cookie_domain 0 none $account_status
         return
     }
-    set now [ns_time]
+    set now_ms [now_ms]
+    set now_seconds [expr {$now_ms / 1000}]
     if {$subsite_id eq ""} {
         set subsite_id [dict get [security::get_register_subsite] subsite_id]
     }
     set remembered_p [expr {$remember_p && [remember_allowed_p $subsite_id] ? "t" : "f"}]
     if {$remembered_p eq "t"} {
-        set idle_seconds [duration RememberedLoginIdleTimeout 604800]
-        set maximum_seconds [duration RememberedLoginMaximumAge 2592000]
+        set idle_timeout_ms [duration_ms RememberedLoginIdleTimeout 604800]
+        set maximum_age_ms [duration_ms RememberedLoginMaximumAge 2592000]
     } else {
-        set idle_seconds [duration LoginIdleTimeout [expr {max(1, [sec_session_timeout])}]]
-        set maximum_seconds [duration LoginMaximumAge \
-                                 [expr {[sec_login_timeout] > 0 ? [sec_login_timeout] : 28800}]]
+        set idle_timeout_ms [duration_ms LoginIdleTimeout [expr {max(1, [sec_session_timeout])}]]
+        set maximum_age_ms [duration_ms LoginMaximumAge \
+                                [expr {[sec_login_timeout] > 0 ? [sec_login_timeout] : 28800}]]
     }
+    # Verified upstream authentication times and cookie fields are Unix seconds.
+    # A local authentication can use the full precision of the session clock.
     if {$authenticated_at eq ""} {
-        set authenticated_at $now
-    }
-    if {![string is entier -strict $authenticated_at] || $authenticated_at > $now
-        || $authenticated_at <= $now - $maximum_seconds} {
+        set authenticated_at $now_seconds
+        set authenticated_at_ms $now_ms
+    } elseif {[string is entier -strict $authenticated_at]} {
+        set authenticated_at_ms [expr {$authenticated_at * 1000}]
+    } else {
         ad_return_forbidden
         ad_script_abort
     }
-    set expires_at [expr {$authenticated_at + $maximum_seconds}]
+    set expires_at_ms [expr {$authenticated_at_ms + $maximum_age_ms}]
+    if {$authenticated_at_ms > $now_ms || $expires_at_ms <= $now_ms} {
+        ad_return_forbidden
+        ad_script_abort
+    }
     set previous_session_id [ad_conn session_id]
     set session_id [sec_allocate_session]
     db_transaction {
         revoke $previous_session_id
         db_dml create_login {
             insert into sec_login_sessions
-                (session_id, user_id, last_activity, idle_seconds, expires_at, remembered_p)
+                (session_id, user_id, last_activity_ms, idle_timeout_ms, expires_at_ms, remembered_p)
             values
-                (:session_id, :user_id, :now, :idle_seconds, :expires_at, :remembered_p)
+                (:session_id, :user_id, :now_ms, :idle_timeout_ms, :expires_at_ms, :remembered_p)
         }
     }
 
@@ -217,14 +231,16 @@ ad_proc -private ::security::session_policy::issue {
     set login_cookie user_login
     if {$secure_p} {
         set login_cookie user_login_secure
-        set login_value "$user_id,$authenticated_at,$auth_token,$now,0,$external_registry"
+        set login_value "$user_id,$authenticated_at,$auth_token,$now_seconds,0,$external_registry"
     }
-    set lifetime [expr {$expires_at - $now}]
-    # The legacy cookie wrapper treats an omitted max age as an infinite
-    # expiry on NaviServer. Zero here omits the expiry attribute entirely.
-    set cookie_expiry [expr {$remembered_p eq "t" ? $expires_at : 0}]
+    # Cookie attributes and signature expiry use seconds. Round up the
+    # absolute deadline so neither expires before the server-side deadline.
+    set expires_at_seconds [expr {($expires_at_ms + 999) / 1000}]
+    set lifetime [expr {$expires_at_seconds - $now_seconds}]
+    # Zero omits the expiry attribute and produces a browser-session cookie.
+    set cookie_expiry [expr {$remembered_p eq "t" ? $expires_at_seconds : 0}]
     foreach {cookie value} [list $login_cookie $login_value \
-                                session_id "$session_id,$user_id,1,$now,policy"] {
+                                session_id "$session_id,$user_id,1,$now_seconds,policy"] {
         set signed_value [list $value [ad_sign -max_age $lifetime -- $value]]
         ns_setcookie -replace t -secure $secure_p -scriptable f -samesite lax \
             -domain $cookie_domain -path / -expires $cookie_expiry -- \
@@ -242,7 +258,7 @@ ad_proc -private ::security::session_policy::issue {
 ad_proc -private ::security::session_policy::resume {session_id user_id} {
     Check both deadlines and restore the identity for an authenticated request.
 } {
-    set now [ns_time]
+    set now_ms [now_ms]
     set login [sec_login_read_cookie]
     if {[dict get $login status] ne "OK" || [dict get $login user_id] ne $user_id
         || [dict get $login auth_token] ne [sec_get_user_auth_token $user_id]
@@ -256,17 +272,17 @@ ad_proc -private ::security::session_policy::resume {session_id user_id} {
     if {$mode in {"" navigate}} {
         db_dml touch_login {
             update sec_login_sessions
-               set last_activity = :now
+               set last_activity_ms = :now_ms
              where session_id = :session_id and user_id = :user_id
-               and last_activity < :now
-               and expires_at > :now and last_activity + idle_seconds > :now
+               and last_activity_ms < :now_ms
+               and expires_at_ms > :now_ms and last_activity_ms + idle_timeout_ms > :now_ms
         }
     }
     if {![db_0or1row current_login {
         select session_id as active_session_id
           from sec_login_sessions
          where session_id = :session_id and user_id = :user_id
-           and expires_at > :now and last_activity + idle_seconds > :now
+           and expires_at_ms > :now_ms and last_activity_ms + idle_timeout_ms > :now_ms
     }]} {
         return 0
     }

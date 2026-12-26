@@ -8,8 +8,8 @@ ad_proc -private ::acs::test::session_policy::with_fixture {body} {
     Run a session test with a disposable user and request-local settings and clock.
 } {
     variable settings
-    variable now
-    set now [ns_time]
+    variable now_ms
+    set now_ms [clock milliseconds]
     set settings {
         SessionPolicyEnabledP 1 AllowPersistentLoginP 1
         LoginIdleTimeout 60 LoginMaximumAge 300
@@ -30,7 +30,7 @@ ad_proc -private ::acs::test::session_policy::with_fixture {body} {
     rename ::ns_time ::acs::test::session_policy::real_time
     proc ::ns_time {args} {
         if {[llength $args] == 0} {
-            return $::acs::test::session_policy::now
+            return [expr {$::acs::test::session_policy::now_ms / 1000}]
         }
         tailcall ::acs::test::session_policy::real_time {*}$args
     }
@@ -44,12 +44,16 @@ ad_proc -private ::acs::test::session_policy::with_fixture {body} {
                         -package_id $package_id -parameter $parameter -default $default]
         }
         aa_stub security::request_https_p {return 1}
+        aa_stub security::session_policy::now_ms {return $::acs::test::session_policy::now_ms}
         uplevel 1 [list set user_id $user_id]
         uplevel 1 $body
     } finally {
         rename ::ns_time {}
         rename ::acs::test::session_policy::real_time ::ns_time
-        unset settings now
+        unset settings now_ms
+        if {[info commands ::security::session_policy::now_ms_unstubbed] ne ""} {
+            aa_unstub security::session_policy::now_ms
+        }
         if {[info commands ::security::request_https_p_unstubbed] ne ""} {
             aa_unstub security::request_https_p
         }
@@ -158,19 +162,21 @@ aa_register_case -cats {api db} -procs {
 }
 
 aa_register_case -cats {api db} -procs {
-    security::session_policy::duration
+    security::session_policy::duration_ms
 } session_policy_duration_units {
     Accept duration units and legacy seconds, and fall back for invalid values.
 } {
     acs::test::session_policy::with_fixture {
         foreach {value expected} {
-            60 60 010 10 08 8 0x10 42 5s 5 3d 259200 1.5h 5400 1000ms 1 1.0 1
-            -1 42 0 42 1ms 42 3500ms 42 1.5 42 -2h 42 3dx 42
-            {} 42 invalid 42 2147483648s 42
+            60 60000 010 10000 08 8000 0x10 42000 5s 5000 3d 259200000
+            30d 2592000000 1.5h 5400000 1000ms 1000 1.0 1000
+            1ms 1 3500ms 3500 1.5 1500 1.001 1001 1500\u03bcs 1
+            -1 42000 0 42000 500\u03bcs 42000 -2h 42000 3dx 42000
+            {} 42000 invalid 42000 2147483648s 42000
         } {
             dict set ::acs::test::session_policy::settings LoginIdleTimeout $value
             aa_equals "Duration for '$value'" \
-                [security::session_policy::duration LoginIdleTimeout 42] $expected
+                [security::session_policy::duration_ms LoginIdleTimeout 42] $expected
         }
     }
 }
@@ -179,18 +185,20 @@ aa_register_case -cats {api db} -procs {
     ad_user_login sec_handler security::session_policy::issue security::session_policy::resume
 } session_policy_cookie_expiry {
     Exercise the cookie attributes and the idle and maximum deadlines in both
-    login modes, advancing a request-local clock instead of waiting.
+    login modes, advancing a request-local millisecond clock instead of waiting.
 } {
     acs::test::session_policy::with_fixture {
-        dict set ::acs::test::session_policy::settings LoginIdleTimeout 1m
-        dict set ::acs::test::session_policy::settings LoginMaximumAge 5m
-        dict set ::acs::test::session_policy::settings RememberedLoginIdleTimeout 2m
-        dict set ::acs::test::session_policy::settings RememberedLoginMaximumAge 10m
-        set start $::acs::test::session_policy::now
-        foreach {remembered idle maximum} {0 60 300 1 120 600} {
+        dict set ::acs::test::session_policy::settings LoginIdleTimeout 150ms
+        dict set ::acs::test::session_policy::settings LoginMaximumAge 351ms
+        dict set ::acs::test::session_policy::settings RememberedLoginIdleTimeout 250ms
+        dict set ::acs::test::session_policy::settings RememberedLoginMaximumAge 551ms
+        # Start partway into a second so testing the maximum deadline also
+        # detects a cookie expiry rounded down to an earlier second.
+        set start [expr {($::acs::test::session_policy::now_ms / 1000) * 1000 + 800}]
+        foreach {remembered idle maximum} {0 150 351 1 250 551} {
             aa_section "Remembered session: $remembered"
             foreach deadline {idle maximum} {
-                set ::acs::test::session_policy::now $start
+                set ::acs::test::session_policy::now_ms $start
                 acs::test::session_policy::request {} navigate
                 ad_user_login -forever=$remembered $user_id
                 set session_id [ad_conn session_id]
@@ -200,59 +208,66 @@ aa_register_case -cats {api db} -procs {
                     set header [dict get $cookies [security::cookie_name $suffix]]
                     aa_equals "$suffix has a browser expiry only when remembered" \
                         [regexp -nocase {;\s*(expires|max-age)=} $header] $remembered
+                    if {$remembered} {
+                        set minimum_age [expr {($absolute_deadline + 999) / 1000 - $start / 1000}]
+                        aa_true "$suffix browser max-age covers the full deadline" \
+                            [expr {[regexp -nocase {;\s*max-age=(\d+)} $header . max_age]
+                                   && $max_age >= $minimum_age}]
+                    }
                 }
 
                 db_1row initial_deadlines {
-                    select last_activity, idle_seconds, expires_at, remembered_p
+                    select last_activity_ms, idle_timeout_ms, expires_at_ms, remembered_p
                       from sec_login_sessions where session_id = :session_id
                 }
                 aa_equals "Stored cookie mode matches the request" \
                     [string is true -strict $remembered_p] $remembered
-                aa_equals "Idle duration matches the selected mode" $idle_seconds $idle
-                aa_equals "Maximum deadline matches the selected mode" $expires_at $absolute_deadline
+                aa_equals "The activity timestamp retains milliseconds" $last_activity_ms $start
+                aa_equals "Idle duration matches the selected mode" $idle_timeout_ms $idle
+                aa_equals "Maximum deadline matches the selected mode" $expires_at_ms $absolute_deadline
 
                 if {$deadline eq "idle"} {
-                    set ::acs::test::session_policy::now [expr {$start + $idle - 1}]
+                    set ::acs::test::session_policy::now_ms [expr {$start + $idle - 1}]
                     acs::test::session_policy::request $cookies cors
                     sec_handler
                     aa_equals "Background request can use an active session" [ad_conn user_id] $user_id
                     aa_equals "Background request changes neither deadline" [db_list_of_lists deadlines {
-                        select last_activity, expires_at from sec_login_sessions where session_id = :session_id
+                        select last_activity_ms, expires_at_ms from sec_login_sessions where session_id = :session_id
                     }] [list [list $start $absolute_deadline]]
 
                     acs::test::session_policy::request $cookies navigate
                     sec_handler
-                    set renewed_at $::acs::test::session_policy::now
+                    set renewed_at $::acs::test::session_policy::now_ms
                     aa_equals "Navigation can use an active session" [ad_conn user_id] $user_id
                     aa_equals "Navigation renews only idle activity" [db_list_of_lists deadlines {
-                        select last_activity, expires_at from sec_login_sessions where session_id = :session_id
+                        select last_activity_ms, expires_at_ms from sec_login_sessions where session_id = :session_id
                     }] [list [list $renewed_at $absolute_deadline]]
-                    incr ::acs::test::session_policy::now
+                    incr ::acs::test::session_policy::now_ms
                     acs::test::session_policy::request $cookies ""
                     sec_handler
-                    set renewed_at $::acs::test::session_policy::now
+                    set renewed_at $::acs::test::session_policy::now_ms
                     aa_equals "Request without Fetch Metadata renews idle activity only" \
                         [db_list_of_lists deadlines {
-                            select last_activity, expires_at from sec_login_sessions where session_id = :session_id
+                            select last_activity_ms, expires_at_ms from sec_login_sessions where session_id = :session_id
                         }] [list [list $renewed_at $absolute_deadline]]
                     set deadline_at [expr {$renewed_at + $idle}]
                 } else {
-                    # Put the server-side limit ahead of the cookie signature
-                    # deadline so this request also tests the database check.
-                    set deadline_at [expr {$absolute_deadline - 10}]
-                    set last_seen [expr {$deadline_at - 2}]
-                    db_dml shorten_maximum {
-                        update sec_login_sessions
-                           set last_activity = :last_seen, expires_at = :deadline_at
-                         where session_id = :session_id
+                    # Keep navigating to stay within the idle budget until
+                    # the original millisecond maximum deadline.
+                    for {set elapsed [expr {$idle - 1}]} {$elapsed < $maximum} {incr elapsed [expr {$idle - 1}]} {
+                        set ::acs::test::session_policy::now_ms [expr {$start + $elapsed}]
+                        acs::test::session_policy::request $cookies navigate
+                        sec_handler
+                        aa_equals "Navigation keeps the session active" [ad_conn user_id] $user_id
                     }
+                    set deadline_at $absolute_deadline
                 }
-                set ::acs::test::session_policy::now [expr {$deadline_at - 1}]
+                set ::acs::test::session_policy::now_ms [expr {$deadline_at - 1}]
                 acs::test::session_policy::request $cookies [expr {$deadline eq "idle" ? "cors" : "navigate"}]
                 sec_handler
-                aa_equals "Session is valid one second before the $deadline deadline" [ad_conn user_id] $user_id
+                aa_equals "Session is valid one millisecond before the $deadline deadline" [ad_conn user_id] $user_id
 
-                set ::acs::test::session_policy::now $deadline_at
+                set ::acs::test::session_policy::now_ms $deadline_at
                 acs::test::session_policy::request $cookies navigate
                 sec_handler
                 aa_equals "Session expires exactly at the $deadline deadline" [ad_conn user_id] 0
@@ -261,5 +276,24 @@ aa_register_case -cats {api db} -procs {
                 }] 0
             }
         }
+    }
+}
+
+aa_register_case -cats {api db} -procs {
+    ad_user_login security::session_policy::issue
+} session_policy_upstream_auth_time {
+    Preserve verified upstream authentication timestamps supplied in Unix seconds.
+} {
+    acs::test::session_policy::with_fixture {
+        set authenticated_at [ns_time]
+        set ::acs::test::session_policy::now_ms [expr {$authenticated_at * 1000 + 750}]
+        dict set ::acs::test::session_policy::settings RememberedLoginMaximumAge 1.25s
+        acs::test::session_policy::request {} navigate
+        ad_user_login -forever -authenticated_at $authenticated_at $user_id
+        set session_id [ad_conn session_id]
+        aa_equals "Maximum age starts at the upstream authentication time" \
+            [db_string upstream_deadline {
+                select expires_at_ms from sec_login_sessions where session_id = :session_id
+            }] [expr {$authenticated_at * 1000 + 1250}]
     }
 }

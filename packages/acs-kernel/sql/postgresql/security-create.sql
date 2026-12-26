@@ -34,13 +34,13 @@ create index sec_property_names on sec_session_properties(property_name);
 create table sec_login_sessions (
     session_id       bigint primary key,
     user_id          integer not null references users(user_id) on delete cascade,
-    last_activity    bigint not null,
-    idle_seconds     integer not null check (idle_seconds > 0),
-    expires_at       bigint not null,
+    last_activity_ms bigint not null,
+    idle_timeout_ms  bigint not null check (idle_timeout_ms > 0),
+    expires_at_ms    bigint not null,
     remembered_p     char(1) not null check (remembered_p in ('t','f'))
 );
 
-create index sec_login_sessions_expires_idx on sec_login_sessions(expires_at);
+create index sec_login_sessions_exp_ms_idx on sec_login_sessions(expires_at_ms);
 create index sec_login_sessions_user_idx on sec_login_sessions(user_id);
 
 create table secret_tokens (
