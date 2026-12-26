@@ -9,7 +9,7 @@
     <implements-subsite-p>f</implements-subsite-p>
     <inherit-templates-p>t</inherit-templates-p>
 
-    <version name="6.0.0d10" url="http://openacs.org/repository/download/apm/acs-kernel-6.0.0d10.apm">
+    <version name="6.0.0d11" url="http://openacs.org/repository/download/apm/acs-kernel-6.0.0d11.apm">
         <owner url="mailto:oct@openacs.org">OpenACS Core Team</owner>
         <summary>Routines and data models providing the foundation for OpenACS-based Web services.</summary>
         <release-date>2026-11-27</release-date>
@@ -17,7 +17,7 @@
         <description format="text/html">The OpenACS kernel contains the core datamodel create and drop scripts for such things as objects, groups, parties and the supporting PL/SQL and PL/pgSQL procedures.</description>
         <maturity>3</maturity>
 
-        <provides url="acs-kernel" version="6.0.0d10"/>
+        <provides url="acs-kernel" version="6.0.0d11"/>
 
         <callbacks>
         </callbacks>
@@ -57,6 +57,11 @@
             <parameter scope="instance" datatype="string"  min_n_values="1"  max_n_values="1"  name="LogDebugP"  default="0" description="log request-processor debug messages to the error log? very verbose." section_name="request-processor"/>
             <parameter scope="instance" datatype="number"  min_n_values="1"  max_n_values="1"  name="LoginPageExpirationTime"  default="0" description="The expiration time in seconds for the login page. This is needed to protect against browser cached passwords - is not needed anymore for are recent browsers." section_name="security"/>
             <parameter scope="instance" datatype="number"  min_n_values="1"  max_n_values="1"  name="LoginTimeout"  default="28800" description="The maximum number of seconds to let users stay logged in without requiring them to refresh their password. 0 for infinite. Change requires a server restart to take effect." section_name="security"/>
+            <parameter scope="instance" datatype="number" min_n_values="1" max_n_values="1" name="SessionPolicyEnabledP" default="0" description="Enable shared login session policy at the next sign-in. Existing sessions must sign in again when enabling the policy." section_name="security"/>
+            <parameter scope="instance" datatype="number" min_n_values="1" max_n_values="1" name="LoginIdleTimeout" default="-1" description="Standard login idle timeout in seconds. -1 uses SessionTimeout." section_name="security"/>
+            <parameter scope="instance" datatype="number" min_n_values="1" max_n_values="1" name="LoginMaximumAge" default="-1" description="Standard maximum login age in seconds. -1 uses a positive LoginTimeout or eight hours." section_name="security"/>
+            <parameter scope="instance" datatype="number" min_n_values="1" max_n_values="1" name="RememberedLoginIdleTimeout" default="604800" description="Idle timeout in seconds for browser sessions the user chooses to remember." section_name="security"/>
+            <parameter scope="instance" datatype="number" min_n_values="1" max_n_values="1" name="RememberedLoginMaximumAge" default="2592000" description="Maximum age in seconds for browser sessions the user chooses to remember." section_name="security"/>
             <parameter scope="instance" datatype="number"  min_n_values="1"  max_n_values="1"  name="MaxSize"  default="200000" description="The size of the util_memoize cache(bytes)" section_name="caching"/>
             <parameter scope="instance" datatype="number"  min_n_values="1"  max_n_values="1"  name="MaxUrlLength"  default="2000" description="The maximum length of a URL. Often attacks are tried with long URLs, therefore, catching this early improves security. For typical OpenACS installations, a URL length of 500 is more than enough." section_name="security"/>
             <parameter scope="instance" datatype="string"  min_n_values="1"  max_n_values="1"  name="OutgoingSender"  default="somenerd@yourdomain.com" description="The email address that will sign outgoing alerts." section_name="system-information"/>

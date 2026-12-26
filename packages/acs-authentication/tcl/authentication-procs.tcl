@@ -196,6 +196,7 @@ ad_proc -public auth::authenticate {
     {-first_names ""}
     {-last_name ""}
     {-host_node_id ""}
+    {-session_subsite_id ""}
 } {
     Try to authenticate and login the user forever by validating the username/password combination,
     and return authentication and account status codes.
@@ -442,6 +443,7 @@ ad_proc -public auth::authenticate {
         ad_user_login \
             -account_status $result(account_status) \
             -cookie_domain $cookie_domain \
+            -session_subsite_id $session_subsite_id \
             -forever=$persistent_p \
             $result(user_id)
     }

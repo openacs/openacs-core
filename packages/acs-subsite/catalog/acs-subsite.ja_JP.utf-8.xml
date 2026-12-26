@@ -39,4 +39,5 @@
   <msg key="Main_site_closed_registration_warning">このグループの参加ポリシーは参加不可ですが、一般ユーザーによる自己登録は有効です。新規アカウントは、登録承認の設定に従って登録ユーザーになることができます。一般ユーザーによる自己登録を無効にするには、ACS Authentication の AllowSelfRegister を 0 に設定してください。</msg>
   <msg key="Self_registration_settings">自己登録の設定 (AllowSelfRegister)</msg>
   <msg key="Registration_approval_settings">メインサイトの登録承認設定 (RegistrationRequiresApprovalP)</msg>
+  <msg key="Keep_me_logged_in_on_this_device">このデバイスでログイン状態を保持する</msg>
 </message_catalog>

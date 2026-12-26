@@ -392,6 +392,7 @@
   <msg key="relationship_to_site">взаимосвязь с сайтом</msg>
   <msg key="Relationship_Types">Типы взаимосвязей </msg>
   <msg key="Relationship_types_administration">Администрирование типов взаимосвязей</msg>
+  <msg key="Keep_me_logged_in_on_this_device">Оставаться в системе на этом устройстве</msg>
   <msg key="Remember_my_login">Запомнить мой логин на этом компьютере</msg>
   <msg key="Remove">Удалить</msg>
   <msg key="remove">удалить</msg>

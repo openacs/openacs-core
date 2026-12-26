@@ -70,6 +70,12 @@ if { $allow_persistent_login_p } {
 } else {
     set default_persistent_login_p 0
 }
+set shared_session_policy_p [security::session_policy::enabled_p]
+if {$shared_session_policy_p} {
+    set allow_persistent_login_p [security::session_policy::remember_allowed_p $subsite_id]
+    set default_persistent_login_p 0
+}
+
 #ns_log notice login.tcl: allow_persistent_login_p $allow_persistent_login_p default_persistent_login_p $default_persistent_login_p
 
 #
@@ -192,10 +198,15 @@ if { $allow_persistent_login_p } {
                                       -parameter PersistentLoginDefault \
                                       -default 1]
     set checkbox_default [expr {$default_persistent_login == 1 ? "t" : "f"}]
+    set persistent_label [_ acs-subsite.Remember_my_login]
+    if {$shared_session_policy_p} {
+        set checkbox_default t
+        set persistent_label [_ acs-subsite.Keep_me_logged_in_on_this_device]
+    }
     ad_form -extend -name login -form {
         {persistent_p:text(checkbox),optional
             {label ""}
-            {options {{"[_ acs-subsite.Remember_my_login]" $checkbox_default}}}
+            {options {[list [list $persistent_label $checkbox_default]]}}
         }
     }
 }
@@ -275,6 +286,7 @@ ad_form -extend -name login -on_request {
                              -username [string trim $username] \
                              -password $password \
                              -host_node_id $host_node_id \
+                             -session_subsite_id $subsite_id \
                              -persistent=[expr {$allow_persistent_login_p
                                                 && [string is true -strict $persistent_p]}]]
 

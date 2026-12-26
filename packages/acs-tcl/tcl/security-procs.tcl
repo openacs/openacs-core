@@ -106,6 +106,12 @@ ad_proc -private sec_sweep_sessions {} {
     set expires [expr {[ns_time] - [sec_session_lifetime]}]
 
     db_dml sessions_sweep {}
+    if {[security::session_policy::enabled_p]} {
+        set now [ns_time]
+        db_dml login_sessions_sweep {
+            delete from sec_login_sessions where expires_at <= :now
+        }
+    }
     db_release_unused_handles
 }
 
@@ -119,6 +125,168 @@ ad_proc -private sec_handler_reset {} {
     set ::__csp_nonce [::security::csp::nonce]
     set ::__csrf_token ""
 }
+
+namespace eval ::security::session_policy {}
+
+ad_proc -public ::security::session_policy::enabled_p {} {
+    Return whether the site uses the shared login session policy.
+} {
+    return [parameter::get -boolean -package_id $::acs::kernel_id \
+                -parameter SessionPolicyEnabledP -default 0]
+}
+
+ad_proc -public ::security::session_policy::remember_allowed_p {subsite_id} {
+    Return whether this browser can be remembered from the given subsite.
+} {
+    return [expr {[enabled_p] && [security::request_https_p]
+                  && [parameter::get -boolean -package_id $::acs::kernel_id \
+                          -parameter AllowPersistentLoginP -default 1]
+                  && [parameter::get -boolean -package_id $subsite_id \
+                          -parameter AllowPersistentLoginP -default 1]}]
+}
+
+ad_proc -private ::security::session_policy::duration {name fallback} {
+    Read a positive duration, or use the supplied fallback.
+} {
+    set seconds [parameter::get -package_id $::acs::kernel_id -parameter $name -default -1]
+    if {[string is integer -strict $seconds] && $seconds > 0} {
+        return $seconds
+    }
+    return $fallback
+}
+
+ad_proc -private ::security::session_policy::revoke {session_id} {
+    Remove a session record. A concurrent request may update an existing
+    record but cannot recreate one that has been removed.
+} {
+    if {[string is entier -strict $session_id]} {
+        db_dml revoke_login {delete from sec_login_sessions where session_id = :session_id}
+    }
+}
+
+ad_proc -private ::security::session_policy::issue {
+    user_id account_status cookie_domain external_registry subsite_id remember_p authenticated_at
+} {
+    Create an authenticated session after the caller has verified the identity.
+} {
+    if {$account_status ne "ok"} {
+        sec_setup_session -cookie_domain $cookie_domain 0 none $account_status
+        return
+    }
+    set now [ns_time]
+    if {$subsite_id eq ""} {
+        set subsite_id [dict get [security::get_register_subsite] subsite_id]
+    }
+    set remembered_p [expr {$remember_p && [remember_allowed_p $subsite_id] ? "t" : "f"}]
+    if {$remembered_p eq "t"} {
+        set idle_seconds [duration RememberedLoginIdleTimeout 604800]
+        set maximum_seconds [duration RememberedLoginMaximumAge 2592000]
+    } else {
+        set idle_seconds [duration LoginIdleTimeout [expr {max(1, [sec_session_timeout])}]]
+        set maximum_seconds [duration LoginMaximumAge \
+                                 [expr {[sec_login_timeout] > 0 ? [sec_login_timeout] : 28800}]]
+    }
+    if {$authenticated_at eq ""} {
+        set authenticated_at $now
+    }
+    if {![string is entier -strict $authenticated_at] || $authenticated_at > $now
+        || $authenticated_at <= $now - $maximum_seconds} {
+        ad_return_forbidden
+        ad_script_abort
+    }
+    set expires_at [expr {$authenticated_at + $maximum_seconds}]
+    set previous_session_id [ad_conn session_id]
+    set session_id [sec_allocate_session]
+    db_transaction {
+        revoke $previous_session_id
+        db_dml create_login {
+            insert into sec_login_sessions
+                (session_id, user_id, last_activity, idle_seconds, expires_at, remembered_p)
+            values
+                (:session_id, :user_id, :now, :idle_seconds, :expires_at, :remembered_p)
+        }
+    }
+
+    set secure_p [expr {[security::request_https_p] ? "t" : "f"}]
+    set auth_token [sec_get_user_auth_token $user_id]
+    set login_value "$user_id,$authenticated_at,$auth_token,0,$external_registry"
+    set login_cookie user_login
+    if {$secure_p} {
+        set login_cookie user_login_secure
+        set login_value "$user_id,$authenticated_at,$auth_token,$now,0,$external_registry"
+    }
+    set lifetime [expr {$expires_at - $now}]
+    # The legacy cookie wrapper treats an omitted max age as an infinite
+    # expiry on NaviServer. Zero here omits the expiry attribute entirely.
+    set cookie_expiry [expr {$remembered_p eq "t" ? $expires_at : 0}]
+    foreach {cookie value} [list $login_cookie $login_value \
+                                session_id "$session_id,$user_id,1,$now,policy"] {
+        set signed_value [list $value [ad_sign -max_age $lifetime -- $value]]
+        ns_setcookie -replace t -secure $secure_p -scriptable f -samesite lax \
+            -domain $cookie_domain -path / -expires $cookie_expiry -- \
+            [security::cookie_name $cookie] $signed_value
+    }
+
+    ad_conn -set session_id $session_id
+    ad_conn -set untrusted_user_id $user_id
+    ad_conn -set auth_level [expr {$secure_p ? "secure" : "ok"}]
+    ad_conn -set account_status ok
+    security::set_user_id $user_id
+    sec_update_user_session_info $user_id
+}
+
+ad_proc -private ::security::session_policy::resume {session_id user_id} {
+    Check both deadlines and restore the identity for an authenticated request.
+} {
+    set now [ns_time]
+    set login [sec_login_read_cookie]
+    if {[dict get $login status] ne "OK" || [dict get $login user_id] ne $user_id
+        || [dict get $login auth_token] ne [sec_get_user_auth_token $user_id]
+        || [auth::get_local_account_status -user_id $user_id] ne "ok"} {
+        return 0
+    }
+
+    # Top-level browser navigation counts as activity. Background browser
+    # fetches do not. Clients without Fetch Metadata count as interactive.
+    set mode [ns_set iget [ns_conn headers] Sec-Fetch-Mode]
+    if {$mode in {"" navigate}} {
+        db_dml touch_login {
+            update sec_login_sessions
+               set last_activity = :now
+             where session_id = :session_id and user_id = :user_id
+               and last_activity < :now
+               and expires_at > :now and last_activity + idle_seconds > :now
+        }
+    }
+    if {![db_0or1row current_login {
+        select session_id as active_session_id
+          from sec_login_sessions
+         where session_id = :session_id and user_id = :user_id
+           and expires_at > :now and last_activity + idle_seconds > :now
+    }]} {
+        return 0
+    }
+    ad_conn -set session_id $active_session_id
+    ad_conn -set untrusted_user_id $user_id
+    ad_conn -set account_status ok
+    ad_conn -set auth_level [expr {[security::request_https_p] ? "secure" : "ok"}]
+    security::set_user_id $user_id
+    return 1
+}
+
+
+ad_proc -private ::security::session_policy::restore {session_id user_id managed_p} {
+    Restore a managed login or downgrade the request to an untrusted session.
+} {
+    if {!$managed_p || ![enabled_p] || ![resume $session_id $user_id]} {
+        if {$managed_p} {
+            revoke $session_id
+        }
+        ad_conn -set session_id ""
+        sec_setup_session $user_id expired closed
+    }
+}
+
 
 ad_proc -private sec_handler {} {
 
@@ -187,6 +355,13 @@ ad_proc -private sec_handler {} {
         set session_user_id         [lindex $session_data 1]
         set login_level             [lindex $session_data 2]
         set session_last_renew_time [lindex $session_data 3]
+
+        set managed_p [expr {[lindex $session_data 4] eq "policy"}]
+        if {$managed_p || ($login_level > 0 && [security::session_policy::enabled_p])} {
+            security::session_policy::restore $session_id $session_user_id $managed_p
+            security::csrf::new
+            return
+        }
 
         if {![string is integer -strict $session_last_renew_time]} {
             #
@@ -487,6 +662,22 @@ ad_proc -public sec_login_handler {} {
 } {
     ns_log debug "OACS= sec_login_handler: enter"
 
+    if {[security::session_policy::enabled_p]} {
+        try {
+            ad_get_signed_cookie [security::cookie_name session_id]
+        } trap {AD_EXCEPTION NO_COOKIE} {} {
+        } trap {AD_EXCEPTION INVALID_COOKIE} {} {
+        } on ok {session_list} {
+            lassign [split [lindex $session_list 0] ,] session_id user_id login_level last_renew_time policy
+            if {$policy eq "policy"} {
+                security::session_policy::restore $session_id $user_id 1
+                return
+            }
+        }
+        sec_setup_session 0 none closed
+        return
+    }
+
     set auth_level none
     set new_user_id 0
     set untrusted_user_id 0
@@ -561,6 +752,8 @@ ad_proc -public ad_user_login {
     {-account_status "ok"}
     {-cookie_domain ""}
     {-external_registry ""}
+    {-session_subsite_id ""}
+    {-authenticated_at ""}
     -forever:boolean
     user_id
 } {
@@ -568,6 +761,15 @@ ad_proc -public ad_user_login {
     is true. This procedure assumes that the user identity has been
     validated.
 } {
+    if {[security::session_policy::enabled_p]} {
+        if {$cookie_domain eq ""} {
+            set cookie_domain [parameter::get -parameter CookieDomain -package_id $::acs::kernel_id]
+        }
+        security::session_policy::issue $user_id $account_status $cookie_domain \
+            $external_registry $session_subsite_id $forever_p $authenticated_at
+        return
+    }
+
     set prev_user_id [ad_conn user_id]
 
     #
@@ -662,6 +864,10 @@ ad_proc -public ad_user_logout {
     set user_id [ad_conn user_id]
     if {$user_id != 0} {
         ad_log notice "ad_user_logout user_id $user_id"
+    }
+
+    if {[security::session_policy::enabled_p]} {
+        security::session_policy::revoke [ad_conn session_id]
     }
 
     set external_registry [sec_login_get_external_registry]

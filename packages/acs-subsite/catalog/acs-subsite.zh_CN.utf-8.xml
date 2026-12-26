@@ -222,6 +222,7 @@
   <msg key="Register">注册</msg>
   <msg key="Registration_Approval_Notice">&lt;p&gt; 感谢您注册%system_name%. 管理员已经看到您的申请. &lt;/p&gt; &lt;p&gt; 当您收到申请被批准的email，就可以使用%system_name%。 &lt;/p&gt; </msg>
   <msg key="Reject">拒绝</msg>
+  <msg key="Keep_me_logged_in_on_this_device">在此设备上保持登录状态</msg>
   <msg key="Remember_my_login">在此计算机上记住我的登录</msg>
   <msg key="Remove">删除</msg>
   <msg key="Remove_All">全部删除</msg>

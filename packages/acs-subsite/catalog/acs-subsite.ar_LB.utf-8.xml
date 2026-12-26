@@ -228,6 +228,7 @@
   <msg key="Register">سجلْ</msg>
   <msg key="Registration_Approval_Notice">&lt;p&gt; شكرالك لتسجيلك لدى %system_name%. سيتم إبلاغ المدير بطلبك . &lt;/p&gt;  &lt;p&gt; عندما تم الوافقة سيتم بعث رسالة إلكترونيةلك  بأنه بإمكانك إستخدام %system_name%. &lt;/p&gt;</msg>
   <msg key="Reject">أرفض</msg>
+  <msg key="Keep_me_logged_in_on_this_device">إبقائي مسجّل الدخول على هذا الجهاز</msg>
   <msg key="Remember_my_login">إحفظ إسم دخولي علىهذا الحاسوب</msg>
   <msg key="Remove">أزل</msg>
   <msg key="Remove_All">Remove All</msg>

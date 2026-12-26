@@ -217,6 +217,7 @@
   <msg key="Register">레지스터</msg>
   <msg key="Registration_Approval_Notice">&lt;p&gt;%system_name%에 등록함을 감사드립니다. 관리자가 당신의 요청을 알려왔습니다.&lt;/p&gt; %&lt;p&gt;승인이 통과되면 이메일 메시지를 받게 될 것이며 system_name%의 사용을 시작할 수 있습니다.</msg>
   <msg key="Reject">거절</msg>
+  <msg key="Keep_me_logged_in_on_this_device">이 기기에서 로그인 상태 유지</msg>
   <msg key="Remember_my_login">이 컴퓨터의 로그인 저장하기</msg>
   <msg key="Remove">삭제</msg>
   <msg key="Req_membership_comm">이 커뮤너티의 회원권 요청</msg>

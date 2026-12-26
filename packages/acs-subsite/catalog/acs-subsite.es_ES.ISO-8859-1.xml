@@ -430,6 +430,7 @@ El equipo de %system_name%</msg>
   <msg key="relationship_to_site">relación con el sitio</msg>
   <msg key="Relationship_Types">Tipos de Relación</msg>
   <msg key="Relationship_types_administration">Administración de Tipos de Relación</msg>
+  <msg key="Keep_me_logged_in_on_this_device">Mantener la sesión iniciada en este dispositivo</msg>
   <msg key="Remember_my_login">Recordar mi contraseña en este equipo</msg>
   <msg key="Remove">Eliminar</msg>
   <msg key="remove">eliminar</msg>

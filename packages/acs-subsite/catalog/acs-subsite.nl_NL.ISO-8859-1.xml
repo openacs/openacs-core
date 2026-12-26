@@ -313,6 +313,7 @@ Het wachtwoord kan altijd worden gewijzigd door het volgende te doen:
   <msg key="Registration_Approval_Notice">&lt;p&gt; Bedankt voor de inschrijving bij %system_name%. De beheerder is op de hoogte gebracht. Zodra toestemming is gegeven, zal dit via een e-mail worden gemeld. Daarna kan %system_name% verder worden gebruikt.
 </msg>
   <msg key="Reject">Weigeren</msg>
+  <msg key="Keep_me_logged_in_on_this_device">Aangemeld blijven op dit apparaat</msg>
   <msg key="Remember_my_login">Aanmeldsessie op deze computer bewaren</msg>
   <msg key="Remove">Verwijderen</msg>
   <msg key="Remove_All">Allen verwijderen</msg>
