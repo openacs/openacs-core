@@ -1825,6 +1825,18 @@ ad_proc -public ad_safe_eval args {
     return [uplevel {*}$args]
 }
 
+ad_proc -public util::duration_valid_p {value} {
+    Check duration syntax without converting or imposing a range.
+
+    @param value Seconds or an amount with a NaviServer time unit
+    @return A boolean indicating whether the syntax is valid
+    @see ns_baseunit
+} {
+    set value [string trim $value]
+    # The native converter can ignore an unknown suffix.
+    return [regexp {^[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:\s*(?:\u03bcs|ms|[smhdwy]))?$} $value]
+}
+
 ad_proc -public util::coalesce {args} {
     Return the first nonempty argument, or the empty string if no argument
     is nonempty. Only the empty string is skipped; zero, false and whitespace

@@ -92,6 +92,25 @@ aa_register_case -cats {
     }
 }
 
+aa_register_case -cats {api smoke production_safe} -procs {
+    template::data::validate
+    template::data::validate::duration
+    util::duration_valid_p
+} validate_duration {
+    Check duration syntax and preserve the original input, including fractions.
+} {
+    foreach value {
+        5 010 08 -1 0s 5s 1.5h 3d {3 d} 2w 1y 1ms 0.001 3500ms -1500ms
+    } {
+        set original $value
+        aa_true "Accept '$value'" [template::data::validate duration value message]
+        aa_equals "Preserve the submitted duration" $value $original
+    }
+    foreach value {{} 3dx ten 0x10 1h30m 1.2.3h 1:30 2e3s 1.s NaN} {
+        aa_false "Reject '$value'" [template::data::validate duration value message]
+    }
+}
+
 aa_register_case -cats {
     api
     smoke

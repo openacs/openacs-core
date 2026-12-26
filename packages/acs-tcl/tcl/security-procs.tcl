@@ -146,11 +146,15 @@ ad_proc -public ::security::session_policy::remember_allowed_p {subsite_id} {
 }
 
 ad_proc -private ::security::session_policy::duration {name fallback} {
-    Read a positive duration, or use the supplied fallback.
+    Read positive whole seconds or a NaviServer duration, or use the supplied fallback.
 } {
-    set seconds [parameter::get -package_id $::acs::kernel_id -parameter $name -default -1]
-    if {[string is integer -strict $seconds] && $seconds > 0} {
-        return $seconds
+    set value [parameter::get -package_id $::acs::kernel_id -parameter $name -default -1]
+    if {![util::duration_valid_p $value] || [catch {ns_baseunit -time $value} seconds]} {
+        return $fallback
+    }
+    # The login session clock and database use whole seconds.
+    if {$seconds > 0 && $seconds <= 2147483647 && $seconds == entier($seconds)} {
+        return [expr {entier($seconds)}]
     }
     return $fallback
 }

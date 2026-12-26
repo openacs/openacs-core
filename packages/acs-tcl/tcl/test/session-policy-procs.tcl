@@ -158,12 +158,34 @@ aa_register_case -cats {api db} -procs {
 }
 
 aa_register_case -cats {api db} -procs {
+    security::session_policy::duration
+} session_policy_duration_units {
+    Accept duration units and legacy seconds, and fall back for invalid values.
+} {
+    acs::test::session_policy::with_fixture {
+        foreach {value expected} {
+            60 60 010 10 08 8 0x10 42 5s 5 3d 259200 1.5h 5400 1000ms 1 1.0 1
+            -1 42 0 42 1ms 42 3500ms 42 1.5 42 -2h 42 3dx 42
+            {} 42 invalid 42 2147483648s 42
+        } {
+            dict set ::acs::test::session_policy::settings LoginIdleTimeout $value
+            aa_equals "Duration for '$value'" \
+                [security::session_policy::duration LoginIdleTimeout 42] $expected
+        }
+    }
+}
+
+aa_register_case -cats {api db} -procs {
     ad_user_login sec_handler security::session_policy::issue security::session_policy::resume
 } session_policy_cookie_expiry {
     Exercise the cookie attributes and the idle and maximum deadlines in both
     login modes, advancing a request-local clock instead of waiting.
 } {
     acs::test::session_policy::with_fixture {
+        dict set ::acs::test::session_policy::settings LoginIdleTimeout 1m
+        dict set ::acs::test::session_policy::settings LoginMaximumAge 5m
+        dict set ::acs::test::session_policy::settings RememberedLoginIdleTimeout 2m
+        dict set ::acs::test::session_policy::settings RememberedLoginMaximumAge 10m
         set start $::acs::test::session_policy::now
         foreach {remembered idle maximum} {0 60 300 1 120 600} {
             aa_section "Remembered session: $remembered"

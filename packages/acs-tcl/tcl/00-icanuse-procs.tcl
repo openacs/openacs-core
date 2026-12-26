@@ -348,9 +348,6 @@ if {[info commands ::ns_baseunit] eq ""} {
             return $size
         }
         set time [string trim $time]
-        if {[string is entier -strict $time]} {
-            return [expr {$time + 0}]
-        }
         if {![regexp {^([+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+))(?:\s*(\u03bcs|ms|[smhdwy]))?$} $time . amount unit]} {
             error "invalid time specification '$time'"
         }
