@@ -72,8 +72,12 @@ as
         name IN varchar2)
     return boolean
     as
+      v_count integer;
     begin
-      return exists (select 1 from user_tables where table_name = t_name);
+      select count(*) into v_count
+      from user_tables
+      where table_name = upper(table_exists.name);
+      return v_count > 0;
     END table_exists;
     
     function table_column_exists (
@@ -81,24 +85,37 @@ as
         c_name IN varchar2)
     return boolean
     as
+      v_count integer;
     begin
-      return exists (select 1 from user_tab_columns where c.table_name = t_name and c.column_name = c_name);
+      select count(*) into v_count
+      from user_tab_columns c
+      where c.table_name = upper(table_column_exists.t_name)
+        and c.column_name = upper(table_column_exists.c_name);
+      return v_count > 0;
     END table_column_exists;
     
     function view_exists (
         name IN varchar2)
     return boolean
     as
+      v_count integer;
     begin
-      return exists (select 1 from user_views where view_name = name);
+      select count(*) into v_count
+      from user_views
+      where view_name = upper(view_exists.name);
+      return v_count > 0;
     END view_exists;
     
     function index_exists (
         name IN varchar2)
     return boolean
     as
+      v_count integer;
     begin
-      return exists (select 1 from user_indexes where index_name = name);
+      select count(*) into v_count
+      from user_indexes
+      where index_name = upper(index_exists.name);
+      return v_count > 0;
     END index_exists;
 
 end util;
