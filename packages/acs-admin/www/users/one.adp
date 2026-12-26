@@ -11,6 +11,14 @@
 <li><a href="@user_info.url;noi18n@">View community member page</a></li>
 <li>Registration date:  @user_info.creation_date_pretty@</li>
 <li>Registration IP: <a href="@ip_info_url@?ip=@user_info.creation_ip@">@user_info.creation_ip@</a> (<a href="@user_info.by_ip_url@" title="Other registrations from this IP address">others</a>)</li>
+<if @user_info.member_state@ ne "approved">
+<li>Spam reports:
+  <a href="@stopforumspam_email_url@" target="_blank" rel="noopener noreferrer">Check email on StopForumSpam</a>
+  <if @user_info.creation_ip@ not nil>
+    | <a href="@stopforumspam_ip_url@" target="_blank" rel="noopener noreferrer">Check registration IP on StopForumSpam</a>
+  </if>
+</li>
+</if>
 <li>Last visit: @user_info.last_visit_pretty@</li>
 <li>Last contribution: @user_info.last_contrib@
 <if @user_info.last_contrib_ip@ not nil>

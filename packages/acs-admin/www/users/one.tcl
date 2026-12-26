@@ -23,6 +23,12 @@ set user_info(by_ip_url) [export_vars -base "complex-search" {
     { target one } { ip $user_info(creation_ip) }
 }]
 set ip_info_url "/acs-admin/ip-info"
+set stopforumspam_email_url [export_vars -base https://www.stopforumspam.com/search {
+    {q $user_info(email)}
+}]
+set stopforumspam_ip_url [export_vars -base https://www.stopforumspam.com/search {
+    {q $user_info(creation_ip)}
+}]
 
 if {[db_0or1row get_last_contrib {
     select object_id, title, creation_date, creation_ip from acs_objects
@@ -76,7 +82,8 @@ if {[db_0or1row get_item_id {
     set portrait_url [export_vars -base /shared/portrait { user_id }]
 }
 
-set user_finite_state_links [join [acs_admin::member_state_actions $user_info(member_state) $user_info(email_verified_p) $user_id] " | "]
+set user_finite_state_links [join [acs_admin::member_state_actions \
+    $user_info(member_state) $user_info(email_verified_p) $user_id "" button] " "]
 
 set number_contributions [db_string nr_contribs {
     select count(*) from acs_objects

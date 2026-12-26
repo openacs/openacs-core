@@ -129,15 +129,17 @@ ad_proc -public acs_admin::security::confirm_get {label} {
 }
 
 ad_proc -public acs_admin::member_state_actions {
-    member_state email_verified_p user_id {return_url ""}
+    member_state email_verified_p user_id {return_url ""} {presentation link}
 } {
     Return protected POST actions for the user's membership state machine.
+
+    @param presentation Use button for prominent actions, or link (the default).
 } {
     set actions {}
     foreach action [ad_registration_finite_state_machine_admin_links -nohtml -- \
                         $member_state $email_verified_p $user_id $return_url] {
         lassign $action url label
-        lappend actions [acs_admin::post_form -url $url -label $label]
+        lappend actions [acs_admin::post_form -url $url -label $label -presentation $presentation]
     }
     return $actions
 }
