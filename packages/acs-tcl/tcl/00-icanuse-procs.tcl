@@ -351,13 +351,13 @@ if {[info commands ::ns_baseunit] eq ""} {
         if {[string is entier -strict $time]} {
             return [expr {$time + 0}]
         }
-        if {![regexp {^([+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))\s*(\u03bcs|ms|[smhdwy])$} $time . amount unit]} {
+        if {![regexp {^([+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+))(?:\s*(\u03bcs|ms|[smhdwy]))?$} $time . amount unit]} {
             error "invalid time specification '$time'"
         }
         # Parse decimal amounts without Tcl's leading-zero octal interpretation.
         set format [expr {[string first . $amount] < 0 ? "%lld" : "%lf"}]
         set amount [scan $amount $format]
-        set multiplier [dict get [list \u03bcs 0.000001 ms 0.001 s 1 m 60 h 3600 d 86400 w 604800 y 31536000] $unit]
+        set multiplier [dict get [list "" 1 \u03bcs 0.000001 ms 0.001 s 1 m 60 h 3600 d 86400 w 604800 y 31536000] $unit]
         return [expr {$amount * $multiplier}]
     }
 }
