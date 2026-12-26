@@ -329,9 +329,8 @@ if {[info commands ::ns_baseunit] eq ""} {
 
         Partial backward compatibility function of
            "ns_baseunit ?-size size? ?-time time?"
-        Only the time unit part is partially implemented,
-        therefore, icanuse is not set for that feature,
-        since one should be able to trust blindly on this.
+        Time conversion is implemented in Tcl. The size converter is partial,
+        so icanuse continues to report native support only.
 
     } {
         if {[info exists size]} {
@@ -348,18 +347,18 @@ if {[info commands ::ns_baseunit] eq ""} {
             }
             return $size
         }
-        if {![string is integer -strict $time]} {
-            if {[regexp {^(\d+)d$} $time _ t]} {
-                set time [expr {60*60*24*$t}]
-            } elseif {[regexp {^(\d+)h$} $time _ t]} {
-                set time [expr {60*60*$t}]
-            } elseif {[regexp {^(\d+)m$} $time _ t]} {
-                set time [expr {60*$t}]
-            } else {
-                error "rp_serve_resource_file: invalid time '$time' specified"
-            }
+        set time [string trim $time]
+        if {[string is entier -strict $time]} {
+            return [expr {$time + 0}]
         }
-        return $time
+        if {![regexp {^([+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))\s*(\u03bcs|ms|[smhdwy])$} $time . amount unit]} {
+            error "invalid time specification '$time'"
+        }
+        # Parse decimal amounts without Tcl's leading-zero octal interpretation.
+        set format [expr {[string first . $amount] < 0 ? "%lld" : "%lf"}]
+        set amount [scan $amount $format]
+        set multiplier [dict get [list \u03bcs 0.000001 ms 0.001 s 1 m 60 h 3600 d 86400 w 604800 y 31536000] $unit]
+        return [expr {$amount * $multiplier}]
     }
 }
 
