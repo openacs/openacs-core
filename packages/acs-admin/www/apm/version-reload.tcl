@@ -18,8 +18,8 @@ dict with apm_version_info {}
 
 set title "Reload $pretty_name"
 set context [list \
-                 [list "../developer" "Developer's Administration"] \
-                 [list "/acs-admin/apm/" "Package Manager"] \
+                 [list [ad_conn package_url] "Site-Wide Administration"] \
+                 [list [ad_conn package_url]apm/ "Package Manager"] \
                  [list [export_vars -base version-view { version_id }] "$pretty_name $version_name"] \
                  $title]
 

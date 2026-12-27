@@ -30,7 +30,8 @@
     <ul class="apm-package-action-list">
       <if @acs_api_browser_url@ not nil><li><a href="@acs_api_browser_url@"><span aria-hidden="true"><adp:icon name="list"></span><span>API Browser</span></a></li></if>
       <if @acs_developer_support_url@ not nil><li><a href="@acs_developer_support_url@"><span aria-hidden="true"><adp:icon name="cog"></span><span>Developer Support</span></a></li></if>
-      <li><a href="developer"><span aria-hidden="true"><adp:icon name="list-alt"></span><span>More developer tools</span></a></li>
+      <if @acs_automated_testing_url@ not nil><li><a href="@acs_automated_testing_url@admin/"><span aria-hidden="true"><adp:icon name="list-alt"></span><span>Automated Testing</span></a></li></if>
+      <if @acs_service_contract_url@ not nil><li><a href="@acs_service_contract_url@"><span aria-hidden="true"><adp:icon name="link"></span><span>Service Contracts</span></a></li></if>
     </ul>
   </section>
   <section class="apm-package-panel" aria-labelledby="admin-monitoring-heading">
@@ -39,6 +40,7 @@
       <if @nsstats_url@ not nil><li><a href="@nsstats_url@"><span aria-hidden="true"><adp:icon name="list"></span><span>NaviServer Statistics</span></a></li></if>
       <if @request_monitor_url@ not nil><li><a href="@request_monitor_url@"><span aria-hidden="true"><adp:icon name="list"></span><span>XOTcl Request Monitor</span></a></li></if>
       <li><a href="@acs_admin_url@monitor"><span aria-hidden="true"><adp:icon name="list"></span><span>Active connections</span></a></li>
+      <li><a href="@acs_admin_url@cache/"><span aria-hidden="true"><adp:icon name="list-alt"></span><span>Cache Info</span></a></li>
     </ul>
   </section>
   </div>

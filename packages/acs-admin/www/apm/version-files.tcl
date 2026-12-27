@@ -15,8 +15,8 @@ set return_url "[ad_conn url]?[ad_conn query]"
 
 set title "Files"
 set context [list \
-		 [list "../developer" "Developer's Administration"] \
-		 [list "/acs-admin/apm/" "Package Manager"] \
+		 [list [ad_conn package_url] "Site-Wide Administration"] \
+		 [list [ad_conn package_url]apm/ "Package Manager"] \
 		 [list [export_vars -base version-view { version_id }] "$pretty_name $version_name"] \
 		 $title]
 set body {

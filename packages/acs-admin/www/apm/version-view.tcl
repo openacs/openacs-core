@@ -121,8 +121,8 @@ if { [llength $prompts] > 0 } {
 
 set title "$pretty_name $version_name"
 set context [list \
-                 [list "../developer" "Developer's Administration"] \
-                 [list "/acs-admin/apm/" "Package Manager"] \
+                 [list [ad_conn package_url] "Site-Wide Administration"] \
+                 [list [ad_conn package_url]apm/ "Package Manager"] \
                  $title]
 
 foreach var {initial_install_p singleton_p implements_subsite_p inherit_templates_p} {

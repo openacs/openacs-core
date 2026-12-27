@@ -20,6 +20,9 @@
 
   <if @profiling:rowcount;literal@ gt 0>
     <h3>Profiling Information</h3>
+    <p><code>e</code> downloads the filename for a local editor helper.
+      <code>c</code> shows the compiled template code or Tcl source.
+      <code>o</code> shows captured template output when available.</p>
     <listtemplate name="profiling"></listtemplate>
     <if @page_fragment_cache_p;literal@ true>
       <p>

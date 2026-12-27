@@ -24,6 +24,8 @@ if {[file exists [acs_package_root_dir acs-subsite]/www/admin/nsstats.tcl]} {
 set acs_api_browser_url       [site_node::get_package_url -package_key "acs-api-browser"]
 set request_monitor_url       [site_node::get_package_url -package_key "xotcl-request-monitor"]
 set acs_developer_support_url [site_node::get_package_url -package_key "acs-developer-support"]
+set acs_automated_testing_url  [site_node::get_package_url -package_key "acs-automated-testing"]
+set acs_service_contract_url   [site_node::get_package_url -package_key "acs-service-contract"]
 
 
 # Local variables:

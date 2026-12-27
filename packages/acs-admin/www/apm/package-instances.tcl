@@ -13,9 +13,9 @@ dict with apm_version_info {}
 
 set title "Instances of Package $pretty_name $version_name ($package_key)"
 set context [list \
-                 [list "../developer" "Developer's Administration"] \
-                 [list "/acs-admin/apm/" "Package Manager"] \
-                 [list "/acs-admin/apm/version-view?version_id=$version_id" "Package $pretty_name"] \
+                 [list [ad_conn package_url] "Site-Wide Administration"] \
+                 [list [ad_conn package_url]apm/ "Package Manager"] \
+                 [list [ad_conn package_url]apm/version-view?version_id=$version_id "Package $pretty_name"] \
                  $title]
 set return_url [export_vars -base [ad_conn url] { package_key }]
 

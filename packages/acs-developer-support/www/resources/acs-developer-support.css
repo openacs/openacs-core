@@ -136,3 +136,36 @@ span.developer-support-debug {
         display: inline;
         color: red;
 }
+
+/* Developer Support landing page */
+.ds-diagnostic-setting {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .25em 1em;
+}
+
+.ds-collection-settings {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: .35em .75em;
+    margin: 0 0 .75em;
+}
+
+.ds-collection-settings dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.ds-recent-requests {
+    max-width: 1100px;
+    margin-block: 20px;
+}
+
+.ds-request-table {
+    overflow-x: auto;
+}
+
+.ds-request-table td:last-child {
+    overflow-wrap: anywhere;
+}

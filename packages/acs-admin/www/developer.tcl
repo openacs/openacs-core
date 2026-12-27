@@ -1,5 +1,5 @@
 ad_page_contract {
-    Developer's site-wide admin home page.
+    Redirect bookmarks for the former Developer's Administration page.
 
     @author Lars Pind (lars@collaboraid.biz)
 
@@ -7,8 +7,8 @@ ad_page_contract {
     @cvs-id $Id$
 }
 
-set page_title "Developer's Administration"
-set context [list $page_title]
+ad_returnredirect [ad_conn package_url]
+ad_script_abort
 
 # Local variables:
 #    mode: tcl

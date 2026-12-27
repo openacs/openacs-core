@@ -7,7 +7,7 @@ ad_page_contract {
 }
 
 set page_title "Search"
-set context [list [list "../developer" "Developer's Administration"] [list "." "Cache Control"] $page_title]
+set context [list [list [ad_conn package_url] "Site-Wide Administration"] [list [ad_conn package_url]cache/ "Cache Control"] $page_title]
 
 #      ns_log notice "ep_flush_list_cache found [llength $cached_names] names cached"
 

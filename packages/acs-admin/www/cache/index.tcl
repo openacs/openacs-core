@@ -3,7 +3,7 @@ ad_page_contract {
 }
 
 set page_title "Cache Control"
-set context [list [list "../developer" "Developer's Administration"] $page_title]
+set context [list [list [ad_conn package_url] "Site-Wide Administration"] $page_title]
 
 #
 # If we have xotcl-core installed, use its cache management
