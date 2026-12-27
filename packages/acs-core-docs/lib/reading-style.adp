@@ -18,6 +18,11 @@
     overflow-wrap: anywhere;
 }
 
+/* Keep the CVS guideline examples within the prose measure. */
+.sect1:has(> .titlepage a[name="cvs-guidelines"]) > .sect2 {
+    max-width: 90ch;
+}
+
 /* Constrain prose independently of examples and tables. */
 .navheader ~ :is(.book, .part, .chapter, .sect1, .section,
     .appendix, .preface, .reference, .refentry, .article,
