@@ -97,7 +97,7 @@ ad_proc -private ::util::diagram::_version {engine binary timeout} {
 } {
     file stat $binary stat
     set identity [list $engine $binary $stat(mtime) $stat(ctime) $stat(size) $stat(ino)]
-    set lock [nsv_get ad_disk_cache mutex]
+    set lock [acs::disk_cache_mutex [list diagram-version $identity]]
     ns_mutex lock $lock
     try {
         if {![nsv_get util_diagram_versions $identity version]} {
@@ -363,10 +363,10 @@ ad_proc -public ::util::diagram::cache_cleanup {
 } {
     Remove cached SVGs not used for max_age seconds. Usage is recorded in a
     .used sidecar so cache hits do not change the SVG's Last-Modified time.
-    Cleanup takes the shared acs::disk_cache_eval mutex. It can be scheduled by
-    the application; no background job is installed automatically. Private cache
-    directories must not be shared with untrusted writers. Old temporary files
-    left by a crashed process can be removed separately during maintenance.
+    Cleanup takes the disk cache partition mutex for each artifact. It can be
+    scheduled by the application; no background job is installed automatically.
+    Private cache directories must not be shared with untrusted writers. Old
+    temporary files left by a crashed process can be removed during maintenance.
 
     @param cache_dir Same cache directory used by render
     @param max_age Maximum idle age in seconds; 0 removes all existing artifacts
@@ -379,10 +379,10 @@ ad_proc -public ::util::diagram::cache_cleanup {
     set cutoff [expr {[clock seconds] - $max_age}]
     set count 0
     foreach path [glob -nocomplain -directory $directory *-*] {
-        if {![regexp {^[0-9a-f]{64}-[0-9a-fA-F]{40}$} [file tail $path]]} {
+        if {![regexp {^([0-9a-f]{64})-[0-9a-fA-F]{40}$} [file tail $path] match id]} {
             continue
         }
-        set lock [nsv_get ad_disk_cache mutex]
+        set lock [acs::disk_cache_mutex $id]
         ns_mutex lock $lock
         try {
             if {![file isfile $path]} {

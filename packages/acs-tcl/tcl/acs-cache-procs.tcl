@@ -622,16 +622,21 @@ namespace eval ::acs {
 
 namespace eval ::acs {
     #
-    # Experimental disk-cache, to test whether this can speed up long
-    # calls, producing potentially large output ..
+    # Persistent filesystem cache. Use the same hash-and-modulo routing
+    # as HashKeyPartitionedCache, with one mutex per partition.
     #
-    # The interface should be probably streamlined with the other
-    # chaching infrastructure.
-    #
-    # Documentation follows.
+    ad_proc -private disk_cache_mutex {key} {
+        Return the mutex for a disk cache key. Partition on the artifact ID
+        so lookups and cleanup agree even through different directory paths.
 
-    if { [apm_first_time_loading_p] } {
-        nsv_set ad_disk_cache mutex [ns_mutex create disk_cache]
+        @param key Artifact ID or other key for disk cache coordination.
+    } {
+        if {[nsv_get ad_disk_cache mutexes mutexes]} {
+            return [lindex $mutexes [expr {[ns_hash $key] % [llength $mutexes]}]]
+        }
+        # A server that first loaded the unpartitioned cache must keep using
+        # its mutex until restart, while older interpreters can still use it.
+        return [nsv_get ad_disk_cache mutex]
     }
 
     ad_proc -public disk_cache_flush {
@@ -647,9 +652,15 @@ namespace eval ::acs {
 
         @see acs::disk_cache_eval
     } {
-        set dir [ad_tmpdir]/oacs-cache/$key
-        foreach file [glob -nocomplain $dir/$id-*] {
-            file delete -- $file
+        set prefix [ad_tmpdir]/oacs-cache/$key/$id
+        ns_mutex eval [disk_cache_mutex $id] {
+            set hash_pattern [string repeat {[0-9a-fA-F]} 40]
+            set files [glob -nocomplain -path "$prefix-" -- $hash_pattern $hash_pattern.used]
+            foreach file $files {
+                file delete -- $file
+            }
+        }
+        foreach file $files {
             ns_log notice "FLUSH file delete -- $file"
         }
     }
@@ -679,7 +690,7 @@ namespace eval ::acs {
                record usage in a .used sidecar without changing the cache file.
         @param refresh Re-evaluate the call and replace an existing value after
                successful evaluation and write. The call runs with the cache
-               mutex held, so prepare expensive values before calling.
+               partition mutex held, so prepare expensive values before calling.
         @return Evaluated or cached value
     } {
         if {$file_var ne ""} {
@@ -696,11 +707,12 @@ namespace eval ::acs {
             if {$dir eq ""} {
                 set dir [ad_tmpdir]/oacs-cache/$key
             }
-            set file_name $dir/$id-$hash
+            set prefix $dir/$id
+            set file_name $prefix-$hash
             if {![ad_file isdirectory $dir]} {
                 file mkdir $dir
             }
-            ns_mutex eval [nsv_get ad_disk_cache mutex] {
+            ns_mutex eval [disk_cache_mutex $id] {
                 if {!$refresh_p && [ad_file readable $file_name]} {
                     set result [template::util::read_file $file_name]
                 } else {
