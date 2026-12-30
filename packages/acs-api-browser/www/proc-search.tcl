@@ -20,7 +20,7 @@ ad_page_contract {
     {search_type:optional 0}
     {show_deprecated_p:boolean,notnull 0}
     {show_private_p:boolean,notnull 0}
-    {query_string:token,notnull}
+    {query_string:notnull}
 } -properties {
     title:onevalue
     context:onevalue
@@ -32,6 +32,12 @@ ad_page_contract {
     results:multirow
 } -validate {
     csrf { csrf::validate }
+    query_string_chars -requires {query_string:notnull} {
+        # Allow Tcl array references as search terms.
+        if {![regexp {^[\w.,:() -]+$} $query_string]} {
+            ad_complain -key query_string [_ acs-tcl.lt_name_contains_invalid [list name query_string]]
+        }
+    }
 }
 
 ##########################################################

@@ -637,6 +637,7 @@ aa_register_case -cats {
         #
         # Get the form data
         #
+        set search_page $d
         set form_data [::acs::test::get_form [dict get $d body] {//form[@id="api-search"]}]
 
         #
@@ -661,6 +662,29 @@ aa_register_case -cats {
         #
         acs::test::reply_contains_no $d form-error
         acs::test::reply_has_status_code $d 302
+
+        foreach {mode source_weight} {{All matches} 1 {Only best match} 0} {
+            set d [::acs::test::form_reply -last_request $search_page \
+                       -url [dict get $form_data @action] \
+                       -update [list query_string {doc(type)} search_type $mode source_weight $source_weight] \
+                       [dict get $form_data fields]]
+            aa_true "$mode accepts a Tcl array reference" {
+                [dict get $d status] == 302
+                || ([dict get $d status] == 200
+                    && [string first "Procedure Matches" [dict get $d body]] >= 0)
+            }
+        }
+
+        aa_equals "Search scoring matches a literal array reference" \
+            [::apidoc::ad_keywords_score {doc(type)} {set doc(type) html}] 1
+        aa_equals "Search scoring distinguishes a name without parentheses" \
+            [::apidoc::ad_keywords_score {doc(type)} {set doctype html}] 0
+
+        set d [::acs::test::form_reply -last_request $search_page \
+                   -url [dict get $form_data @action] \
+                   -update [list query_string {doc/type}] \
+                   [dict get $form_data fields]]
+        acs::test::reply_contains $d [_ acs-tcl.lt_name_contains_invalid [list name query_string]]
         #
         # Check the proc-search page directly
         #
