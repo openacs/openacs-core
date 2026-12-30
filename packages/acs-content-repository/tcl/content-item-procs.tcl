@@ -846,8 +846,16 @@ ad_proc -public content::item::copy {
     @param creation_ip -
     @param name - the name of the new item, useful if you are copying in the same folder.
 
-    @return item_id of the new copied item
+    @return item_id of the new copied item, or the empty string if the copy is refused
+    @error OPENACS CONTENT_ITEM INVALID_ID if item_id is not a signed 32-bit decimal integer
 } {
+    set decimal_id [string trim $item_id]
+    if {![regexp {^([+-]?)0*([0-9]+)$} $decimal_id _ sign magnitude]
+        || $magnitude > ($sign eq "-" ? 2147483648 : 2147483647)} {
+        return -code error -errorcode {OPENACS CONTENT_ITEM INVALID_ID} \
+            "item_id must be a signed 32-bit decimal integer"
+    }
+
     return [package_exec_plsql \
                 -var_list [list \
                                [list item_id $item_id] \

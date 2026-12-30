@@ -7,6 +7,23 @@ ad_library {
     @cvs-id $Id$
 }
 
+aa_register_case -cats {api} -procs {
+    content::item::copy
+} content_item_copy_invalid_id {
+    Reject invalid source IDs before calling the database.
+} {
+    aa_stub package_exec_plsql {error "Unexpected database call"}
+
+    foreach item_id {"" " " not-an-id 1.5 0x10 2147483648 -2147483649} {
+        set code [catch {
+            content::item::copy -item_id $item_id -target_folder_id 1
+        } result options]
+        aa_true "Reject source ID [list $item_id] before SQL" {
+            $code == 1 && [dict get $options -errorcode] eq {OPENACS CONTENT_ITEM INVALID_ID}
+        }
+    }
+}
+
 aa_register_case \
     -cats {api db} \
     -procs {
