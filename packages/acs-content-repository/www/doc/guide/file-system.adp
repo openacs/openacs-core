@@ -83,32 +83,17 @@ has the advantage that you will not accidentally access another
 package&#39;s content nor will another package access your content.
 Note that could do any harm, because you have secured all your
 content through appropriate permissions.</p>
-<p>We only talk about creating content roots from here on —
-creating template roots is completely analogous. You create your
-own content root by calling <kbd>content_folder.new</kbd> in
-PL/SQL:</p>
+<p>To create a package-specific content root, call
+<kbd>content::folder::new</kbd> with the security context root as its
+parent.</p>
 <pre>
-declare
-  v_my_content_root integer;
-begin
-  v_my_content_root := content_folder.new(
-     name =&gt; 'my_root', 
-     label =&gt; 'My Root', 
-     parent_id =&gt; 0
-  );
-  -- Store v_my_content_root in a safe place
-end;
-/ 
+set root_folder_id [content::folder::new \
+    -name my_root \
+    -label "My Root" \
+    -parent_id [acs_magic_object security_context_root]]
 </pre>
-<p>The important point is that you have to pass in <kbd>0</kbd> for
-the <kbd>parent_id</kbd>. This <kbd>parent_id</kbd> is special in
-that it indicates folders with no parent.</p>
-<p>The content repository does not keep track of who created what
-root folders. You have to do that yourself. In the above example,
-you need to store the value <kbd>v_my_content_root</kbd> somewhere,
-for example a table that is specific for your package, otherwise
-you won&#39;t have a reliable way of accessing your new content
-root.</p>
+<p>Store the returned <kbd>root_folder_id</kbd> in your package's data
+so you can find the folder again.</p>
 <p>With multiple content roots, there can be many items with
 <kbd>item_path</kbd><kbd>'/news/article'</kbd> and you
 need to tell the content repository which root you are talking

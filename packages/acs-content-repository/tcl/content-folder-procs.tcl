@@ -34,7 +34,9 @@ ad_proc -public ::content::folder::new {
 
     @param name
 
-    @param parent_id
+    @param parent_id The parent content folder or item. Omit this argument to
+        create a folder under the shared content root. For a package-specific
+        root folder, pass <code>-parent_id [acs_magic_object security_context_root]</code>.
 
     @param content_type
 
