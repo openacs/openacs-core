@@ -617,22 +617,27 @@ ad_proc -private rp_filter { why } {
     }
 
 
-    # 2. handle special case: if the root is a prefix of the URL,
-    #                         remove this prefix from the URL, and redirect.
-    if { $root ne "" } {
-        if { [regexp "^${root}(.*)$" $ad_conn_url match url] } {
+    # Remove a redundant site-node prefix from the browser-facing URL.
+    if {$root ne ""} {
+        if {$ad_conn_url eq $root || [string first "${root}/" $ad_conn_url] == 0} {
+            set path [string range $ad_conn_url [string length $root] end]
+            if {$path eq ""} {
+                set path /
+            }
+            set location [util_current_location][ad_urlencode_folder_path $path]
+            set query [ns_conn query]
+            if {$query ne ""} {
+                append location ?$query
+            }
 
-            if { [regexp {^GET [^\?]*\?(.*) HTTP} [ns_conn request] match vars] } {
-                append url ?$vars
-            }
-            if { [security::secure_conn_p] } {
-                # it's a secure connection.
-                ns_returnmoved https://[ad_host][ad_port]$url
-                return filter_return
+            if {[ns_conn method] eq "POST"} {
+                # Keep the form data in the request body when the client follows the redirect.
+                ns_set update [ns_conn outputheaders] Location $location
+                ns_return 307 text/plain ""
             } else {
-                ns_returnmoved http://[ad_host][ad_port]$url
-                return filter_return
+                ns_returnmoved $location
             }
+            return filter_return
         }
         # Normal case: Prepend the root to the URL.
         # 3. set the intended URL

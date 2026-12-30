@@ -559,7 +559,7 @@ ad_proc -private template::form::render { id tag_attributes } {
 
     # set the form to point back to itself if action is not specified
     if { ! [info exists properties(action)] } {
-        set properties(action) [ns_conn url]
+        set properties(action) [ad_urlencode_folder_path [ad_conn vhost_url]]
     }
 
     set output "<form id=\"$id\" name=\"$id\" method=\"$properties(method)\"

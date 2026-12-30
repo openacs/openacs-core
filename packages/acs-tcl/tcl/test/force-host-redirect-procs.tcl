@@ -1,13 +1,12 @@
 ad_library {
-    Regression coverage for ForceHostP path encoding, query preservation and
-    canonical host selection. No live request, database or settings are changed.
+    Regression coverage for ForceHostP and host-node prefix redirects. No live request, database or settings are changed.
 }
 
-aa_register_case -cats {api smoke production_safe} -procs {
+aa_register_case -cats {api smoke production_safe} -bugs {3132} -procs {
     rp_filter rp_force_host_redirect
 } rp_force_host_redirect {
-    Exercise the production URL builder and the rp_filter preflight through
-    ForceHostP, using isolated connection state and native URL parsing/encoding.
+    Exercise the production URL builder and the rp_filter redirect branches
+    using isolated connection state and native URL parsing and encoding.
 } {
     set child [interp create]
     try {
@@ -91,11 +90,16 @@ aa_register_case -cats {api smoke production_safe} -procs {
             proc sec_handler_reset {} {}
             proc ds_collect_connection_info {} {}
             proc security::set_user_id {args} {}
+            proc security::secure_conn_p {} {return 1}
             proc acs::root_of_host {host} {return $::root}
             proc ad_host {} {return $::host}
+            proc ad_port {} {return ""}
             proc ns_conn {key} {
                 switch -- $key {
                     headers {return $::headers}
+                    outputheaders {return $::output_headers}
+                    method {return $::method}
+                    request {return "$::method $::path?$::query HTTP/1.1"}
                     url {return $::path}
                     query {return $::query}
                     location {return $::configured_location}
@@ -111,21 +115,31 @@ aa_register_case -cats {api smoke production_safe} -procs {
                 }
             }
             proc ad_returnredirect {args} {set ::redirect $args}
-            proc ns_getform {} {error "ForceHostP must not read form data"}
-            proc export_vars {args} {error "ForceHostP must not reserialize the query/body"}
-            proc util_current_location {} {return https://137.208.116.31}
-            proc run_filter {force root {query ""} {host 137.208.116.31}} {
+            proc ns_returnmoved url {set ::redirect [list 301 $url]}
+            proc ns_return {status content_type body} {
+                set ::redirect [list $status [ns_set iget $::output_headers Location] $body]
+            }
+            proc ns_getform {} {error "Redirects must not read form data"}
+            proc export_vars {args} {error "Redirects must not reserialize the query/body"}
+            proc util_current_location {} {return https://$::host}
+            proc run_filter {force root {query ""} {host 137.208.116.31}
+                             {path "/file/988398/modelling competency in dotlrn.pdf"} {method GET}} {
                 set ::force $force; set ::root $root
                 set ::host $host
                 set ::configured_location https://openacs.org
-                set ::path {/file/988398/modelling competency in dotlrn.pdf}
+                set ::path $path
+                set ::method $method
                 set ::query $query
                 set ::headers [ns_set create headers Host $::host]
+                set ::output_headers [ns_set create]
                 unset -nocomplain ::redirect
                 try {
                     set result [rp_filter preauth]
                     return [list $result [expr {[info exists ::redirect] ? $::redirect : {}}]]
-                } finally {ns_set free $::headers}
+                } finally {
+                    ns_set free $::headers
+                    ns_set free $::output_headers
+                }
             }
         }
         aa_equals "Full preflight redirects IP to canonical domain, encoding path without empty ?" \
@@ -140,6 +154,26 @@ aa_register_case -cats {api smoke production_safe} -procs {
             [interp eval $child {run_filter 0 {}}] {filter_ok {}}
         aa_equals "Host-node subsites are not forced to the main hostname" \
             [interp eval $child {run_filter 1 /mapped}] {filter_ok {}}
+
+        aa_equals "Host-node POST removes the redundant prefix and preserves the encoded query" \
+            [interp eval $child {
+                run_filter 0 /mapped {next=%2Fpath&n=1&n=2&space=1+2} mapped.example \
+                    {/mapped/a b} POST
+            }] {filter_return {307 https://mapped.example/a%20b?next=%2Fpath&n=1&n=2&space=1+2 {}}}
+        aa_equals "Host-node POST redirect has no question mark without a query" \
+            [interp eval $child {run_filter 0 /mapped {} mapped.example /mapped/form POST}] \
+            {filter_return {307 https://mapped.example/form {}}}
+        aa_equals "Host-node POST to the exact prefix redirects to the host root" \
+            [interp eval $child {run_filter 0 /mapped {} mapped.example /mapped POST}] \
+            {filter_return {307 https://mapped.example/ {}}}
+        aa_equals "Host-node GET retains its permanent redirect and encoded query" \
+            [interp eval $child {run_filter 0 /mapped {x=%2B} mapped.example /mapped/form GET}] \
+            {filter_return {301 https://mapped.example/form?x=%2B}}
+        aa_equals "A POST already using the browser-facing path does not redirect" \
+            [interp eval $child {run_filter 0 /mapped {} mapped.example /form POST}] {filter_ok {}}
+        aa_equals "A similar path segment is not treated as the mapped prefix" \
+            [interp eval $child {run_filter 0 /mapped {} mapped.example /mapped-other/form POST}] \
+            {filter_ok {}}
     } finally {
         interp delete $child
     }
