@@ -121,7 +121,20 @@ end new;
 procedure del (
   symlink_id	in cr_symlinks.symlink_id%TYPE
 ) is
+  v_symlink_id cr_items.item_id%TYPE;
 begin
+
+  -- Check the item type before delegating to generic item deletion.
+  begin
+    select item_id into v_symlink_id
+      from cr_items
+      where item_id = content_symlink.del.symlink_id
+        and content_type = 'content_symlink'
+      for update;
+  exception
+    when no_data_found then
+      return;
+  end;
 
   delete from cr_symlinks
     where symlink_id = content_symlink.del.symlink_id;

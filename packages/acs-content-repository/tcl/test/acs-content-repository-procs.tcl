@@ -110,6 +110,69 @@ aa_register_case -cats {api db} -procs {
     }
 }
 
+aa_register_case -cats {api} -procs {
+    content::symlink::delete
+} content_symlink_delete_invalid_id {
+    Reject malformed symlink IDs before calling the database.
+} {
+    aa_stub db_string {error "Unexpected database lookup"}
+    aa_stub package_exec_plsql {error "Unexpected database deletion"}
+
+    foreach symlink_id {"" " " not-an-id 1.5 0x10 2147483648 -2147483649} {
+        set code [catch {content::symlink::delete -symlink_id $symlink_id} result options]
+        aa_true "Reject symlink ID [list $symlink_id] before SQL" {
+            $code == 1 && [dict get $options -errorcode] eq {OPENACS CONTENT_SYMLINK INVALID_ID}
+        }
+    }
+}
+
+aa_register_case -cats {api db} -procs {
+    content::symlink::delete
+    content::symlink::new
+} content_symlink_delete {
+    Delete a symlink without deleting its target, and protect other content items.
+} {
+    aa_run_with_teardown -rollback -test_code {
+        set folder_id [content::folder::new -name "symlink-test-[ad_generate_random_string]"]
+        foreach type {content_revision content_symlink} {
+            content::folder::register_content_type -folder_id $folder_id -content_type $type
+        }
+        set target_id [content::item::new -parent_id $folder_id -name target]
+        set symlink_id [content::symlink::new -parent_id $folder_id -target_id $target_id -name link]
+
+        set code [catch {content::symlink::delete -symlink_id $target_id} result options]
+        aa_true "The Tcl API rejects a non-symlink item" {
+            $code == 1 && [dict get $options -errorcode] eq {OPENACS CONTENT_SYMLINK NOT_FOUND}
+        }
+
+        # Direct database callers must not be able to delete a non-symlink either.
+        package_exec_plsql -var_list [list [list symlink_id $target_id]] content_symlink del
+        aa_equals "Direct database deletion preserves the target" [db_string num_targets {
+            select count(*) from cr_items where item_id = :target_id
+        }] 1
+
+        content::symlink::delete -symlink_id $symlink_id
+        aa_equals "The symlink item was deleted" [db_string num_link_items {
+            select count(*) from cr_items where item_id = :symlink_id
+        }] 0
+        aa_equals "The target survived symlink deletion" [db_string target_survives {
+            select count(*) from cr_items where item_id = :target_id
+        }] 1
+
+        set code [catch {content::symlink::delete -symlink_id $symlink_id} result options]
+        aa_true "The Tcl API reports a missing symlink" {
+            $code == 1 && [dict get $options -errorcode] eq {OPENACS CONTENT_SYMLINK NOT_FOUND}
+        }
+
+        set symlink_id [content::symlink::new -parent_id $folder_id -target_id $target_id -name orphan]
+        db_dml remove_symlink_row {delete from cr_symlinks where symlink_id = :symlink_id}
+        package_exec_plsql -var_list [list [list symlink_id $symlink_id]] content_symlink del
+        aa_equals "Database cleanup can remove a symlink item without its link row" [db_string num_orphans {
+            select count(*) from cr_items where item_id = :symlink_id
+        }] 0
+    }
+}
+
 # Local variables:
 #    mode: tcl
 #    tcl-indent-level: 4

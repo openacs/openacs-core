@@ -32,11 +32,28 @@ ad_proc -public content::symlink::copy {
 ad_proc -public content::symlink::delete {
     -symlink_id:required
 } {
-    @param symlink_id
+    Delete an existing content symlink.
+
+    @param symlink_id ID of the symlink to delete
+    @error OPENACS CONTENT_SYMLINK INVALID_ID if the ID is malformed
+    @error OPENACS CONTENT_SYMLINK NOT_FOUND if the ID does not identify a symlink
 } {
-    return [package_exec_plsql -var_list [list \
-        [list symlink_id $symlink_id ] \
-    ] content_symlink delete]
+    if {![regexp {^([+-]?)0*([0-9]+)$} [string trim $symlink_id] _ sign magnitude]
+        || $magnitude > ($sign eq "-" ? 2147483648 : 2147483647)} {
+        return -code error -errorcode {OPENACS CONTENT_SYMLINK INVALID_ID} \
+            "symlink_id must be a signed 32-bit decimal integer"
+    }
+
+    if {![db_string symlink_exists {
+        select 1
+        from cr_symlinks s join cr_items i on i.item_id = s.symlink_id
+        where s.symlink_id = :symlink_id and i.content_type = 'content_symlink'
+    } -default 0]} {
+        return -code error -errorcode {OPENACS CONTENT_SYMLINK NOT_FOUND} \
+            "No content symlink with ID $symlink_id"
+    }
+
+    return [package_exec_plsql -var_list [list [list symlink_id $symlink_id]] content_symlink del]
 }
 
 
