@@ -70,6 +70,46 @@ aa_register_case \
         }
 }
 
+aa_register_case -cats {api db} -procs {
+    content::type::register_child_type
+} content_type_register_child_type_relation_tag {
+    Default omitted and empty child relation tags to generic and preserve explicit tags.
+} {
+    aa_run_with_teardown -rollback -test_code {
+        set parent_type content_revision
+        set child_type image
+
+        foreach {description tag_args expected_tag min_n} {
+            "Omitted relation tag" {} generic 1
+            "Empty relation tag" {-relation_tag ""} generic 2
+            "Explicit relation tag" {-relation_tag thumbnail} thumbnail 3
+        } {
+            content::type::register_child_type \
+                -parent_type $parent_type -child_type $child_type -min_n $min_n {*}$tag_args
+
+            aa_equals $description [db_string registered_tag {
+                select relation_tag
+                from cr_type_children
+                where parent_type = :parent_type
+                  and child_type = :child_type
+                  and relation_tag = :expected_tag
+                  and min_n = :min_n
+            } -default ""] $expected_tag
+        }
+
+        if {[db_type] eq "postgresql"} {
+            db_exec_plsql register_literal_empty_tag {
+                select content_type__register_child_type(:parent_type, :child_type, '', 0, null)
+            }
+            aa_equals "Direct PostgreSQL calls can still store a literal empty tag" [db_string empty_tag_count {
+                select count(*)
+                from cr_type_children
+                where parent_type = :parent_type and child_type = :child_type and relation_tag = ''
+            }] 1
+        }
+    }
+}
+
 # Local variables:
 #    mode: tcl
 #    tcl-indent-level: 4

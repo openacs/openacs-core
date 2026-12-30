@@ -184,11 +184,15 @@ ad_proc -public content::type::register_child_type {
 } {
     @param parent_type
     @param child_type
-    @param relation_tag
+    @param relation_tag Tag for the relationship. Omitted or empty values use "generic".
     @param min_n
     @param max_n
     @return 0
 } {
+    if {$relation_tag eq ""} {
+        set relation_tag generic
+    }
+
     return [package_exec_plsql -var_list [list \
         [list parent_type $parent_type ] \
         [list child_type $child_type ] \
