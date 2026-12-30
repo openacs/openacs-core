@@ -10,6 +10,7 @@ ad_proc -public cr_write_content {
     -string:boolean
     -item_id
     -revision_id
+    {-mime_type_override ""}
 } {
     Write out the specified content to the current HTTP connection or
     return it to the caller by using the -string flag.  Only one of
@@ -31,6 +32,7 @@ ad_proc -public cr_write_content {
            or (the default) be written to the HTML connection (ola@polyxena.net)
     @param item_id the item to write
     @param revision_id revision to write
+    @param mime_type_override MIME type to send instead of the stored type.
     @author Don Baccus (dhogaza@pacifier.com)
 
 } {
@@ -72,6 +74,10 @@ ad_proc -public cr_write_content {
 
     if { [info commands ::cr_write_content-$storage_type] eq "" } {
         error "Storage type '$storage_type' is invalid."
+    }
+
+    if {$mime_type_override ne ""} {
+        set mime_type $mime_type_override
     }
 
     return [cr_write_content-$storage_type \
