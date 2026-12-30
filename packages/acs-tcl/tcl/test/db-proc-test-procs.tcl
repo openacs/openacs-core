@@ -752,6 +752,55 @@ aa_register_case \
 
 aa_register_case \
     -cats {api db smoke} \
+    -procs {
+        db_blob_get
+    } \
+    db__blob_get_binds {
+        Read LOB content using caller variables, a bind list, and an ns_set.
+    } {
+        aa_run_with_teardown -rollback -test_code {
+            switch [db_type] {
+                postgresql {
+                    set expected [binary format H* 00017ffe]
+                    set value [db_string allocate_lob {select empty_lob()}]
+                    db_dml create_lob {insert into lobs (lob_id) values (:value)}
+                    db_with_handle db {
+                        ns_pg blob_put $db $value $expected
+                    }
+                    set sql {select :blob_value as content, 'lob' as storage_type}
+                }
+                oracle {
+                    set expected "LOB test content"
+                    set value $expected
+                    set sql {select :blob_value from dual}
+                }
+                default {
+                    return
+                }
+            }
+
+            set blob_value $value
+            aa_true "Read with a caller variable" {
+                [db_blob_get read_blob $sql] eq $expected
+            }
+            unset blob_value
+            aa_true "Read with a bind list" {
+                [db_blob_get read_blob $sql -bind [list blob_value $value]] eq $expected
+            }
+
+            set binds [ns_set create blob_binds blob_value $value]
+            try {
+                aa_true "Read with an ns_set handle" {
+                    [db_blob_get read_blob $sql -bind $binds] eq $expected
+                }
+            } finally {
+                ns_set free $binds
+            }
+        }
+    }
+
+aa_register_case \
+    -cats {api db smoke} \
     -error_level "error" \
     -procs {
         db_list

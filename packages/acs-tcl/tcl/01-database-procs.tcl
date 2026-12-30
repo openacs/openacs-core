@@ -3520,12 +3520,15 @@ ad_proc -public db_blob_get_file {{-dbn ""} statement_name sql args } {
 
 
 ad_proc -public db_blob_get {{-dbn ""} {-subst all} statement_name sql args } {
-    PostgreSQL only.
+    Retrieve content selected by a PostgreSQL LOB query or an Oracle query.
 
     @param dbn The database name to use.  If empty_string, uses the default database.
     @param subst Perform Tcl substitution in xql-files. Possible values: all, none, vars, commands
+    @param bind Bind variables supplied with -bind as a name/value list or ns_set ID.
+                 When omitted, bind variables are read from the caller.
 
 } {
+    set bind ""
     ad_arg_parser { bind } $args
     set proc_name {db_blob_get}
     set driverkey [db_driverkey $dbn]
@@ -3535,7 +3538,7 @@ ad_proc -public db_blob_get {{-dbn ""} {-subst all} statement_name sql args } {
         postgresql {
             set full_statement_name [db_qd_get_fullname $statement_name]
             db_with_handle -dbn $dbn db {
-                set data [db_exec_lob blob_get $db $full_statement_name $sql]
+                set data [db_exec_lob -bind $bind blob_get $db $full_statement_name $sql]
             }
             return $data
         }
@@ -3544,8 +3547,9 @@ ad_proc -public db_blob_get {{-dbn ""} {-subst all} statement_name sql args } {
             set pre_sql $sql
             set full_statement_name [db_qd_get_fullname $statement_name]
             set sql [db_qd_replace_sql -ulevel 3 -subst $subst $full_statement_name $pre_sql]
-            set data [db_string dummy_statement_name $sql]
-            return $data
+            # Run db_string in the caller's scope so implicit binds still
+            # refer to the variables used by the original query.
+            return [uplevel 1 [list db_string -dbn $dbn dummy_statement_name $sql -bind $bind]]
         }
 
         nsodbc -
@@ -3558,15 +3562,16 @@ ad_proc -public db_blob_get {{-dbn ""} {-subst all} statement_name sql args } {
 
 ad_proc -private db_exec_lob {
     {-ulevel 2}
+    {-bind ""}
     type
     db
     statement_name
     pre_sql
     {file ""}
 } {
-    A helper procedure to execute a SQL statement, potentially binding
-    depending on the value of the $bind variable in the calling environment
-    (if set).
+    Execute a LOB statement. The driver helper reads the explicit bind
+    list or ns_set ID from this frame and uses the caller's variables
+    when it is empty.
 } {
     set proc_name {db_exec_lob}
     set driverkey [db_driverkey -handle_p 1 $db]
