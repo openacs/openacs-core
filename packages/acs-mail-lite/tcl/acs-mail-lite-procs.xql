@@ -20,10 +20,15 @@
 
   <fullquery name="acs_mail_lite::send_immediately.get_file_info">
     <querytext>
-      select r.mime_type, r.title, r.revision_id, i.name
+      select r.mime_type as attachment_mime_type, r.title, r.revision_id, i.name
+      from cr_revisions r, cr_items i
+      where r.item_id = i.item_id
+        and r.revision_id in ([join $file_ids ","])
+      union
+      select r.mime_type as attachment_mime_type, r.title, r.revision_id, i.name
       from cr_revisions r, cr_items i
       where r.revision_id = i.latest_revision
-        and i.item_id in ([join $item_ids ","])
+        and i.item_id in ([join $file_ids ","])
     </querytext>
   </fullquery>
 

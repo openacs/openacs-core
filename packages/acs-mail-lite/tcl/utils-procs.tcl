@@ -135,35 +135,40 @@ ad_proc -private acs_mail_lite::utils::build_body {
     {-charset "UTF-8"}
     body
 } {
-    Encode the body using quoted-printable and build the alternative
-    part if necessary
+    Encode a text body or a plain-text and HTML alternative as MIME.
 
-    Return a list of message tokens
+    For multipart/alternative, body is a list of two strings in plain-text,
+    HTML order. For HTML alone, generate the plain-text alternative.
+
+    Return a list of message tokens.
 } {
-
-    # Encode the body
     set encoding [ns_encodingforcharset $charset]
-    set body [encoding convertto $encoding $body]
-
-    if { $mime_type eq "text/plain" } {
-        # Set the message token
+    if {$mime_type eq "text/plain"} {
         set message_token [mime::initialize \
-                               -canonical "$mime_type" \
+                               -canonical "text/plain" \
                                -param [list charset $charset] \
                                -encoding "quoted-printable" \
-                               -string "$body"]
+                               -string [encoding convertto $encoding $body]]
     } else {
-        set message_html_part [mime::initialize \
-                                   -canonical "text/html" \
-                                   -param [list charset $charset] \
-                                   -encoding "quoted-printable" \
-                                   -string "$body"]
+        if {$mime_type eq "multipart/alternative"} {
+            if {[llength $body] != 2} {
+                error "multipart/alternative requires plain-text and HTML bodies"
+            }
+            lassign $body plain_body html_body
+        } else {
+            set html_body $body
+            set plain_body [ad_html_to_text -- $body]
+        }
         set message_text_part [mime::initialize \
                                    -canonical "text/plain" \
                                    -param [list charset $charset] \
                                    -encoding "quoted-printable" \
-                                   -string [ad_html_to_text -- $body]]
-
+                                   -string [encoding convertto $encoding $plain_body]]
+        set message_html_part [mime::initialize \
+                                   -canonical "text/html" \
+                                   -param [list charset $charset] \
+                                   -encoding "quoted-printable" \
+                                   -string [encoding convertto $encoding $html_body]]
         set message_token [mime::initialize \
                                -canonical "multipart/alternative" \
                                -parts [list $message_text_part $message_html_part]]

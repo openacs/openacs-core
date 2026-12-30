@@ -323,8 +323,9 @@ namespace eval acs_mail_lite {
         @param delete_filesystem_files_p Decides if we want files specified
                by the 'file' parameter to be deleted once sent.
 
-        @param mime_type MIME Type of the mail to send out. Can be
-               "text/plain", "text/html".
+        @param mime_type MIME type of the body. Use "text/plain", "text/html",
+               or "multipart/alternative". For "multipart/alternative", body
+               must be a list containing the plain-text and HTML bodies.
 
         @param extraheaders List of keywords and their values passed
                in for headers. Interesting ones are: "Precedence:
@@ -519,8 +520,9 @@ namespace eval acs_mail_lite {
                specified by the 'file' parameter to be deleted once
                sent.
 
-        @param mime_type MIME Type of the mail to send out. Can be
-               "text/plain", "text/html".
+        @param mime_type MIME type of the body. Use "text/plain", "text/html",
+               or "multipart/alternative". For "multipart/alternative", body
+               must be a list containing the plain-text and HTML bodies.
 
         @param extraheaders List of keywords and their values passed
                in for headers. Interesting ones are: "Precedence:
@@ -659,15 +661,9 @@ namespace eval acs_mail_lite {
         # Add attachments if any
         # ...from file-storage
         if {$file_ids ne ""} {
-            set item_ids [list]
-
-            # Check if we are dealing with revisions or items.
             foreach file_id $file_ids {
-                set item_id [content::revision::item_id -revision_id $file_id]
-                if {$item_id eq ""} {
-                    lappend item_ids $file_id
-                } else {
-                    lappend item_ids $item_id
+                if {![regexp {^-?[0-9]+$} $file_id]} {
+                    error "Invalid mail attachment ID '$file_id'"
                 }
             }
 
@@ -676,7 +672,7 @@ namespace eval acs_mail_lite {
                                     -param [list name [ns_quotehtml $title]] \
                                     -header [list Content-Disposition "attachment; filename=\"$name\""] \
                                     -header [list Content-Description $title] \
-                                    -canonical $mime_type \
+                                    -canonical $attachment_mime_type \
                                     -file [content::revision::get_cr_file_path -revision_id $revision_id]]
             }
         }
